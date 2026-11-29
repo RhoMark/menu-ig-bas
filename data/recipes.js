@@ -153314,6 +153314,6134 @@ window.__DATA_RECIPES = {
         "Sers les pepitas dans un petit bol à côté des quartiers de clémentine. Au Mexique, on grignote les « pepitas » épicées dans la rue, souvent avec un fruit frais pour équilibrer le piquant."
       ],
       "photo": "assets/recipes/s197.webp"
+    },
+    {
+      "id": "l452",
+      "name": "Tostadas de sardina (sardines à la tomate et au chipotle sur tortilla de maïs croustillante), chou et avocat",
+      "type": "lunch",
+      "cuisine": "mexicain",
+      "seasons": [
+        "winter",
+        "spring"
+      ],
+      "prep": 15,
+      "cook": 15,
+      "diff": 1,
+      "cost": 2.6,
+      "kcal": 510,
+      "tags": [
+        "quick"
+      ],
+      "eq": [
+        "oven",
+        "pan"
+      ],
+      "allergens": [
+        "fish",
+        "sulphites"
+      ],
+      "ing": [
+        [
+          "Filets de sardine (en conserve à l'huile d'olive, égouttés)",
+          110,
+          "g",
+          "meat-fish"
+        ],
+        [
+          "Tortilla de maïs",
+          1,
+          "u",
+          "bread"
+        ],
+        [
+          "Tomate concassée",
+          100,
+          "g",
+          "pantry"
+        ],
+        [
+          "Oignon blanc",
+          30,
+          "g",
+          "produce"
+        ],
+        [
+          "Piment chipotle en adobo",
+          0.5,
+          "c.à.c",
+          "spices"
+        ],
+        [
+          "Ail",
+          1,
+          "gousse",
+          "produce"
+        ],
+        [
+          "Chou blanc",
+          60,
+          "g",
+          "produce"
+        ],
+        [
+          "Avocat",
+          60,
+          "g",
+          "produce"
+        ],
+        [
+          "Citron vert",
+          0.5,
+          "u",
+          "produce"
+        ],
+        [
+          "Coriandre fraîche",
+          5,
+          "g",
+          "produce"
+        ],
+        [
+          "Origan séché",
+          0.5,
+          "c.à.c",
+          "spices"
+        ],
+        [
+          "Huile d'olive",
+          1,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Sel",
+          1,
+          "pincée",
+          "spices"
+        ]
+      ],
+      "steps": [
+        "Préchauffe le four à 200 °C. Badigeonne (étale au pinceau ou avec les doigts) la tortilla d'un tout petit peu d'huile sur les deux faces et pose-la à plat sur une plaque. Enfourne 8 à 10 minutes en la retournant à mi-cuisson : elle est prête quand elle est dorée et casse comme une chips. C'est ça, une tostada.",
+        "Pendant ce temps, coupe l'oignon en tout petits dés. Épluche l'ail et hache-le (coupe-le en miettes très fines). Hache aussi le demi-piment chipotle : attention, il pique beaucoup, lave-toi les mains après.",
+        "Fais chauffer le reste de l'huile dans une poêle à feu moyen. Mets l'oignon et remue 3 minutes, jusqu'à ce qu'il devienne translucide (presque transparent). Ajoute l'ail et le chipotle 30 secondes, puis les tomates concassées et l'origan.",
+        "Laisse mijoter (cuire doucement à petits bouillons) 5 minutes : la sauce doit épaissir et ne plus couler comme de l'eau. Ajoute les sardines en morceaux, écrase-les légèrement à la fourchette et mélange 1 minute pour les réchauffer. Goûte et sale si besoin.",
+        "Émince le chou (coupe-le en lanières très fines, comme des cheveux) et arrose-le avec le jus d'un quart de citron vert et une pincée de sel. Mélange avec les mains 30 secondes : il devient un peu plus souple.",
+        "Coupe l'avocat en deux, retire le noyau, prends la chair avec une cuillère et coupe-la en fines tranches.",
+        "Monte la tostada juste avant de manger (sinon elle ramollit) : étale le mélange sardines-tomate, ajoute le chou, l'avocat, la coriandre hachée et un filet de citron vert."
+      ]
+    },
+    {
+      "id": "l453",
+      "name": "Sopa de lentejas (soupe de lentilles mexicaine à la tomate, au cumin et au citron vert), graines de courge grillées",
+      "type": "lunch",
+      "cuisine": "mexicain",
+      "seasons": [
+        "autumn",
+        "winter",
+        "spring"
+      ],
+      "prep": 15,
+      "cook": 35,
+      "diff": 1,
+      "cost": 1.6,
+      "kcal": 470,
+      "tags": [
+        "vegan",
+        "vegetarian",
+        "batch-friendly"
+      ],
+      "eq": [
+        "stove",
+        "pan"
+      ],
+      "allergens": [
+        "celery"
+      ],
+      "ing": [
+        [
+          "Lentille verte",
+          60,
+          "g",
+          "pantry"
+        ],
+        [
+          "Tomate concassée",
+          100,
+          "g",
+          "pantry"
+        ],
+        [
+          "Carotte",
+          60,
+          "g",
+          "produce"
+        ],
+        [
+          "Oignon blanc",
+          40,
+          "g",
+          "produce"
+        ],
+        [
+          "Céleri branche",
+          40,
+          "g",
+          "produce"
+        ],
+        [
+          "Ail",
+          1,
+          "gousse",
+          "produce"
+        ],
+        [
+          "Piment jalapeño",
+          0.5,
+          "u",
+          "produce"
+        ],
+        [
+          "Bouillon de légumes",
+          350,
+          "ml",
+          "pantry"
+        ],
+        [
+          "Cumin",
+          0.5,
+          "c.à.c",
+          "spices"
+        ],
+        [
+          "Origan séché",
+          0.5,
+          "c.à.c",
+          "spices"
+        ],
+        [
+          "Huile d'olive",
+          1,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Graine de courge",
+          10,
+          "g",
+          "pantry"
+        ],
+        [
+          "Avocat",
+          40,
+          "g",
+          "produce"
+        ],
+        [
+          "Citron vert",
+          0.5,
+          "u",
+          "produce"
+        ],
+        [
+          "Coriandre fraîche",
+          5,
+          "g",
+          "produce"
+        ],
+        [
+          "Sel",
+          1,
+          "pincée",
+          "spices"
+        ]
+      ],
+      "steps": [
+        "Rince les lentilles dans une passoire sous l'eau froide et retire les petits cailloux éventuels.",
+        "Épluche la carotte et l'oignon. Coupe la carotte, l'oignon et le céleri en petits dés de la taille d'un petit pois. Hache l'ail (coupe-le en miettes très fines) et coupe le jalapeño en fines rondelles (retire les graines si tu veux que ça pique moins).",
+        "Fais chauffer l'huile dans une casserole à feu moyen. Mets l'oignon, la carotte et le céleri et remue 5 minutes, jusqu'à ce que l'oignon devienne translucide (presque transparent).",
+        "Ajoute l'ail, le jalapeño, le cumin et l'origan et remue 30 secondes : ça doit sentir fort, sans brûler.",
+        "Verse les tomates concassées, les lentilles et le bouillon. Porte à ébullition (grosses bulles), puis baisse le feu, couvre en laissant un petit espace et laisse mijoter (cuire doucement à petits bouillons) 25 à 30 minutes. Les lentilles sont cuites quand elles s'écrasent facilement entre deux doigts. Ajoute un peu d'eau si la soupe devient trop épaisse.",
+        "Pendant ce temps, fais griller les graines de courge dans une petite poêle sèche (sans huile) à feu moyen 2 à 3 minutes en remuant : elles gonflent, sautent un peu et commencent à dorer. Retire-les tout de suite.",
+        "Goûte la soupe et sale. Sers-la bien chaude avec des dés d'avocat, les graines de courge, la coriandre hachée et un bon filet de citron vert pressé juste avant de manger. Elle se garde 4 jours au frais."
+      ]
+    },
+    {
+      "id": "l454",
+      "name": "Arroz con pollo (riz basmati complet à la tomate et au cumin, poulet, petits pois et carotte)",
+      "type": "lunch",
+      "cuisine": "mexicain",
+      "seasons": [
+        "winter",
+        "spring"
+      ],
+      "prep": 15,
+      "cook": 40,
+      "diff": 2,
+      "cost": 2.4,
+      "kcal": 420,
+      "tags": [
+        "batch-friendly"
+      ],
+      "eq": [
+        "stove",
+        "pan"
+      ],
+      "allergens": [
+        "celery"
+      ],
+      "ing": [
+        [
+          "Haut de cuisse de poulet sans peau",
+          130,
+          "g",
+          "meat-fish"
+        ],
+        [
+          "Riz basmati complet",
+          30,
+          "g",
+          "pantry"
+        ],
+        [
+          "Tomate concassée",
+          60,
+          "g",
+          "pantry"
+        ],
+        [
+          "Petits pois surgelés",
+          25,
+          "g",
+          "frozen"
+        ],
+        [
+          "Carotte",
+          40,
+          "g",
+          "produce"
+        ],
+        [
+          "Oignon blanc",
+          30,
+          "g",
+          "produce"
+        ],
+        [
+          "Ail",
+          1,
+          "gousse",
+          "produce"
+        ],
+        [
+          "Bouillon de volaille",
+          150,
+          "ml",
+          "pantry"
+        ],
+        [
+          "Cumin",
+          0.5,
+          "c.à.c",
+          "spices"
+        ],
+        [
+          "Origan séché",
+          0.5,
+          "c.à.c",
+          "spices"
+        ],
+        [
+          "Huile d'olive",
+          1,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Coriandre fraîche",
+          5,
+          "g",
+          "produce"
+        ],
+        [
+          "Citron vert",
+          0.25,
+          "u",
+          "produce"
+        ],
+        [
+          "Sel",
+          1,
+          "pincée",
+          "spices"
+        ],
+        [
+          "Poivre noir",
+          1,
+          "pincée",
+          "spices"
+        ]
+      ],
+      "steps": [
+        "Coupe le poulet en morceaux de la taille d'une grosse noix. Sale et poivre. Épluche la carotte et coupe-la en petits dés. Coupe l'oignon en petits dés et hache l'ail (coupe-le en miettes très fines).",
+        "Rince le riz dans une passoire sous l'eau froide jusqu'à ce que l'eau qui coule soit presque claire : ça enlève l'amidon en trop et évite qu'il colle.",
+        "Fais chauffer l'huile dans une sauteuse (grande poêle à bords hauts avec couvercle) à feu moyen-vif. Fais dorer le poulet 5 minutes en le retournant : il doit être doré sur toutes les faces (il finira de cuire avec le riz). Retire-le dans une assiette.",
+        "Dans la même sauteuse, à feu moyen, mets l'oignon et la carotte 3 minutes, jusqu'à ce que l'oignon devienne translucide. Ajoute le riz égoutté et remue 2 minutes : les grains deviennent un peu brillants, c'est normal (on dit « nacrer »).",
+        "Ajoute l'ail, le cumin, l'origan et les tomates concassées, mélange, puis verse le bouillon chaud et remets le poulet. Porte à ébullition, baisse le feu au minimum et couvre.",
+        "Laisse cuire 30 minutes sans soulever le couvercle (la vapeur cuit le riz). Ajoute alors les petits pois encore surgelés par-dessus, recouvre et laisse 5 minutes : le riz complet est cuit quand il a bu tout le liquide et reste un peu ferme sous la dent. Si c'est encore dur, ajoute 3 cuillères d'eau et prolonge 5 minutes.",
+        "Éteins le feu et laisse reposer 5 minutes couvert. Égrène le riz (sépare les grains) avec une fourchette, parsème de coriandre hachée et sers avec un quartier de citron vert. Se garde 3 jours au frais."
+      ]
+    },
+    {
+      "id": "d442",
+      "name": "Tofu adobado (tofu mariné au piment guajillo et à l'orange), haricots pinto et chou rouge mariné",
+      "type": "dinner",
+      "cuisine": "mexicain",
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "prep": 20,
+      "cook": 15,
+      "rest": 30,
+      "diff": 2,
+      "cost": 2.3,
+      "kcal": 540,
+      "tags": [
+        "vegan",
+        "vegetarian"
+      ],
+      "eq": [
+        "stove",
+        "pan",
+        "blender"
+      ],
+      "allergens": [
+        "soy",
+        "sulphites"
+      ],
+      "ing": [
+        [
+          "Tofu ferme",
+          150,
+          "g",
+          "dairy"
+        ],
+        [
+          "Haricots pinto cuits (en bocal, égouttés)",
+          100,
+          "g",
+          "pantry"
+        ],
+        [
+          "Piment guajillo séché",
+          1,
+          "u",
+          "spices"
+        ],
+        [
+          "Jus d'orange",
+          3,
+          "c.à.s",
+          "produce"
+        ],
+        [
+          "Vinaigre de cidre",
+          2,
+          "c.à.s",
+          "pantry"
+        ],
+        [
+          "Ail",
+          1,
+          "gousse",
+          "produce"
+        ],
+        [
+          "Cumin",
+          0.5,
+          "c.à.c",
+          "spices"
+        ],
+        [
+          "Origan séché",
+          0.5,
+          "c.à.c",
+          "spices"
+        ],
+        [
+          "Chou rouge",
+          80,
+          "g",
+          "produce"
+        ],
+        [
+          "Oignon rouge",
+          30,
+          "g",
+          "produce"
+        ],
+        [
+          "Huile d'olive",
+          1,
+          "c.à.s",
+          "pantry"
+        ],
+        [
+          "Coriandre fraîche",
+          5,
+          "g",
+          "produce"
+        ],
+        [
+          "Citron vert",
+          0.25,
+          "u",
+          "produce"
+        ],
+        [
+          "Sel",
+          1,
+          "pincée",
+          "spices"
+        ]
+      ],
+      "steps": [
+        "Retire la queue et les graines du piment guajillo (secoue-le, elles tombent). Fais-le tremper 10 minutes dans un bol d'eau très chaude : il doit devenir tout mou.",
+        "Égoutte le piment et mixe-le avec le jus d'orange, 1 cuillère à soupe de vinaigre, l'ail épluché, le cumin, l'origan et une pincée de sel, jusqu'à obtenir une sauce lisse et rouge foncé. C'est l'adobo (marinade pimentée).",
+        "Égoutte le tofu, enveloppe-le dans un torchon propre et pose une assiette dessus 5 minutes pour presser l'eau (sinon il ne dore pas). Coupe-le en tranches épaisses d'un doigt, enrobe-les d'adobo et laisse mariner au moins 30 minutes.",
+        "Pendant ce temps, émince le chou rouge (coupe-le en lanières très fines) et l'oignon rouge en fines lamelles. Mélange-les avec le reste du vinaigre, le jus du citron vert et une pincée de sel. Laisse reposer : le chou devient plus tendre et l'oignon devient rose vif.",
+        "Fais chauffer l'huile dans une poêle à feu moyen. Pose les tranches de tofu (garde la marinade qui reste) et fais-les cuire 4 minutes de chaque côté, sans les bouger, jusqu'à ce qu'elles soient bien colorées avec des bords un peu croustillants.",
+        "Retire le tofu, verse les haricots pinto rincés et le reste de marinade dans la poêle avec 3 cuillères à soupe d'eau. Remue 3 minutes à feu doux jusqu'à ce que les haricots soient chauds et enrobés de sauce.",
+        "Sers le tofu sur les haricots, avec le chou rouge mariné à côté et la coriandre hachée par-dessus."
+      ]
+    },
+    {
+      "id": "d443",
+      "name": "Pescado a la naranja (lieu noir à l'orange et au citron vert façon Yucatán), purée de chou-fleur au cumin et haricots noirs",
+      "type": "dinner",
+      "cuisine": "mexicain",
+      "seasons": [
+        "winter"
+      ],
+      "prep": 15,
+      "cook": 20,
+      "diff": 2,
+      "cost": 3.2,
+      "kcal": 370,
+      "tags": [],
+      "eq": [
+        "stove",
+        "pan",
+        "blender"
+      ],
+      "allergens": [
+        "fish"
+      ],
+      "ing": [
+        [
+          "Filet de lieu noir",
+          150,
+          "g",
+          "meat-fish"
+        ],
+        [
+          "Orange",
+          0.5,
+          "u",
+          "produce"
+        ],
+        [
+          "Citron vert",
+          0.5,
+          "u",
+          "produce"
+        ],
+        [
+          "Chou-fleur",
+          200,
+          "g",
+          "produce"
+        ],
+        [
+          "Haricots noirs cuits (en bocal, égouttés)",
+          45,
+          "g",
+          "pantry"
+        ],
+        [
+          "Oignon rouge",
+          30,
+          "g",
+          "produce"
+        ],
+        [
+          "Ail",
+          1,
+          "gousse",
+          "produce"
+        ],
+        [
+          "Piment jalapeño",
+          0.5,
+          "u",
+          "produce"
+        ],
+        [
+          "Cumin",
+          0.5,
+          "c.à.c",
+          "spices"
+        ],
+        [
+          "Origan séché",
+          0.5,
+          "c.à.c",
+          "spices"
+        ],
+        [
+          "Huile d'olive",
+          2,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Coriandre fraîche",
+          5,
+          "g",
+          "produce"
+        ],
+        [
+          "Sel",
+          1,
+          "pincée",
+          "spices"
+        ],
+        [
+          "Poivre noir",
+          1,
+          "pincée",
+          "spices"
+        ]
+      ],
+      "steps": [
+        "Râpe un peu de zeste d'orange (la peau colorée, sans le blanc qui est amer), puis presse l'orange et le citron vert dans un bol. Ajoute le zeste, l'ail haché (coupé en miettes très fines), l'origan, une pincée de sel et de poivre.",
+        "Pose le poisson dans une assiette creuse, verse la moitié de ce jus dessus et laisse mariner 10 minutes au frais, pas plus (l'acide du citron commencerait à « cuire » le poisson).",
+        "Pendant ce temps, coupe le chou-fleur en petits bouquets et fais-le cuire 12 minutes dans une casserole d'eau bouillante salée : il est prêt quand la pointe d'un couteau s'enfonce sans résistance. Égoutte-le et mixe-le avec 1 cuillère à café d'huile, le cumin et 2 cuillères à soupe d'eau de cuisson jusqu'à obtenir une purée lisse.",
+        "Rince les haricots noirs et réchauffe-les 3 minutes dans une petite casserole avec 2 cuillères à soupe d'eau et une pincée de sel.",
+        "Coupe l'oignon rouge en fines lamelles et le jalapeño en rondelles fines (retire les graines pour moins de piquant).",
+        "Fais chauffer le reste de l'huile dans une poêle à feu moyen. Égoutte le poisson (garde la marinade) et fais-le cuire 3 minutes par face : il est cuit quand sa chair devient blanche, opaque et se sépare en lamelles. Verse le reste du jus et de la marinade, ajoute l'oignon et le jalapeño, et laisse bouillonner 1 minute pour que la sauce réduise un peu.",
+        "Sers le poisson et sa sauce sur la purée de chou-fleur, avec les haricots noirs et la coriandre hachée."
+      ]
+    },
+    {
+      "id": "d444",
+      "name": "Huevos ahogados (œufs pochés dans un bouillon tomate-guajillo), épinards et tortilla de maïs grillée",
+      "type": "dinner",
+      "cuisine": "mexicain",
+      "seasons": [
+        "winter",
+        "spring"
+      ],
+      "prep": 15,
+      "cook": 20,
+      "diff": 2,
+      "cost": 1.8,
+      "kcal": 410,
+      "tags": [
+        "vegetarian"
+      ],
+      "eq": [
+        "stove",
+        "pan",
+        "blender"
+      ],
+      "allergens": [
+        "eggs",
+        "celery",
+        "lactose"
+      ],
+      "ing": [
+        [
+          "Œuf",
+          2,
+          "u",
+          "dairy"
+        ],
+        [
+          "Tomate concassée",
+          200,
+          "g",
+          "pantry"
+        ],
+        [
+          "Piment guajillo séché",
+          1,
+          "u",
+          "spices"
+        ],
+        [
+          "Oignon blanc",
+          40,
+          "g",
+          "produce"
+        ],
+        [
+          "Ail",
+          1,
+          "gousse",
+          "produce"
+        ],
+        [
+          "Bouillon de légumes",
+          200,
+          "ml",
+          "pantry"
+        ],
+        [
+          "Épinards frais",
+          80,
+          "g",
+          "produce"
+        ],
+        [
+          "Tortilla de maïs",
+          0.5,
+          "u",
+          "bread"
+        ],
+        [
+          "Feta",
+          15,
+          "g",
+          "dairy"
+        ],
+        [
+          "Huile d'olive",
+          1,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Origan séché",
+          0.5,
+          "c.à.c",
+          "spices"
+        ],
+        [
+          "Coriandre fraîche",
+          5,
+          "g",
+          "produce"
+        ],
+        [
+          "Sel",
+          1,
+          "pincée",
+          "spices"
+        ]
+      ],
+      "steps": [
+        "Retire la queue et les graines du piment guajillo et fais-le tremper 10 minutes dans un bol d'eau très chaude, jusqu'à ce qu'il soit tout mou.",
+        "Mixe le piment égoutté avec les tomates concassées, un tiers de l'oignon (garde le reste) et l'ail épluché jusqu'à obtenir une sauce lisse.",
+        "Coupe l'oignon restant en petits dés. Fais chauffer l'huile dans une sauteuse (grande poêle à bords hauts) à feu moyen et fais revenir l'oignon 3 minutes, jusqu'à ce qu'il devienne translucide (presque transparent).",
+        "Verse la sauce mixée (attention, ça éclabousse) et remue 5 minutes : elle fonce et épaissit. Ajoute le bouillon et l'origan, porte à frémissement (petites bulles calmes à la surface, pas de gros bouillons) et goûte pour saler.",
+        "Ajoute les épinards et remue 1 minute jusqu'à ce qu'ils soient tombés (ils réduisent beaucoup et deviennent souples).",
+        "Avec une cuillère, creuse deux petits trous dans la sauce et casse un œuf dans chacun. Couvre et laisse pocher (cuire doucement dans le liquide) 5 à 6 minutes à feu doux : le blanc doit être entièrement blanc et pris, le jaune encore un peu mou quand tu le touches du bout de la cuillère.",
+        "Pendant ce temps, fais griller la tortilla dans une poêle sèche (sans huile) 1 minute de chaque côté, jusqu'à ce qu'elle ait des taches dorées, puis coupe-la en lanières.",
+        "Sers dans une assiette creuse : œufs et bouillon, feta émiettée (elle remplace le queso fresco mexicain), coriandre hachée et lanières de tortilla à tremper."
+      ]
+    },
+    {
+      "id": "l455",
+      "name": "Orzotto al salmone e porri (risotto d'orge perlé au saumon, poireaux, petits pois et citron)",
+      "type": "lunch",
+      "cuisine": "italien",
+      "seasons": [
+        "winter",
+        "spring"
+      ],
+      "prep": 15,
+      "cook": 35,
+      "diff": 2,
+      "cost": 3.6,
+      "kcal": 620,
+      "tags": [],
+      "eq": [
+        "stove",
+        "pan"
+      ],
+      "allergens": [
+        "fish",
+        "gluten",
+        "celery",
+        "sulphites"
+      ],
+      "ing": [
+        [
+          "Pavé de saumon (sans peau)",
+          120,
+          "g",
+          "meat-fish"
+        ],
+        [
+          "Orge perlé",
+          55,
+          "g",
+          "pantry"
+        ],
+        [
+          "Poireau",
+          120,
+          "g",
+          "produce"
+        ],
+        [
+          "Petits pois surgelés",
+          40,
+          "g",
+          "frozen"
+        ],
+        [
+          "Bouillon de légumes",
+          350,
+          "ml",
+          "pantry"
+        ],
+        [
+          "Vin blanc sec",
+          30,
+          "ml",
+          "pantry"
+        ],
+        [
+          "Huile d'olive",
+          2,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Zeste de citron",
+          0.5,
+          "c.à.c",
+          "produce"
+        ],
+        [
+          "Citron",
+          0.25,
+          "u",
+          "produce"
+        ],
+        [
+          "Persil plat",
+          5,
+          "g",
+          "produce"
+        ],
+        [
+          "Sel",
+          1,
+          "pincée",
+          "spices"
+        ],
+        [
+          "Poivre noir",
+          1,
+          "pincée",
+          "spices"
+        ]
+      ],
+      "steps": [
+        "Coupe la racine et le bout vert foncé et dur du poireau. Fends-le en deux dans la longueur et rince-le sous l'eau en écartant les feuilles (la terre se cache entre elles). Coupe-le en fines demi-rondelles.",
+        "Fais chauffer le bouillon dans une petite casserole et garde-le chaud à feu très doux.",
+        "Fais chauffer 1 cuillère à café d'huile dans une sauteuse (grande poêle à bords hauts) à feu moyen. Mets le poireau avec une pincée de sel et remue 5 minutes, jusqu'à ce qu'il devienne tendre et brillant sans dorer.",
+        "Ajoute l'orge et remue 1 minute, puis verse le vin blanc : il grésille et s'évapore presque entièrement en 1 minute en décollant les sucs au fond (on dit « déglacer »).",
+        "Ajoute une louche de bouillon chaud et remue de temps en temps. Quand l'orge a presque tout bu, remets une louche. Continue ainsi 25 à 30 minutes : l'orge est prête quand elle est tendre mais encore un peu ferme sous la dent, dans une sauce crémeuse. C'est le principe du risotto, mais avec de l'orge (« orzotto »).",
+        "Pendant ce temps, coupe le saumon en cubes de 2 cm et sale-les légèrement.",
+        "5 minutes avant la fin, ajoute les petits pois encore surgelés, puis pose les cubes de saumon sur l'orge, couvre et laisse cuire 3 à 4 minutes à feu doux : le saumon est cuit quand il devient rose pâle et opaque à cœur.",
+        "Éteins le feu, ajoute le reste d'huile, le zeste de citron, un filet de jus de citron, du poivre et le persil haché. Mélange délicatement pour ne pas trop casser le saumon et sers aussitôt."
+      ]
+    },
+    {
+      "id": "l456",
+      "name": "Zimino di ceci (pois chiches mijotés aux blettes, à la tomate et au romarin, à la ligure)",
+      "type": "lunch",
+      "cuisine": "italien",
+      "seasons": [
+        "winter",
+        "spring"
+      ],
+      "prep": 15,
+      "cook": 30,
+      "diff": 1,
+      "cost": 1.8,
+      "kcal": 470,
+      "tags": [
+        "vegan",
+        "vegetarian",
+        "batch-friendly"
+      ],
+      "eq": [
+        "stove",
+        "pan"
+      ],
+      "allergens": [
+        "celery"
+      ],
+      "ing": [
+        [
+          "Pois chiches cuits (en bocal, égouttés)",
+          140,
+          "g",
+          "pantry"
+        ],
+        [
+          "Blettes",
+          150,
+          "g",
+          "produce"
+        ],
+        [
+          "Tomate concassée",
+          100,
+          "g",
+          "pantry"
+        ],
+        [
+          "Oignon blanc",
+          40,
+          "g",
+          "produce"
+        ],
+        [
+          "Carotte",
+          40,
+          "g",
+          "produce"
+        ],
+        [
+          "Céleri branche",
+          30,
+          "g",
+          "produce"
+        ],
+        [
+          "Ail",
+          1,
+          "gousse",
+          "produce"
+        ],
+        [
+          "Romarin frais",
+          1,
+          "branche",
+          "produce"
+        ],
+        [
+          "Huile d'olive",
+          1,
+          "c.à.s",
+          "pantry"
+        ],
+        [
+          "Piment rouge séché",
+          1,
+          "pincée",
+          "spices"
+        ],
+        [
+          "Sel",
+          1,
+          "pincée",
+          "spices"
+        ],
+        [
+          "Poivre noir",
+          1,
+          "pincée",
+          "spices"
+        ]
+      ],
+      "steps": [
+        "Lave les blettes. Sépare les côtes blanches des feuilles vertes : coupe les côtes en petits morceaux de la taille d'un dé et les feuilles en larges lanières. Garde-les séparément.",
+        "Épluche l'oignon et la carotte. Coupe l'oignon, la carotte et le céleri en petits dés : c'est le « soffritto », la base de beaucoup de plats italiens. Hache l'ail (coupe-le en miettes très fines).",
+        "Fais chauffer l'huile dans une sauteuse (grande poêle à bords hauts avec couvercle) à feu moyen. Mets le soffritto, la branche de romarin et le piment et remue 6 à 8 minutes, jusqu'à ce que les légumes soient tendres et que l'oignon devienne translucide, sans brunir.",
+        "Ajoute l'ail et les côtes de blettes et remue 3 minutes.",
+        "Ajoute les tomates concassées et les pois chiches rincés, avec 100 ml d'eau. Couvre et laisse mijoter (cuire doucement à petits bouillons) 10 minutes.",
+        "Ajoute les feuilles de blettes, mélange et laisse cuire encore 5 minutes sans couvercle : elles tombent (réduisent beaucoup) et la sauce épaissit jusqu'à napper les pois chiches, comme un ragoût. Retire la branche de romarin.",
+        "Goûte, sale et poivre, puis écrase grossièrement quelques pois chiches à la fourchette dans la sauteuse pour rendre le tout plus crémeux. Sers avec un filet d'huile d'olive crue. Encore meilleur réchauffé le lendemain (se garde 4 jours au frais)."
+      ]
+    },
+    {
+      "id": "l457",
+      "name": "Pollo al rosmarino (poulet au romarin), polenta grillée et radicchio braisé au balsamique",
+      "type": "lunch",
+      "cuisine": "italien",
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "prep": 20,
+      "cook": 30,
+      "rest": 30,
+      "diff": 2,
+      "cost": 3.0,
+      "kcal": 500,
+      "tags": [],
+      "eq": [
+        "stove",
+        "pan",
+        "grill"
+      ],
+      "allergens": [
+        "lactose",
+        "sulphites"
+      ],
+      "ing": [
+        [
+          "Blanc de poulet",
+          130,
+          "g",
+          "meat-fish"
+        ],
+        [
+          "Polenta",
+          30,
+          "g",
+          "pantry"
+        ],
+        [
+          "Radicchio",
+          120,
+          "g",
+          "produce"
+        ],
+        [
+          "Parmesan râpé",
+          10,
+          "g",
+          "dairy"
+        ],
+        [
+          "Romarin frais",
+          1,
+          "branche",
+          "produce"
+        ],
+        [
+          "Ail",
+          1,
+          "gousse",
+          "produce"
+        ],
+        [
+          "Citron",
+          0.25,
+          "u",
+          "produce"
+        ],
+        [
+          "Vinaigre balsamique",
+          1,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Huile d'olive",
+          1,
+          "c.à.s",
+          "pantry"
+        ],
+        [
+          "Sel",
+          1,
+          "pincée",
+          "spices"
+        ],
+        [
+          "Poivre noir",
+          1,
+          "pincée",
+          "spices"
+        ]
+      ],
+      "steps": [
+        "Polenta : porte 130 ml d'eau salée à ébullition dans une petite casserole. Verse la polenta en pluie (petit à petit) en fouettant sans arrêt pour éviter les grumeaux. Baisse le feu et remue avec une cuillère en bois pendant le temps indiqué sur le paquet : elle est prête quand elle se détache des bords de la casserole.",
+        "Ajoute le parmesan, mélange et étale la polenta sur une assiette huilée en une couche de 1,5 cm d'épaisseur. Laisse-la refroidir au moins 30 minutes : elle devient ferme et se coupe comme un gâteau.",
+        "Pendant ce temps, effeuille le romarin et hache les feuilles finement. Coupe le blanc de poulet en deux dans l'épaisseur pour obtenir deux escalopes fines. Frotte-les avec le romarin, l'ail écrasé, un peu d'huile, du sel et du poivre.",
+        "Coupe le radicchio en quatre quartiers en gardant le trognon (le cœur dur à la base) : c'est lui qui tient les feuilles ensemble.",
+        "Coupe la polenta en deux rectangles, badigeonne-les (étale au pinceau) d'un peu d'huile et fais-les griller dans une poêle-gril bien chaude 4 minutes de chaque côté, sans les bouger, jusqu'à ce qu'elles aient de belles rayures dorées et soient croustillantes.",
+        "Fais griller les escalopes 3 à 4 minutes par face : le poulet est cuit quand le jus qui sort est transparent et que l'intérieur est blanc, sans trace rose.",
+        "Fais griller les quartiers de radicchio 2 minutes de chaque côté : ils ramollissent et brunissent un peu sur les bords. Arrose-les tout de suite du vinaigre balsamique et d'un filet d'huile (ça adoucit leur amertume).",
+        "Sers le poulet tranché avec un filet de citron, la polenta grillée et le radicchio."
+      ]
+    },
+    {
+      "id": "d445",
+      "name": "Merluzzo al cartoccio (cabillaud en papillote au fenouil, à l'orange et aux olives), épeautre au persil",
+      "type": "dinner",
+      "cuisine": "italien",
+      "seasons": [
+        "winter"
+      ],
+      "prep": 15,
+      "cook": 30,
+      "diff": 2,
+      "cost": 3.5,
+      "kcal": 420,
+      "tags": [],
+      "eq": [
+        "oven",
+        "stove"
+      ],
+      "allergens": [
+        "fish",
+        "gluten"
+      ],
+      "ing": [
+        [
+          "Filet de cabillaud",
+          150,
+          "g",
+          "meat-fish"
+        ],
+        [
+          "Épeautre (grain)",
+          18,
+          "g",
+          "pantry"
+        ],
+        [
+          "Fenouil",
+          150,
+          "g",
+          "produce"
+        ],
+        [
+          "Orange",
+          0.25,
+          "u",
+          "produce"
+        ],
+        [
+          "Citron",
+          0.25,
+          "u",
+          "produce"
+        ],
+        [
+          "Olive noire (dénoyautée)",
+          10,
+          "g",
+          "pantry"
+        ],
+        [
+          "Ail",
+          1,
+          "gousse",
+          "produce"
+        ],
+        [
+          "Huile d'olive",
+          1,
+          "c.à.s",
+          "pantry"
+        ],
+        [
+          "Persil plat",
+          5,
+          "g",
+          "produce"
+        ],
+        [
+          "Sel",
+          1,
+          "pincée",
+          "spices"
+        ],
+        [
+          "Poivre noir",
+          1,
+          "pincée",
+          "spices"
+        ]
+      ],
+      "steps": [
+        "Rince l'épeautre et plonge-le dans une casserole d'eau bouillante salée. Laisse cuire 25 à 30 minutes (regarde le paquet) : il est prêt quand il est tendre mais garde un petit croquant. Égoutte-le.",
+        "Préchauffe le four à 200 °C. Coupe les tiges et le bas du fenouil, puis émince le bulbe (coupe-le en lamelles très fines, de l'épaisseur d'une pièce de monnaie). Garde les petites feuilles vertes en plumeau pour la fin.",
+        "Coupe l'orange en fines rondelles (avec la peau, bien lavée). Coupe les olives en rondelles et l'ail en lamelles.",
+        "Découpe une grande feuille de papier cuisson (environ 40 cm). Pose au centre les lamelles de fenouil, sale, ajoute un filet d'huile et mets le poisson par-dessus. Sale et poivre le poisson, recouvre-le des rondelles d'orange, des olives et de l'ail.",
+        "Ferme la papillote : rabats les bords du papier l'un sur l'autre et roule-les plusieurs fois sur eux-mêmes pour que la vapeur ne s'échappe pas. Pose-la sur une plaque et enfourne 18 à 20 minutes : la papillote gonfle, c'est bon signe.",
+        "Mélange l'épeautre égoutté avec le reste d'huile, le jus du citron et le persil haché.",
+        "Ouvre la papillote à table (attention à la vapeur très chaude) : le poisson est cuit quand sa chair est blanche, opaque et se sépare en lamelles. Parsème des feuilles de fenouil et sers avec l'épeautre."
+      ]
+    },
+    {
+      "id": "d446",
+      "name": "Carciofi alla romana (artichauts braisés à la menthe et à l'ail), épeautre au pecorino et haricots blancs",
+      "type": "dinner",
+      "cuisine": "italien",
+      "seasons": [
+        "winter",
+        "spring"
+      ],
+      "prep": 25,
+      "cook": 35,
+      "diff": 3,
+      "cost": 3.4,
+      "kcal": 630,
+      "tags": [
+        "vegetarian"
+      ],
+      "eq": [
+        "stove",
+        "pan"
+      ],
+      "allergens": [
+        "gluten",
+        "lactose"
+      ],
+      "ing": [
+        [
+          "Artichaut",
+          2,
+          "u",
+          "produce"
+        ],
+        [
+          "Épeautre (grain)",
+          18,
+          "g",
+          "pantry"
+        ],
+        [
+          "Haricots cannellini cuits (en bocal, égouttés)",
+          80,
+          "g",
+          "pantry"
+        ],
+        [
+          "Pecorino",
+          20,
+          "g",
+          "dairy"
+        ],
+        [
+          "Citron",
+          0.5,
+          "u",
+          "produce"
+        ],
+        [
+          "Ail",
+          2,
+          "gousse",
+          "produce"
+        ],
+        [
+          "Menthe fraîche",
+          5,
+          "g",
+          "produce"
+        ],
+        [
+          "Persil plat",
+          5,
+          "g",
+          "produce"
+        ],
+        [
+          "Huile d'olive",
+          1,
+          "c.à.s",
+          "pantry"
+        ],
+        [
+          "Sel",
+          1,
+          "pincée",
+          "spices"
+        ],
+        [
+          "Poivre noir",
+          1,
+          "pincée",
+          "spices"
+        ]
+      ],
+      "steps": [
+        "Rince l'épeautre et fais-le cuire 25 à 30 minutes dans une casserole d'eau bouillante salée : il doit être tendre mais garder un petit croquant. Égoutte-le.",
+        "Remplis un saladier d'eau froide et presse dedans le jus du citron : l'artichaut noircit dès qu'on le coupe, cette eau citronnée l'en empêche.",
+        "Prépare les artichauts : arrache les feuilles extérieures dures et vertes foncées à la main jusqu'à arriver aux feuilles plus claires et tendres. Coupe le haut des feuilles restantes (le tiers supérieur, qui pique). Épluche la tige avec un économe pour enlever la partie fibreuse et garde 5 cm de tige. Écarte le cœur et retire avec une petite cuillère le « foin » (les petits poils au centre) s'il y en a. Plonge-les aussitôt dans l'eau citronnée.",
+        "Hache finement l'ail, la menthe et le persil, mélange-les avec une pincée de sel et de poivre. Égoutte les artichauts et glisse ce mélange entre les feuilles et au centre.",
+        "Pose les artichauts tête en bas, tiges vers le haut, serrés dans une petite casserole. Verse l'huile et de l'eau jusqu'à mi-hauteur des artichauts. Couvre et fais cuire à feu doux 25 à 30 minutes : ils sont prêts quand la pointe d'un couteau s'enfonce dans le cœur comme dans du beurre.",
+        "Réchauffe les haricots rincés 3 minutes dans une poêle avec 2 cuillères à soupe du jus de cuisson des artichauts, puis ajoute l'épeautre et mélange.",
+        "Sers les artichauts arrosés de leur jus, avec l'épeautre et les haricots, et le pecorino râpé (ou en copeaux faits à l'économe) par-dessus."
+      ]
+    },
+    {
+      "id": "d447",
+      "name": "Straccetti di manzo al rosmarino (lanières de bœuf saisies au romarin), chou noir et cannellini à l'ail",
+      "type": "dinner",
+      "cuisine": "italien",
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "prep": 15,
+      "cook": 15,
+      "diff": 1,
+      "cost": 3.8,
+      "kcal": 620,
+      "tags": [
+        "quick"
+      ],
+      "eq": [
+        "stove",
+        "pan"
+      ],
+      "allergens": [
+        "gluten"
+      ],
+      "ing": [
+        [
+          "Bavette de bœuf",
+          120,
+          "g",
+          "meat-fish"
+        ],
+        [
+          "Chou noir (cavolo nero)",
+          150,
+          "g",
+          "produce"
+        ],
+        [
+          "Haricots cannellini cuits (en bocal, égouttés)",
+          120,
+          "g",
+          "pantry"
+        ],
+        [
+          "Pain complet au levain",
+          15,
+          "g",
+          "bread"
+        ],
+        [
+          "Romarin frais",
+          1,
+          "branche",
+          "produce"
+        ],
+        [
+          "Ail",
+          2,
+          "gousse",
+          "produce"
+        ],
+        [
+          "Citron",
+          0.25,
+          "u",
+          "produce"
+        ],
+        [
+          "Huile d'olive",
+          1,
+          "c.à.s",
+          "pantry"
+        ],
+        [
+          "Piment rouge séché",
+          1,
+          "pincée",
+          "spices"
+        ],
+        [
+          "Sel",
+          1,
+          "pincée",
+          "spices"
+        ],
+        [
+          "Poivre noir",
+          1,
+          "pincée",
+          "spices"
+        ]
+      ],
+      "steps": [
+        "Coupe la bavette en lanières fines (« straccetti » veut dire « petits chiffons »), d'environ 1 cm de large, en coupant perpendiculairement aux fibres (les lignes que tu vois dans la viande) : la viande sera plus tendre. Laisse-la à température ambiante pendant que tu prépares le reste.",
+        "Lave le chou noir. Arrache les feuilles de leur grosse côte centrale dure (tiens la tige d'une main et tire les feuilles de l'autre) et coupe-les en lanières. Épluche l'ail et coupe-le en lamelles. Effeuille le romarin.",
+        "Fais chauffer la moitié de l'huile dans une sauteuse à feu moyen. Mets une partie de l'ail et le piment 30 secondes, ajoute le chou avec 3 cuillères à soupe d'eau et une pincée de sel, couvre et laisse cuire 6 à 8 minutes : il devient souple et vert foncé brillant.",
+        "Ajoute les cannellini rincés, mélange et laisse chauffer 3 minutes sans couvercle. Goûte et sale si besoin. Garde au chaud.",
+        "Fais griller le pain coupé en petits cubes 2 minutes dans une poêle sèche (sans huile), jusqu'à ce qu'ils soient dorés et croustillants : ce sont des croûtons.",
+        "Dans la même poêle, fais chauffer le reste de l'huile à feu très vif avec le romarin et le reste de l'ail. Quand l'huile fume légèrement, ajoute les lanières de bœuf en une seule couche et laisse-les 1 minute sans toucher, puis remue 1 minute de plus : elles doivent être dorées dehors et encore rosées dedans. Sale et poivre.",
+        "Sers le bœuf sur le chou et les cannellini, avec un filet de jus de citron et les croûtons par-dessus."
+      ]
+    },
+    {
+      "id": "l458",
+      "name": "Tajine tunisien (gratin d'œufs au four) aux épinards, pois chiches et persil, pain complet",
+      "type": "lunch",
+      "cuisine": "maghrebin",
+      "seasons": [
+        "winter",
+        "spring"
+      ],
+      "prep": 15,
+      "cook": 25,
+      "diff": 1,
+      "cost": 2.2,
+      "kcal": 430,
+      "tags": [
+        "vegetarian",
+        "batch-friendly"
+      ],
+      "eq": [
+        "oven",
+        "pan",
+        "bowl"
+      ],
+      "allergens": [
+        "eggs",
+        "lactose",
+        "gluten"
+      ],
+      "ing": [
+        [
+          "Œuf",
+          2,
+          "u",
+          "dairy"
+        ],
+        [
+          "Épinards frais",
+          100,
+          "g",
+          "produce"
+        ],
+        [
+          "Pois chiches cuits",
+          60,
+          "g",
+          "pantry"
+        ],
+        [
+          "Oignon",
+          40,
+          "g",
+          "produce"
+        ],
+        [
+          "Emmental râpé",
+          15,
+          "g",
+          "dairy"
+        ],
+        [
+          "Persil plat",
+          8,
+          "g",
+          "produce"
+        ],
+        [
+          "Cumin moulu",
+          0.5,
+          "c.à.c",
+          "spices"
+        ],
+        [
+          "Curcuma moulu",
+          1,
+          "pincée",
+          "spices"
+        ],
+        [
+          "Huile d'olive",
+          1,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Pain complet",
+          25,
+          "g",
+          "bread"
+        ],
+        [
+          "Salade verte",
+          40,
+          "g",
+          "produce"
+        ],
+        [
+          "Citron",
+          0.25,
+          "u",
+          "produce"
+        ],
+        [
+          "Sel",
+          1,
+          "pincée",
+          "spices"
+        ],
+        [
+          "Poivre noir",
+          1,
+          "pincée",
+          "spices"
+        ]
+      ],
+      "steps": [
+        "Préchauffe le four à 180 °C. Huile un petit plat à gratin (environ 15 cm) avec un peu d'huile d'olive étalée au pinceau ou avec un papier absorbant.",
+        "Épluche l'oignon et émince-le : coupe-le en fines lamelles. Dans une poêle, fais chauffer le reste de l'huile à feu moyen et fais-le revenir 4 minutes jusqu'à ce qu'il devienne translucide (on voit presque à travers).",
+        "Ajoute les épinards lavés dans la poêle : ils vont fondre et réduire de volume en 2 minutes, comme une salade qui s'affaisse. Laisse cuire jusqu'à ce qu'il n'y ait presque plus d'eau au fond de la poêle, puis laisse tiédir.",
+        "Hache le persil (coupe-le très finement au couteau). Écrase grossièrement les pois chiches à la fourchette : il doit rester des morceaux.",
+        "Dans un saladier, casse les œufs et bats-les à la fourchette jusqu'à ce que le blanc et le jaune soient bien mélangés. Ajoute le cumin, le curcuma, le sel, le poivre, puis les épinards, les pois chiches, le persil et l'emmental. Mélange.",
+        "Verse le tout dans le plat et enfourne 20 à 25 minutes : le tajine est cuit quand le dessus est doré et que la lame d'un couteau plantée au centre ressort sèche (sans œuf liquide).",
+        "Laisse reposer 5 minutes hors du four (il se tient mieux et se coupe plus facilement), puis coupe-le en carrés.",
+        "Sers avec le pain complet et la salade verte assaisonnée d'un filet de jus de citron. En Tunisie, ce « tajine » n'a rien à voir avec le plat marocain mijoté : c'est une sorte de gratin d'œufs épais, qui se mange aussi froid le lendemain."
+      ]
+    },
+    {
+      "id": "l459",
+      "name": "Jelbana tunisienne (ragoût de petits pois et poulet au carvi), pain complet",
+      "type": "lunch",
+      "cuisine": "maghrebin",
+      "seasons": [
+        "winter",
+        "spring"
+      ],
+      "prep": 15,
+      "cook": 35,
+      "diff": 1,
+      "cost": 3.0,
+      "kcal": 460,
+      "tags": [
+        "batch-friendly"
+      ],
+      "eq": [
+        "stove"
+      ],
+      "allergens": [
+        "gluten"
+      ],
+      "ing": [
+        [
+          "Haut de cuisse de poulet sans peau",
+          130,
+          "g",
+          "meat-fish"
+        ],
+        [
+          "Petits pois surgelés",
+          100,
+          "g",
+          "frozen"
+        ],
+        [
+          "Carotte",
+          60,
+          "g",
+          "produce"
+        ],
+        [
+          "Navet",
+          50,
+          "g",
+          "produce"
+        ],
+        [
+          "Oignon",
+          50,
+          "g",
+          "produce"
+        ],
+        [
+          "Ail",
+          1,
+          "gousse",
+          "produce"
+        ],
+        [
+          "Concentré de tomate",
+          1,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Harissa",
+          0.25,
+          "c.à.c",
+          "spices"
+        ],
+        [
+          "Carvi",
+          0.5,
+          "c.à.c",
+          "spices"
+        ],
+        [
+          "Paprika doux",
+          0.5,
+          "c.à.c",
+          "spices"
+        ],
+        [
+          "Huile d'olive",
+          1,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Persil plat",
+          5,
+          "g",
+          "produce"
+        ],
+        [
+          "Pain complet",
+          25,
+          "g",
+          "bread"
+        ],
+        [
+          "Sel",
+          1,
+          "pincée",
+          "spices"
+        ],
+        [
+          "Poivre noir",
+          1,
+          "pincée",
+          "spices"
+        ]
+      ],
+      "steps": [
+        "Coupe le poulet en 3 ou 4 morceaux. Épluche l'oignon et hache-le (coupe-le en tout petits dés). Épluche l'ail et écrase-le avec le plat d'un couteau.",
+        "Épluche la carotte et le navet et coupe-les en cubes de 1,5 cm environ (la taille d'un dé à jouer).",
+        "Dans une cocotte, fais chauffer l'huile à feu moyen. Fais dorer les morceaux de poulet 2 minutes de chaque côté : ils doivent prendre une couleur dorée, pas besoin qu'ils soient cuits à l'intérieur.",
+        "Ajoute l'oignon et fais-le revenir 3 minutes en remuant, jusqu'à ce qu'il devienne translucide. Ajoute l'ail, le concentré de tomate, la harissa, le carvi (petites graines au goût anisé, typiques de la cuisine tunisienne) et le paprika : remue 1 minute, ça doit sentir fort les épices.",
+        "Verse 250 ml d'eau chaude, sale, poivre, couvre et laisse mijoter (cuire à petits frémissements, de toutes petites bulles) 15 minutes à feu doux.",
+        "Ajoute la carotte, le navet et les petits pois encore surgelés. Couvre de nouveau et laisse cuire 15 minutes : les légumes sont cuits quand la pointe d'un couteau rentre dans un cube de navet sans résistance.",
+        "Retire le couvercle et laisse réduire 3 à 5 minutes : la sauce doit épaissir et napper les légumes (elle ne doit plus être aussi liquide qu'une soupe).",
+        "Parsème de persil haché et sers bien chaud dans une assiette creuse, avec le pain complet pour saucer."
+      ]
+    },
+    {
+      "id": "l460",
+      "name": "Kousksi bel hout (couscous d'orge tunisien au maquereau, navet, carotte et chou)",
+      "type": "lunch",
+      "cuisine": "maghrebin",
+      "seasons": [
+        "winter",
+        "spring"
+      ],
+      "prep": 20,
+      "cook": 35,
+      "diff": 2,
+      "cost": 3.2,
+      "kcal": 560,
+      "tags": [],
+      "eq": [
+        "stove",
+        "steamer"
+      ],
+      "allergens": [
+        "fish",
+        "gluten"
+      ],
+      "ing": [
+        [
+          "Filet de maquereau",
+          130,
+          "g",
+          "meat-fish"
+        ],
+        [
+          "Couscous d'orge",
+          30,
+          "g",
+          "pantry"
+        ],
+        [
+          "Navet",
+          70,
+          "g",
+          "produce"
+        ],
+        [
+          "Carotte",
+          60,
+          "g",
+          "produce"
+        ],
+        [
+          "Chou vert",
+          80,
+          "g",
+          "produce"
+        ],
+        [
+          "Pois chiches cuits",
+          20,
+          "g",
+          "pantry"
+        ],
+        [
+          "Oignon",
+          40,
+          "g",
+          "produce"
+        ],
+        [
+          "Ail",
+          1,
+          "gousse",
+          "produce"
+        ],
+        [
+          "Concentré de tomate",
+          1,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Harissa",
+          0.5,
+          "c.à.c",
+          "spices"
+        ],
+        [
+          "Carvi",
+          0.5,
+          "c.à.c",
+          "spices"
+        ],
+        [
+          "Huile d'olive",
+          1,
+          "c.à.s",
+          "pantry"
+        ],
+        [
+          "Coriandre fraîche",
+          5,
+          "g",
+          "produce"
+        ],
+        [
+          "Citron",
+          0.25,
+          "u",
+          "produce"
+        ],
+        [
+          "Sel",
+          1,
+          "pincée",
+          "spices"
+        ],
+        [
+          "Poivre noir",
+          1,
+          "pincée",
+          "spices"
+        ]
+      ],
+      "steps": [
+        "Épluche le navet et la carotte et coupe-les en gros morceaux (environ 3 cm). Coupe le chou en 2 gros quartiers. Hache l'oignon (tout petits dés) et écrase l'ail.",
+        "Dans le bas du couscoussier (ou une grande casserole), fais chauffer la moitié de l'huile à feu moyen et fais revenir l'oignon 3 minutes jusqu'à ce qu'il devienne translucide. Ajoute l'ail, le concentré de tomate, la harissa et le carvi, remue 1 minute.",
+        "Ajoute la carotte, le navet et 400 ml d'eau chaude salée. Porte à ébullition, puis laisse cuire 15 minutes à feu moyen.",
+        "Pendant ce temps, mets le couscous d'orge dans un saladier, arrose-le avec 2 cuillères à soupe d'eau et le reste de l'huile, et frotte-le entre tes mains pour bien séparer les grains. Mets-le dans le panier vapeur, pose-le sur la casserole et laisse-le cuire à la vapeur 10 minutes, à découvert.",
+        "Remets le couscous dans le saladier, arrose-le de 3 cuillères à soupe de bouillon de la casserole et égrène-le de nouveau (sépare les grains à la fourchette pour qu'ils ne collent pas en paquets). Remets-le à la vapeur 10 minutes : les grains doivent être tendres et gonflés.",
+        "Ajoute le chou et les pois chiches dans le bouillon. Coupe les filets de maquereau en 2 ou 3 morceaux, pose-les dessus, côté peau vers le haut, et laisse frémir 8 minutes sans remuer : le poisson est cuit quand sa chair devient opaque et se détache en lamelles.",
+        "Goûte le bouillon et rajoute un peu de sel si besoin : il doit être rouge orangé et légèrement piquant.",
+        "Dans une assiette creuse, mets le couscous, arrose-le de 2 louches de bouillon (il doit être bien imbibé, c'est la tradition tunisienne), dispose les légumes et le poisson par-dessus, puis la coriandre hachée et un filet de citron."
+      ]
+    },
+    {
+      "id": "d448",
+      "name": "Kamounia tunisienne (bœuf mijoté au cumin), pois chiches et blettes",
+      "type": "dinner",
+      "cuisine": "maghrebin",
+      "seasons": [
+        "winter",
+        "spring"
+      ],
+      "prep": 15,
+      "cook": 75,
+      "diff": 2,
+      "cost": 3.6,
+      "kcal": 470,
+      "tags": [
+        "batch-friendly"
+      ],
+      "eq": [
+        "stove"
+      ],
+      "allergens": [],
+      "ing": [
+        [
+          "Bœuf à braiser",
+          110,
+          "g",
+          "meat-fish"
+        ],
+        [
+          "Pois chiches cuits",
+          70,
+          "g",
+          "pantry"
+        ],
+        [
+          "Blette",
+          120,
+          "g",
+          "produce"
+        ],
+        [
+          "Oignon",
+          60,
+          "g",
+          "produce"
+        ],
+        [
+          "Ail",
+          2,
+          "gousse",
+          "produce"
+        ],
+        [
+          "Concentré de tomate",
+          1,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Cumin moulu",
+          1.5,
+          "c.à.c",
+          "spices"
+        ],
+        [
+          "Harissa",
+          0.25,
+          "c.à.c",
+          "spices"
+        ],
+        [
+          "Huile d'olive",
+          1,
+          "c.à.s",
+          "pantry"
+        ],
+        [
+          "Persil plat",
+          5,
+          "g",
+          "produce"
+        ],
+        [
+          "Citron",
+          0.25,
+          "u",
+          "produce"
+        ],
+        [
+          "Sel",
+          1,
+          "pincée",
+          "spices"
+        ],
+        [
+          "Poivre noir",
+          1,
+          "pincée",
+          "spices"
+        ]
+      ],
+      "steps": [
+        "Coupe le bœuf en cubes de 3 cm environ. Épluche l'oignon et hache-le (coupe-le en tout petits dés). Épluche l'ail et écrase-le avec le plat d'un couteau.",
+        "Dans une cocotte, fais chauffer l'huile à feu moyen-vif et fais dorer les cubes de viande 4 à 5 minutes en les retournant : ils doivent être bruns sur toutes les faces. Ne les entasse pas, sinon ils rendent de l'eau et bouillent au lieu de dorer.",
+        "Baisse le feu, ajoute l'oignon et fais-le revenir 3 minutes jusqu'à ce qu'il devienne translucide. Ajoute l'ail, le concentré de tomate, la harissa et 1 cuillère à café de cumin, remue 1 minute.",
+        "Verse 350 ml d'eau chaude, sale, poivre et couvre. Laisse mijoter (cuire à toutes petites bulles) 60 minutes à feu doux : la viande est prête quand elle se coupe facilement avec une fourchette.",
+        "Pendant ce temps, lave les blettes. Sépare les côtes (la partie blanche et épaisse) des feuilles vertes. Coupe les côtes en tronçons de 2 cm et les feuilles en lanières.",
+        "Ajoute les côtes de blettes et les pois chiches égouttés dans la cocotte, puis 10 minutes plus tard les feuilles vertes. Laisse cuire encore 5 minutes à découvert : les feuilles doivent devenir souples et vert foncé.",
+        "Ajoute le reste du cumin à la fin (c'est ce qui donne à la kamounia son parfum puissant, le nom vient de « kammoun », le cumin). La sauce doit être épaisse et brune ; si elle est trop liquide, laisse-la réduire quelques minutes à feu plus fort.",
+        "Sers parsemé de persil haché, avec un filet de jus de citron."
+      ]
+    },
+    {
+      "id": "d449",
+      "name": "Lieu noir mijoté à la tunisienne (sauce tomate-carvi), navets, poireau et citron confit",
+      "type": "dinner",
+      "cuisine": "maghrebin",
+      "seasons": [
+        "winter",
+        "spring"
+      ],
+      "prep": 15,
+      "cook": 30,
+      "diff": 1,
+      "cost": 3.4,
+      "kcal": 330,
+      "tags": [],
+      "eq": [
+        "stove"
+      ],
+      "allergens": [
+        "fish"
+      ],
+      "ing": [
+        [
+          "Filet de lieu noir",
+          140,
+          "g",
+          "meat-fish"
+        ],
+        [
+          "Navet",
+          100,
+          "g",
+          "produce"
+        ],
+        [
+          "Poireau",
+          80,
+          "g",
+          "produce"
+        ],
+        [
+          "Carotte",
+          60,
+          "g",
+          "produce"
+        ],
+        [
+          "Pois chiches cuits",
+          40,
+          "g",
+          "pantry"
+        ],
+        [
+          "Tomate concassée (conserve)",
+          100,
+          "g",
+          "pantry"
+        ],
+        [
+          "Ail",
+          1,
+          "gousse",
+          "produce"
+        ],
+        [
+          "Citron confit",
+          0.25,
+          "u",
+          "pantry"
+        ],
+        [
+          "Carvi",
+          0.5,
+          "c.à.c",
+          "spices"
+        ],
+        [
+          "Paprika doux",
+          0.5,
+          "c.à.c",
+          "spices"
+        ],
+        [
+          "Huile d'olive",
+          1,
+          "c.à.s",
+          "pantry"
+        ],
+        [
+          "Coriandre fraîche",
+          5,
+          "g",
+          "produce"
+        ],
+        [
+          "Sel",
+          1,
+          "pincée",
+          "spices"
+        ],
+        [
+          "Poivre noir",
+          1,
+          "pincée",
+          "spices"
+        ]
+      ],
+      "steps": [
+        "Épluche le navet et la carotte et coupe-les en bâtonnets de la taille d'un doigt. Coupe le poireau en rondelles de 1 cm et rince-les bien dans une passoire (de la terre se cache souvent entre les feuilles).",
+        "Dans une sauteuse, fais chauffer l'huile à feu moyen. Fais revenir le poireau 4 minutes en remuant, jusqu'à ce qu'il devienne souple et brillant, sans brunir.",
+        "Ajoute l'ail écrasé, le carvi (petites graines au goût anisé) et le paprika, remue 30 secondes. Ajoute la tomate concassée, le navet, la carotte et 150 ml d'eau. Sale peu (le citron confit est déjà salé), poivre.",
+        "Couvre et laisse cuire 15 minutes à feu doux : les légumes doivent être tendres sous la pointe du couteau, mais encore entiers.",
+        "Pendant ce temps, rince le quart de citron confit, retire la pulpe et coupe l'écorce en tout petits dés. Coupe le poisson en 2 gros morceaux.",
+        "Ajoute les pois chiches et le citron confit, puis pose le poisson sur les légumes. Couvre et laisse frémir 8 à 10 minutes sans remuer (le lieu est fragile) : il est cuit quand sa chair devient blanche, opaque, et se sépare en gros flocons.",
+        "Si la sauce est trop liquide, retire délicatement le poisson et laisse réduire 2 minutes à feu plus fort jusqu'à ce qu'elle nappe le dos d'une cuillère.",
+        "Sers dans une assiette creuse, parsemé de coriandre hachée."
+      ]
+    },
+    {
+      "id": "l461",
+      "name": "Chana sundal (pois chiches sautés à la coco et aux feuilles de curry) et cabbage thoran (chou-carotte sauté du Kerala)",
+      "type": "lunch",
+      "cuisine": "indien",
+      "seasons": [
+        "winter",
+        "spring"
+      ],
+      "prep": 15,
+      "cook": 30,
+      "diff": 1,
+      "cost": 2.0,
+      "kcal": 450,
+      "tags": [
+        "vegan",
+        "vegetarian",
+        "epicerie-specialisee"
+      ],
+      "eq": [
+        "stove",
+        "pan"
+      ],
+      "allergens": [
+        "mustard"
+      ],
+      "ing": [
+        [
+          "Pois chiches cuits",
+          110,
+          "g",
+          "pantry"
+        ],
+        [
+          "Chou blanc",
+          150,
+          "g",
+          "produce"
+        ],
+        [
+          "Carotte",
+          50,
+          "g",
+          "produce"
+        ],
+        [
+          "Noix de coco râpée",
+          12,
+          "g",
+          "pantry"
+        ],
+        [
+          "Graines de moutarde",
+          0.5,
+          "c.à.c",
+          "spices"
+        ],
+        [
+          "Feuilles de curry",
+          6,
+          "feuille",
+          "spices"
+        ],
+        [
+          "Gingembre",
+          1,
+          "cm",
+          "produce"
+        ],
+        [
+          "Curcuma moulu",
+          0.25,
+          "c.à.c",
+          "spices"
+        ],
+        [
+          "Piment vert",
+          0.5,
+          "u",
+          "produce"
+        ],
+        [
+          "Huile de coco",
+          1,
+          "c.à.s",
+          "pantry"
+        ],
+        [
+          "Citron vert",
+          0.25,
+          "u",
+          "produce"
+        ],
+        [
+          "Coriandre fraîche",
+          5,
+          "g",
+          "produce"
+        ],
+        [
+          "Sel",
+          1,
+          "pincée",
+          "spices"
+        ]
+      ],
+      "steps": [
+        "Émince le chou très finement (coupe-le en lanières aussi fines que possible, comme des spaghettis) et râpe la carotte. Râpe le gingembre. Coupe le piment vert en fines rondelles (retire les graines si tu crains le piquant, et lave-toi les mains après).",
+        "Thoran (chou) : dans une poêle, fais chauffer la moitié de l'huile de coco à feu moyen. Ajoute la moitié des graines de moutarde : quand elles commencent à sauter comme du pop-corn miniature (après 30 secondes environ), ajoute la moitié des feuilles de curry, le curcuma et la moitié du piment.",
+        "Ajoute le chou, la carotte et une pincée de sel. Fais sauter 6 à 8 minutes en remuant souvent : le chou doit devenir souple mais rester un peu croquant. Ajoute la moitié de la coco râpée en fin de cuisson et réserve dans un bol.",
+        "Sundal (pois chiches) : dans la même poêle, fais chauffer le reste de l'huile, ajoute le reste des graines de moutarde, puis quand elles sautent le reste des feuilles de curry, du piment et le gingembre (20 secondes, ça doit sentir très fort).",
+        "Ajoute les pois chiches égouttés et une pincée de sel, fais-les sauter 4 minutes à feu moyen : ils doivent être bien chauds et légèrement dorés par endroits. Ajoute le reste de la coco râpée et remue 30 secondes.",
+        "Arrose les pois chiches d'un filet de jus de citron vert et parsème de coriandre hachée.",
+        "Sers le thoran de chou et le sundal côte à côte dans une assiette, comme dans un repas d'Inde du Sud. Les feuilles de curry se trouvent en épicerie indienne (fraîches ou surgelées) : elles n'ont rien à voir avec la poudre de curry."
+      ]
+    },
+    {
+      "id": "l462",
+      "name": "Tofu methi matar (tofu, petits pois et fenugrec en sauce tomate-oignon), riz basmati complet",
+      "type": "lunch",
+      "cuisine": "indien",
+      "seasons": [
+        "winter",
+        "spring"
+      ],
+      "prep": 15,
+      "cook": 25,
+      "diff": 1,
+      "cost": 2.6,
+      "kcal": 470,
+      "tags": [
+        "vegan",
+        "vegetarian",
+        "epicerie-specialisee"
+      ],
+      "eq": [
+        "stove",
+        "pan"
+      ],
+      "allergens": [
+        "soy"
+      ],
+      "ing": [
+        [
+          "Tofu ferme",
+          120,
+          "g",
+          "dairy"
+        ],
+        [
+          "Petits pois surgelés",
+          70,
+          "g",
+          "frozen"
+        ],
+        [
+          "Tomate concassée (conserve)",
+          120,
+          "g",
+          "pantry"
+        ],
+        [
+          "Oignon",
+          60,
+          "g",
+          "produce"
+        ],
+        [
+          "Ail",
+          1,
+          "gousse",
+          "produce"
+        ],
+        [
+          "Gingembre",
+          1,
+          "cm",
+          "produce"
+        ],
+        [
+          "Fenugrec (feuilles séchées, kasuri methi)",
+          1,
+          "c.à.s",
+          "spices"
+        ],
+        [
+          "Garam masala",
+          0.5,
+          "c.à.c",
+          "spices"
+        ],
+        [
+          "Curcuma moulu",
+          0.25,
+          "c.à.c",
+          "spices"
+        ],
+        [
+          "Graines de cumin",
+          0.5,
+          "c.à.c",
+          "spices"
+        ],
+        [
+          "Huile de colza",
+          1,
+          "c.à.s",
+          "pantry"
+        ],
+        [
+          "Riz basmati complet",
+          25,
+          "g",
+          "pantry"
+        ],
+        [
+          "Coriandre fraîche",
+          5,
+          "g",
+          "produce"
+        ],
+        [
+          "Sel",
+          1,
+          "pincée",
+          "spices"
+        ]
+      ],
+      "steps": [
+        "Lance le riz : rince-le, mets-le dans une casserole avec 2,5 fois son volume d'eau salée, porte à ébullition puis laisse cuire 25 minutes à couvert à feu doux.",
+        "Égoutte le tofu, enveloppe-le dans un torchon propre et presse-le doucement avec les mains pour enlever l'eau. Coupe-le en cubes de 2 cm.",
+        "Hache l'oignon (tout petits dés), râpe l'ail et le gingembre.",
+        "Dans une poêle, fais chauffer la moitié de l'huile à feu moyen-vif et fais dorer les cubes de tofu 5 minutes en les retournant : ils doivent être dorés sur plusieurs faces. Réserve-les sur une assiette.",
+        "Dans la même poêle, mets le reste de l'huile et les graines de cumin : quand elles grésillent et brunissent légèrement (20 secondes), ajoute l'oignon, l'ail et le gingembre et fais revenir 5 minutes jusqu'à ce que l'oignon soit doré clair.",
+        "Ajoute le curcuma et le garam masala, remue 30 secondes. Verse la tomate concassée, sale, et laisse cuire 6 minutes à feu moyen : la sauce est prête quand l'huile commence à se séparer et à briller sur les bords (c'est le repère classique de la cuisine indienne).",
+        "Écrase les feuilles de fenugrec séché entre tes paumes au-dessus de la poêle (ça libère leur parfum, un peu sirop d'érable-céleri) et ajoute les petits pois encore surgelés avec 80 ml d'eau. Laisse cuire 5 minutes.",
+        "Remets le tofu dans la sauce et laisse mijoter 3 minutes pour qu'il prenne le goût. La sauce doit napper le tofu sans être liquide.",
+        "Sers avec le riz égoutté et la coriandre hachée."
+      ]
+    },
+    {
+      "id": "d450",
+      "name": "Gaad te gogji (truite cachemirie mijotée aux navets, fenouil et gingembre), riz basmati complet",
+      "type": "dinner",
+      "cuisine": "indien",
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "prep": 15,
+      "cook": 30,
+      "diff": 2,
+      "cost": 4.2,
+      "kcal": 420,
+      "tags": [
+        "epicerie-specialisee"
+      ],
+      "eq": [
+        "stove",
+        "pan"
+      ],
+      "allergens": [
+        "fish"
+      ],
+      "ing": [
+        [
+          "Filet de truite",
+          140,
+          "g",
+          "meat-fish"
+        ],
+        [
+          "Navet",
+          150,
+          "g",
+          "produce"
+        ],
+        [
+          "Riz basmati complet",
+          30,
+          "g",
+          "pantry"
+        ],
+        [
+          "Graines de fenouil",
+          1,
+          "c.à.c",
+          "spices"
+        ],
+        [
+          "Gingembre moulu",
+          0.5,
+          "c.à.c",
+          "spices"
+        ],
+        [
+          "Piment de Cachemire en poudre",
+          0.5,
+          "c.à.c",
+          "spices"
+        ],
+        [
+          "Curcuma moulu",
+          0.25,
+          "c.à.c",
+          "spices"
+        ],
+        [
+          "Cardamome en gousses",
+          2,
+          "gousse",
+          "spices"
+        ],
+        [
+          "Concentré de tomate",
+          1,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Huile de colza",
+          1,
+          "c.à.s",
+          "pantry"
+        ],
+        [
+          "Coriandre fraîche",
+          5,
+          "g",
+          "produce"
+        ],
+        [
+          "Sel",
+          1,
+          "pincée",
+          "spices"
+        ]
+      ],
+      "steps": [
+        "Lance le riz : rince-le, mets-le dans une casserole avec 2,5 fois son volume d'eau salée, porte à ébullition puis laisse cuire 25 minutes à couvert à feu doux.",
+        "Écrase les graines de fenouil dans un mortier (ou sous le fond d'une casserole) pour les réduire en poudre grossière. Épluche les navets et coupe-les en quartiers d'environ 2 cm d'épaisseur.",
+        "Coupe la truite en 3 morceaux, frotte-les avec le curcuma et une pincée de sel et laisse-les de côté.",
+        "Dans une sauteuse, fais chauffer l'huile à feu moyen et fais dorer les quartiers de navet 6 minutes en les retournant : ils doivent avoir des taches dorées sur les faces. Retire-les sur une assiette.",
+        "Dans la même sauteuse, baisse le feu et ajoute le piment de Cachemire (une poudre rouge vif mais peu piquante, qui colore la sauce), le concentré de tomate et les cardamomes légèrement écrasées. Remue 30 secondes sans laisser brûler : la poudre noircit vite.",
+        "Verse 250 ml d'eau chaude, ajoute le fenouil et le gingembre moulus, une pincée de sel, puis remets les navets. Couvre et laisse cuire 12 minutes à feu doux : les navets doivent être tendres sous la pointe du couteau.",
+        "Pose les morceaux de truite dans la sauce et laisse frémir 6 à 8 minutes sans remuer : la truite est cuite quand sa chair devient rose pâle opaque et se détache en lamelles. La sauce cachemirie est rouge et assez liquide, c'est normal.",
+        "Retire les gousses de cardamome et sers avec le riz et la coriandre hachée."
+      ]
+    },
+    {
+      "id": "d451",
+      "name": "Poulet chettinad (curry tamoul au poivre noir et coco torréfiée), chou-fleur rôti au curcuma et riz basmati complet",
+      "type": "dinner",
+      "cuisine": "indien",
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "prep": 20,
+      "cook": 35,
+      "diff": 2,
+      "cost": 3.4,
+      "kcal": 450,
+      "tags": [
+        "epicerie-specialisee"
+      ],
+      "eq": [
+        "stove",
+        "pan",
+        "oven"
+      ],
+      "allergens": [],
+      "ing": [
+        [
+          "Haut de cuisse de poulet sans peau",
+          140,
+          "g",
+          "meat-fish"
+        ],
+        [
+          "Chou-fleur",
+          150,
+          "g",
+          "produce"
+        ],
+        [
+          "Riz basmati complet",
+          20,
+          "g",
+          "pantry"
+        ],
+        [
+          "Oignon",
+          60,
+          "g",
+          "produce"
+        ],
+        [
+          "Tomate concassée (conserve)",
+          80,
+          "g",
+          "pantry"
+        ],
+        [
+          "Noix de coco râpée",
+          10,
+          "g",
+          "pantry"
+        ],
+        [
+          "Ail",
+          1,
+          "gousse",
+          "produce"
+        ],
+        [
+          "Gingembre",
+          1,
+          "cm",
+          "produce"
+        ],
+        [
+          "Graines de fenouil",
+          0.5,
+          "c.à.c",
+          "spices"
+        ],
+        [
+          "Graines de cumin",
+          0.5,
+          "c.à.c",
+          "spices"
+        ],
+        [
+          "Coriandre (graines moulues)",
+          1,
+          "c.à.c",
+          "spices"
+        ],
+        [
+          "Poivre noir",
+          0.75,
+          "c.à.c",
+          "spices"
+        ],
+        [
+          "Feuilles de curry",
+          6,
+          "feuille",
+          "spices"
+        ],
+        [
+          "Curcuma moulu",
+          0.5,
+          "c.à.c",
+          "spices"
+        ],
+        [
+          "Huile de colza",
+          1,
+          "c.à.s",
+          "pantry"
+        ],
+        [
+          "Coriandre fraîche",
+          5,
+          "g",
+          "produce"
+        ],
+        [
+          "Sel",
+          1,
+          "pincée",
+          "spices"
+        ]
+      ],
+      "steps": [
+        "Lance le riz : rince-le, mets-le dans une casserole avec 2,5 fois son volume d'eau salée, porte à ébullition puis laisse cuire 25 minutes à couvert à feu doux.",
+        "Préchauffe le four à 200 °C. Détaille le chou-fleur en petits bouquets (les petites « branches »), mélange-les sur une plaque avec 1 cuillère à café d'huile, la moitié du curcuma et une pincée de sel. Enfourne 25 minutes : ils sont prêts quand les bords sont bien dorés.",
+        "Coupe le poulet en morceaux de 3 cm et frotte-les avec le reste du curcuma et une pincée de sel.",
+        "Masala chettinad : dans une poêle sèche (sans huile) à feu moyen, fais torréfier (griller à sec) la noix de coco, les graines de fenouil, de cumin et le poivre noir 2 à 3 minutes en remuant sans arrêt, jusqu'à ce que la coco devienne brun doré et que ça sente fort. Laisse refroidir puis mixe ou écrase au mortier en poudre avec la coriandre moulue.",
+        "Hache l'oignon (tout petits dés), râpe l'ail et le gingembre.",
+        "Dans une sauteuse, fais chauffer le reste de l'huile à feu moyen, ajoute les feuilles de curry (attention, elles crépitent), puis l'oignon : fais-le revenir 6 minutes jusqu'à ce qu'il soit bien doré.",
+        "Ajoute l'ail et le gingembre (1 minute), puis le poulet : fais-le revenir 4 minutes jusqu'à ce qu'il soit blanc à l'extérieur.",
+        "Ajoute la tomate concassée, la poudre chettinad et 120 ml d'eau. Couvre et laisse mijoter 15 minutes à feu doux : le poulet est cuit quand il n'est plus rose à cœur (coupe un morceau pour vérifier). La sauce doit être épaisse, brune et napper les morceaux.",
+        "Sers le poulet avec le riz et le chou-fleur rôti, parsemé de coriandre hachée. Le chettinad est un plat du Tamil Nadu réputé pour son piquant au poivre : diminue le poivre si tu préfères plus doux."
+      ]
+    },
+    {
+      "id": "d452",
+      "name": "Dalma d'Odisha (lentilles corail et légumes d'hiver mijotés, cumin torréfié)",
+      "type": "dinner",
+      "cuisine": "indien",
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "prep": 15,
+      "cook": 30,
+      "diff": 1,
+      "cost": 1.8,
+      "kcal": 330,
+      "tags": [
+        "vegetarian",
+        "batch-friendly"
+      ],
+      "eq": [
+        "stove",
+        "pan"
+      ],
+      "allergens": [
+        "lactose"
+      ],
+      "ing": [
+        [
+          "Lentille corail",
+          50,
+          "g",
+          "pantry"
+        ],
+        [
+          "Courge butternut",
+          90,
+          "g",
+          "produce"
+        ],
+        [
+          "Carotte",
+          50,
+          "g",
+          "produce"
+        ],
+        [
+          "Épinards frais",
+          50,
+          "g",
+          "produce"
+        ],
+        [
+          "Tomate concassée (conserve)",
+          60,
+          "g",
+          "pantry"
+        ],
+        [
+          "Gingembre",
+          1,
+          "cm",
+          "produce"
+        ],
+        [
+          "Curcuma moulu",
+          0.5,
+          "c.à.c",
+          "spices"
+        ],
+        [
+          "Graines de cumin",
+          1,
+          "c.à.c",
+          "spices"
+        ],
+        [
+          "Feuille de laurier",
+          1,
+          "u",
+          "spices"
+        ],
+        [
+          "Piment rouge",
+          0.5,
+          "u",
+          "spices"
+        ],
+        [
+          "Ghee",
+          1,
+          "c.à.c",
+          "dairy"
+        ],
+        [
+          "Noix de coco râpée",
+          5,
+          "g",
+          "pantry"
+        ],
+        [
+          "Coriandre fraîche",
+          5,
+          "g",
+          "produce"
+        ],
+        [
+          "Sel",
+          1,
+          "pincée",
+          "spices"
+        ]
+      ],
+      "steps": [
+        "Rince les lentilles corail dans une passoire sous l'eau froide jusqu'à ce que l'eau soit presque claire (ça enlève l'amidon qui fait mousser).",
+        "Épluche la courge et la carotte, coupe-les en cubes de 2 cm. Râpe le gingembre.",
+        "Dans une casserole, mets les lentilles, la courge, la carotte, la tomate, le gingembre, le curcuma, le laurier et 350 ml d'eau. Porte à ébullition, retire la mousse blanche qui monte à la surface avec une cuillère, puis baisse le feu.",
+        "Laisse cuire 20 minutes à couvert à feu doux en remuant de temps en temps : les lentilles doivent être complètement fondues (elles deviennent jaunes et perdent leur forme) et les légumes tendres. Ajoute un peu d'eau si ça accroche au fond.",
+        "Ajoute les épinards et le sel, remue 2 minutes jusqu'à ce que les feuilles soient fondues.",
+        "Pendant ce temps, fais torréfier (griller à sec) les graines de cumin dans une petite poêle sans matière grasse 1 à 2 minutes, jusqu'à ce qu'elles brunissent et sentent fort. Écrase-en la moitié au mortier ou sous le fond d'un verre.",
+        "Tadka (huile parfumée) : dans la même petite poêle, fais fondre le ghee (beurre clarifié), ajoute le piment rouge coupé en deux et les graines de cumin entières restantes, 20 secondes, puis verse le tout sur le dalma : ça grésille, c'est normal.",
+        "Saupoudre du cumin torréfié écrasé, de la coco râpée et de la coriandre hachée. Retire le laurier avant de servir. Le dalma doit avoir la consistance d'un ragoût épais, pas d'une soupe."
+      ]
+    },
+    {
+      "id": "l463",
+      "name": "Sarde a beccafico (sardines farcies pignons-raisins secs-orange, Sicile), salade de fenouil, orange et olives noires",
+      "type": "lunch",
+      "cuisine": "mediterraneen",
+      "seasons": [
+        "winter"
+      ],
+      "prep": 30,
+      "cook": 20,
+      "diff": 2,
+      "cost": 3.4,
+      "kcal": 560,
+      "tags": [],
+      "eq": [
+        "oven",
+        "stove",
+        "bowl"
+      ],
+      "allergens": [
+        "fish",
+        "gluten",
+        "sulphites"
+      ],
+      "ing": [
+        [
+          "Filets de sardine",
+          130,
+          "g",
+          "meat-fish"
+        ],
+        [
+          "Fenouil",
+          150,
+          "g",
+          "produce"
+        ],
+        [
+          "Chapelure complète",
+          8,
+          "g",
+          "pantry"
+        ],
+        [
+          "Raisins secs",
+          5,
+          "g",
+          "pantry"
+        ],
+        [
+          "Olive noire",
+          15,
+          "g",
+          "pantry"
+        ],
+        [
+          "Pignon de pin",
+          6,
+          "g",
+          "pantry"
+        ],
+        [
+          "Orange",
+          0.5,
+          "u",
+          "produce"
+        ],
+        [
+          "Zeste d'orange",
+          0.5,
+          "c.à.c",
+          "produce"
+        ],
+        [
+          "Persil plat",
+          8,
+          "g",
+          "produce"
+        ],
+        [
+          "Huile d'olive",
+          1,
+          "c.à.s",
+          "pantry"
+        ],
+        [
+          "Citron",
+          0.25,
+          "u",
+          "produce"
+        ],
+        [
+          "Feuille de laurier",
+          3,
+          "u",
+          "spices"
+        ],
+        [
+          "Sel",
+          1,
+          "pincée",
+          "spices"
+        ],
+        [
+          "Poivre noir",
+          1,
+          "pincée",
+          "spices"
+        ]
+      ],
+      "steps": [
+        "Préchauffe le four à 190 °C. Fais tremper les raisins secs 10 minutes dans un bol d'eau tiède pour qu'ils regonflent, puis égoutte-les.",
+        "Farce : dans une poêle sèche à feu moyen, fais dorer la chapelure 2 minutes en remuant (elle doit devenir brun doré comme du biscuit), puis les pignons 1 minute. Hors du feu, mélange avec les raisins, la moitié du persil haché, le zeste d'orange, une cuillère à café d'huile et une pincée de sel.",
+        "Pose les filets de sardine à plat, peau en dessous. Mets une petite cuillère de farce sur chacun, roule-les sur eux-mêmes depuis le côté le plus large jusqu'à la queue (comme un petit roulé), et range-les serrés dans un petit plat huilé, queue vers le haut.",
+        "Glisse les feuilles de laurier entre les rouleaux, parsème du reste de farce, presse un peu de jus de l'orange par-dessus (2 cuillères à soupe environ) et arrose d'un filet d'huile. Enfourne 15 à 18 minutes : les sardines sont cuites quand leur chair est devenue opaque et le dessus bien doré.",
+        "Pendant ce temps, coupe le fenouil en lamelles très fines (presque transparentes). Pèle l'orange à vif (retire l'écorce et la peau blanche au couteau) et coupe-la en petits morceaux. Coupe les olives en deux.",
+        "Mélange le fenouil, l'orange, les olives, le reste du persil, le reste de l'huile et le jus de citron. Sale et poivre.",
+        "Sers les sardines (retire le laurier, il ne se mange pas) avec la salade. « Beccafico » est un petit oiseau : à Palerme, ces sardines roulées queue en l'air en imitaient la forme, version des pauvres d'un plat de riches."
+      ]
+    },
+    {
+      "id": "l464",
+      "name": "Fava de Santorin (purée de pois cassés jaunes au citron), oignon rouge, câpres, salade de chou rouge et pita complète",
+      "type": "lunch",
+      "cuisine": "mediterraneen",
+      "seasons": [
+        "winter",
+        "spring"
+      ],
+      "prep": 15,
+      "cook": 45,
+      "diff": 1,
+      "cost": 1.6,
+      "kcal": 470,
+      "tags": [
+        "vegan",
+        "vegetarian",
+        "batch-friendly"
+      ],
+      "eq": [
+        "stove",
+        "blender",
+        "bowl"
+      ],
+      "allergens": [
+        "sulphites",
+        "gluten"
+      ],
+      "ing": [
+        [
+          "Pois cassés jaunes",
+          60,
+          "g",
+          "pantry"
+        ],
+        [
+          "Oignon blanc",
+          40,
+          "g",
+          "produce"
+        ],
+        [
+          "Oignon rouge",
+          20,
+          "g",
+          "produce"
+        ],
+        [
+          "Ail",
+          1,
+          "gousse",
+          "produce"
+        ],
+        [
+          "Câpres",
+          1,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Huile d'olive",
+          1.5,
+          "c.à.s",
+          "pantry"
+        ],
+        [
+          "Citron",
+          0.5,
+          "u",
+          "produce"
+        ],
+        [
+          "Feuille de laurier",
+          1,
+          "u",
+          "spices"
+        ],
+        [
+          "Origan séché",
+          0.5,
+          "c.à.c",
+          "spices"
+        ],
+        [
+          "Chou rouge",
+          120,
+          "g",
+          "produce"
+        ],
+        [
+          "Carotte",
+          50,
+          "g",
+          "produce"
+        ],
+        [
+          "Persil plat",
+          5,
+          "g",
+          "produce"
+        ],
+        [
+          "Pain pita complet",
+          15,
+          "g",
+          "bread"
+        ],
+        [
+          "Vinaigre de vin",
+          1,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Sel",
+          1,
+          "pincée",
+          "spices"
+        ],
+        [
+          "Poivre noir",
+          1,
+          "pincée",
+          "spices"
+        ]
+      ],
+      "steps": [
+        "Rince les pois cassés dans une passoire sous l'eau froide jusqu'à ce que l'eau soit claire. Épluche l'oignon blanc et l'ail et coupe-les en morceaux.",
+        "Dans une casserole, mets les pois cassés, l'oignon blanc, l'ail, le laurier et 300 ml d'eau (sans sel : le sel empêche les légumineuses de bien ramollir). Porte à ébullition et retire la mousse blanche qui monte à la surface avec une cuillère.",
+        "Baisse le feu et laisse cuire 40 minutes à couvert en remuant de temps en temps : les pois doivent être complètement fondus, comme une purée épaisse. Si ça accroche au fond, ajoute un peu d'eau chaude.",
+        "Pendant ce temps, émince le chou rouge très finement (lanières aussi fines que possible) et râpe la carotte. Mélange-les avec le vinaigre, une cuillère à café d'huile, une pincée de sel et frotte quelques secondes avec les mains pour attendrir le chou.",
+        "Retire le laurier. Mixe les pois cassés avec le jus d'un quart de citron, une cuillère à soupe d'huile, le sel et le poivre, jusqu'à obtenir une purée lisse et onctueuse comme un houmous jaune pâle.",
+        "Coupe l'oignon rouge en très fines rondelles et rince les câpres.",
+        "Étale la fava encore tiède dans une assiette creuse, creuse un petit sillon avec le dos d'une cuillère et verse le reste d'huile dedans. Dépose l'oignon rouge, les câpres et l'origan, puis presse le reste du citron par-dessus.",
+        "Sers avec la salade de chou rouge, le persil haché et le pain pita toasté 1 minute à la poêle sèche, coupé en triangles pour tremper dans la fava. À Santorin, la fava se mange tiède ou à température ambiante, souvent en plat principal."
+      ]
+    },
+    {
+      "id": "l465",
+      "name": "Ochazuke au saumon grillé (riz complet, bouillon de thé vert, nori et sésame)",
+      "type": "lunch",
+      "cuisine": "asiatique",
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "prep": 10,
+      "cook": 25,
+      "diff": 1,
+      "cost": 3.5,
+      "kcal": 430,
+      "tags": [
+        "epicerie-specialisee"
+      ],
+      "eq": [
+        "stove",
+        "oven"
+      ],
+      "allergens": [
+        "fish",
+        "soy",
+        "gluten",
+        "sesame"
+      ],
+      "ing": [
+        [
+          "Riz basmati complet",
+          40,
+          "g",
+          "pantry"
+        ],
+        [
+          "Filet de saumon",
+          120,
+          "g",
+          "meat-fish"
+        ],
+        [
+          "Thé vert",
+          250,
+          "ml",
+          "pantry"
+        ],
+        [
+          "Feuille de nori",
+          0.5,
+          "feuille",
+          "pantry"
+        ],
+        [
+          "Épinards frais",
+          60,
+          "g",
+          "produce"
+        ],
+        [
+          "Oignon nouveau",
+          20,
+          "g",
+          "produce"
+        ],
+        [
+          "Sauce soja",
+          1,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Graines de sésame grillées",
+          1,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Wasabi",
+          0.25,
+          "c.à.c",
+          "spices"
+        ],
+        [
+          "Sel",
+          1,
+          "pincée",
+          "spices"
+        ]
+      ],
+      "steps": [
+        "Rince le riz dans une passoire sous l'eau froide jusqu'à ce que l'eau qui coule soit presque claire. Mets-le dans une casserole avec 2 fois son volume d'eau, porte à ébullition puis couvre et laisse cuire 25 minutes à feu doux : tous les petits trous de vapeur à la surface du riz montrent que l'eau est absorbée.",
+        "Préchauffe le four en position grill (la résistance du haut rougit). Sale le filet de saumon des deux côtés et pose-le peau dessous sur une plaque recouverte de papier cuisson.",
+        "Glisse le saumon à 10 cm sous le grill pendant 8 à 10 minutes : il est cuit quand sa chair passe de l'orange translucide au rose pâle opaque et se sépare en lamelles quand tu appuies avec une fourchette.",
+        "Pendant ce temps, prépare le thé vert : verse de l'eau chaude mais pas bouillante (environ 80 °C, quand de petites bulles se forment au fond) sur le thé et laisse infuser 2 minutes seulement, sinon il devient amer. Retire le sachet ou filtre les feuilles.",
+        "Plonge les épinards 30 secondes dans le thé chaud pour les faire tomber (ils ramollissent et deviennent vert foncé), puis sors-les avec une fourchette.",
+        "Retire la peau du saumon et émiette-le en gros morceaux avec les doigts. Coupe l'oignon nouveau en fines rondelles et la feuille de nori en fines lanières avec des ciseaux.",
+        "Mets le riz chaud dans un grand bol, pose les épinards et le saumon émietté dessus, puis verse le thé vert bien chaud mélangé à la sauce soja jusqu'à mi-hauteur du riz.",
+        "Parsème de nori, d'oignon nouveau et de sésame. Ajoute le wasabi sur le bord du bol (c'est très piquant : mélanges-en un tout petit peu à la fois) et mange tout de suite, avant que la nori ne ramollisse complètement."
+      ]
+    },
+    {
+      "id": "l466",
+      "name": "Sundubu jjigae léger (ragoût coréen de tofu soyeux, champignons et chou chinois), riz complet",
+      "type": "lunch",
+      "cuisine": "asiatique",
+      "seasons": [
+        "winter",
+        "spring"
+      ],
+      "prep": 15,
+      "cook": 25,
+      "diff": 2,
+      "cost": 2.8,
+      "kcal": 390,
+      "tags": [
+        "vegetarian",
+        "epicerie-specialisee"
+      ],
+      "eq": [
+        "stove"
+      ],
+      "allergens": [
+        "soy",
+        "gluten",
+        "eggs",
+        "sesame",
+        "celery"
+      ],
+      "ing": [
+        [
+          "Riz rond complet",
+          35,
+          "g",
+          "pantry"
+        ],
+        [
+          "Tofu soyeux",
+          200,
+          "g",
+          "dairy"
+        ],
+        [
+          "Œuf",
+          1,
+          "u",
+          "dairy"
+        ],
+        [
+          "Champignon shiitake",
+          50,
+          "g",
+          "produce"
+        ],
+        [
+          "Chou chinois",
+          80,
+          "g",
+          "produce"
+        ],
+        [
+          "Oignon",
+          40,
+          "g",
+          "produce"
+        ],
+        [
+          "Ail",
+          1,
+          "gousse",
+          "produce"
+        ],
+        [
+          "Pâte de piment coréenne (gochujang)",
+          1,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Sauce soja",
+          1,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Bouillon de légumes",
+          300,
+          "ml",
+          "pantry"
+        ],
+        [
+          "Oignon nouveau",
+          20,
+          "g",
+          "produce"
+        ],
+        [
+          "Huile de sésame",
+          1,
+          "c.à.c",
+          "pantry"
+        ]
+      ],
+      "steps": [
+        "Lance le riz : rince-le sous l'eau froide, mets-le dans une casserole avec 2,5 fois son volume d'eau, porte à ébullition puis couvre et laisse cuire 25 minutes à feu doux.",
+        "Coupe l'oignon en fines lamelles, hache l'ail (coupe-le en tout petits morceaux), retire le pied dur des shiitakés et coupe les chapeaux en tranches. Coupe le chou chinois en lanières de 2 cm.",
+        "Dans une petite marmite (en Corée, on utilise un poêlon en terre, mais une casserole convient), chauffe l'huile de sésame à feu moyen et fais revenir l'oignon et l'ail 3 minutes en remuant, jusqu'à ce que l'oignon devienne translucide.",
+        "Ajoute le gochujang et remue 30 secondes : la pâte rouge se mélange à l'huile et sent bon. Verse le bouillon et la sauce soja, mélange bien pour dissoudre la pâte sans grumeaux.",
+        "Ajoute les champignons et le chou chinois, porte à ébullition puis laisse frémir (petites bulles régulières) 8 minutes : le chou devient tendre et translucide.",
+        "Prends le tofu soyeux à la cuillère à soupe et dépose de grosses cuillerées dans le bouillon. Ne remue pas : il est très fragile et doit rester en gros morceaux tremblotants. Laisse chauffer 3 minutes.",
+        "Casse l'œuf au centre du ragoût, couvre et laisse cuire 2 à 3 minutes à feu doux : le blanc doit devenir blanc opaque, le jaune peut rester coulant.",
+        "Parsème d'oignon nouveau coupé en rondelles et sers bouillonnant, avec le riz à côté dans un bol. Attention, le ragoût est très chaud : souffle sur chaque cuillerée."
+      ]
+    },
+    {
+      "id": "l467",
+      "name": "Poulet sauté aux champignons noirs, chou chinois et gingembre (style cantonais), riz complet",
+      "type": "lunch",
+      "cuisine": "asiatique",
+      "seasons": [
+        "winter",
+        "spring"
+      ],
+      "prep": 20,
+      "cook": 30,
+      "diff": 2,
+      "cost": 3.0,
+      "kcal": 460,
+      "tags": [
+        "epicerie-specialisee"
+      ],
+      "eq": [
+        "stove",
+        "pan"
+      ],
+      "allergens": [
+        "soy",
+        "gluten",
+        "molluscs",
+        "sesame"
+      ],
+      "ing": [
+        [
+          "Riz basmati complet",
+          35,
+          "g",
+          "pantry"
+        ],
+        [
+          "Blanc de poulet",
+          130,
+          "g",
+          "meat-fish"
+        ],
+        [
+          "Champignon noir",
+          5,
+          "g",
+          "pantry"
+        ],
+        [
+          "Chou chinois",
+          120,
+          "g",
+          "produce"
+        ],
+        [
+          "Carotte",
+          50,
+          "g",
+          "produce"
+        ],
+        [
+          "Gingembre",
+          2,
+          "cm",
+          "produce"
+        ],
+        [
+          "Ail",
+          1,
+          "gousse",
+          "produce"
+        ],
+        [
+          "Sauce soja",
+          2,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Sauce huître",
+          1,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Huile de colza",
+          2,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Huile de sésame",
+          0.5,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Ciboule (oignon vert)",
+          15,
+          "g",
+          "produce"
+        ]
+      ],
+      "steps": [
+        "Mets les champignons noirs séchés dans un bol d'eau chaude pendant 20 minutes : ils vont gonfler et devenir souples comme du caoutchouc. Pendant ce temps, lance le riz : rince-le, mets-le avec 2 fois son volume d'eau, porte à ébullition, couvre et laisse cuire 25 minutes à feu doux.",
+        "Coupe le poulet en fines lamelles (de la largeur d'un doigt). Mélange-les dans un bol avec 1 cuillère à café de sauce soja : la sauce soja l'assaisonne à cœur avant la cuisson à la cuisson.",
+        "Épluche la carotte et coupe-la en fines rondelles en biais. Coupe le chou chinois en morceaux de 3 cm (sépare les côtes blanches, plus dures, des feuilles vertes). Épluche le gingembre avec une petite cuillère et coupe-le en fins bâtonnets. Hache l'ail.",
+        "Égoutte les champignons noirs, retire la petite partie dure au centre et coupe-les en lanières.",
+        "Fais chauffer l'huile de colza dans une grande poêle (ou un wok) à feu vif jusqu'à ce qu'elle brille et ondule. Ajoute le poulet en une seule couche et laisse-le 2 minutes sans toucher pour qu'il dore, puis remue 2 minutes : il doit être blanc partout. Sors-le dans une assiette.",
+        "Dans la même poêle, fais sauter (remuer sans arrêt à feu vif) le gingembre et l'ail 30 secondes, puis les carottes et les côtes blanches du chou 3 minutes : elles doivent rester un peu croquantes.",
+        "Ajoute les feuilles vertes du chou, les champignons noirs, le poulet, le reste de sauce soja, la sauce huître et 2 cuillères à soupe d'eau. Remue 1 à 2 minutes : la sauce épaissit et nappe les légumes d'un voile brillant.",
+        "Hors du feu, ajoute l'huile de sésame et la ciboule coupée en tronçons. Sers sur le riz chaud."
+      ]
+    },
+    {
+      "id": "d453",
+      "name": "Saba no misoni (maquereau mijoté au miso et gingembre), navet et épinards",
+      "type": "dinner",
+      "cuisine": "asiatique",
+      "seasons": [
+        "winter",
+        "spring"
+      ],
+      "prep": 15,
+      "cook": 20,
+      "diff": 2,
+      "cost": 3.0,
+      "kcal": 470,
+      "tags": [
+        "epicerie-specialisee"
+      ],
+      "eq": [
+        "stove",
+        "pan"
+      ],
+      "allergens": [
+        "fish",
+        "soy",
+        "sulphites",
+        "sesame"
+      ],
+      "ing": [
+        [
+          "Filet de maquereau (frais)",
+          130,
+          "g",
+          "meat-fish"
+        ],
+        [
+          "Navet",
+          100,
+          "g",
+          "produce"
+        ],
+        [
+          "Épinards frais",
+          100,
+          "g",
+          "produce"
+        ],
+        [
+          "Riz rond complet",
+          20,
+          "g",
+          "pantry"
+        ],
+        [
+          "Miso",
+          1,
+          "c.à.s",
+          "pantry"
+        ],
+        [
+          "Mirin",
+          1,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Gingembre",
+          3,
+          "cm",
+          "produce"
+        ],
+        [
+          "Oignon nouveau",
+          20,
+          "g",
+          "produce"
+        ],
+        [
+          "Graines de sésame grillées",
+          0.5,
+          "c.à.c",
+          "pantry"
+        ]
+      ],
+      "steps": [
+        "Lance le riz : rince-le, mets-le avec 2,5 fois son volume d'eau dans une petite casserole, porte à ébullition puis couvre et laisse cuire 25 minutes à feu doux.",
+        "Épluche le navet et coupe-le en demi-rondelles épaisses de 1 cm. Épluche le gingembre avec une petite cuillère et coupe-le en fines tranches.",
+        "Coupe chaque filet de maquereau en 2 morceaux. Fais 2 petites entailles en croix sur la peau avec un couteau : la sauce pénètre mieux et la peau ne se rétracte pas à la cuisson.",
+        "Dans une petite poêle à bord haut, verse 120 ml d'eau, le mirin et le gingembre, ajoute le navet et porte à frémissement (petites bulles). Laisse cuire 8 minutes à couvert : le navet commence à devenir translucide sur les bords.",
+        "Pose les morceaux de maquereau peau dessus entre les navets. Délaye le miso (dissous-le en écrasant avec une cuillère) dans 2 cuillères à soupe du liquide chaud, puis verse-le autour du poisson.",
+        "Laisse mijoter 10 minutes à feu doux sans couvercle, en arrosant le poisson avec la sauce toutes les 2 minutes à l'aide d'une cuillère. La sauce réduit et devient épaisse et brillante, le poisson est cuit quand sa chair est opaque et se détache.",
+        "Pendant ce temps, fais tomber les épinards : mets-les dans une poêle chaude avec 1 cuillère à soupe d'eau et remue 2 minutes jusqu'à ce qu'ils ramollissent et réduisent beaucoup de volume. Presse-les légèrement pour enlever l'eau et parsème de sésame.",
+        "Sers le maquereau et les navets nappés de sauce au miso, avec les épinards, une petite portion de riz et l'oignon nouveau coupé en fines rondelles."
+      ]
+    },
+    {
+      "id": "d454",
+      "name": "Oseng tempeh (tempeh sauté indonésien au chou, carotte et piment), riz complet",
+      "type": "dinner",
+      "cuisine": "asiatique",
+      "seasons": [
+        "winter",
+        "spring"
+      ],
+      "prep": 15,
+      "cook": 25,
+      "diff": 1,
+      "cost": 2.5,
+      "kcal": 420,
+      "tags": [
+        "vegan",
+        "epicerie-specialisee"
+      ],
+      "eq": [
+        "stove",
+        "pan"
+      ],
+      "allergens": [
+        "soy",
+        "gluten"
+      ],
+      "ing": [
+        [
+          "Tempeh",
+          120,
+          "g",
+          "dairy"
+        ],
+        [
+          "Chou blanc",
+          120,
+          "g",
+          "produce"
+        ],
+        [
+          "Carotte",
+          60,
+          "g",
+          "produce"
+        ],
+        [
+          "Riz basmati complet",
+          15,
+          "g",
+          "pantry"
+        ],
+        [
+          "Échalote",
+          30,
+          "g",
+          "produce"
+        ],
+        [
+          "Ail",
+          1,
+          "gousse",
+          "produce"
+        ],
+        [
+          "Gingembre",
+          1,
+          "cm",
+          "produce"
+        ],
+        [
+          "Sauce soja",
+          2,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Sriracha",
+          0.5,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Huile de colza",
+          2,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Citron vert",
+          0.25,
+          "u",
+          "produce"
+        ]
+      ],
+      "steps": [
+        "Lance le riz : rince-le, mets-le avec 2 fois son volume d'eau, porte à ébullition puis couvre et laisse cuire 25 minutes à feu doux.",
+        "Coupe le tempeh en bâtonnets fins comme des frites allumettes (5 mm de large). Épluche la carotte et coupe-la aussi en bâtonnets fins. Coupe le chou en fines lanières. Émince l'échalote (coupe-la en fines lamelles), hache l'ail et râpe le gingembre.",
+        "Fais chauffer l'huile dans une grande poêle à feu moyen-vif. Ajoute le tempeh en une seule couche et fais-le dorer 6 à 8 minutes en le retournant de temps en temps : il doit devenir doré et croustillant sur les bords. Sors-le dans une assiette.",
+        "Dans la même poêle, fais revenir l'échalote, l'ail et le gingembre 2 minutes en remuant, jusqu'à ce que l'échalote devienne translucide et sente bon.",
+        "Ajoute la carotte et le chou et fais-les sauter (remuer sans arrêt) 4 à 5 minutes : le chou doit diminuer de volume mais rester un peu croquant sous la dent.",
+        "Mélange dans un bol la sauce soja, la sriracha et 2 cuillères à soupe d'eau. Remets le tempeh dans la poêle, verse la sauce et remue 1 à 2 minutes jusqu'à ce que tout soit enrobé et que la sauce ait presque disparu (elle colle légèrement aux morceaux).",
+        "Goûte : ajoute un peu de sriracha si tu aimes plus piquant. Sers avec le riz et un quartier de citron vert à presser par-dessus."
+      ]
+    },
+    {
+      "id": "d455",
+      "name": "Moules à la thaïe (citronnelle, gingembre, lait de coco léger et coriandre)",
+      "type": "dinner",
+      "cuisine": "asiatique",
+      "seasons": [
+        "winter",
+        "spring"
+      ],
+      "prep": 20,
+      "cook": 15,
+      "diff": 2,
+      "cost": 3.0,
+      "kcal": 380,
+      "tags": [],
+      "eq": [
+        "stove"
+      ],
+      "allergens": [
+        "molluscs",
+        "fish"
+      ],
+      "ing": [
+        [
+          "Moules",
+          400,
+          "g",
+          "meat-fish"
+        ],
+        [
+          "Lait de coco light",
+          80,
+          "ml",
+          "pantry"
+        ],
+        [
+          "Citronnelle",
+          1,
+          "u",
+          "produce"
+        ],
+        [
+          "Gingembre",
+          2,
+          "cm",
+          "produce"
+        ],
+        [
+          "Échalote",
+          30,
+          "g",
+          "produce"
+        ],
+        [
+          "Ail",
+          1,
+          "gousse",
+          "produce"
+        ],
+        [
+          "Pak choï",
+          120,
+          "g",
+          "produce"
+        ],
+        [
+          "Riz basmati complet",
+          20,
+          "g",
+          "pantry"
+        ],
+        [
+          "Sauce de poisson (nuoc-mâm)",
+          1,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Citron vert",
+          0.5,
+          "u",
+          "produce"
+        ],
+        [
+          "Coriandre fraîche",
+          5,
+          "g",
+          "produce"
+        ],
+        [
+          "Piment en poudre",
+          1,
+          "pincée",
+          "spices"
+        ]
+      ],
+      "steps": [
+        "Lance le riz : rince-le, mets-le avec 2 fois son volume d'eau, porte à ébullition, couvre et laisse cuire 25 minutes à feu doux (démarre-le avant de préparer les moules).",
+        "Nettoie les moules dans une bassine d'eau froide : frotte-les entre elles, tire sur les petits filaments qui dépassent (la « barbe ») pour les arracher. Jette toute moule cassée ou qui reste ouverte quand tu tapes dessus : elle n'est plus vivante et peut rendre malade.",
+        "Retire les feuilles extérieures dures de la citronnelle et écrase la tige avec le plat d'un couteau pour libérer son parfum, puis coupe-la en tronçons de 3 cm. Épluche le gingembre et coupe-le en fines lamelles. Émince l'échalote (en fines lamelles) et l'ail.",
+        "Coupe le pak choï en deux dans la longueur et rince-le bien entre les feuilles (la terre se cache à la base).",
+        "Dans une grande casserole avec couvercle, verse le lait de coco, 50 ml d'eau, la citronnelle, le gingembre, l'échalote, l'ail et le piment. Porte à ébullition et laisse frémir 3 minutes : la cuisine sent la citronnelle.",
+        "Ajoute les moules et le pak choï, couvre et laisse cuire à feu vif 5 à 6 minutes en secouant la casserole 2 fois (tiens bien le couvercle). Les moules sont cuites quand elles sont toutes grandes ouvertes ; jette celles qui restent fermées.",
+        "Hors du feu, ajoute la sauce de poisson et le jus du citron vert, remue et parsème de coriandre hachée.",
+        "Sers dans une assiette creuse avec beaucoup de bouillon, le riz à côté. Retire les tronçons de citronnelle, qui ne se mangent pas. Utilise une coquille vide comme pince pour attraper les autres moules."
+      ]
+    },
+    {
+      "id": "d456",
+      "name": "Ezogelin çorbası (soupe turque de lentilles corail, boulgour et menthe séchée)",
+      "type": "dinner",
+      "cuisine": "mediterraneen",
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "prep": 10,
+      "cook": 30,
+      "diff": 1,
+      "cost": 1.5,
+      "kcal": 330,
+      "tags": [
+        "vegan",
+        "batch-friendly"
+      ],
+      "eq": [
+        "stove",
+        "blender"
+      ],
+      "allergens": [
+        "gluten",
+        "celery"
+      ],
+      "ing": [
+        [
+          "Lentille corail",
+          45,
+          "g",
+          "pantry"
+        ],
+        [
+          "Boulgour complet",
+          5,
+          "g",
+          "pantry"
+        ],
+        [
+          "Oignon",
+          60,
+          "g",
+          "produce"
+        ],
+        [
+          "Carotte",
+          40,
+          "g",
+          "produce"
+        ],
+        [
+          "Ail",
+          1,
+          "gousse",
+          "produce"
+        ],
+        [
+          "Concentré de tomate",
+          1,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Paprika doux",
+          0.5,
+          "c.à.c",
+          "spices"
+        ],
+        [
+          "Cumin",
+          0.25,
+          "c.à.c",
+          "spices"
+        ],
+        [
+          "Menthe séchée",
+          0.5,
+          "c.à.c",
+          "spices"
+        ],
+        [
+          "Bouillon de légumes",
+          400,
+          "ml",
+          "pantry"
+        ],
+        [
+          "Huile d'olive",
+          2,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Citron",
+          0.25,
+          "u",
+          "produce"
+        ]
+      ],
+      "steps": [
+        "Rince les lentilles corail dans une passoire sous l'eau froide en les remuant avec la main, jusqu'à ce que l'eau ne soit presque plus trouble.",
+        "Épluche l'oignon, la carotte et l'ail, puis coupe-les en petits dés (morceaux de la taille d'un petit pois).",
+        "Dans une casserole, chauffe la moitié de l'huile d'olive à feu moyen et fais revenir l'oignon et la carotte 5 minutes en remuant, jusqu'à ce que l'oignon devienne translucide.",
+        "Ajoute l'ail, le concentré de tomate, le paprika et le cumin. Remue 1 minute : le concentré fonce légèrement et les épices sentent fort, sans brûler.",
+        "Ajoute les lentilles et le bouillon. Porte à ébullition puis laisse frémir 15 minutes à couvert, en remuant de temps en temps pour que rien n'accroche au fond : les lentilles corail se défont et deviennent jaune pâle.",
+        "Mixe grossièrement avec un mixeur plongeant (quelques secondes suffisent : la soupe doit rester un peu texturée). Ajoute le boulgour et laisse cuire encore 10 minutes à feu doux : il gonfle et épaissit la soupe. Ajoute un peu d'eau si elle devient trop épaisse.",
+        "Dans une petite poêle, chauffe le reste de l'huile et ajoute la menthe séchée 15 secondes seulement (elle grésille et sent fort), puis verse ce filet d'huile parfumée sur la soupe.",
+        "Sers bien chaud avec un quartier de citron à presser : en Turquie, c'est indispensable, l'acidité réveille le goût des lentilles. Se garde 4 jours au frais."
+      ]
+    },
+    {
+      "id": "d457",
+      "name": "Merluza en salsa verde (merlu basque à l'ail, persil et vin blanc), petits pois et pommes de terre",
+      "type": "dinner",
+      "cuisine": "mediterraneen",
+      "seasons": [
+        "winter",
+        "spring"
+      ],
+      "prep": 15,
+      "cook": 25,
+      "diff": 2,
+      "cost": 3.5,
+      "kcal": 380,
+      "tags": [],
+      "eq": [
+        "stove",
+        "pan"
+      ],
+      "allergens": [
+        "fish",
+        "sulphites",
+        "gluten"
+      ],
+      "ing": [
+        [
+          "Filet de merlu",
+          150,
+          "g",
+          "meat-fish"
+        ],
+        [
+          "Pomme de terre à chair ferme (Charlotte, Amandine)",
+          50,
+          "g",
+          "produce"
+        ],
+        [
+          "Petits pois surgelés",
+          50,
+          "g",
+          "frozen"
+        ],
+        [
+          "Ail",
+          2,
+          "gousse",
+          "produce"
+        ],
+        [
+          "Persil plat",
+          10,
+          "g",
+          "produce"
+        ],
+        [
+          "Vin blanc sec",
+          40,
+          "ml",
+          "pantry"
+        ],
+        [
+          "Farine de blé complet",
+          0.5,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Huile d'olive",
+          1,
+          "c.à.s",
+          "pantry"
+        ],
+        [
+          "Sel",
+          1,
+          "pincée",
+          "spices"
+        ],
+        [
+          "Poivre noir",
+          1,
+          "pincée",
+          "spices"
+        ]
+      ],
+      "steps": [
+        "Épluche la pomme de terre, coupe-la en rondelles de 5 mm et fais-la cuire 12 minutes dans une casserole d'eau salée bouillante : un couteau doit s'y enfoncer facilement. Égoutte.",
+        "Épluche l'ail et coupe-le en très fines lamelles. Lave le persil, sèche-le et hache-le finement (feuilles et petites tiges).",
+        "Sale légèrement le merlu des deux côtés et coupe-le en 2 morceaux.",
+        "Dans une poêle à bord haut (en terre cuite au Pays basque, une sauteuse convient), chauffe l'huile d'olive à feu doux et fais revenir l'ail 2 minutes en remuant : il doit devenir doré pâle, jamais brun (sinon il devient amer).",
+        "Saupoudre la farine et remue 30 secondes pour qu'elle absorbe l'huile. Verse le vin blanc et laisse bouillonner 1 minute pour que l'alcool s'évapore, puis ajoute 80 ml d'eau chaude en remuant : la sauce épaissit légèrement et devient lisse.",
+        "Ajoute la moitié du persil, puis pose le merlu peau dessous dans la sauce avec les petits pois et les rondelles de pomme de terre autour.",
+        "Laisse cuire 6 à 8 minutes à feu doux en secouant doucement la poêle d'avant en arrière toutes les minutes : ce mouvement fait sortir la gélatine du poisson qui lie la sauce et la rend onctueuse. Le merlu est cuit quand sa chair est blanche et opaque à cœur.",
+        "Parsème du reste de persil, poivre et sers directement dans la poêle."
+      ]
+    },
+    {
+      "id": "d458",
+      "name": "Pollo al ajillo (poulet à l'ail espagnol), blettes à la catalane aux raisins secs et pignons",
+      "type": "dinner",
+      "cuisine": "mediterraneen",
+      "seasons": [
+        "winter",
+        "spring"
+      ],
+      "prep": 15,
+      "cook": 30,
+      "diff": 2,
+      "cost": 3.2,
+      "kcal": 450,
+      "tags": [],
+      "eq": [
+        "stove",
+        "pan"
+      ],
+      "allergens": [
+        "sulphites"
+      ],
+      "ing": [
+        [
+          "Haut de cuisse de poulet sans peau",
+          150,
+          "g",
+          "meat-fish"
+        ],
+        [
+          "Blette",
+          200,
+          "g",
+          "produce"
+        ],
+        [
+          "Pois chiches cuits",
+          60,
+          "g",
+          "pantry"
+        ],
+        [
+          "Ail",
+          4,
+          "gousse",
+          "produce"
+        ],
+        [
+          "Vin blanc sec",
+          50,
+          "ml",
+          "pantry"
+        ],
+        [
+          "Feuille de laurier",
+          1,
+          "u",
+          "spices"
+        ],
+        [
+          "Thym séché",
+          1,
+          "pincée",
+          "spices"
+        ],
+        [
+          "Raisins secs",
+          8,
+          "g",
+          "pantry"
+        ],
+        [
+          "Pignon de pin",
+          8,
+          "g",
+          "pantry"
+        ],
+        [
+          "Huile d'olive",
+          1,
+          "c.à.s",
+          "pantry"
+        ],
+        [
+          "Persil plat",
+          5,
+          "g",
+          "produce"
+        ],
+        [
+          "Sel",
+          1,
+          "pincée",
+          "spices"
+        ],
+        [
+          "Poivre noir",
+          1,
+          "pincée",
+          "spices"
+        ]
+      ],
+      "steps": [
+        "Coupe le poulet en morceaux de 4 cm, sale et poivre. Écrase les gousses d'ail avec le plat d'un couteau en gardant leur peau (en Espagne, on les laisse en chemise pour qu'elles confisent sans brûler). Mets les raisins secs à tremper dans un fond d'eau chaude.",
+        "Dans une sauteuse, chauffe la moitié de l'huile à feu moyen-vif et fais dorer le poulet 6 à 8 minutes en le retournant : il doit être bien doré sur toutes les faces. Ajoute l'ail, le laurier et le thym et remue 2 minutes.",
+        "Verse le vin blanc : il bouillonne et décolle les sucs (les petits morceaux caramélisés collés au fond, qui donnent tout le goût) ; gratte avec une cuillère en bois. Couvre et laisse mijoter 15 minutes à feu doux. Le poulet est cuit quand le jus qui sort en le piquant est clair.",
+        "Pendant ce temps, lave les blettes. Sépare les côtes blanches des feuilles vertes : coupe les côtes en tronçons de 1 cm et les feuilles en lanières.",
+        "Dans une poêle sèche, fais griller les pignons 2 minutes en remuant sans arrêt, jusqu'à ce qu'ils deviennent dorés (surveille, ils brûlent en quelques secondes). Sors-les.",
+        "Dans la même poêle, chauffe le reste d'huile et fais cuire les côtes de blettes 5 minutes, puis ajoute les feuilles, les pois chiches et les raisins égouttés. Remue 3 minutes jusqu'à ce que les feuilles soient tombées (ramollies et vert foncé). Sale légèrement et ajoute les pignons.",
+        "Retire le laurier du poulet, presse les gousses d'ail confites hors de leur peau dans la sauce (elles sont fondantes comme une purée) et mélange.",
+        "Sers le poulet nappé de sa sauce à l'ail avec les blettes à la catalane, parsemé de persil haché."
+      ]
+    },
+    {
+      "id": "l468",
+      "name": "Œufs cocotte à la fondue de poireaux, lentilles vertes du Puy et mouillettes de seigle",
+      "type": "lunch",
+      "cuisine": "francais",
+      "seasons": [
+        "winter",
+        "spring"
+      ],
+      "prep": 15,
+      "cook": 30,
+      "diff": 1,
+      "cost": 2.2,
+      "kcal": 470,
+      "tags": [
+        "vegetarian"
+      ],
+      "eq": [
+        "stove",
+        "oven"
+      ],
+      "allergens": [
+        "eggs",
+        "lactose",
+        "gluten",
+        "mustard",
+        "sulphites"
+      ],
+      "ing": [
+        [
+          "Œuf",
+          2,
+          "u",
+          "dairy"
+        ],
+        [
+          "Poireau",
+          150,
+          "g",
+          "produce"
+        ],
+        [
+          "Lentille verte du Puy",
+          30,
+          "g",
+          "pantry"
+        ],
+        [
+          "Crème liquide légère",
+          1,
+          "c.à.s",
+          "dairy"
+        ],
+        [
+          "Beurre doux",
+          5,
+          "g",
+          "dairy"
+        ],
+        [
+          "Pain de seigle",
+          30,
+          "g",
+          "bread"
+        ],
+        [
+          "Échalote",
+          15,
+          "g",
+          "produce"
+        ],
+        [
+          "Moutarde de Dijon",
+          0.5,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Vinaigre de vin",
+          1,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Huile de colza",
+          1,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Ciboulette",
+          3,
+          "g",
+          "produce"
+        ],
+        [
+          "Muscade",
+          1,
+          "pincée",
+          "spices"
+        ],
+        [
+          "Sel",
+          1,
+          "pincée",
+          "spices"
+        ],
+        [
+          "Poivre noir",
+          1,
+          "pincée",
+          "spices"
+        ]
+      ],
+      "steps": [
+        "Rince les lentilles et mets-les dans une casserole avec 3 fois leur volume d'eau froide (sans sel : le sel au départ les rend dures). Porte à ébullition puis laisse frémir 20 minutes : elles doivent être tendres mais garder leur forme. Égoutte et sale.",
+        "Coupe la racine et le haut vert foncé et dur du poireau. Fends-le en deux dans la longueur et rince-le sous l'eau entre chaque feuille (la terre s'y cache). Coupe-le en fines demi-rondelles.",
+        "Dans une poêle, fais fondre le beurre à feu doux, ajoute le poireau, une pincée de sel et 2 cuillères à soupe d'eau. Couvre et laisse fondre 12 minutes en remuant de temps en temps : le poireau devient tout mou, presque crémeux, sans dorer. Ajoute la crème et la muscade.",
+        "Préchauffe le four à 180 °C. Répartis la fondue de poireaux dans 2 petits ramequins allant au four. Avec le dos d'une cuillère, fais un creux au centre et casse un œuf dans chaque creux. Sale et poivre légèrement.",
+        "Pose les ramequins dans un plat, verse de l'eau chaude dans le plat jusqu'à mi-hauteur des ramequins (c'est un bain-marie : la cuisson est douce et régulière). Enfourne 10 à 12 minutes : le blanc doit être pris (blanc opaque, il ne tremble plus) et le jaune encore brillant et tremblotant.",
+        "Pendant ce temps, prépare la vinaigrette : hache finement l'échalote, mélange-la avec la moutarde, le vinaigre, l'huile, sel et poivre. Ajoute les lentilles tièdes et mélange : elles absorbent bien la sauce quand elles sont encore chaudes.",
+        "Fais griller le pain de seigle au grille-pain et coupe-le en bâtonnets (les mouillettes), pour les tremper dans le jaune.",
+        "Parsème les œufs de ciboulette ciselée (coupée finement aux ciseaux) et sers avec la salade de lentilles et les mouillettes."
+      ]
+    },
+    {
+      "id": "d459",
+      "name": "Filet de truite poêlé, embeurrée de chou vert et carottes au thym",
+      "type": "dinner",
+      "cuisine": "francais",
+      "seasons": [
+        "winter",
+        "spring"
+      ],
+      "prep": 15,
+      "cook": 25,
+      "diff": 1,
+      "cost": 3.5,
+      "kcal": 400,
+      "tags": [],
+      "eq": [
+        "stove",
+        "pan"
+      ],
+      "allergens": [
+        "fish",
+        "lactose"
+      ],
+      "ing": [
+        [
+          "Filet de truite",
+          140,
+          "g",
+          "meat-fish"
+        ],
+        [
+          "Chou vert frisé",
+          150,
+          "g",
+          "produce"
+        ],
+        [
+          "Carotte",
+          60,
+          "g",
+          "produce"
+        ],
+        [
+          "Pomme de terre à chair ferme (Charlotte, Amandine)",
+          40,
+          "g",
+          "produce"
+        ],
+        [
+          "Échalote",
+          20,
+          "g",
+          "produce"
+        ],
+        [
+          "Beurre doux",
+          8,
+          "g",
+          "dairy"
+        ],
+        [
+          "Huile de colza",
+          1,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Thym frais",
+          1,
+          "pincée",
+          "produce"
+        ],
+        [
+          "Citron",
+          0.25,
+          "u",
+          "produce"
+        ],
+        [
+          "Sel",
+          1,
+          "pincée",
+          "spices"
+        ],
+        [
+          "Poivre noir",
+          1,
+          "pincée",
+          "spices"
+        ]
+      ],
+      "steps": [
+        "Retire les grosses feuilles extérieures abîmées du chou, coupe-le en quartiers, enlève le trognon dur (la partie blanche épaisse au centre) et coupe les feuilles en fines lanières de 1 cm.",
+        "Épluche la carotte et la pomme de terre. Coupe la carotte en fines rondelles et la pomme de terre en petits cubes de 1 cm. Émince l'échalote (coupe-la en fines lamelles).",
+        "Porte une grande casserole d'eau salée à ébullition et plonge le chou 4 minutes (c'est « blanchir » : ça l'attendrit et enlève son goût trop fort). Égoutte-le dans une passoire et presse-le avec une cuillère pour enlever l'eau.",
+        "Dans une sauteuse, fais fondre la moitié du beurre à feu doux, ajoute l'échalote, la carotte et la pomme de terre avec 3 cuillères à soupe d'eau. Couvre et laisse cuire 10 minutes : la carotte doit être tendre sous la pointe d'un couteau.",
+        "Ajoute le chou, le thym et le reste du beurre, sale, poivre et laisse cuire à couvert encore 6 minutes en remuant de temps en temps : c'est l'« embeurrée », le chou devient fondant et brillant de beurre.",
+        "Sèche le filet de truite avec du papier absorbant (sinon la peau ne croustille pas) et sale-le. Chauffe l'huile dans une poêle antiadhésive à feu moyen-vif et pose le filet côté peau.",
+        "Laisse cuire 4 minutes côté peau sans le bouger : la chair devient opaque du bas vers le haut. Quand il ne reste qu'une fine bande rose translucide sur le dessus, retourne-le 30 secondes et sors-le.",
+        "Sers la truite peau croustillante sur le dessus, posée sur l'embeurrée de chou, avec un filet de jus de citron."
+      ]
+    },
+    {
+      "id": "d460",
+      "name": "Potage Saint-Germain d'hiver (soupe de pois cassés aux carottes et poireau), croûtons de seigle",
+      "type": "dinner",
+      "cuisine": "francais",
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "prep": 15,
+      "cook": 50,
+      "diff": 1,
+      "cost": 1.2,
+      "kcal": 340,
+      "tags": [
+        "vegetarian",
+        "batch-friendly"
+      ],
+      "eq": [
+        "stove",
+        "blender"
+      ],
+      "allergens": [
+        "lactose",
+        "gluten",
+        "celery"
+      ],
+      "ing": [
+        [
+          "Pois cassés",
+          40,
+          "g",
+          "pantry"
+        ],
+        [
+          "Carotte",
+          60,
+          "g",
+          "produce"
+        ],
+        [
+          "Poireau",
+          80,
+          "g",
+          "produce"
+        ],
+        [
+          "Oignon",
+          40,
+          "g",
+          "produce"
+        ],
+        [
+          "Branche de céleri",
+          30,
+          "g",
+          "produce"
+        ],
+        [
+          "Feuille de laurier",
+          1,
+          "u",
+          "spices"
+        ],
+        [
+          "Thym séché",
+          1,
+          "pincée",
+          "spices"
+        ],
+        [
+          "Crème liquide légère",
+          1,
+          "c.à.s",
+          "dairy"
+        ],
+        [
+          "Pain de seigle",
+          10,
+          "g",
+          "bread"
+        ],
+        [
+          "Huile d'olive",
+          1,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Sel",
+          1,
+          "pincée",
+          "spices"
+        ],
+        [
+          "Poivre noir",
+          1,
+          "pincée",
+          "spices"
+        ]
+      ],
+      "steps": [
+        "Verse les pois cassés dans une passoire et rince-les sous l'eau froide en les remuant avec la main, en retirant les éventuels petits cailloux.",
+        "Épluche la carotte et l'oignon. Lave bien le poireau (fends-le en deux et rince entre les feuilles) et la branche de céleri. Coupe tous les légumes en morceaux d'environ 2 cm.",
+        "Dans une grande casserole, chauffe l'huile à feu moyen et fais revenir l'oignon et le poireau 4 minutes en remuant, jusqu'à ce qu'ils deviennent tendres et translucides.",
+        "Ajoute les pois cassés, la carotte, le céleri, le laurier, le thym et 500 ml d'eau froide (ne sale pas maintenant : le sel empêche les pois de devenir tendres). Porte à ébullition.",
+        "Retire avec une cuillère l'écume (la mousse blanchâtre qui se forme à la surface), puis baisse le feu, couvre en laissant un petit espace et laisse frémir 45 minutes en remuant de temps en temps pour que rien n'attache. Les pois doivent s'écraser tout seuls contre la paroi avec une cuillère.",
+        "Retire le laurier, sale, poivre et mixe avec un mixeur plongeant jusqu'à obtenir un potage bien lisse et vert-jaune. S'il est trop épais (il doit couler de la louche comme une crème), ajoute un peu d'eau chaude.",
+        "Coupe le pain de seigle en petits cubes et fais-les dorer 3 minutes dans une poêle sèche en remuant, jusqu'à ce qu'ils soient croustillants.",
+        "Sers le potage avec une cuillère de crème au centre et les croûtons parsemés au dernier moment, pour qu'ils restent croquants. Le potage se garde 4 jours au frais et épaissit en refroidissant : rallonge-le avec un peu d'eau en le réchauffant."
+      ]
+    },
+    {
+      "id": "des265",
+      "name": "Torta di mele all'olio (gâteau de pommes à l'huile d'olive)",
+      "type": "dessert",
+      "cuisine": "italien",
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "prep": 20,
+      "cook": 35,
+      "diff": 2,
+      "cost": 0.9,
+      "kcal": 210,
+      "tags": [
+        "vegetarian",
+        "kid-friendly",
+        "batch-friendly"
+      ],
+      "eq": [
+        "oven",
+        "bowl"
+      ],
+      "allergens": [
+        "eggs",
+        "gluten",
+        "nuts"
+      ],
+      "ing": [
+        [
+          "Pomme",
+          60,
+          "g",
+          "produce"
+        ],
+        [
+          "Poudre d'amande",
+          12,
+          "g",
+          "pantry"
+        ],
+        [
+          "Farine de blé complet",
+          10,
+          "g",
+          "pantry"
+        ],
+        [
+          "Œuf",
+          0.5,
+          "u",
+          "dairy"
+        ],
+        [
+          "Huile d'olive",
+          5,
+          "ml",
+          "pantry"
+        ],
+        [
+          "Sirop d'érable",
+          1,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Zeste de citron",
+          0.25,
+          "u",
+          "produce"
+        ],
+        [
+          "Levure chimique",
+          1,
+          "pincée",
+          "pantry"
+        ],
+        [
+          "Cannelle en poudre",
+          1,
+          "pincée",
+          "spices"
+        ]
+      ],
+      "steps": [
+        "Préchauffe le four à 180 °C. Huile légèrement un moule rond (environ 20 cm pour 6 personnes) ou des ramequins pour 1 ou 2 portions, puis tapisse le fond de papier cuisson.",
+        "Lave le citron et râpe uniquement la peau jaune (le zeste) avec la petite râpe : le blanc en dessous est amer.",
+        "Épluche les pommes, coupe-les en quatre, retire le cœur dur et les pépins, puis coupe la moitié en petits dés et l'autre moitié en fines lamelles (tranches de 3 mm, comme une pièce de monnaie épaisse).",
+        "Dans un saladier, fouette l'œuf avec le sirop d'érable pendant 1 minute, jusqu'à ce que le mélange devienne mousseux et un peu plus clair.",
+        "Ajoute l'huile d'olive en filet en continuant de fouetter, puis le zeste de citron et la cannelle.",
+        "Mélange la poudre d'amande, la farine et la levure, puis verse-les dans le saladier et remue avec une spatule juste jusqu'à ce qu'il n'y ait plus de traces de farine. Incorpore les dés de pomme.",
+        "Verse la pâte dans le moule, lisse le dessus et pose les lamelles de pomme en rosace (en cercle, qui se chevauchent un peu comme des tuiles).",
+        "Enfourne 30 à 35 minutes : le gâteau est cuit quand le dessus est doré, que les pommes sont tendres et qu'une lame de couteau plantée au centre ressort sèche.",
+        "Laisse tiédir 15 minutes dans le moule avant de démouler, sinon il se casse. Se garde 3 jours au frais dans une boîte."
+      ]
+    },
+    {
+      "id": "des266",
+      "name": "Salame di cioccolato léger aux noisettes et figues",
+      "type": "dessert",
+      "cuisine": "italien",
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "prep": 20,
+      "cook": 0,
+      "rest": 180,
+      "advance": "3h au frais",
+      "diff": 1,
+      "cost": 1.1,
+      "kcal": 190,
+      "tags": [
+        "vegetarian",
+        "no-cook",
+        "festif",
+        "batch-friendly"
+      ],
+      "eq": [
+        "stove",
+        "bowl"
+      ],
+      "allergens": [
+        "nuts",
+        "gluten"
+      ],
+      "ing": [
+        [
+          "Chocolat noir 70%",
+          12,
+          "g",
+          "pantry"
+        ],
+        [
+          "Purée de noisette",
+          5,
+          "g",
+          "pantry"
+        ],
+        [
+          "Biscuits au sarrasin secs",
+          8,
+          "g",
+          "pantry"
+        ],
+        [
+          "Noisette",
+          6,
+          "g",
+          "pantry"
+        ],
+        [
+          "Pistaches non salées",
+          4,
+          "g",
+          "pantry"
+        ],
+        [
+          "Figues séchées",
+          6,
+          "g",
+          "pantry"
+        ],
+        [
+          "Cacao non sucré",
+          2,
+          "g",
+          "pantry"
+        ]
+      ],
+      "steps": [
+        "Fais griller les noisettes 3 à 4 minutes dans une poêle sèche à feu moyen, en remuant : elles sont prêtes quand elles sentent bon et que leur peau brune commence à craquer. Laisse refroidir puis concasse-les (écrase-les en gros morceaux) avec le plat d'un couteau.",
+        "Coupe les figues séchées en petits dés de la taille d'un petit pois, en retirant la petite queue dure. Décortique les pistaches si besoin.",
+        "Mets les biscuits dans un sac congélation fermé et tape dessus avec un rouleau à pâtisserie : il faut un mélange de miettes et de petits morceaux de la taille d'un grain de maïs.",
+        "Fais fondre le chocolat au bain-marie : pose un bol sur une casserole d'eau qui frémit (petites bulles), sans que le fond du bol touche l'eau. Remue jusqu'à ce que le chocolat soit lisse et brillant, puis retire du feu.",
+        "Ajoute la purée de noisette au chocolat fondu et mélange. Verse ensuite les biscuits, les noisettes, les pistaches et les figues, et remue avec une spatule jusqu'à ce que tout soit bien enrobé de chocolat.",
+        "Laisse le mélange reposer 10 minutes à température ambiante : il doit épaissir et ne plus couler, sinon il est impossible à rouler.",
+        "Verse-le sur une feuille de papier cuisson, puis roule le papier autour pour former un boudin bien serré de 4 cm de diamètre, comme un saucisson. Torsade les deux bouts comme un bonbon.",
+        "Mets au frais au moins 3 heures, jusqu'à ce que le boudin soit dur sous le doigt.",
+        "Déroule, roule le saucisson dans le cacao pour imiter la peau d'un vrai salame, puis coupe des tranches de 1 cm avec un couteau bien aiguisé. Se garde 1 semaine au frais."
+      ]
+    },
+    {
+      "id": "des267",
+      "name": "Ponche navideño en compotée (pommes, poires et pruneaux mijotés à la cannelle et à l'orange)",
+      "type": "dessert",
+      "cuisine": "mexicain",
+      "seasons": [
+        "winter"
+      ],
+      "prep": 15,
+      "cook": 25,
+      "diff": 1,
+      "cost": 0.8,
+      "kcal": 120,
+      "tags": [
+        "vegan",
+        "vegetarian",
+        "light",
+        "kid-friendly",
+        "batch-friendly"
+      ],
+      "eq": [
+        "stove"
+      ],
+      "allergens": [],
+      "ing": [
+        [
+          "Pomme",
+          45,
+          "g",
+          "produce"
+        ],
+        [
+          "Poire",
+          45,
+          "g",
+          "produce"
+        ],
+        [
+          "Pruneaux",
+          4,
+          "g",
+          "pantry"
+        ],
+        [
+          "Orange",
+          0.25,
+          "u",
+          "produce"
+        ],
+        [
+          "Cannelle en bâton",
+          0.5,
+          "bâton",
+          "spices"
+        ],
+        [
+          "Eau",
+          80,
+          "ml",
+          "pantry"
+        ]
+      ],
+      "steps": [
+        "Le ponche est la boisson chaude des fêtes de Noël mexicaines (les posadas). Ici on garde les fruits plus longtemps pour en faire un dessert à la cuillère.",
+        "Lave l'orange, prélève 2 rubans de zeste avec un économe (seulement l'orange, pas le blanc amer), puis presse le jus.",
+        "Épluche la pomme et la poire, retire le cœur et les pépins, puis coupe-les en cubes de 2 cm (la taille d'un dé à jouer).",
+        "Coupe les pruneaux en deux en vérifiant qu'il ne reste pas de noyau.",
+        "Dans une casserole, mets l'eau, le jus d'orange, les rubans de zeste et la cannelle. Porte à frémissement : de petites bulles doivent remonter doucement à la surface, sans gros bouillons.",
+        "Ajoute les cubes de pomme et les pruneaux, couvre et laisse mijoter (cuire doucement à petit feu) 10 minutes.",
+        "Ajoute la poire, qui cuit plus vite, et poursuis 10 à 12 minutes à couvert : les fruits sont prêts quand la pointe d'un couteau s'y enfonce sans résistance mais qu'ils gardent leur forme.",
+        "Retire la cannelle et le zeste. Sers tiède dans un bol avec un peu du jus parfumé. Se garde 4 jours au frais et se réchauffe très bien."
+      ]
+    },
+    {
+      "id": "des268",
+      "name": "Ate con queso léger (pâte de coing express au citron vert, fromage frais)",
+      "type": "dessert",
+      "cuisine": "mexicain",
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "prep": 20,
+      "cook": 40,
+      "rest": 120,
+      "advance": "2h au frais",
+      "diff": 2,
+      "cost": 1.0,
+      "kcal": 130,
+      "tags": [
+        "vegetarian",
+        "light",
+        "batch-friendly"
+      ],
+      "eq": [
+        "stove",
+        "blender"
+      ],
+      "allergens": [
+        "lactose"
+      ],
+      "ing": [
+        [
+          "Coing",
+          80,
+          "g",
+          "produce"
+        ],
+        [
+          "Sucre de coco",
+          4,
+          "g",
+          "pantry"
+        ],
+        [
+          "Citron vert",
+          0.25,
+          "u",
+          "produce"
+        ],
+        [
+          "Agar-agar",
+          0.5,
+          "g",
+          "pantry"
+        ],
+        [
+          "Eau",
+          40,
+          "ml",
+          "pantry"
+        ],
+        [
+          "Fromage frais",
+          30,
+          "g",
+          "dairy"
+        ]
+      ],
+      "steps": [
+        "Au Mexique, l'ate (pâte de fruit) se mange en tranche avec un morceau de fromage frais : le sucré du fruit et le salé du fromage s'équilibrent.",
+        "Frotte les coings avec un torchon pour enlever le duvet gris. Épluche-les avec un économe, coupe-les en quatre et retire le cœur dur et les pépins (attention, la chair est très ferme : coupe sur une planche stable, doigts repliés).",
+        "Coupe les quartiers en cubes de 2 cm et mets-les dans une casserole avec l'eau et le jus du citron vert. Couvre et cuis à feu doux 30 à 35 minutes, jusqu'à ce que la pointe d'un couteau s'enfonce comme dans du beurre et que la chair devienne rose-orangé.",
+        "Mixe les coings avec leur jus de cuisson jusqu'à obtenir une purée lisse, sans morceaux.",
+        "Remets la purée dans la casserole, ajoute le sucre de coco et l'agar-agar (une poudre d'algue qui fait prendre en gelée). Fouette pour bien répartir la poudre.",
+        "Porte à ébullition en remuant sans arrêt, puis laisse bouillir 2 minutes : l'agar-agar n'agit que s'il a bien bouilli. Attention, la purée fait des bulles qui éclaboussent, baisse le feu si besoin.",
+        "Verse dans un petit moule rectangulaire tapissé de film alimentaire, sur 2 cm d'épaisseur. Laisse refroidir puis mets au frais au moins 2 heures, jusqu'à ce que la pâte soit ferme et se coupe nettement.",
+        "Démoule, coupe des tranches d'1 cm et sers chaque tranche avec une tranche de fromage frais. Se garde 1 semaine au frais, bien emballé."
+      ]
+    },
+    {
+      "id": "des269",
+      "name": "Zhi ma hu, crème chaude de sésame noir",
+      "type": "dessert",
+      "cuisine": "asiatique",
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "prep": 5,
+      "cook": 10,
+      "diff": 1,
+      "cost": 0.7,
+      "kcal": 140,
+      "tags": [
+        "vegan",
+        "vegetarian",
+        "quick",
+        "light"
+      ],
+      "eq": [
+        "stove"
+      ],
+      "allergens": [
+        "sesame"
+      ],
+      "ing": [
+        [
+          "Pâte de sésame noir",
+          12,
+          "g",
+          "pantry"
+        ],
+        [
+          "Farine de riz gluant",
+          5,
+          "g",
+          "pantry"
+        ],
+        [
+          "Sucre de coco",
+          4,
+          "g",
+          "pantry"
+        ],
+        [
+          "Eau",
+          150,
+          "ml",
+          "pantry"
+        ],
+        [
+          "Graine de sésame",
+          2,
+          "g",
+          "pantry"
+        ]
+      ],
+      "steps": [
+        "Le zhi ma hu est une crème de sésame noir que l'on boit chaude à la cuillère en Chine du Sud quand il fait froid. Elle est noire comme de l'encre : c'est normal !",
+        "Fais griller les graines de sésame 2 minutes dans une petite poêle sèche à feu moyen, en remuant : elles sont prêtes quand elles sentent la noisette et commencent à sauter. Mets-les de côté dans une assiette.",
+        "Dans un bol, délaie (dissous petit à petit) la farine de riz gluant avec 3 cuillères à soupe d'eau froide, en remuant jusqu'à ce qu'il n'y ait plus aucun grumeau.",
+        "Dans une petite casserole, mets la pâte de sésame noir, le sucre de coco et le reste de l'eau. Fouette jusqu'à ce que la pâte soit complètement dissoute et que le liquide soit uniformément gris-noir.",
+        "Chauffe à feu moyen jusqu'aux premières petites bulles, puis verse la farine délayée en fouettant sans arrêt.",
+        "Laisse cuire 3 à 4 minutes à feu doux en fouettant : la crème est prête quand elle nappe le dos d'une cuillère (si tu passes ton doigt dessus, la trace reste nette).",
+        "Verse dans un bol, parsème de sésame grillé et déguste chaud. Si la crème épaissit trop en refroidissant, ajoute une cuillère d'eau chaude et remue."
+      ]
+    },
+    {
+      "id": "des270",
+      "name": "Mikan kanten (gelée japonaise de clémentines à l'agar-agar)",
+      "type": "dessert",
+      "cuisine": "asiatique",
+      "seasons": [
+        "winter"
+      ],
+      "prep": 15,
+      "cook": 5,
+      "rest": 120,
+      "advance": "2h au frais",
+      "diff": 1,
+      "cost": 0.6,
+      "kcal": 70,
+      "tags": [
+        "vegan",
+        "vegetarian",
+        "light",
+        "kid-friendly"
+      ],
+      "eq": [
+        "stove"
+      ],
+      "allergens": [],
+      "ing": [
+        [
+          "Clémentine",
+          80,
+          "g",
+          "produce"
+        ],
+        [
+          "Jus d'orange",
+          50,
+          "ml",
+          "produce"
+        ],
+        [
+          "Eau",
+          50,
+          "ml",
+          "pantry"
+        ],
+        [
+          "Agar-agar",
+          0.5,
+          "g",
+          "pantry"
+        ],
+        [
+          "Miel",
+          0.5,
+          "c.à.c",
+          "pantry"
+        ]
+      ],
+      "steps": [
+        "Au Japon, l'hiver est la saison des mikan (petits agrumes proches de la clémentine). Le kanten est une gelée à l'agar-agar, une poudre d'algue qui remplace la gélatine et rend le dessert 100 % végétal.",
+        "Épluche les clémentines et sépare les quartiers. Retire le plus possible de peaux blanches filandreuses avec les doigts. Garde quelques quartiers entiers pour le décor et coupe les autres en deux.",
+        "Répartis les morceaux de clémentine au fond de petits verres ou de ramequins.",
+        "Dans une petite casserole, verse l'eau froide et saupoudre l'agar-agar en fouettant, pour éviter les grumeaux.",
+        "Porte à ébullition en remuant, puis laisse bouillir 2 minutes : l'agar-agar ne fait prendre la gelée que s'il a vraiment bouilli.",
+        "Hors du feu, ajoute le jus d'orange et le miel et mélange bien. Le liquide doit être légèrement doré et bien homogène.",
+        "Verse doucement sur les clémentines, jusqu'à ce qu'elles soient juste recouvertes. Laisse refroidir 10 minutes à température ambiante : la gelée commence déjà à prendre.",
+        "Mets au frais au moins 2 heures. La gelée est prête quand elle ne bouge plus si tu penches le verre. Se garde 3 jours au frais."
+      ]
+    },
+    {
+      "id": "des271",
+      "name": "Melomakarona légers (biscuits grecs de Noël à l'orange, huile d'olive, miel et noix)",
+      "type": "dessert",
+      "cuisine": "mediterraneen",
+      "seasons": [
+        "winter"
+      ],
+      "prep": 25,
+      "cook": 20,
+      "diff": 2,
+      "cost": 0.6,
+      "kcal": 150,
+      "tags": [
+        "vegetarian",
+        "festif",
+        "batch-friendly",
+        "light"
+      ],
+      "eq": [
+        "oven",
+        "bowl",
+        "stove"
+      ],
+      "allergens": [
+        "gluten",
+        "nuts"
+      ],
+      "ing": [
+        [
+          "Farine de blé complet",
+          12,
+          "g",
+          "pantry"
+        ],
+        [
+          "Huile d'olive",
+          5,
+          "ml",
+          "pantry"
+        ],
+        [
+          "Jus d'orange",
+          8,
+          "ml",
+          "produce"
+        ],
+        [
+          "Zeste d'orange",
+          0.25,
+          "u",
+          "produce"
+        ],
+        [
+          "Miel",
+          0.5,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Noix",
+          5,
+          "g",
+          "pantry"
+        ],
+        [
+          "Cannelle en poudre",
+          1,
+          "pincée",
+          "spices"
+        ],
+        [
+          "Levure chimique",
+          1,
+          "pincée",
+          "pantry"
+        ]
+      ],
+      "steps": [
+        "Les melomakarona sont les biscuits que toutes les familles grecques préparent à Noël. Version allégée : moins de sirop, farine complète.",
+        "Préchauffe le four à 180 °C et couvre une plaque de papier cuisson. Lave l'orange, râpe le zeste (la peau orange seulement), puis presse le jus.",
+        "Dans un saladier, fouette l'huile d'olive, le jus d'orange, le zeste et la cannelle pendant 1 minute, jusqu'à ce que le mélange devienne légèrement trouble et homogène.",
+        "Mélange la farine et la levure, puis ajoute-les petit à petit en remuant avec une cuillère, puis à la main : la pâte est prête quand elle est souple, ne colle plus aux doigts et brille un peu à cause de l'huile. Ne la pétris pas trop, sinon les biscuits durcissent.",
+        "Prends des morceaux de pâte de la taille d'une noix, roule-les en boules puis aplatis-les légèrement en ovale (forme d'un gros œuf aplati). Pose-les sur la plaque et appuie dessus avec les dents d'une fourchette pour faire des stries.",
+        "Enfourne 18 à 20 minutes : les biscuits sont cuits quand ils sont bruns dorés en dessous et fermes au toucher sur le dessus.",
+        "Pendant la cuisson, concasse finement les noix (écrase-les en petits morceaux) au couteau. Dans une petite casserole, tiédis le miel avec 1 cuillère à café d'eau, juste pour le rendre bien liquide.",
+        "À la sortie du four, badigeonne chaque biscuit chaud de miel au pinceau, pour qu'il l'absorbe, puis parsème aussitôt de noix concassées qui vont coller dessus.",
+        "Laisse refroidir complètement sur une grille. Se gardent 1 semaine dans une boîte en fer."
+      ]
+    },
+    {
+      "id": "des272",
+      "name": "Aşure léger, pudding turc aux fruits secs et grenade",
+      "type": "dessert",
+      "cuisine": "mediterraneen",
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "prep": 20,
+      "cook": 60,
+      "rest": 480,
+      "advance": "Trempage la veille",
+      "diff": 2,
+      "cost": 0.9,
+      "kcal": 170,
+      "tags": [
+        "vegan",
+        "vegetarian",
+        "batch-friendly"
+      ],
+      "eq": [
+        "stove"
+      ],
+      "allergens": [
+        "gluten",
+        "nuts",
+        "sulphites"
+      ],
+      "ing": [
+        [
+          "Épeautre",
+          10,
+          "g",
+          "pantry"
+        ],
+        [
+          "Pois chiches cuits",
+          12,
+          "g",
+          "pantry"
+        ],
+        [
+          "Haricots blancs cuits",
+          8,
+          "g",
+          "pantry"
+        ],
+        [
+          "Abricots secs",
+          6,
+          "g",
+          "pantry"
+        ],
+        [
+          "Figues séchées",
+          5,
+          "g",
+          "pantry"
+        ],
+        [
+          "Zeste d'orange",
+          0.25,
+          "u",
+          "produce"
+        ],
+        [
+          "Cannelle en poudre",
+          1,
+          "pincée",
+          "spices"
+        ],
+        [
+          "Noix",
+          5,
+          "g",
+          "pantry"
+        ],
+        [
+          "Grenade",
+          10,
+          "g",
+          "produce"
+        ],
+        [
+          "Eau",
+          150,
+          "ml",
+          "pantry"
+        ]
+      ],
+      "steps": [
+        "L'aşure (« pudding de Noé ») se prépare en Turquie en grande quantité pour être partagé avec les voisins. Il mélange céréale, légumineuses et fruits secs : c'est normal, c'est un dessert !",
+        "La veille, rince l'épeautre et mets-le à tremper dans un grand bol d'eau froide toute la nuit : les grains vont gonfler et cuire plus vite.",
+        "Le jour même, égoutte l'épeautre, mets-le dans une casserole avec l'eau et porte à ébullition. Baisse le feu, couvre et laisse cuire doucement 40 minutes, jusqu'à ce que les grains éclatent un peu et soient tendres sous la dent.",
+        "Pendant ce temps, coupe les abricots secs et les figues séchées en petits dés de la taille d'un petit pois. Rince et égoutte les pois chiches et les haricots blancs.",
+        "Ajoute les fruits secs, les pois chiches, les haricots blancs, le zeste d'orange râpé et la cannelle dans la casserole. Laisse mijoter (cuire à tout petit feu) 15 à 20 minutes en remuant souvent pour que rien n'attache au fond.",
+        "Le pudding est prêt quand il ressemble à une soupe épaisse : le liquide est devenu crémeux et nappe la cuillère. S'il est trop épais, ajoute un peu d'eau chaude.",
+        "Verse dans des bols et laisse refroidir : il épaissit encore en refroidissant.",
+        "Pendant ce temps, concasse les noix (écrase-les en morceaux) et égrène la grenade : coupe-la en deux et tape sur la peau avec une cuillère en bois au-dessus d'un bol pour faire tomber les grains rouges.",
+        "Au moment de servir, parsème de noix et de grains de grenade. Se garde 4 jours au frais."
+      ]
+    },
+    {
+      "id": "des273",
+      "name": "Seffa sucrée légère (couscous complet à la cannelle, amandes grillées et dattes)",
+      "type": "dessert",
+      "cuisine": "maghrebin",
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "prep": 15,
+      "cook": 10,
+      "diff": 1,
+      "cost": 0.7,
+      "kcal": 180,
+      "tags": [
+        "vegetarian",
+        "quick",
+        "kid-friendly",
+        "festif"
+      ],
+      "eq": [
+        "stove",
+        "pan",
+        "bowl"
+      ],
+      "allergens": [
+        "gluten",
+        "lactose",
+        "nuts"
+      ],
+      "ing": [
+        [
+          "Couscous complet",
+          15,
+          "g",
+          "pantry"
+        ],
+        [
+          "Beurre doux",
+          4,
+          "g",
+          "dairy"
+        ],
+        [
+          "Amandes entières",
+          8,
+          "g",
+          "pantry"
+        ],
+        [
+          "Dattes Medjool",
+          8,
+          "g",
+          "pantry"
+        ],
+        [
+          "Eau de fleur d'oranger",
+          0.5,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Cannelle en poudre",
+          1,
+          "pincée",
+          "spices"
+        ],
+        [
+          "Eau",
+          20,
+          "ml",
+          "pantry"
+        ]
+      ],
+      "steps": [
+        "La seffa est un couscous sucré marocain servi en dôme lors des fêtes. Ici, peu de sucre : ce sont les dattes qui sucrent.",
+        "Fais griller les amandes 4 à 5 minutes dans une poêle sèche à feu moyen, en remuant : elles sont prêtes quand elles deviennent dorées à l'intérieur (coupe-en une pour vérifier) et sentent bon. Laisse refroidir puis concasse-les grossièrement au couteau.",
+        "Dénoyaute les dattes (ouvre-les en deux avec les doigts et retire le noyau) puis coupe-les en petits dés.",
+        "Fais bouillir l'eau avec la fleur d'oranger. Mets le couscous dans un bol, verse l'eau bouillante dessus, couvre d'une assiette et attends 5 minutes : les grains vont boire toute l'eau.",
+        "Ajoute le beurre en petits morceaux et égrène le couscous : frotte les grains entre tes doigts (ou avec une fourchette) pour séparer chaque grain, jusqu'à ce qu'il n'y ait plus de paquets collés et que le beurre soit fondu.",
+        "Mélange les dés de dattes au couscous.",
+        "Forme un petit dôme dans une assiette en tassant légèrement le couscous dans un petit bol puis en le retournant.",
+        "Décore de lignes de cannelle (comme les rayons d'un soleil, du sommet vers le bas) en alternant avec des lignes d'amandes concassées. Sers tiède."
+      ]
+    },
+    {
+      "id": "des274",
+      "name": "Ghriba aux amandes et zeste d'orange (biscuits craquelés sans farine)",
+      "type": "dessert",
+      "cuisine": "maghrebin",
+      "seasons": [
+        "winter",
+        "spring"
+      ],
+      "prep": 20,
+      "cook": 15,
+      "diff": 2,
+      "cost": 0.9,
+      "kcal": 170,
+      "tags": [
+        "vegetarian",
+        "festif",
+        "batch-friendly"
+      ],
+      "eq": [
+        "oven",
+        "bowl"
+      ],
+      "allergens": [
+        "eggs",
+        "nuts"
+      ],
+      "ing": [
+        [
+          "Poudre d'amande",
+          25,
+          "g",
+          "pantry"
+        ],
+        [
+          "Œuf",
+          0.25,
+          "u",
+          "dairy"
+        ],
+        [
+          "Sucre de coco",
+          5,
+          "g",
+          "pantry"
+        ],
+        [
+          "Zeste d'orange",
+          0.25,
+          "u",
+          "produce"
+        ],
+        [
+          "Eau de fleur d'oranger",
+          0.25,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Levure chimique",
+          1,
+          "pincée",
+          "pantry"
+        ]
+      ],
+      "steps": [
+        "Les ghribas sont des petits biscuits du Maghreb qui craquellent en cuisant, comme une terre sèche. Ceux-ci sont sans farine : la poudre d'amande fait tout le travail.",
+        "Préchauffe le four à 170 °C et couvre une plaque de papier cuisson. Lave l'orange et râpe uniquement la peau orange (le zeste).",
+        "Dans un saladier, mélange la poudre d'amande, la moitié du sucre de coco, la levure et le zeste d'orange.",
+        "Bats l'œuf à la fourchette dans un petit bol avec la fleur d'oranger, puis verse-le petit à petit dans le saladier en mélangeant à la main : arrête quand la pâte forme une boule souple qui ne colle presque plus aux doigts (tu n'utiliseras peut-être pas tout l'œuf).",
+        "Forme des boules de la taille d'une grosse noix (environ 2 par personne) en les roulant entre tes paumes légèrement humides.",
+        "Roule chaque boule dans le reste du sucre de coco, pose-la sur la plaque et aplatis-la légèrement avec le pouce : c'est ce qui fait apparaître les craquelures.",
+        "Enfourne 12 à 15 minutes : les ghribas sont prêtes quand elles sont craquelées sur le dessus et à peine dorées sur les bords. Elles sont encore molles à la sortie du four, c'est normal.",
+        "Laisse-les refroidir complètement sur la plaque avant de les décoller : elles durcissent en refroidissant. Se gardent 1 semaine dans une boîte en fer."
+      ]
+    },
+    {
+      "id": "des275",
+      "name": "Til ladoo aux dattes (bouchées de sésame grillé de Makar Sankranti, sans sucre ajouté)",
+      "type": "dessert",
+      "cuisine": "indien",
+      "seasons": [
+        "winter"
+      ],
+      "prep": 20,
+      "cook": 5,
+      "diff": 1,
+      "cost": 0.6,
+      "kcal": 120,
+      "tags": [
+        "vegan",
+        "vegetarian",
+        "quick",
+        "batch-friendly",
+        "light",
+        "festif"
+      ],
+      "eq": [
+        "pan",
+        "blender"
+      ],
+      "allergens": [
+        "sesame"
+      ],
+      "ing": [
+        [
+          "Graine de sésame",
+          12,
+          "g",
+          "pantry"
+        ],
+        [
+          "Dattes Medjool",
+          12,
+          "g",
+          "pantry"
+        ],
+        [
+          "Noix de coco râpée",
+          4,
+          "g",
+          "pantry"
+        ],
+        [
+          "Cardamome en gousses",
+          1,
+          "gousse",
+          "spices"
+        ],
+        [
+          "Huile de coco",
+          1,
+          "g",
+          "pantry"
+        ]
+      ],
+      "steps": [
+        "En Inde, on offre des til ladoo (boules de sésame) à la fête de Makar Sankranti, à la mi-janvier, pour se réchauffer au cœur de l'hiver. Traditionnellement liés au sucre de canne brut, ici ce sont les dattes qui collent et sucrent.",
+        "Fais griller les graines de sésame dans une poêle sèche à feu moyen 3 à 4 minutes, en remuant sans arrêt : elles sont prêtes quand elles deviennent beige doré, sentent la noisette et commencent à sauter. Verse-les tout de suite dans une assiette, sinon elles brûlent dans la poêle chaude.",
+        "Fais griller la noix de coco 1 minute dans la même poêle, jusqu'à ce qu'elle soit à peine blonde.",
+        "Dénoyaute les dattes (ouvre-les en deux et retire le noyau) puis coupe-les en morceaux.",
+        "Mets les dattes dans le mixeur et mixe par petites impulsions jusqu'à obtenir une pâte collante.",
+        "Ouvre la gousse de cardamome avec l'ongle, récupère les petites graines noires et écrase-les finement avec le dos d'une cuillère. Ajoute-les au mixeur avec les trois quarts du sésame et la noix de coco, puis mixe encore quelques secondes : le mélange doit former une boule quand tu le presses dans ta main, en gardant des graines entières.",
+        "Enduis tes paumes d'un peu d'huile de coco pour que ça ne colle pas, puis roule des boules de la taille d'une bille (environ 3 par personne) en serrant bien.",
+        "Roule chaque boule dans le reste du sésame pour l'enrober. Se gardent 2 semaines dans une boîte hermétique."
+      ]
+    },
+    {
+      "id": "des276",
+      "name": "Seb ki kheer, crème de pomme au lait safrané",
+      "type": "dessert",
+      "cuisine": "indien",
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "prep": 10,
+      "cook": 25,
+      "rest": 60,
+      "diff": 2,
+      "cost": 0.8,
+      "kcal": 150,
+      "tags": [
+        "vegetarian",
+        "light",
+        "kid-friendly"
+      ],
+      "eq": [
+        "stove"
+      ],
+      "allergens": [
+        "lactose",
+        "nuts"
+      ],
+      "ing": [
+        [
+          "Lait demi-écrémé",
+          150,
+          "ml",
+          "dairy"
+        ],
+        [
+          "Pomme",
+          60,
+          "g",
+          "produce"
+        ],
+        [
+          "Sucre de coco",
+          3,
+          "g",
+          "pantry"
+        ],
+        [
+          "Cardamome en gousses",
+          1,
+          "gousse",
+          "spices"
+        ],
+        [
+          "Safran",
+          1,
+          "pincée",
+          "spices"
+        ],
+        [
+          "Amande effilée",
+          4,
+          "g",
+          "pantry"
+        ],
+        [
+          "Pistaches non salées",
+          3,
+          "g",
+          "pantry"
+        ]
+      ],
+      "steps": [
+        "Le seb ki kheer est un kheer (crème au lait indienne) où la pomme râpée remplace le riz. Astuce importante : la pomme s'ajoute seulement quand le lait a refroidi, sinon son acidité fait cailler le lait (il forme des petits grumeaux).",
+        "Fais tremper le safran dans 1 cuillère à soupe de lait tiède : il va colorer le lait en jaune-orangé.",
+        "Dans une casserole à fond épais, porte le reste du lait à ébullition, puis baisse à feu doux.",
+        "Laisse réduire (épaissir en s'évaporant) 15 à 20 minutes en remuant souvent et en raclant le fond et les bords avec une spatule, pour que le lait n'attache pas. Il est prêt quand il a perdu environ un tiers de son volume et prend une couleur crème.",
+        "Ouvre la gousse de cardamome avec l'ongle et écrase ses petites graines noires avec le dos d'une cuillère. Hors du feu, ajoute-les au lait avec le sucre de coco et le lait au safran. Mélange et laisse refroidir complètement (au moins 30 minutes), jusqu'à ce que la casserole ne soit plus tiède au toucher.",
+        "Pendant ce temps, épluche la pomme, retire le cœur et râpe-la avec le côté gros trous de la râpe. Presse légèrement la pomme râpée entre tes mains pour retirer un peu de jus.",
+        "Incorpore la pomme râpée au lait froid et mélange.",
+        "Concasse les pistaches (écrase-les en petits morceaux au couteau). Verse le kheer dans des bols, parsème d'amandes effilées et de pistaches, puis mets au frais 1 heure. Sers bien frais, le jour même."
+      ]
+    },
+    {
+      "id": "s198",
+      "name": "Farinata ligure (galette fine de farine de pois chiche au romarin)",
+      "type": "snack",
+      "cuisine": "italien",
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "prep": 10,
+      "cook": 20,
+      "rest": 120,
+      "advance": "2h",
+      "diff": 1,
+      "cost": 0.4,
+      "kcal": 140,
+      "tags": [
+        "vegetarian",
+        "vegan",
+        "light",
+        "batch-friendly"
+      ],
+      "eq": [
+        "bowl",
+        "oven"
+      ],
+      "allergens": [],
+      "ing": [
+        [
+          "Farine de pois chiche",
+          25,
+          "g",
+          "pantry"
+        ],
+        [
+          "Eau",
+          75,
+          "ml",
+          "pantry"
+        ],
+        [
+          "Huile d'olive",
+          1,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Romarin frais",
+          0.5,
+          "branche",
+          "produce"
+        ],
+        [
+          "Sel",
+          1,
+          "pincée",
+          "spices"
+        ],
+        [
+          "Poivre noir",
+          1,
+          "pincée",
+          "spices"
+        ]
+      ],
+      "steps": [
+        "Verse la farine de pois chiche dans un saladier. Ajoute l'eau froide petit à petit en fouettant (mélanger vite avec un fouet) pour éviter les grumeaux : tu dois obtenir une pâte très liquide, comme une pâte à crêpes un peu claire.",
+        "Ajoute le sel, couvre le saladier et laisse reposer au moins 2 heures à température ambiante. Une mousse peut se former en surface : enlève-la avec une cuillère, c'est normal.",
+        "Préchauffe le four à 240 °C (chaleur maximale) avec la plaque ou le moule à tarte à l'intérieur, pour qu'il soit brûlant.",
+        "Sors le moule chaud avec des maniques (gants de cuisine), verse l'huile d'olive et penche-le dans tous les sens pour qu'elle recouvre tout le fond.",
+        "Verse la pâte d'un coup : elle doit faire à peine 3 à 5 mm d'épaisseur. Parsème les aiguilles de romarin détachées de la branche.",
+        "Enfourne 15 à 20 minutes, jusqu'à ce que le dessus soit doré avec des bords bien bruns et croustillants, et que le centre ne tremble plus quand tu secoues le moule.",
+        "Laisse tiédir 2 minutes, poivre généreusement et coupe en parts triangulaires. En Ligurie (région de Gênes), on la mange tiède, à la main, comme une part de pizza fine."
+      ]
+    },
+    {
+      "id": "s199",
+      "name": "Ricotta al forno (ricotta cuite au four aux herbes, parmesan et zeste de citron) et bâtonnets de fenouil",
+      "type": "snack",
+      "cuisine": "italien",
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "prep": 10,
+      "cook": 25,
+      "diff": 1,
+      "cost": 1.3,
+      "kcal": 205,
+      "tags": [
+        "vegetarian",
+        "batch-friendly"
+      ],
+      "eq": [
+        "bowl",
+        "oven"
+      ],
+      "allergens": [
+        "lactose",
+        "eggs"
+      ],
+      "ing": [
+        [
+          "Ricotta",
+          60,
+          "g",
+          "dairy"
+        ],
+        [
+          "Œuf",
+          0.25,
+          "u",
+          "dairy"
+        ],
+        [
+          "Parmesan râpé",
+          8,
+          "g",
+          "dairy"
+        ],
+        [
+          "Zeste de citron",
+          1,
+          "pincée",
+          "produce"
+        ],
+        [
+          "Thym frais",
+          1,
+          "branche",
+          "produce"
+        ],
+        [
+          "Romarin frais",
+          0.25,
+          "branche",
+          "produce"
+        ],
+        [
+          "Huile d'olive",
+          0.5,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Poivre noir",
+          1,
+          "pincée",
+          "spices"
+        ],
+        [
+          "Fenouil",
+          60,
+          "g",
+          "produce"
+        ]
+      ],
+      "steps": [
+        "Préchauffe le four à 200 °C. Si la ricotta est très humide (du liquide blanc autour), égoutte-la 10 minutes dans une passoire fine.",
+        "Effeuille le thym (fais glisser tes doigts le long de la tige pour détacher les petites feuilles) et hache très finement les aiguilles de romarin.",
+        "Dans un bol, bats l'œuf à la fourchette, puis ajoute la ricotta, la moitié du parmesan, le zeste de citron (la peau jaune râpée finement, sans la partie blanche amère), les herbes et le poivre. Mélange jusqu'à obtenir une crème homogène.",
+        "Huile un petit plat ou un ramequin allant au four, verse la préparation et lisse le dessus avec le dos d'une cuillère. Saupoudre du reste de parmesan et arrose de quelques gouttes d'huile d'olive.",
+        "Enfourne 20 à 25 minutes, jusqu'à ce que le dessus soit doré avec des taches brunes et que la ricotta ait gonflé et soit ferme au toucher au centre.",
+        "Pendant la cuisson, coupe le fenouil en deux, retire la base dure, puis taille-le en bâtonnets de la taille d'un doigt.",
+        "Laisse tiédir 5 minutes (la ricotta se raffermit encore) et sers-la tiède, à tartiner sur les bâtonnets de fenouil croquants. Elle se garde 3 jours au frais."
+      ]
+    },
+    {
+      "id": "s200",
+      "name": "Castagnaccio toscan (gâteau à la farine de châtaigne, pignons, noix et romarin)",
+      "type": "snack",
+      "cuisine": "italien",
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "prep": 10,
+      "cook": 30,
+      "diff": 1,
+      "cost": 0.7,
+      "kcal": 110,
+      "tags": [
+        "vegetarian",
+        "vegan",
+        "light",
+        "batch-friendly"
+      ],
+      "eq": [
+        "bowl",
+        "oven"
+      ],
+      "allergens": [
+        "nuts"
+      ],
+      "ing": [
+        [
+          "Farine de châtaigne",
+          10,
+          "g",
+          "pantry"
+        ],
+        [
+          "Eau",
+          20,
+          "ml",
+          "pantry"
+        ],
+        [
+          "Huile d'olive",
+          0.5,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Pignon de pin",
+          3,
+          "g",
+          "pantry"
+        ],
+        [
+          "Cerneaux de noix",
+          3,
+          "g",
+          "pantry"
+        ],
+        [
+          "Romarin frais",
+          0.25,
+          "branche",
+          "produce"
+        ],
+        [
+          "Sel",
+          1,
+          "pincée",
+          "spices"
+        ]
+      ],
+      "steps": [
+        "Préchauffe le four à 180 °C.",
+        "Tamise la farine de châtaigne (passe-la à travers une passoire fine en tapotant) dans un saladier : elle fait souvent des petits grumeaux.",
+        "Ajoute le sel puis l'eau froide petit à petit en fouettant, jusqu'à obtenir une pâte lisse et fluide, qui coule comme une pâte à crêpes épaisse. Ce gâteau ne contient ni sucre ni œuf : la châtaigne est naturellement sucrée.",
+        "Huile le moule avec la moitié de l'huile et verse la pâte : elle doit faire environ 1 cm d'épaisseur.",
+        "Parsème la pâte avec les pignons, les noix cassées en morceaux et les aiguilles de romarin. Arrose avec le reste d'huile.",
+        "Enfourne 30 minutes : c'est cuit quand la surface se craquelle en petites fissures et que les pignons sont dorés. Le centre reste fondant, c'est voulu.",
+        "Laisse refroidir dans le moule avant de couper en parts. Il se garde 4 jours dans une boîte fermée."
+      ]
+    },
+    {
+      "id": "s201",
+      "name": "Tostadas de tinga de poulet (poulet effiloché tomate-paprika fumé) et chou rouge",
+      "type": "snack",
+      "cuisine": "mexicain",
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "prep": 15,
+      "cook": 25,
+      "diff": 2,
+      "cost": 1.6,
+      "kcal": 190,
+      "tags": [
+        "batch-friendly"
+      ],
+      "eq": [
+        "stove",
+        "pan",
+        "oven"
+      ],
+      "allergens": [],
+      "ing": [
+        [
+          "Tortilla de maïs",
+          0.5,
+          "u",
+          "bread"
+        ],
+        [
+          "Blanc de poulet",
+          50,
+          "g",
+          "meat-fish"
+        ],
+        [
+          "Tomates pelées",
+          50,
+          "g",
+          "pantry"
+        ],
+        [
+          "Oignon",
+          20,
+          "g",
+          "produce"
+        ],
+        [
+          "Ail",
+          0.5,
+          "gousse",
+          "produce"
+        ],
+        [
+          "Paprika fumé",
+          1,
+          "pincée",
+          "spices"
+        ],
+        [
+          "Cumin",
+          1,
+          "pincée",
+          "spices"
+        ],
+        [
+          "Origan séché",
+          1,
+          "pincée",
+          "spices"
+        ],
+        [
+          "Chou rouge",
+          20,
+          "g",
+          "produce"
+        ],
+        [
+          "Citron vert",
+          0.25,
+          "u",
+          "produce"
+        ],
+        [
+          "Huile d'olive",
+          0.5,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Sel",
+          1,
+          "pincée",
+          "spices"
+        ]
+      ],
+      "steps": [
+        "Mets le blanc de poulet dans une petite casserole, couvre d'eau froide salée et porte à frémissement (petites bulles calmes, pas de gros bouillons). Laisse cuire 15 minutes : coupé en deux, l'intérieur doit être blanc, sans aucune trace rose.",
+        "Pendant ce temps, émince l'oignon (coupe-le en fines lamelles) et hache l'ail très finement.",
+        "Dans une poêle, fais chauffer l'huile à feu moyen et fais revenir l'oignon 4 minutes, jusqu'à ce qu'il devienne translucide (on voit presque à travers). Ajoute l'ail, le paprika fumé, le cumin et l'origan et remue 30 secondes, jusqu'à ce que ça sente fort.",
+        "Ajoute les tomates pelées en les écrasant avec une cuillère en bois et laisse mijoter 5 minutes à feu doux : la sauce épaissit et devient rouge foncé.",
+        "Effiloche le poulet : tire dessus avec deux fourchettes dans des sens opposés pour obtenir des petits filaments. Mélange-le à la sauce et laisse 2 minutes pour qu'il s'en imprègne. C'est la « tinga ».",
+        "Coupe la tortilla en deux demi-lunes, pose-les sur une plaque et passe-la 6 à 8 minutes au four à 200 °C, jusqu'à ce qu'elle soit dure et croustillante comme une chips : c'est une « tostada ».",
+        "Émince le chou rouge très finement et arrose-le de jus de citron vert avec une pincée de sel.",
+        "Étale la tinga sur les tostadas, garnis de chou rouge et mange tout de suite, avant que la tostada ne ramollisse. La tinga se garde 3 jours au frais."
+      ]
+    },
+    {
+      "id": "s202",
+      "name": "Chocolat chaud à la mexicaine (cacao, cannelle et pointe de piment)",
+      "type": "snack",
+      "cuisine": "mexicain",
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "prep": 3,
+      "cook": 5,
+      "diff": 1,
+      "cost": 0.5,
+      "kcal": 120,
+      "tags": [
+        "vegetarian",
+        "quick",
+        "light",
+        "kid-friendly"
+      ],
+      "eq": [
+        "stove"
+      ],
+      "allergens": [
+        "lactose"
+      ],
+      "ing": [
+        [
+          "Lait demi-écrémé",
+          150,
+          "ml",
+          "dairy"
+        ],
+        [
+          "Cacao non sucré",
+          8,
+          "g",
+          "pantry"
+        ],
+        [
+          "Sirop d'érable",
+          1,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Cannelle en poudre",
+          1,
+          "pincée",
+          "spices"
+        ],
+        [
+          "Extrait de vanille",
+          0.25,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Piment de Cayenne",
+          1,
+          "pincée",
+          "spices"
+        ]
+      ],
+      "steps": [
+        "Dans une petite casserole hors du feu, mélange le cacao, la cannelle et le piment de Cayenne (une toute petite pincée : il doit juste chauffer le fond de la gorge, pas brûler).",
+        "Verse 2 cuillères à soupe de lait et mélange à la cuillère jusqu'à obtenir une pâte lisse, sans grumeaux de cacao.",
+        "Ajoute le reste du lait, pose la casserole sur feu moyen et fouette (mélange vite avec un petit fouet) sans arrêt.",
+        "Retire du feu dès que de petites bulles apparaissent sur les bords : il ne faut pas que le lait bouille, sinon il déborde et accroche au fond.",
+        "Ajoute le sirop d'érable et la vanille, puis fouette énergiquement 20 secondes pour faire mousser le dessus : au Mexique, on fait mousser avec un petit batteur en bois, le « molinillo ».",
+        "Verse dans une tasse et bois chaud."
+      ]
+    },
+    {
+      "id": "s203",
+      "name": "Mini-chillas de moong dal (crêpes de lentilles mung) et chutney coriandre-citron",
+      "type": "snack",
+      "cuisine": "indien",
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "prep": 15,
+      "cook": 10,
+      "rest": 240,
+      "advance": "4h",
+      "diff": 2,
+      "cost": 0.6,
+      "kcal": 160,
+      "tags": [
+        "vegetarian",
+        "vegan",
+        "light"
+      ],
+      "eq": [
+        "blender",
+        "pan"
+      ],
+      "allergens": [],
+      "ing": [
+        [
+          "Lentilles mung",
+          30,
+          "g",
+          "pantry"
+        ],
+        [
+          "Gingembre",
+          3,
+          "g",
+          "produce"
+        ],
+        [
+          "Oignon rouge",
+          15,
+          "g",
+          "produce"
+        ],
+        [
+          "Coriandre fraîche",
+          5,
+          "g",
+          "produce"
+        ],
+        [
+          "Graines de cumin",
+          1,
+          "pincée",
+          "spices"
+        ],
+        [
+          "Curcuma",
+          1,
+          "pincée",
+          "spices"
+        ],
+        [
+          "Piment de Cayenne",
+          1,
+          "pincée",
+          "spices"
+        ],
+        [
+          "Citron vert",
+          0.25,
+          "u",
+          "produce"
+        ],
+        [
+          "Huile de colza",
+          0.5,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Sel",
+          1,
+          "pincée",
+          "spices"
+        ]
+      ],
+      "steps": [
+        "Rince les lentilles mung (moong dal, petites lentilles jaunes) dans une passoire puis fais-les tremper au moins 4 heures dans un grand bol d'eau froide : elles doublent de volume et s'écrasent entre deux doigts.",
+        "Égoutte-les et mixe-les avec le gingembre épluché, le curcuma, le piment, le sel et un petit filet d'eau, jusqu'à obtenir une pâte lisse et épaisse, qui nappe le dos d'une cuillère.",
+        "Hache très finement l'oignon rouge et la moitié de la coriandre et mélange-les à la pâte avec les graines de cumin.",
+        "Pour le chutney, mixe ou hache très finement le reste de coriandre avec le jus du citron vert, une pincée de sel et 1 cuillère à soupe d'eau.",
+        "Fais chauffer une poêle antiadhésive à feu moyen et étale quelques gouttes d'huile avec un papier absorbant.",
+        "Verse une petite louche de pâte et étale-la en rond avec le dos de la louche, comme une petite crêpe de 10 cm. Laisse cuire 2 minutes, jusqu'à ce que les bords se décollent tout seuls et que le dessous soit doré.",
+        "Retourne avec une spatule et cuis encore 1 minute. Recommence avec le reste de la pâte.",
+        "Sers les chillas chaudes, avec le chutney à tremper. En Inde du Nord, c'est un en-cas très courant, riche en protéines."
+      ]
+    },
+    {
+      "id": "s204",
+      "name": "Gajar halwa léger (carotte mijotée au lait, cardamome et pistaches)",
+      "type": "snack",
+      "cuisine": "indien",
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "prep": 10,
+      "cook": 25,
+      "diff": 1,
+      "cost": 0.7,
+      "kcal": 150,
+      "tags": [
+        "vegetarian",
+        "light",
+        "batch-friendly",
+        "kid-friendly"
+      ],
+      "eq": [
+        "stove"
+      ],
+      "allergens": [
+        "lactose",
+        "nuts"
+      ],
+      "ing": [
+        [
+          "Carotte",
+          75,
+          "g",
+          "produce"
+        ],
+        [
+          "Lait demi-écrémé",
+          50,
+          "ml",
+          "dairy"
+        ],
+        [
+          "Dattes Medjool",
+          0.4,
+          "u",
+          "pantry"
+        ],
+        [
+          "Ghee",
+          0.5,
+          "c.à.c",
+          "dairy"
+        ],
+        [
+          "Cardamome en gousses",
+          2,
+          "gousse",
+          "spices"
+        ],
+        [
+          "Pistaches non salées",
+          5,
+          "g",
+          "pantry"
+        ]
+      ],
+      "steps": [
+        "Épluche les carottes avec un économe et râpe-les finement (côté de la râpe avec les petits trous).",
+        "Dénoyaute la datte (ouvre-la en deux et retire le noyau) et hache-la en tout petits morceaux : c'est elle qui sucre le dessert, à la place du sucre de la recette traditionnelle.",
+        "Dans une casserole, fais fondre le ghee (beurre clarifié indien) à feu moyen et fais revenir les carottes 5 minutes en remuant : elles ramollissent et leur couleur devient plus vive.",
+        "Écrase les gousses de cardamome avec le plat d'un couteau pour les ouvrir. Ajoute le lait, la datte et la cardamome. Laisse mijoter à feu doux 15 à 20 minutes en remuant souvent, jusqu'à ce que le lait ait presque complètement disparu et que le mélange soit épais et brillant.",
+        "Pendant ce temps, concasse les pistaches (écrase-les grossièrement au couteau).",
+        "Retire les gousses de cardamome. Sers le halwa tiède dans un petit bol, parsemé de pistaches. Il se garde 3 jours au frais et se réchauffe 30 secondes au micro-ondes."
+      ]
+    },
+    {
+      "id": "s205",
+      "name": "Brochettes de paneer tikka au chou-fleur et oignon rouge (au four)",
+      "type": "snack",
+      "cuisine": "indien",
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "prep": 15,
+      "cook": 15,
+      "rest": 30,
+      "diff": 2,
+      "cost": 1.8,
+      "kcal": 210,
+      "tags": [
+        "vegetarian",
+        "festif"
+      ],
+      "eq": [
+        "bowl",
+        "oven"
+      ],
+      "allergens": [
+        "lactose"
+      ],
+      "ing": [
+        [
+          "Paneer",
+          50,
+          "g",
+          "dairy"
+        ],
+        [
+          "Yaourt grec",
+          20,
+          "g",
+          "dairy"
+        ],
+        [
+          "Chou-fleur",
+          40,
+          "g",
+          "produce"
+        ],
+        [
+          "Oignon rouge",
+          30,
+          "g",
+          "produce"
+        ],
+        [
+          "Garam masala",
+          1,
+          "pincée",
+          "spices"
+        ],
+        [
+          "Paprika",
+          1,
+          "pincée",
+          "spices"
+        ],
+        [
+          "Curcuma",
+          1,
+          "pincée",
+          "spices"
+        ],
+        [
+          "Gingembre",
+          2,
+          "g",
+          "produce"
+        ],
+        [
+          "Ail",
+          0.5,
+          "gousse",
+          "produce"
+        ],
+        [
+          "Citron",
+          0.125,
+          "u",
+          "produce"
+        ],
+        [
+          "Huile de colza",
+          0.5,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Sel",
+          1,
+          "pincée",
+          "spices"
+        ]
+      ],
+      "steps": [
+        "Dans un bol, mélange le yaourt grec avec le garam masala, le paprika, le curcuma, le gingembre et l'ail râpés finement, le jus de citron, l'huile et le sel : c'est la marinade « tikka », orange vif.",
+        "Coupe le paneer (fromage frais indien qui ne fond pas à la cuisson) en cubes de 2 cm. Détaille le chou-fleur en petits bouquets de la taille d'une bouchée et l'oignon rouge en carrés de 2 cm (sépare les couches).",
+        "Plonge le paneer et le chou-fleur dans la marinade et remue doucement pour bien les enrober. Laisse mariner 30 minutes au frais.",
+        "Préchauffe le four à 220 °C et couvre une plaque de papier cuisson.",
+        "Enfile sur des piques en bois en alternant paneer, chou-fleur et oignon. Pose-les sur la plaque.",
+        "Enfourne 12 à 15 minutes, en retournant à mi-cuisson : c'est prêt quand le paneer a des taches dorées et légèrement grillées sur les bords et que le chou-fleur se pique facilement avec la pointe d'un couteau.",
+        "Sers chaud. Attention, les piques sont brûlantes à la sortie du four."
+      ]
+    },
+    {
+      "id": "s206",
+      "name": "Bissara (purée de fèves sèches au cumin et huile d'olive)",
+      "type": "snack",
+      "cuisine": "maghrebin",
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "prep": 10,
+      "cook": 40,
+      "rest": 480,
+      "advance": "veille",
+      "diff": 1,
+      "cost": 0.5,
+      "kcal": 170,
+      "tags": [
+        "vegetarian",
+        "vegan",
+        "light",
+        "batch-friendly"
+      ],
+      "eq": [
+        "stove",
+        "blender"
+      ],
+      "allergens": [],
+      "ing": [
+        [
+          "Fèves sèches décortiquées",
+          30,
+          "g",
+          "pantry"
+        ],
+        [
+          "Ail",
+          1,
+          "gousse",
+          "produce"
+        ],
+        [
+          "Cumin",
+          1,
+          "pincée",
+          "spices"
+        ],
+        [
+          "Paprika",
+          1,
+          "pincée",
+          "spices"
+        ],
+        [
+          "Huile d'olive",
+          1,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Citron",
+          0.125,
+          "u",
+          "produce"
+        ],
+        [
+          "Sel",
+          1,
+          "pincée",
+          "spices"
+        ]
+      ],
+      "steps": [
+        "La veille, fais tremper les fèves sèches décortiquées (sans peau, jaune pâle) dans un grand bol d'eau froide : elles gonflent pendant la nuit.",
+        "Égoutte et rince les fèves, mets-les dans une casserole avec la gousse d'ail épluchée et couvre largement d'eau froide (2 cm au-dessus).",
+        "Porte à ébullition puis baisse sur feu doux et laisse cuire 35 à 40 minutes, couvercle entrouvert. Enlève avec une cuillère la mousse blanche qui monte au début. C'est cuit quand une fève s'écrase toute seule entre tes doigts.",
+        "Mixe les fèves et l'ail avec un peu de leur eau de cuisson, le cumin et le sel, jusqu'à obtenir une purée lisse et onctueuse, comme une soupe très épaisse. Ajoute de l'eau de cuisson si c'est trop compact.",
+        "Verse dans un petit bol, fais un creux avec le dos d'une cuillère et remplis-le d'huile d'olive. Saupoudre de paprika et d'une pincée de cumin, et presse quelques gouttes de citron.",
+        "Au Maroc, on mange la bissara bien chaude en hiver, souvent au petit-déjeuner ou au goûter. Elle se garde 4 jours au frais et épaissit en refroidissant : rajoute un peu d'eau en la réchauffant."
+      ]
+    },
+    {
+      "id": "s207",
+      "name": "Oranges à la cannelle et à la fleur d'oranger, amandes effilées grillées",
+      "type": "snack",
+      "cuisine": "maghrebin",
+      "seasons": [
+        "winter"
+      ],
+      "prep": 10,
+      "cook": 3,
+      "diff": 1,
+      "cost": 0.7,
+      "kcal": 90,
+      "tags": [
+        "vegetarian",
+        "vegan",
+        "quick",
+        "light",
+        "kid-friendly"
+      ],
+      "eq": [
+        "pan"
+      ],
+      "allergens": [
+        "nuts"
+      ],
+      "ing": [
+        [
+          "Orange",
+          110,
+          "g",
+          "produce"
+        ],
+        [
+          "Eau de fleur d'oranger",
+          0.5,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Cannelle en poudre",
+          1,
+          "pincée",
+          "spices"
+        ],
+        [
+          "Amande effilée",
+          5,
+          "g",
+          "pantry"
+        ],
+        [
+          "Menthe fraîche",
+          2,
+          "feuille",
+          "produce"
+        ]
+      ],
+      "steps": [
+        "Fais griller les amandes effilées dans une poêle sèche (sans huile) à feu moyen, 2 à 3 minutes en remuant sans arrêt, jusqu'à ce qu'elles soient dorées et sentent bon. Verse-les tout de suite dans une assiette, sinon elles continuent à cuire et brûlent.",
+        "Pèle l'orange « à vif » : coupe une tranche en haut et en bas, pose-la debout et retire la peau en suivant l'arrondi avec un couteau, de haut en bas, pour enlever aussi toute la partie blanche amère.",
+        "Coupe l'orange en rondelles fines (environ 5 mm) et dispose-les en rosace (en cercle, un peu superposées) sur une assiette. Récupère le jus qui a coulé sur la planche et verse-le dessus.",
+        "Arrose de quelques gouttes d'eau de fleur d'oranger : c'est très parfumé, n'en mets pas trop.",
+        "Saupoudre de cannelle, parsème d'amandes grillées et de feuilles de menthe ciselées (coupées en fines lanières aux ciseaux).",
+        "Sers bien frais. Au Maroc, c'est la fin de repas et le goûter typique de l'hiver, quand les oranges sont à leur meilleur."
+      ]
+    },
+    {
+      "id": "s208",
+      "name": "Mayak gyeran (œufs mollets marinés au tamari, ail et cébette à la coréenne)",
+      "type": "snack",
+      "cuisine": "asiatique",
+      "seasons": [
+        "autumn",
+        "winter",
+        "spring"
+      ],
+      "prep": 10,
+      "cook": 7,
+      "rest": 480,
+      "advance": "veille",
+      "diff": 2,
+      "cost": 0.8,
+      "kcal": 170,
+      "tags": [
+        "vegetarian",
+        "batch-friendly"
+      ],
+      "eq": [
+        "stove",
+        "bowl"
+      ],
+      "allergens": [
+        "eggs",
+        "soy",
+        "sesame"
+      ],
+      "ing": [
+        [
+          "Œuf",
+          2,
+          "u",
+          "dairy"
+        ],
+        [
+          "Sauce tamari",
+          1,
+          "c.à.s",
+          "pantry"
+        ],
+        [
+          "Eau",
+          2,
+          "c.à.s",
+          "pantry"
+        ],
+        [
+          "Vinaigre de riz",
+          0.5,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Miel",
+          0.5,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Ail",
+          0.5,
+          "gousse",
+          "produce"
+        ],
+        [
+          "Cébette",
+          5,
+          "g",
+          "produce"
+        ],
+        [
+          "Graines de sésame grillées",
+          1,
+          "pincée",
+          "pantry"
+        ],
+        [
+          "Piment de Cayenne",
+          1,
+          "pincée",
+          "spices"
+        ]
+      ],
+      "steps": [
+        "Porte une casserole d'eau à ébullition (gros bouillons). Dépose délicatement les œufs sortis du frigo avec une cuillère et lance un minuteur de 6 minutes 30 : c'est le temps pour des œufs « mollets », blanc ferme et jaune coulant.",
+        "Pendant ce temps, prépare un bol d'eau très froide avec des glaçons. Dès la fin du minuteur, plonge les œufs dedans 5 minutes : ça arrête la cuisson et ça les rend plus faciles à écaler.",
+        "Écale les œufs (enlève la coquille) en tapotant tout autour sur le plan de travail, puis retire la coquille sous un filet d'eau froide.",
+        "Dans une petite boîte, mélange la sauce tamari (sauce soja sans blé), l'eau, le vinaigre de riz, le miel, l'ail haché finement, la cébette (oignon vert) coupée en fines rondelles, le piment et le sésame.",
+        "Plonge les œufs dans la marinade : ils doivent être presque recouverts. Ferme et laisse au frais au moins 8 heures, en les retournant une fois si tu y penses.",
+        "Le lendemain, les œufs ont pris une couleur caramel à l'extérieur. Coupe-les en deux et sers-les avec une cuillère de marinade et de cébette par-dessus. En Corée, on les appelle « œufs drogués » tellement ils sont addictifs. Ils se gardent 3 jours au frais."
+      ]
+    },
+    {
+      "id": "s209",
+      "name": "Baesuk (poire cuite à la vapeur au gingembre, miel et poivre à la coréenne)",
+      "type": "snack",
+      "cuisine": "asiatique",
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "prep": 10,
+      "cook": 25,
+      "diff": 1,
+      "cost": 0.8,
+      "kcal": 90,
+      "tags": [
+        "vegetarian",
+        "light"
+      ],
+      "eq": [
+        "steamer"
+      ],
+      "allergens": [],
+      "ing": [
+        [
+          "Poire",
+          110,
+          "g",
+          "produce"
+        ],
+        [
+          "Gingembre",
+          3,
+          "g",
+          "produce"
+        ],
+        [
+          "Miel",
+          0.5,
+          "c.à.c",
+          "pantry"
+        ],
+        [
+          "Poivre noir en grains",
+          0.2,
+          "g",
+          "spices"
+        ],
+        [
+          "Cannelle en bâton",
+          0.25,
+          "bâton",
+          "spices"
+        ]
+      ],
+      "steps": [
+        "Lave la poire et coupe un « chapeau » en haut (environ 1 cm sous la queue). Garde-le.",
+        "Avec une petite cuillère, creuse le cœur de la poire pour retirer les pépins et faire un petit puits, sans percer le fond.",
+        "Épluche le gingembre en grattant la peau avec une cuillère et coupe-le en bâtonnets très fins, comme des allumettes.",
+        "Remplis le puits avec le miel, le gingembre et le morceau de cannelle. Plante les grains de poivre dans la chair tout autour de la poire, comme des petits clous : c'est la décoration traditionnelle.",
+        "Repose le chapeau, mets la poire dans un petit bol et place le bol dans le panier vapeur au-dessus d'une eau qui bout.",
+        "Laisse cuire 20 à 25 minutes à couvert : c'est prêt quand la pointe d'un couteau entre dans la chair sans résistance et qu'un sirop parfumé s'est formé au fond du bol.",
+        "Retire les grains de poivre avant de manger. Sers tiède, à la cuillère, avec son jus. En Corée, c'est le remède de grand-mère contre la toux en hiver."
+      ]
     }
   ]
 };
