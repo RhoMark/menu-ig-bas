@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Mijoterie — V2.160.1</title>
+<title>Mijoterie — V2.160.2</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- PWA : permet l'installation sur l'écran d'accueil iOS / Android -->
 <link rel="manifest" href="manifest.json">
@@ -83,7 +83,7 @@ if ("serviceWorker" in navigator) {
      dépendance CDN runtime. Le fichier tailwind.css est compilé depuis
      tailwind-input.css via la CLI tailwindcss (voir CLAUDE.md pour
      procédure rebuild après changement de classes dans index.html). -->
-<link rel="stylesheet" href="tailwind.css?v=2.160.1">
+<link rel="stylesheet" href="tailwind.css?v=2.160.2">
 <script>
   // V2.16.0 — Mode sombre/clair via classe `dark` sur <html>
   // Configuration Tailwind : mode `class` (toggle manuel) configuré dans
@@ -12019,7 +12019,7 @@ if ("serviceWorker" in navigator) {
      disponible au démarrage. Lecture/écriture : scripts/recipes_store.py. -->
 <!-- V2.140.2 — ?v= (bumpé par scripts/bump-version.sh) : une page à jour ne doit JAMAIS lire un
      catalogue périmé resté dans le cache de l'ancienne version (SW). -->
-<script src="data/recipes.js?v=2.160.1"></script>
+<script src="data/recipes.js?v=2.160.2"></script>
 <script type="text/babel" data-presets="env,react">
 // ============================================================================
 // MENU IG BAS — V1
@@ -14025,7 +14025,21 @@ function recipeAdvanceInfo(recipe) {
     const mins = parseInt(mm[1], 10);
     return {icon: "⏰", label: `${mins}min à l'avance`, shortLabel: `${mins}min`, minutes: mins};
   }
-  return {icon: "⏰", label: adv, shortLabel: adv, minutes: 0};
+  // V2.160.2 — Texte libre (« 4h au frais (idéalement la veille) ») : le libellé
+  // court ne garde que la durée, sinon il déborde sur les tuiles voisines de la
+  // fiche recette. Le texte complet reste disponible dans `note`.
+  const note = String(recipe.advance).trim();
+  const dur = adv.match(/(\d+)\s*h\s*(\d+)?|(\d+)\s*min/);
+  const night = adv.search(/veille|nuit/);
+  if (night >= 0 && (!dur || night < dur.index)) {
+    return {icon: "🌙", label: "La veille", shortLabel: "veille", minutes: 720, note};
+  }
+  if (dur) {
+    const minutes = dur[3] ? parseInt(dur[3], 10) : parseInt(dur[1], 10) * 60 + parseInt(dur[2] || 0, 10);
+    const short = dur[3] ? `${dur[3]}min` : `${dur[1]}h${dur[2] || ""}`;
+    return {icon: "⏰", label: `${short} à l'avance`, shortLabel: short, minutes, note};
+  }
+  return {icon: "⏰", label: adv, shortLabel: "⚠", minutes: 0, note};
 }
 // Libellé concis pour l'affichage (rest mis à part).
 // Ex: "15min" ou "15min + 2h repos"
@@ -21781,7 +21795,7 @@ function RecipePrintSheet({recipe, mult, qtyLabel}) {
         <h1 style={{fontSize: "18pt", fontWeight: 700, color: green, margin: 0}}>{recipe.name}</h1>
         <p style={{fontSize: "9.5pt", color: muted, margin: "2mm 0 0"}}>{meta.join("  ·  ")}</p>
         {advance && (
-          <p style={{fontSize: "10pt", color: "#92400e", fontWeight: 600, margin: "2mm 0 0"}}>{advance.icon} À commencer {advance.label} avant le service</p>
+          <p style={{fontSize: "10pt", color: "#92400e", fontWeight: 600, margin: "2mm 0 0"}}>{advance.icon} À commencer {advance.label} avant le service{advance.note ? ` (${advance.note})` : ""}</p>
         )}
       </div>
       {recipe.allergens?.length > 0 && (
@@ -22259,7 +22273,7 @@ function RecipeModal({recipe, profile, season = null, attendees, guests = null, 
               {recipeAdvanceInfo(recipe) && (
                 <div className="mt-2 inline-flex items-center gap-2 bg-amber-100 dark:bg-amber-900 text-amber-900 dark:text-amber-100 px-3 py-1.5 rounded-full text-sm font-medium">
                   <span>{recipeAdvanceInfo(recipe).icon}</span>
-                  <span>À commencer {recipeAdvanceInfo(recipe).label} avant le service</span>
+                  <span>À commencer {recipeAdvanceInfo(recipe).label} avant le service{recipeAdvanceInfo(recipe).note ? ` (${recipeAdvanceInfo(recipe).note})` : ""}</span>
                 </div>
               )}
               {recipe.tags?.length > 0 && (
@@ -24297,7 +24311,7 @@ function RecipeStatTiles({recipe, season, recentUsageCount}) {
     recipe.rest > 0 && {key: "rest", icon: "❄", value: restLbl, name: "Repos", c: ["#0e7490", "#67e8f9"],
       detail: "Temps d'attente passif (frigo, marinade, prise au froid) : rien à faire pendant ce temps."},
     adv && {key: "advance", icon: adv.icon, value: adv.shortLabel, name: "À l'avance", c: ["#4338ca", "#a5b4fc"], level: "warning",
-      detail: `À commencer ${adv.label} avant le repas.`},
+      detail: `À commencer ${adv.label} avant le repas.${adv.note ? ` (${adv.note})` : ""}`},
     {key: "kcal", icon: "🔥", value: `${recipeKcal(recipe)}`, name: "kcal", c: ["#c2410c", "#fdba74"], detail: "Calories par portion."},
     m && {key: "prot", icon: "💪", value: g(m.protein), name: "Protéines", c: ["#6d28d9", "#c4b5fd"], detail: macroNote},
     m && {key: "fat", icon: "💧", value: g(m.fat), name: "Lipides", c: ["#4d7c0f", "#bef264"], detail: macroNote},
@@ -24331,7 +24345,7 @@ function RecipeStatTiles({recipe, season, recentUsageCount}) {
               {t.icon}
               <AlertBadge level={t.level} />
             </span>
-            <span className="text-sm font-bold leading-tight mt-0.5 ic-tint whitespace-nowrap" style={tint}>{t.value !== null ? t.value : "\u00a0"}</span>
+            <span className="text-sm font-bold leading-tight mt-0.5 ic-tint whitespace-nowrap max-w-full truncate" style={tint}>{t.value !== null ? t.value : "\u00a0"}</span>
             <span className="text-[11px] leading-tight text-muted text-center w-full truncate">{t.name}</span>
           </button>
         );
