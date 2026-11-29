@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Mijoterie — V2.161.0</title>
+<title>Mijoterie — V2.162.0</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- PWA : permet l'installation sur l'écran d'accueil iOS / Android -->
 <link rel="manifest" href="manifest.json">
@@ -83,7 +83,7 @@ if ("serviceWorker" in navigator) {
      dépendance CDN runtime. Le fichier tailwind.css est compilé depuis
      tailwind-input.css via la CLI tailwindcss (voir CLAUDE.md pour
      procédure rebuild après changement de classes dans index.html). -->
-<link rel="stylesheet" href="tailwind.css?v=2.161.0">
+<link rel="stylesheet" href="tailwind.css?v=2.162.0">
 <script>
   // V2.16.0 — Mode sombre/clair via classe `dark` sur <html>
   // Configuration Tailwind : mode `class` (toggle manuel) configuré dans
@@ -571,8 +571,8 @@ if ("serviceWorker" in navigator) {
           "a": "Trois fonctionnalités pour gérer les repas où tu reçois : (1) Invités ponctuels 🎉 — ajoute des convives sur un repas, les portions/budget sont ajustés automatiquement. (2) Apéro 🥂 — sec (3-5 amuses-bouches en plus du repas) ou dînatoire/déjeunatoire (8-10 bouchées-apéritives qui remplacent le repas). (3) Mode fête 🍾 — repas festif avec compensation glycémique automatique sur les jours adjacents (J-1 et J+1)."
         },
         {
-          "q": "Je cuisine une recette du catalogue pour plus de monde que le foyer : comment adapter les quantités ?",
-          "a": "Ouvre la recette depuis la Bibliothèque : au-dessus des ingrédients, « 👥 Ajouter des convives » propose les 4 catégories (adulte, adolescent, enfant, petit enfant). Chaque convive ajouté recalcule les quantités (aromates et épices augmentent moins vite, comme pour les invités du planning). L'impression, le PDF et le partage reprennent ces quantités. C'est ponctuel : rien n'est enregistré, et la liste de courses et le budget de la semaine ne changent pas. Pour un repas du planning, utilise plutôt le bouton 🎉 de la case."
+          "q": "Je cuisine une recette du catalogue pour plus ou moins de monde que le foyer : comment adapter les quantités ?",
+          "a": "Ouvre la recette depuis la Bibliothèque : au-dessus des ingrédients, « 🏠 Qui mange ? » liste les membres du foyer (touche un prénom pour le retirer, par exemple pour cuisiner juste pour 2 ce soir), et « 👥 Ajouter des convives » propose les 4 catégories (adulte, adolescent, enfant, petit enfant). Chaque convive ajouté recalcule les quantités (aromates et épices augmentent moins vite, comme pour les invités du planning). L'impression, le PDF et le partage reprennent ces quantités. C'est ponctuel : rien n'est enregistré, et la liste de courses et le budget de la semaine ne changent pas. Pour un repas du planning, utilise plutôt le bouton 🎉 de la case."
         },
         {
           "q": "Invités ponctuels 🎉 — comment ça marche ?",
@@ -12023,7 +12023,7 @@ if ("serviceWorker" in navigator) {
      disponible au démarrage. Lecture/écriture : scripts/recipes_store.py. -->
 <!-- V2.140.2 — ?v= (bumpé par scripts/bump-version.sh) : une page à jour ne doit JAMAIS lire un
      catalogue périmé resté dans le cache de l'ancienne version (SW). -->
-<script src="data/recipes.js?v=2.161.0"></script>
+<script src="data/recipes.js?v=2.162.0"></script>
 <script type="text/babel" data-presets="env,react">
 // ============================================================================
 // MENU IG BAS — V1
@@ -21867,6 +21867,9 @@ function RecipeModal({recipe, profile, season = null, attendees, guests = null, 
   // (écran, impression, PDF partagé) suivent. Éphémère : rien n'est enregistré,
   // la liste de courses et le budget de la semaine ne bougent pas.
   const [extraGuests, setExtraGuests] = useState({});
+  // V2.162.0 — … et choisir qui mange parmi le foyer (« juste pour 2 ce soir »).
+  // Par défaut tout le foyer ; on décoche les absents.
+  const [absentIds, setAbsentIds] = useState([]);
   if (catalogMode) guests = GUEST_TYPES.map(t => ({type: t.key, count: extraGuests[t.key] || 0})).filter(g => g.count > 0);
   const guestWord = catalogMode ? "convive" : "invité";
   const hasContext = Array.isArray(attendees);
@@ -21886,11 +21889,23 @@ function RecipeModal({recipe, profile, season = null, attendees, guests = null, 
   // IGNORE les invités → les quantités ne changeaient pas quand on ajoutait des
   // invités (le libellé « +N invités » s'affichait pourtant, d'où l'incohérence).
   // mealEquivalents(profile, null|undefined, guests) = famille complète + invités.
-  const mult = isExternal ? totalEquivalents(profile)
+  // Catalogue : membres cochés + convives. Personne de choisi → 1 portion adulte
+  // (jamais de quantités à 0). Le libellé ne cite aucun prénom : il part aussi
+  // dans l'impression, le PDF et le partage.
+  const catMembers = catalogMode ? (profile.members || []).filter(m => !absentIds.includes(m.id)) : [];
+  const catMult = catMembers.reduce((s, m) => s + adultEquivalent(m), 0) + guestEquivalents(guests, guestRatios);
+  const catWho = [
+    absentIds.length === 0 ? (nAll ? "la famille" : "") : catMembers.length ? `${catMembers.length} sur ${nAll} du foyer` : "",
+    guestN > 0 ? `${guestN} convive${guestN > 1 ? "s" : ""}` : "",
+  ].filter(Boolean).join(" + ");
+  const mult = catalogMode ? (catMult || 1)
+    : isExternal ? totalEquivalents(profile)
     : (hasContext || guestN > 0)
       ? mealEquivalents(profile, attendees, guests, guestRatios)
       : totalEquivalents(profile);
-  const qtyLabel = isExternal
+  const qtyLabel = catalogMode
+    ? (catMult ? `(pour ${catWho}, soit ${mult.toFixed(1)} équiv. adultes)` : nAll ? "(personne de choisi : quantités pour 1 portion adulte)" : "(pour 1 portion adulte)")
+    : isExternal
     ? `(famille complète à titre indicatif, soit ${mult.toFixed(1)} équiv. adultes)`
     : isPartial
     ? `(pour ${nPresent} présent${nPresent>1?"s":""} sur ${nAll}${guestN>0?` + ${guestN} invité${guestN>1?"s":""}`:""}, soit ${mult.toFixed(1)} équiv. adultes)`
@@ -22031,10 +22046,30 @@ function RecipeModal({recipe, profile, season = null, attendees, guests = null, 
             <h3 className="font-bold text-slate-800 dark:text-slate-100 mb-2">🧺 Ingrédients <span className={`text-xs font-normal ${isExternal ? "text-sky-700 dark:text-sky-300 font-medium" : isPartial ? "text-amber-700 dark:text-amber-300 font-medium" : "text-slate-500 dark:text-slate-400"}`}>{qtyLabel}</span></h3>
             {catalogMode && (
               <div className="no-print mb-3">
+                {nAll > 0 && (
+                  <>
+                    <div className="text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">🏠 Qui mange ?</div>
+                    <div className="flex flex-wrap gap-2 mb-3">
+                      {profile.members.map(m => {
+                        const on = !absentIds.includes(m.id);
+                        return (
+                          <button key={m.id} type="button" aria-pressed={on}
+                            onClick={() => setAbsentIds(p => on ? [...p, m.id] : p.filter(id => id !== m.id))}
+                            className={`flex items-center gap-1.5 pl-1 pr-2.5 py-1 rounded-full border text-xs transition-opacity ${on
+                              ? "bg-emerald-50 dark:bg-emerald-950 border-emerald-300 dark:border-emerald-700 text-emerald-800 dark:text-emerald-200 font-semibold"
+                              : "border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 opacity-60 line-through"}`}>
+                            <MemberAvatar m={m} className="w-6 h-6" textClass="text-[11px] font-bold" />
+                            {m.name || "Membre"}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </>
+                )}
                 <div className="flex items-center justify-between gap-2 mb-1.5">
                   <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">👥 Ajouter des convives</span>
-                  {guestN > 0 && (
-                    <button type="button" onClick={() => setExtraGuests({})}
+                  {(guestN > 0 || absentIds.length > 0) && (
+                    <button type="button" onClick={() => { setExtraGuests({}); setAbsentIds([]); }}
                       className="text-xs underline text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">Réinitialiser</button>
                   )}
                 </div>
