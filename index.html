@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Mijoterie — V2.163.0</title>
+<title>Mijoterie — V2.164.0</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- PWA : permet l'installation sur l'écran d'accueil iOS / Android -->
 <link rel="manifest" href="manifest.json">
@@ -83,7 +83,7 @@ if ("serviceWorker" in navigator) {
      dépendance CDN runtime. Le fichier tailwind.css est compilé depuis
      tailwind-input.css via la CLI tailwindcss (voir CLAUDE.md pour
      procédure rebuild après changement de classes dans index.html). -->
-<link rel="stylesheet" href="tailwind.css?v=2.163.0">
+<link rel="stylesheet" href="tailwind.css?v=2.164.0">
 <script>
   // V2.16.0 — Mode sombre/clair via classe `dark` sur <html>
   // Configuration Tailwind : mode `class` (toggle manuel) configuré dans
@@ -12026,7 +12026,7 @@ if ("serviceWorker" in navigator) {
      disponible au démarrage. Lecture/écriture : scripts/recipes_store.py. -->
 <!-- V2.140.2 — ?v= (bumpé par scripts/bump-version.sh) : une page à jour ne doit JAMAIS lire un
      catalogue périmé resté dans le cache de l'ancienne version (SW). -->
-<script src="data/recipes.js?v=2.163.0"></script>
+<script src="data/recipes.js?v=2.164.0"></script>
 <script type="text/babel" data-presets="env,react">
 // ============================================================================
 // MENU IG BAS — V1
@@ -19561,7 +19561,9 @@ function App({initialState}) {
   return (
     <div className="min-h-screen flex flex-col">
       {window.__V3_UI ? <V3Nav view={view} setView={setView} state={state} onTutorial={() => update({hasSeenTutorial: false})} /> : <TopBar view={view} setView={setView} />}
-      <main className={`flex-1 container mx-auto px-4 py-6 max-w-7xl ${window.__V3_UI ? "pb-28 md:pb-6 md:pl-64" : ""}`}>
+      {/* V2.164.0 — Planning : pas de plafond 1280 px (7 jours jusqu'à 240 px chacun,
+          plafond posé sur MenuView). Les autres vues gardent max-w-7xl. */}
+      <main className={`flex-1 container mx-auto px-4 py-6 ${view === "menu" ? "max-w-none" : "max-w-7xl"} ${window.__V3_UI ? "pb-28 md:pb-6 md:pl-64" : ""}`}>
         {view === "foyer" && window.__V3_UI && (
           <SettingsView state={state} update={update} updateProfile={updateProfile} section="foyer" />
         )}
@@ -20433,8 +20435,10 @@ function MenuView({state, currentWeek, setCurrentWeek, currentMenu, isShoppingDa
   const journalWeekKey = weekKey(currentWeek, state.profile?.shoppingDay ?? 1);
   const journalEnabled = !!state.profile.journalEnabled;
 
+  // V2.164.0 — Largeur max = 7 jours × 240 px + 6 espaces de 12 px = 1752 px,
+  // centrée dans la zone à droite du menu latéral.
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 max-w-[1752px] mx-auto">
       {/* V2.80.2 (#65) — Bandeau d'avertissement si menu chargé via fallback rétrocompat shoppingDay */}
       {isShoppingDayFallback && (
         <div className="bg-amber-50 dark:bg-amber-950 border border-amber-300 dark:border-amber-700 rounded-md p-3 flex items-start gap-2">
@@ -20561,7 +20565,7 @@ function MenuView({state, currentWeek, setCurrentWeek, currentMenu, isShoppingDa
           const todayIdx = ordered.days.findIndex((_, i) => addDays(currentWeek, i).toDateString() === new Date().toDateString());
           const sel = v3Day ?? Math.max(0, todayIdx);
           return (
-            <div className="md:hidden flex gap-1 overflow-x-auto pb-2 mb-1 -mx-1 px-1" role="tablist" aria-label="Jour affiché">
+            <div className="min-[1000px]:hidden flex gap-1 overflow-x-auto pb-2 mb-1 -mx-1 px-1 max-w-xl sm:mx-auto" role="tablist" aria-label="Jour affiché">
               {ordered.days.map((day, i) => {
                 const d = addDays(currentWeek, i);
                 const active = i === sel;
@@ -20577,7 +20581,7 @@ function MenuView({state, currentWeek, setCurrentWeek, currentMenu, isShoppingDa
             </div>
           );
         })()}
-        <div className="grid grid-cols-1 md:grid-cols-7 gap-3"
+        <div className="grid grid-cols-1 min-[1000px]:grid-cols-7 gap-3 max-w-xl mx-auto min-[1000px]:max-w-none"
           onTouchStart={window.__V3_UI ? (e => { v3Swipe.current = {x: e.touches[0].clientX, y: e.touches[0].clientY}; }) : undefined}
           onTouchEnd={window.__V3_UI ? (e => {
             const s0 = v3Swipe.current; v3Swipe.current = null;
@@ -20617,7 +20621,7 @@ function MenuView({state, currentWeek, setCurrentWeek, currentMenu, isShoppingDa
               const isAllExternal = allMealKeys.every(k => Array.isArray(attendance[k]) && attendance[k].length === 0);
               return (
               <div key={day} className={`${window.__V3_UI
-                  ? `bg-surface rounded-card shadow-card border border-line ${displayIdx !== v3Sel ? "hidden md:block" : ""}`
+                  ? `bg-surface rounded-card shadow-card border border-line ${displayIdx !== v3Sel ? "hidden min-[1000px]:block" : ""}`
                   : "bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-slate-200 dark:border-slate-700"} overflow-hidden ${isAllExternal ? "opacity-60" : ""}`}>
                 <div className={window.__V3_UI ? "bg-surface-2 text-ink px-3 py-2" : "bg-slate-800 text-white px-3 py-2"}>
                   {/* V2.143.1 — En-tête du jour : « Ven – 20 nov. » sur une ligne,
