@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Mijoterie — V2.160.2</title>
+<title>Mijoterie — V2.161.0</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- PWA : permet l'installation sur l'écran d'accueil iOS / Android -->
 <link rel="manifest" href="manifest.json">
@@ -83,7 +83,7 @@ if ("serviceWorker" in navigator) {
      dépendance CDN runtime. Le fichier tailwind.css est compilé depuis
      tailwind-input.css via la CLI tailwindcss (voir CLAUDE.md pour
      procédure rebuild après changement de classes dans index.html). -->
-<link rel="stylesheet" href="tailwind.css?v=2.160.2">
+<link rel="stylesheet" href="tailwind.css?v=2.161.0">
 <script>
   // V2.16.0 — Mode sombre/clair via classe `dark` sur <html>
   // Configuration Tailwind : mode `class` (toggle manuel) configuré dans
@@ -569,6 +569,10 @@ if ("serviceWorker" in navigator) {
         {
           "q": "C'est quoi le Module Réception ?",
           "a": "Trois fonctionnalités pour gérer les repas où tu reçois : (1) Invités ponctuels 🎉 — ajoute des convives sur un repas, les portions/budget sont ajustés automatiquement. (2) Apéro 🥂 — sec (3-5 amuses-bouches en plus du repas) ou dînatoire/déjeunatoire (8-10 bouchées-apéritives qui remplacent le repas). (3) Mode fête 🍾 — repas festif avec compensation glycémique automatique sur les jours adjacents (J-1 et J+1)."
+        },
+        {
+          "q": "Je cuisine une recette du catalogue pour plus de monde que le foyer : comment adapter les quantités ?",
+          "a": "Ouvre la recette depuis la Bibliothèque : au-dessus des ingrédients, « 👥 Ajouter des convives » propose les 4 catégories (adulte, adolescent, enfant, petit enfant). Chaque convive ajouté recalcule les quantités (aromates et épices augmentent moins vite, comme pour les invités du planning). L'impression, le PDF et le partage reprennent ces quantités. C'est ponctuel : rien n'est enregistré, et la liste de courses et le budget de la semaine ne changent pas. Pour un repas du planning, utilise plutôt le bouton 🎉 de la case."
         },
         {
           "q": "Invités ponctuels 🎉 — comment ça marche ?",
@@ -12019,7 +12023,7 @@ if ("serviceWorker" in navigator) {
      disponible au démarrage. Lecture/écriture : scripts/recipes_store.py. -->
 <!-- V2.140.2 — ?v= (bumpé par scripts/bump-version.sh) : une page à jour ne doit JAMAIS lire un
      catalogue périmé resté dans le cache de l'ancienne version (SW). -->
-<script src="data/recipes.js?v=2.160.2"></script>
+<script src="data/recipes.js?v=2.161.0"></script>
 <script type="text/babel" data-presets="env,react">
 // ============================================================================
 // MENU IG BAS — V1
@@ -19664,6 +19668,7 @@ function App({initialState}) {
                 : currentMenu[selectedRecipe.day]?.guests?.[selectedRecipe.meal])
             : undefined}
           guestRatios={state.profile.guestRatios}
+          catalogMode={!(selectedRecipe.day && selectedRecipe.meal)}
           ratings={state.ratings}
           recentUsageCount={countRecipeUsageRecent(state.menus, selectedRecipe.id, new Date(), RECENT_DAYS, state.profile?.shoppingDay ?? 1)}
           onRate={(score, memberId) => rateAs(selectedRecipe.id, score, memberId)}
@@ -21748,21 +21753,22 @@ function shoppingShareText(week, entries, checks, manualItems) {
 }
 
 // Texte de secours quand le navigateur ne sait partager que du texte (pas de fichier).
-function recipeShareText(recipe) {
-  const ing = (recipe.ing || []).map(i => `• ${i[0]} : ${+i[1]} ${i[2]}`).join("\n");
+// V2.161.0 — Quantités = celles affichées dans la fiche (foyer + convives).
+function recipeShareText(recipe, mult = null, qtyLabel = "") {
+  const ing = (recipe.ing || []).map(([n, q, u, c]) => `• ${n} : ${mult ? formatQty(scaleQty(q, mult, n, c), u, n) : `${+q} ${u}`}`).join("\n");
   const steps = (recipe.steps || []).map((s, k) => `${k + 1}. ${s}`).join("\n");
-  return `${recipe.name}\n\nIngrédients (pour 1 personne) :\n${ing}\n\nÉtapes :\n${steps}`;
+  return `${recipe.name}\n\nIngrédients ${mult ? qtyLabel : "(pour 1 personne)"} :\n${ing}\n\nÉtapes :\n${steps}`;
 }
 
 // Partage la fiche PDF (ou, à défaut / file = null, le texte). AbortError =
 // l'utilisateur a fermé la feuille → rien à faire ; NotAllowedError = le toucher
 // est « trop vieux » (génération longue, Safari) → on propose un 2e bouton.
-async function shareRecipeFile(file, recipe, setPending) {
+async function shareRecipeFile(file, recipe, setPending, mult = null, qtyLabel = "") {
   try {
     if (file && navigator.canShare && navigator.canShare({files: [file]})) {
       await navigator.share({files: [file], title: recipe.name});
     } else {
-      await navigator.share({title: recipe.name, text: recipeShareText(recipe)});
+      await navigator.share({title: recipe.name, text: recipeShareText(recipe, mult, qtyLabel)});
     }
   } catch (e) {
     if (e?.name === "NotAllowedError") setPending({file});
@@ -21855,7 +21861,14 @@ function RecipeHero({recipe, className = "h-44 md:h-64"}) {
   );
 }
 
-function RecipeModal({recipe, profile, season = null, attendees, guests = null, guestRatios = null, ratings, recentUsageCount = 0, onRate, canRate = () => true, cooked = null, onToggleCooked = null, onClose, isFavorite = false, onToggleFavorite = null}) {
+function RecipeModal({recipe, profile, season = null, attendees, guests = null, guestRatios = null, ratings, recentUsageCount = 0, onRate, canRate = () => true, cooked = null, onToggleCooked = null, onClose, isFavorite = false, onToggleFavorite = null, catalogMode = false}) {
+  // V2.161.0 — Convives ponctuels depuis le catalogue (hors planning) : on
+  // ajoute des personnes pour cuisiner/partager la recette, les quantités
+  // (écran, impression, PDF partagé) suivent. Éphémère : rien n'est enregistré,
+  // la liste de courses et le budget de la semaine ne bougent pas.
+  const [extraGuests, setExtraGuests] = useState({});
+  if (catalogMode) guests = GUEST_TYPES.map(t => ({type: t.key, count: extraGuests[t.key] || 0})).filter(g => g.count > 0);
+  const guestWord = catalogMode ? "convive" : "invité";
   const hasContext = Array.isArray(attendees);
   const nAll = profile.members?.length || 0;
   const nPresent = hasContext ? attendees.length : nAll;
@@ -21881,7 +21894,7 @@ function RecipeModal({recipe, profile, season = null, attendees, guests = null, 
     ? `(famille complète à titre indicatif, soit ${mult.toFixed(1)} équiv. adultes)`
     : isPartial
     ? `(pour ${nPresent} présent${nPresent>1?"s":""} sur ${nAll}${guestN>0?` + ${guestN} invité${guestN>1?"s":""}`:""}, soit ${mult.toFixed(1)} équiv. adultes)`
-    : `(pour la famille${guestN>0?` + ${guestN} invité${guestN>1?"s":""}`:""}, soit ${mult.toFixed(1)} équiv. adultes)`;
+    : `(pour la famille${guestN>0?` + ${guestN} ${guestWord}${guestN>1?"s":""}`:""}, soit ${mult.toFixed(1)} équiv. adultes)`;
   // V2.108.0 — Export fiche recette : "print" (dialogue d'impression natif,
   // qui propose aussi « Enregistrer en PDF ») ou "pdf" (fichier direct via
   // html2pdf). La fiche est rendue par portail en enfant direct de <body>,
@@ -21940,7 +21953,7 @@ function RecipeModal({recipe, profile, season = null, attendees, guests = null, 
           const blob = await worker.outputPdf("blob");
           if (cancelled) return;
           const file = new File([blob], `recette-${slug}.pdf`, {type: "application/pdf"});
-          await shareRecipeFile(file, recipe, setPendingShare);
+          await shareRecipeFile(file, recipe, setPendingShare, mult, qtyLabel);
         } else {
           await worker.save();
         }
@@ -22016,6 +22029,36 @@ function RecipeModal({recipe, profile, season = null, attendees, guests = null, 
   const ingredientsBlock = (
           <div>
             <h3 className="font-bold text-slate-800 dark:text-slate-100 mb-2">🧺 Ingrédients <span className={`text-xs font-normal ${isExternal ? "text-sky-700 dark:text-sky-300 font-medium" : isPartial ? "text-amber-700 dark:text-amber-300 font-medium" : "text-slate-500 dark:text-slate-400"}`}>{qtyLabel}</span></h3>
+            {catalogMode && (
+              <div className="no-print mb-3">
+                <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">👥 Ajouter des convives</span>
+                  {guestN > 0 && (
+                    <button type="button" onClick={() => setExtraGuests({})}
+                      className="text-xs underline text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">Réinitialiser</button>
+                  )}
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {GUEST_TYPES.map(t => {
+                    const n = extraGuests[t.key] || 0;
+                    const set = v => setExtraGuests(p => ({...p, [t.key]: Math.max(0, Math.min(20, v))}));
+                    return (
+                      <div key={t.key} className={`flex items-center gap-1 pl-2 pr-1 py-1 rounded-full border text-xs ${n > 0
+                        ? "bg-emerald-50 dark:bg-emerald-950 border-emerald-300 dark:border-emerald-700 text-emerald-800 dark:text-emerald-200"
+                        : "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"}`}>
+                        <span className="text-base leading-none">{t.icon}</span>
+                        <span>{t.label}</span>
+                        <button type="button" onClick={() => set(n - 1)} disabled={n === 0} aria-label={`Retirer un convive ${t.label.toLowerCase()}`}
+                          className="w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-700 disabled:opacity-30 font-bold leading-none">−</button>
+                        <span className="w-4 text-center font-bold">{n}</span>
+                        <button type="button" onClick={() => set(n + 1)} disabled={n >= 20} aria-label={`Ajouter un convive ${t.label.toLowerCase()}`}
+                          className="w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-700 disabled:opacity-30 font-bold leading-none">+</button>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
             <ul className="space-y-1">
               {recipe.ing.map(([name,qty,unit,cat],i) => (
                 <li key={i} className="flex justify-between gap-3 text-sm border-b border-dashed border-slate-200 dark:border-slate-700 py-1">
@@ -22110,7 +22153,7 @@ function RecipeModal({recipe, profile, season = null, attendees, guests = null, 
       <div className="fixed bottom-4 z-[70] no-print bg-slate-800 text-white pl-4 pr-2 py-2 rounded-lg shadow-lg text-sm flex items-center gap-2"
            style={{position: "fixed", left: "50%", transform: "translateX(-50%)", maxWidth: "calc(100vw - 32px)"}}>
         <span>{pendingShare.file ? "La fiche PDF est prête." : "La fiche PDF n'a pas pu être préparée."}</span>
-        <button onClick={() => { const f = pendingShare.file; setPendingShare(null); shareRecipeFile(f, recipe, setPendingShare); }}
+        <button onClick={() => { const f = pendingShare.file; setPendingShare(null); shareRecipeFile(f, recipe, setPendingShare, mult, qtyLabel); }}
           className="px-3 py-1.5 rounded-full bg-white text-slate-900 font-semibold whitespace-nowrap">{pendingShare.file ? "Partager" : "Partager en texte"}</button>
         <button onClick={() => setPendingShare(null)} aria-label="Annuler le partage" className="w-8 h-8 text-white/70">✕</button>
       </div>
