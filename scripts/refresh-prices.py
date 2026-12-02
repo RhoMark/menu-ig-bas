@@ -7,9 +7,8 @@ pour HedgeX afin qu'il valide les ajustements.
 
 Tâches :
   1. Audit de l'âge des entrées data-prices (médiane, % >6 mois)
-  2. Calcul théorique du facteur d'inflation alimentaire 2023→now en
-     supposant une projection +1,5 % / an post-2024 (à valider INSEE
-     manuellement)
+  2. Calcul du facteur d'inflation alimentaire avr-mai 2023 → dernier
+     indice INSEE Alimentation câblé (constantes à mettre à jour)
   3. Suggestion de refresh si :
      - médiane updatedAt > 6 mois
      - >20 % des entrées > 9 mois
@@ -98,24 +97,18 @@ def main():
     pct_over_6mo = 100 * sum(1 for a in ages_months if a > 6) / n if n else 0
     pct_over_9mo = 100 * sum(1 for a in ages_months if a > 9) / n if n else 0
 
-    # 2. Facteur d'inflation théorique (modèle simple)
-    # 2023: +12,2 %, 2024: +1,3 %, projection 2025-2026 : ~+1,5 %/an
-    # Source à actualiser : INSEE indice CPI alimentaire (mensuel)
-    INFLATION_YEARS = {
-        2023: 0.122,
-        2024: 0.013,
-        2025: 0.015,  # projection à valider INSEE chaque mois
-        2026: 0.015,  # projection à valider INSEE chaque mois
-    }
-    factor = 1.0
-    current_year = today.year
-    for y in range(2023, current_year + 1):
-        factor *= (1 + INFLATION_YEARS.get(y, 0.015))
-    # Pondère l'année courante au prorata du mois
-    if current_year in INFLATION_YEARS:
-        # Annule la part non-écoulée de l'année courante
-        unwind = (12 - today.month) / 12
-        factor /= (1 + INFLATION_YEARS[current_year] * unwind)
+    # 2. Facteur d'inflation (indice INSEE Alimentation, valeurs définitives)
+    # Le budget de référence (CRÉDOC CAF 2023) est en prix d'avril-mai 2023.
+    # facteur = moyenne 2025 / avr-mai 2023 (base 2015) × dernier indice (base 2025)
+    # À METTRE À JOUR à chaque audit : INSEE_LATEST (publication mensuelle IPC,
+    # https://www.insee.fr/fr/statistiques?theme=30 → « Indice des prix à la
+    # consommation – résultats définitifs », ligne Alimentation).
+    INSEE_SURVEY_B2015 = (129.93 + 130.38) / 2  # avr. + mai 2023 (IR 7618754, 7633216)
+    INSEE_AVG2025_B2015 = 133.22                 # moyenne 2025 (IR 8726461) = 100 en base 2025
+    INSEE_LATEST = ("2026-10", 101.42)           # base 2025 (IR 9131332)
+    factor = INSEE_AVG2025_B2015 / INSEE_SURVEY_B2015 * INSEE_LATEST[1] / 100
+    latest_d = parse_date(INSEE_LATEST[0])
+    insee_age = months_between(latest_d, today)
 
     # Lit le coefficient câblé actuel
     m2 = re.search(r'FOOD_INFLATION_FACTOR_2023_TO_NOW\s*=\s*([\d.]+);', content)
@@ -127,6 +120,8 @@ def main():
         actions.append(f"📅 Médiane d'âge des prix : {median_age} mois (>6 mois) — refresh recommandé")
     if pct_over_9mo > 20:
         actions.append(f"⏰ {pct_over_9mo:.0f} % des prix sont >9 mois (seuil 20 %) — refresh urgent")
+    if insee_age is not None and insee_age > 4:
+        actions.append(f"🧮 Indice INSEE câblé dans le script daté de {INSEE_LATEST[0]} — mettre à jour INSEE_LATEST")
     if current_factor and abs(factor - current_factor) > 0.05:
         actions.append(f"📈 Facteur inflation théorique : {factor:.3f} vs câblé {current_factor:.3f} (écart >5 %) — update FOOD_INFLATION_FACTOR_2023_TO_NOW")
 
@@ -148,7 +143,7 @@ def main():
     print()
     print(f"Facteur inflation câblé   : {current_factor}")
     print(f"Facteur inflation calculé : {factor:.3f}")
-    print(f"  (2023×1.122 × 2024×1.013 × projection {today.year}-prorata)")
+    print(f"  (indice INSEE Alimentation avr-mai 2023 → {INSEE_LATEST[0]})")
     print()
 
     if actions:

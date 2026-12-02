@@ -1,6 +1,6 @@
 # Méthodologie des prix — Mijoterie
 
-**Dernière mise à jour : 27 avril 2026 (V2.13.0)**
+**Dernière mise à jour : 2 décembre 2026 (V2.165.0) — revalidation INSEE**
 
 ---
 
@@ -104,6 +104,35 @@ Sur les 118 recettes actuellement en mode calculé, l'écart médian avec le leg
 **Mitigation prévue** :
 - **#16 (V3.x)** — saisie utilisateur des prix réels, qui surchargeront les valeurs par défaut.
 - **Enrichissement progressif** de `data-prices` lors des sessions catalogue (cadence : après chaque release feature).
+
+---
+
+## 🔁 Revalidation de décembre 2026 (issue #101)
+
+L'audit mensuel a signalé des prix de 7 mois (relevés avril-mai 2026). Démarche :
+
+1. **Indice INSEE Alimentation (définitif, base 2025)** : avril 2026 = 101,18 ; mai 2026 = 101,49 ;
+   octobre 2026 = 101,42. Écart avril→octobre +0,24 %, mai→octobre −0,07 % : en dessous de l'arrondi
+   au centime et très loin de la précision ±15-20 %. **Prix conservés**, `updatedAt` passé à `2026-10`
+   et mention « revalidé indice INSEE Alimentation oct. 2026 » ajoutée à chaque `source`.
+2. **Open Prices re-téléchargé** (38 055 prix France, juin→décembre 2026) puis médianes recalculées
+   avec la même méthode (rejet 10 % haut/bas) sur ~130 ingrédients. **Non retenu** : écarts de −68 % à
+   +173 % pour des produits dont l'indice INSEE n'a pas bougé (ex. noix −68 %, mozzarella −61 %, thé vert
+   +173 %). Les données récentes sont trop minces par ingrédient (souvent 10 à 30 relevés) et reflètent
+   surtout les magasins de quelques contributeurs, avec en plus les fruits et légumes de l'été mélangés à
+   ceux de l'hiver. Remplacer les prix par ces médianes aurait dégradé l'estimation.
+3. **Facteur d'inflation du budget de référence corrigé : ×1,14 → ×1,04.** Le budget CRÉDOC (enquête
+   « Comportements et attitudes alimentaires » 2023) a été collecté du 11 avril au 10 mai 2023, donc
+   déjà en prix 2023 : l'ancien calcul ajoutait toute la hausse 2023 une seconde fois. Nouveau calcul :
+   moyenne 2025 (133,22, base 2015) / avr.-mai 2023 (130,16, base 2015) × octobre 2026 (101,42, base 2025)
+   = 1,038. Réserve : le passage en base 2025 s'accompagne d'une nouvelle nomenclature (eCOICOP v2), le
+   chaînage est donc une approximation à ±0,5 % près.
+
+**Procédure pour les prochaines alertes** : relever le dernier indice INSEE Alimentation définitif ;
+si l'écart depuis le `updatedAt` des prix reste sous ~2 %, revalider comme ci-dessus ; au-delà,
+appliquer l'écart (par catégorie si l'INSEE la publie) et ne refaire un relevé Open Prices que
+pour les ingrédients où les données sont denses (≥ 50 relevés). Mettre à jour `INSEE_LATEST`
+dans `scripts/refresh-prices.py`.
 
 ---
 

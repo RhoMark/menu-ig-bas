@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Mijoterie — V2.164.0</title>
+<title>Mijoterie — V2.165.0</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- PWA : permet l'installation sur l'écran d'accueil iOS / Android -->
 <link rel="manifest" href="manifest.json">
@@ -83,7 +83,7 @@ if ("serviceWorker" in navigator) {
      dépendance CDN runtime. Le fichier tailwind.css est compilé depuis
      tailwind-input.css via la CLI tailwindcss (voir CLAUDE.md pour
      procédure rebuild après changement de classes dans index.html). -->
-<link rel="stylesheet" href="tailwind.css?v=2.164.0">
+<link rel="stylesheet" href="tailwind.css?v=2.165.0">
 <script>
   // V2.16.0 — Mode sombre/clair via classe `dark` sur <html>
   // Configuration Tailwind : mode `class` (toggle manuel) configuré dans
@@ -553,11 +553,11 @@ if ("serviceWorker" in navigator) {
         },
         {
           "q": "D'où viennent les prix utilisés pour calculer le coût des recettes ?",
-          "a": "537 entrées dans data-prices (V2.99.34), datées avril/mai 2026 (collecte Q1 2026). Trois sources sourcées étiquetées dans chaque entrée :\n\n1. **Open Prices** (~60 %) — projet communautaire crowd-sourcé sous tutelle d'Open Food Facts (prices.openfoodfacts.org). Médiane française par ingrédient.\n\n2. **Carrefour Drive Q1 2026 (cross-check INSEE)** (~35 %) — prix relevés directement chez Carrefour Drive, calibrés contre l'indice INSEE catégorie alimentaire. Privilégié pour les produits spécifiques (AOP, épiceries spécialisées, surgelés).\n\n3. **INSEE catégorie alimentaire Q1 2026** (~5 %) — agrégats officiels pour les items où Open Prices manque de datapoints.\n\nLa note discrète « estimé* sur prix Open Prices / Carrefour Drive Q1 2026 » sous le bandeau budget rappelle l'origine. Tu peux survoler la note pour voir le détail. Les prix sont mis à jour ponctuellement (pas automatiquement) ; pour rafraîchir l'estimation après inflation, ajuste mentalement de +1 à +3 % par année écoulée depuis Q1 2026."
+          "a": "537 entrées dans data-prices (V2.99.34), relevées début 2026, revalidées en décembre 2026 sur l'indice INSEE des prix alimentaires (stable : +0,2 % entre avril et octobre 2026). Trois sources sourcées étiquetées dans chaque entrée :\n\n1. **Open Prices** (~60 %) — projet communautaire crowd-sourcé sous tutelle d'Open Food Facts (prices.openfoodfacts.org). Médiane française par ingrédient.\n\n2. **Carrefour Drive Q1 2026 (cross-check INSEE)** (~35 %) — prix relevés directement chez Carrefour Drive, calibrés contre l'indice INSEE catégorie alimentaire. Privilégié pour les produits spécifiques (AOP, épiceries spécialisées, surgelés).\n\n3. **INSEE catégorie alimentaire Q1 2026** (~5 %) — agrégats officiels pour les items où Open Prices manque de datapoints.\n\nLa note discrète « estimé* sur prix Open Prices / Carrefour Drive Q1 2026 » sous le bandeau budget rappelle l'origine. Tu peux survoler la note pour voir le détail. Un audit automatique tourne chaque mois : quand les prix vieillissent, ils sont revérifiés contre l'indice INSEE et corrigés si les prix alimentaires ont bougé."
         },
         {
           "q": "Le budget moyen affiché dans Paramètres, d'où vient-il ?",
-          "a": "Référence : **CAF Enquête Budget de Famille 2023** (80,82 €/sem/UC en moyenne, 66,67 €/UC en médiane). L'unité de consommation (UC) suit l'échelle d'équivalence OCDE utilisée par l'INSEE : 1er adulte = 1 UC, adulte/ado ≥ 14 ans supplémentaire = 0,5 UC, enfant < 14 ans = 0,3 UC. Pour un foyer 2 adultes + 2 ados (4 personnes), ça donne 2,5 UC = ~202 €/sem corrigé de l'inflation.\n\nLes données CAF datent de 2023. L'app applique automatiquement le coefficient d'inflation alimentaire cumulé 2023→2025 = ×1,14 (sources INSEE : +12,2 % en 2023, +1,3 % en 2024). À ré-évaluer chaque année quand l'INSEE publie le nouvel indice annuel (mars N+1).\n\nLe positionnement (« économique / dans la fourchette moyenne / au-dessus de la moyenne / confortable ») compare ton budget réglé à cette moyenne corrigée :\n- < 75 % → économique\n- 75-110 % → dans la fourchette moyenne\n- 110-150 % → au-dessus de la moyenne\n- > 150 % → confortable\n\nCette stat est indicative ; ton vrai budget dépend de ton magasin, tes préférences (bio, AOP, marques), tes invités, etc."
+          "a": "Référence : **CRÉDOC, enquête Comportements et attitudes alimentaires en France 2023 (CAF 2023)** (80,82 €/sem/UC en moyenne, 66,67 €/UC en médiane). L'unité de consommation (UC) suit l'échelle d'équivalence OCDE utilisée par l'INSEE : 1er adulte = 1 UC, adulte/ado ≥ 14 ans supplémentaire = 0,5 UC, enfant < 14 ans = 0,3 UC. Pour un foyer 2 adultes + 2 ados (4 personnes), ça donne 2,5 UC = ~210 €/sem corrigé de l'inflation.\n\nL'enquête a été menée en avril-mai 2023, les montants sont donc en prix de ce printemps-là. L'app applique automatiquement la hausse des prix alimentaires depuis : ×1,04 (indice INSEE Alimentation, avril-mai 2023 → octobre 2026). Ce coefficient est revu lors des audits de prix.\n\nLe positionnement (« économique / dans la fourchette moyenne / au-dessus de la moyenne / confortable ») compare ton budget réglé à cette moyenne corrigée :\n- < 75 % → économique\n- 75-110 % → dans la fourchette moyenne\n- 110-150 % → au-dessus de la moyenne\n- > 150 % → confortable\n\nCette stat est indicative ; ton vrai budget dépend de ton magasin, tes préférences (bio, AOP, marques), tes invités, etc."
         }
       ]
     },
@@ -8195,6 +8195,8 @@ if ("serviceWorker" in navigator) {
 <!-- TABLE DES PRIX — €/100g sourcés (V2.13.0).                    -->
 <!-- Sources mixtes : Open Prices (médiane FR), Carrefour Drive,   -->
 <!-- INSEE Q1 2026, Que Choisir 2024. Chaque entrée datée + source.-->
+<!-- Revalidation déc. 2026 : indice INSEE Alimentation oct. 2026  -->
+<!-- (+0,2 % vs avril) → prix conservés, updatedAt = 2026-10.      -->
 <!-- ============================================================ -->
 
 <script type="application/json" id="data-prices">
@@ -8205,3806 +8207,3806 @@ if ("serviceWorker" in navigator) {
       "id": "riz",
       "price": 0.49,
       "unit": "100g",
-      "source": "Open Prices, médiane FR (90 datapoints)",
-      "updatedAt": "2026-04"
+      "source": "Open Prices, médiane FR (90 datapoints) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "riz basmati",
       "price": 0.45,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04",
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Sec, ~4.50€/kg"
     },
     {
       "id": "riz basmati complet",
       "price": 0.55,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04"
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "riz arborio",
       "price": 0.55,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04",
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Riz à risotto"
     },
     {
       "id": "flocon d'avoine",
       "price": 0.34,
       "unit": "100g",
-      "source": "Open Prices, médiane FR (57 datapoints)",
-      "updatedAt": "2026-04"
+      "source": "Open Prices, médiane FR (57 datapoints) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "spaghetti",
       "price": 0.27,
       "unit": "100g",
-      "source": "Open Prices, médiane FR (99 datapoints)",
-      "updatedAt": "2026-04"
+      "source": "Open Prices, médiane FR (99 datapoints) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "quinoa",
       "price": 1.2,
       "unit": "100g",
-      "source": "Open Prices, médiane FR (73 datapoints)",
-      "updatedAt": "2026-04"
+      "source": "Open Prices, médiane FR (73 datapoints) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "farine de sarrasin",
       "price": 0.37,
       "unit": "100g",
-      "source": "Open Prices, médiane FR (36 datapoints)",
-      "updatedAt": "2026-04"
+      "source": "Open Prices, médiane FR (36 datapoints) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pain",
       "price": 0.29,
       "unit": "100g",
-      "source": "Open Prices, médiane FR (79 datapoints)",
-      "updatedAt": "2026-04",
+      "source": "Open Prices, médiane FR (79 datapoints) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Pain complet/intégral"
     },
     {
       "id": "pain complet",
       "price": 0.29,
       "unit": "100g",
-      "source": "Open Prices, médiane FR (79 datapoints)",
-      "updatedAt": "2026-04",
+      "source": "Open Prices, médiane FR (79 datapoints) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Cf. pain"
     },
     {
       "id": "lentille verte",
       "price": 0.38,
       "unit": "100g",
-      "source": "Open Prices, médiane FR (100 datapoints)",
-      "updatedAt": "2026-04"
+      "source": "Open Prices, médiane FR (100 datapoints) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "lentille verte du puy",
       "price": 0.45,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04",
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "AOP"
     },
     {
       "id": "lentille corail",
       "price": 0.49,
       "unit": "100g",
-      "source": "Open Prices, médiane FR (57 datapoints)",
-      "updatedAt": "2026-04"
+      "source": "Open Prices, médiane FR (57 datapoints) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pois chiche",
       "price": 0.32,
       "unit": "100g",
-      "source": "Open Prices, médiane FR (80 datapoints)",
-      "updatedAt": "2026-04",
+      "source": "Open Prices, médiane FR (80 datapoints) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Sec ou en bocal"
     },
     {
       "id": "haricot blanc",
       "price": 0.3,
       "unit": "100g",
-      "source": "Open Prices, médiane FR (82 datapoints)",
-      "updatedAt": "2026-04"
+      "source": "Open Prices, médiane FR (82 datapoints) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "haricot rouge",
       "price": 0.37,
       "unit": "100g",
-      "source": "Open Prices, médiane FR (86 datapoints)",
-      "updatedAt": "2026-04"
+      "source": "Open Prices, médiane FR (86 datapoints) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "haricot vert",
       "price": 0.5,
       "unit": "100g",
-      "source": "INSEE catégorie alimentaire Q1 2026",
-      "updatedAt": "2026-04"
+      "source": "INSEE catégorie alimentaire Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "petit pois",
       "price": 0.35,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04",
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Surgelés ou bocal"
     },
     {
       "id": "lait demi-ecreme",
       "price": 0.13,
       "unit": "100g",
-      "source": "Open Prices, médiane FR (97 datapoints)",
-      "updatedAt": "2026-04",
+      "source": "Open Prices, médiane FR (97 datapoints) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "1 ml ≈ 1 g"
     },
     {
       "id": "yaourt nature",
       "price": 0.26,
       "unit": "100g",
-      "source": "Open Prices, médiane FR (92 datapoints)",
-      "updatedAt": "2026-04"
+      "source": "Open Prices, médiane FR (92 datapoints) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "yaourt",
       "price": 0.26,
       "unit": "100g",
-      "source": "Open Prices, médiane FR (92 datapoints)",
-      "updatedAt": "2026-04",
+      "source": "Open Prices, médiane FR (92 datapoints) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Cf. yaourt nature"
     },
     {
       "id": "yaourt grec",
       "price": 0.28,
       "unit": "100g",
-      "source": "Open Prices, médiane FR (86 datapoints)",
-      "updatedAt": "2026-04"
+      "source": "Open Prices, médiane FR (86 datapoints) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "beurre",
       "price": 1.16,
       "unit": "100g",
-      "source": "Open Prices, médiane FR (98 datapoints)",
-      "updatedAt": "2026-04"
+      "source": "Open Prices, médiane FR (98 datapoints) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "filet de poulet",
       "price": 1.38,
       "unit": "100g",
-      "source": "Open Prices, médiane FR (38 datapoints)",
-      "updatedAt": "2026-04"
+      "source": "Open Prices, médiane FR (38 datapoints) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "blanc de poulet",
       "price": 1.38,
       "unit": "100g",
-      "source": "Open Prices, médiane FR (38 datapoints)",
-      "updatedAt": "2026-04",
+      "source": "Open Prices, médiane FR (38 datapoints) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Cf. filet"
     },
     {
       "id": "saumon fume",
       "price": 4.38,
       "unit": "100g",
-      "source": "Open Prices, médiane FR (64 datapoints)",
-      "updatedAt": "2026-04"
+      "source": "Open Prices, médiane FR (64 datapoints) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "saumon",
       "price": 2.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04",
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Filet frais"
     },
     {
       "id": "pave de saumon",
       "price": 2.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04",
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Cf. saumon"
     },
     {
       "id": "sardine",
       "price": 2.22,
       "unit": "100g",
-      "source": "Open Prices, médiane FR (85 datapoints)",
-      "updatedAt": "2026-04",
+      "source": "Open Prices, médiane FR (85 datapoints) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Boîte à l'huile"
     },
     {
       "id": "oeuf",
       "price": 0.72,
       "unit": "100g",
-      "source": "Open Prices, médiane FR (23 datapoints)",
-      "updatedAt": "2026-04",
+      "source": "Open Prices, médiane FR (23 datapoints) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "~0.40€/œuf de 55g"
     },
     {
       "id": "pomme",
       "price": 0.26,
       "unit": "100g",
-      "source": "Open Prices, médiane FR (59 datapoints)",
-      "updatedAt": "2026-04"
+      "source": "Open Prices, médiane FR (59 datapoints) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "citron",
       "price": 0.4,
       "unit": "100g",
-      "source": "Open Prices, médiane FR (46 datapoints)",
-      "updatedAt": "2026-04"
+      "source": "Open Prices, médiane FR (46 datapoints) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "tomate",
       "price": 0.4,
       "unit": "100g",
-      "source": "Open Prices, médiane FR (97 datapoints)",
-      "updatedAt": "2026-04"
+      "source": "Open Prices, médiane FR (97 datapoints) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "carotte",
       "price": 0.24,
       "unit": "100g",
-      "source": "Open Prices, médiane FR (76 datapoints)",
-      "updatedAt": "2026-04"
+      "source": "Open Prices, médiane FR (76 datapoints) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "oignon",
       "price": 0.24,
       "unit": "100g",
-      "source": "Open Prices, médiane FR (50 datapoints)",
-      "updatedAt": "2026-04"
+      "source": "Open Prices, médiane FR (50 datapoints) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "amande",
       "price": 1.83,
       "unit": "100g",
-      "source": "Open Prices, médiane FR (86 datapoints)",
-      "updatedAt": "2026-04"
+      "source": "Open Prices, médiane FR (86 datapoints) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "amande effilee",
       "price": 1.83,
       "unit": "100g",
-      "source": "Open Prices, médiane FR (86 datapoints)",
-      "updatedAt": "2026-04",
+      "source": "Open Prices, médiane FR (86 datapoints) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Cf. amande"
     },
     {
       "id": "noix",
       "price": 2.68,
       "unit": "100g",
-      "source": "Open Prices, médiane FR (46 datapoints)",
-      "updatedAt": "2026-04"
+      "source": "Open Prices, médiane FR (46 datapoints) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "cerneaux de noix",
       "price": 2.68,
       "unit": "100g",
-      "source": "Open Prices, médiane FR (46 datapoints)",
-      "updatedAt": "2026-04",
+      "source": "Open Prices, médiane FR (46 datapoints) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Cf. noix"
     },
     {
       "id": "miel",
       "price": 1.37,
       "unit": "100g",
-      "source": "Open Prices, médiane FR (69 datapoints)",
-      "updatedAt": "2026-04"
+      "source": "Open Prices, médiane FR (69 datapoints) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "huile d'olive",
       "price": 1.23,
       "unit": "100g",
-      "source": "Open Prices, médiane FR (94 datapoints)",
-      "updatedAt": "2026-04",
+      "source": "Open Prices, médiane FR (94 datapoints) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Vierge extra moyenne"
     },
     {
       "id": "vinaigre balsamique",
       "price": 0.8,
       "unit": "100g",
-      "source": "Open Prices, médiane FR (87 datapoints)",
-      "updatedAt": "2026-04"
+      "source": "Open Prices, médiane FR (87 datapoints) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "sauce soja",
       "price": 1.52,
       "unit": "100g",
-      "source": "Open Prices, médiane FR (74 datapoints)",
-      "updatedAt": "2026-04"
+      "source": "Open Prices, médiane FR (74 datapoints) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "sauce soja salee",
       "price": 1.52,
       "unit": "100g",
-      "source": "Open Prices, médiane FR (74 datapoints)",
-      "updatedAt": "2026-04",
+      "source": "Open Prices, médiane FR (74 datapoints) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Cf. sauce soja"
     },
     {
       "id": "courgette",
       "price": 0.3,
       "unit": "100g",
-      "source": "INSEE catégorie alimentaire Q1 2026",
-      "updatedAt": "2026-04"
+      "source": "INSEE catégorie alimentaire Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "concombre",
       "price": 0.2,
       "unit": "100g",
-      "source": "INSEE catégorie alimentaire Q1 2026",
-      "updatedAt": "2026-04"
+      "source": "INSEE catégorie alimentaire Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "brocoli",
       "price": 0.3,
       "unit": "100g",
-      "source": "INSEE catégorie alimentaire Q1 2026",
-      "updatedAt": "2026-04"
+      "source": "INSEE catégorie alimentaire Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "chou-fleur",
       "price": 0.25,
       "unit": "100g",
-      "source": "INSEE catégorie alimentaire Q1 2026",
-      "updatedAt": "2026-04"
+      "source": "INSEE catégorie alimentaire Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "poivron rouge",
       "price": 0.4,
       "unit": "100g",
-      "source": "INSEE catégorie alimentaire Q1 2026",
-      "updatedAt": "2026-04"
+      "source": "INSEE catégorie alimentaire Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "aubergine",
       "price": 0.3,
       "unit": "100g",
-      "source": "INSEE catégorie alimentaire Q1 2026",
-      "updatedAt": "2026-04"
+      "source": "INSEE catégorie alimentaire Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "epinard",
       "price": 0.45,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04",
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Frais en sachet"
     },
     {
       "id": "oignon rouge",
       "price": 0.3,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04"
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "oignon nouveau",
       "price": 0.45,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04",
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Botte"
     },
     {
       "id": "echalote",
       "price": 0.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04"
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "ail",
       "price": 0.8,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04",
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "~0.05€/gousse"
     },
     {
       "id": "celeri branche",
       "price": 0.3,
       "unit": "100g",
-      "source": "INSEE catégorie alimentaire Q1 2026",
-      "updatedAt": "2026-04"
+      "source": "INSEE catégorie alimentaire Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "radis",
       "price": 0.3,
       "unit": "100g",
-      "source": "INSEE catégorie alimentaire Q1 2026",
-      "updatedAt": "2026-04"
+      "source": "INSEE catégorie alimentaire Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "champignon de paris",
       "price": 0.55,
       "unit": "100g",
-      "source": "INSEE catégorie alimentaire Q1 2026",
-      "updatedAt": "2026-04"
+      "source": "INSEE catégorie alimentaire Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "asperge verte",
       "price": 0.85,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04",
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "En saison printemps"
     },
     {
       "id": "patate douce",
       "price": 0.35,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04"
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pomme de terre a chair ferme",
       "price": 0.2,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04"
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "betterave",
       "price": 0.3,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04",
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Cuite sous vide"
     },
     {
       "id": "avocat",
       "price": 0.55,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04",
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "~1.10€/pièce 200g"
     },
     {
       "id": "tomate cerise",
       "price": 0.55,
       "unit": "100g",
-      "source": "INSEE catégorie alimentaire Q1 2026",
-      "updatedAt": "2026-04",
+      "source": "INSEE catégorie alimentaire Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "En saison été"
     },
     {
       "id": "tomate concassee",
       "price": 0.3,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04",
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Boîte 400g ~1.20€"
     },
     {
       "id": "tomate pelee",
       "price": 0.3,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04",
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Cf. tomate concassée"
     },
     {
       "id": "salade verte",
       "price": 0.3,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04"
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "roquette",
       "price": 1.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04",
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Sachet"
     },
     {
       "id": "mache",
       "price": 1.2,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04",
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Sachet"
     },
     {
       "id": "citron vert",
       "price": 0.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04",
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "~0.30€/pièce"
     },
     {
       "id": "banane",
       "price": 0.2,
       "unit": "100g",
-      "source": "INSEE catégorie alimentaire Q1 2026",
-      "updatedAt": "2026-04"
+      "source": "INSEE catégorie alimentaire Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "poire",
       "price": 0.3,
       "unit": "100g",
-      "source": "INSEE catégorie alimentaire Q1 2026",
-      "updatedAt": "2026-04"
+      "source": "INSEE catégorie alimentaire Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "fraise",
       "price": 0.55,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04",
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "En saison"
     },
     {
       "id": "framboise",
       "price": 1.2,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04",
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Barquette 125g"
     },
     {
       "id": "myrtille",
       "price": 1.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04"
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "mangue",
       "price": 0.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04"
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "abricot",
       "price": 0.55,
       "unit": "100g",
-      "source": "INSEE catégorie alimentaire Q1 2026",
-      "updatedAt": "2026-04"
+      "source": "INSEE catégorie alimentaire Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "thon au naturel",
       "price": 1.4,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04",
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "En boîte"
     },
     {
       "id": "jambon blanc",
       "price": 1.8,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04"
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "feta",
       "price": 1.4,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04"
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "parmesan rape",
       "price": 2.8,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04"
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "ricotta",
       "price": 0.7,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04"
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "fromage de chevre",
       "price": 2.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04",
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Bûche fraîche"
     },
     {
       "id": "creme legere",
       "price": 0.55,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04"
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "lait de coco",
       "price": 0.3,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04",
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Boîte 400ml ~1.20€"
     },
     {
       "id": "lait d'amande",
       "price": 0.18,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04"
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "bouillon de legume",
       "price": 0.1,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04",
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Cube dilué"
     },
     {
       "id": "vin blanc",
       "price": 0.3,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04",
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Cuisine 75cl ~3€"
     },
     {
       "id": "chocolat noir 70%",
       "price": 1.8,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04"
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "cacao non sucre",
       "price": 1.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04"
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "vanille",
       "price": 4.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04",
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Extrait"
     },
     {
       "id": "graine de chia",
       "price": 1.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04"
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "graine de sesame",
       "price": 0.8,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04"
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "graine de courge",
       "price": 1.2,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04"
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "graine de tournesol",
       "price": 0.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04"
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "poudre d'amande",
       "price": 1.8,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04"
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "noix de coco rapee",
       "price": 1.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04"
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "beurre d'amande",
       "price": 2.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04",
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Pot 200g ~4€"
     },
     {
       "id": "huile de sesame",
       "price": 1.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04"
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "huile de tournesol",
       "price": 0.3,
       "unit": "100g",
-      "source": "INSEE catégorie alimentaire Q1 2026",
-      "updatedAt": "2026-04"
+      "source": "INSEE catégorie alimentaire Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "huile de noix",
       "price": 2.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04"
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "moutarde a l'ancienne",
       "price": 0.6,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04"
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "tahini",
       "price": 1.2,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04"
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "capre",
       "price": 1.2,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04"
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "olive noire",
       "price": 0.8,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04",
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "En bocal dénoyautées"
     },
     {
       "id": "vinaigre de cidre",
       "price": 0.3,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04"
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "vinaigre de vin",
       "price": 0.2,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04"
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pate",
       "price": 0.3,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04",
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Pâtes complètes/durum"
     },
     {
       "id": "boulgour",
       "price": 0.4,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04"
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "tofu ferme",
       "price": 0.85,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04",
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Brique 200g ~1.70€"
     },
     {
       "id": "persil plat",
       "price": 0.8,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04",
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Botte"
     },
     {
       "id": "persil",
       "price": 0.8,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04",
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Cf. persil plat"
     },
     {
       "id": "basilic",
       "price": 1.2,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04",
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Pot frais"
     },
     {
       "id": "menthe",
       "price": 1.2,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04"
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "coriandre",
       "price": 1.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04"
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "ciboulette",
       "price": 1.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04"
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "aneth",
       "price": 1.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04"
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "estragon",
       "price": 1.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04"
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "thym",
       "price": 1.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04",
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Frais"
     },
     {
       "id": "herbe de provence",
       "price": 3.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04",
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Mélange séché"
     },
     {
       "id": "origan",
       "price": 3.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04",
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Séché"
     },
     {
       "id": "gingembre",
       "price": 1.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04",
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Racine fraîche"
     },
     {
       "id": "cumin",
       "price": 2.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04"
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "cumin moulu",
       "price": 2.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04"
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "curcuma",
       "price": 3.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04"
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "paprika",
       "price": 2.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04"
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "paprika doux",
       "price": 2.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04"
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "cannelle",
       "price": 4.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04"
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "piment d'espelette",
       "price": 5.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04",
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Pincée"
     },
     {
       "id": "curry en poudre",
       "price": 2.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04"
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "levure chimique",
       "price": 3.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04",
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Sachets"
     },
     {
       "id": "vinaigrette maison",
       "price": 0.5,
       "unit": "100g",
-      "source": "Estimation Carrefour/Lidl Q1 2026 (calibré utilisateur ×1.25)",
-      "updatedAt": "2026-04",
+      "source": "Estimation Carrefour/Lidl Q1 2026 (calibré utilisateur ×1.25) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Estimation"
     },
     {
       "id": "eau",
       "price": 0.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026 (cross-check INSEE)",
-      "updatedAt": "2026-04",
+      "source": "Carrefour Drive Q1 2026 (cross-check INSEE) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Eau du robinet, négligeable"
     },
     {
       "id": "sel",
       "price": 0.1,
       "unit": "100g",
-      "source": "INSEE catégorie alimentaire Q1 2026",
-      "updatedAt": "2026-04"
+      "source": "INSEE catégorie alimentaire Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "potiron",
       "price": 0.3,
       "unit": "100g",
-      "source": "Picard / Carrefour Drive Q2 2026 (cubes congelés)",
-      "updatedAt": "2026-05"
+      "source": "Picard / Carrefour Drive Q2 2026 (cubes congelés) · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "sirop d'erable",
       "price": 1.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "miel d'acacia",
       "price": 1.4,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "miel d'oranger",
       "price": 1.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "miel de thym",
       "price": 1.8,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "sucre roux",
       "price": 0.25,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "sucre de coco",
       "price": 1.8,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "melasse de grenade",
       "price": 2.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "poivre",
       "price": 2.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "poivre noir",
       "price": 2.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "poivre blanc",
       "price": 3.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "fleur de sel",
       "price": 3.0,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "gros sel",
       "price": 0.3,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "cardamome",
       "price": 4.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "paprika fume",
       "price": 3.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "piment",
       "price": 3.0,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "garam masala",
       "price": 3.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "ras el hanout",
       "price": 4.0,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "curry",
       "price": 2.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "curry doux",
       "price": 2.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "5 epices chinoises",
       "price": 3.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "noix de muscade",
       "price": 5.0,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "clou de girofle",
       "price": 5.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "anis vert",
       "price": 3.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "anis etoile",
       "price": 4.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "badiane",
       "price": 4.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "fenouil",
       "price": 0.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "fenugrec",
       "price": 3.5,
       "unit": "100g",
-      "source": "Estimation Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Estimation Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "sumac",
       "price": 4.0,
       "unit": "100g",
-      "source": "Estimation Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Estimation Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "zaatar",
       "price": 4.5,
       "unit": "100g",
-      "source": "Estimation Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Estimation Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "safran",
       "price": 100.0,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "eau de fleur d'oranger",
       "price": 1.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "eau de rose",
       "price": 2.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "extrait de vanille",
       "price": 5.0,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "levure de boulanger",
       "price": 1.2,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "bicarbonate",
       "price": 0.4,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "agar-agar",
       "price": 8.0,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "gelatine",
       "price": 4.0,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "amandes effilees",
       "price": 2.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "amande non salee",
       "price": 1.83,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "noisette",
       "price": 1.8,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pignons de pin",
       "price": 4.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pistache",
       "price": 3.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pistaches non salees",
       "price": 3.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pistache non salee",
       "price": 3.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "noix de cajou",
       "price": 2.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "noix de pecan",
       "price": 3.0,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "graines de chia",
       "price": 2.0,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "graines de sesame",
       "price": 1.2,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "graines de tournesol",
       "price": 1.0,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "graines de courge",
       "price": 1.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "graines de lin",
       "price": 0.8,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "graines de moutarde",
       "price": 1.8,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "graines de pavot",
       "price": 2.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "cacahuete",
       "price": 1.0,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "cacahuete non salee",
       "price": 1.0,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "copeaux de coco",
       "price": 2.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "beurre de cacahuete",
       "price": 1.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "purée d'amande",
       "price": 3.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "flocons d'avoine",
       "price": 0.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "flocons d'avoine complets",
       "price": 0.55,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "farine t80",
       "price": 0.25,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "farine de pois chiche",
       "price": 0.8,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "farine de riz",
       "price": 0.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "farine de mais",
       "price": 0.4,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "farine de chataigne",
       "price": 1.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "farine de riz gluant",
       "price": 0.8,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "polenta",
       "price": 0.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "polenta fine",
       "price": 0.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "semoule",
       "price": 0.3,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "semoule fine",
       "price": 0.3,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "couscous",
       "price": 0.4,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "couscous complet",
       "price": 0.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "couscous d'orge",
       "price": 0.6,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "boulgour complet",
       "price": 0.45,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "riz complet",
       "price": 0.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "riz complet rond",
       "price": 0.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "riz long",
       "price": 0.4,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "riz long complet",
       "price": 0.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "riz noir",
       "price": 1.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "riz aplati poha",
       "price": 1.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "vermicelles de soja",
       "price": 1.2,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "vermicelles de riz",
       "price": 0.8,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "nouilles soba",
       "price": 1.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "nouilles de riz",
       "price": 0.9,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "linguine",
       "price": 0.35,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "linguini",
       "price": 0.35,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pates completes",
       "price": 0.4,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "petit epeautre",
       "price": 0.9,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "epeautre",
       "price": 0.8,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "millet",
       "price": 0.7,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "orge perle",
       "price": 0.6,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "graines de sarrasin",
       "price": 0.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "tortilla de mais",
       "price": 1.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "tortilla de ble complet",
       "price": 1.2,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "feuille de brick",
       "price": 1.0,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pate filo",
       "price": 1.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "galette de riz",
       "price": 1.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "galette de sarrasin",
       "price": 0.8,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "galette spring roll",
       "price": 1.2,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pita complet",
       "price": 0.8,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pain pita complet",
       "price": 0.8,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pain au levain",
       "price": 0.4,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pain complet au levain",
       "price": 0.45,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pain de sarrasin",
       "price": 0.8,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pain de seigle",
       "price": 0.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pain au mais",
       "price": 0.7,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "biscuit cuillere",
       "price": 1.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "chapelure",
       "price": 0.6,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "chapelure de pain complet",
       "price": 0.7,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "fecule de mais",
       "price": 0.3,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "maizena",
       "price": 0.3,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "perles de tapioca",
       "price": 0.8,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "tapioca",
       "price": 0.8,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "haricots noirs cuits",
       "price": 0.4,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "haricots blancs cuits",
       "price": 0.35,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "haricots rouges cuits",
       "price": 0.4,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "lentilles corail",
       "price": 0.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "lentilles vertes",
       "price": 0.45,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "lentilles vertes du puy",
       "price": 0.55,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pois casses",
       "price": 0.4,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pois chiches cuits",
       "price": 0.32,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pois chiches secs",
       "price": 0.45,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "feves",
       "price": 0.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "edamame",
       "price": 1.2,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "tofu",
       "price": 1.0,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "tofu soyeux",
       "price": 1.2,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "tofu fume",
       "price": 1.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "tempeh",
       "price": 2.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "seitan",
       "price": 1.8,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "tomate coeur de boeuf",
       "price": 0.4,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "tomates concassees",
       "price": 0.25,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "tomates pelees",
       "price": 0.25,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "concentre de tomate",
       "price": 0.8,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "avocat mur",
       "price": 0.7,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "poivron vert",
       "price": 0.45,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "poivron jaune",
       "price": 0.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "epinards frais",
       "price": 0.4,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "epinards",
       "price": 0.4,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pousses d'epinards",
       "price": 0.8,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "salade",
       "price": 0.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "salade romaine",
       "price": 0.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "asperges",
       "price": 1.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "asperges vertes",
       "price": 1.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "haricots verts",
       "price": 0.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "petits pois",
       "price": 0.35,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "petits pois frais",
       "price": 0.4,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "radis rose",
       "price": 0.4,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "mais",
       "price": 0.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "mais en grains",
       "price": 0.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "champignon",
       "price": 0.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "champignon shiitake",
       "price": 1.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "champignon noir",
       "price": 2.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "betterave cuite",
       "price": 0.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "chou",
       "price": 0.3,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "chou rouge",
       "price": 0.4,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "chou chinois",
       "price": 0.45,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "bok choy",
       "price": 0.8,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "celeri",
       "price": 0.4,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "poireau",
       "price": 0.3,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "navet",
       "price": 0.35,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "panais",
       "price": 0.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "topinambour",
       "price": 0.6,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "potimarron",
       "price": 0.4,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "citron jaune",
       "price": 0.4,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "oignon blanc",
       "price": 0.3,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "ail en poudre",
       "price": 3.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "tomatille",
       "price": 1.5,
       "unit": "100g",
-      "source": "Estimation Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Estimation Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "citron confit",
       "price": 1.8,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "artichaut",
       "price": 0.6,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "mange-tout",
       "price": 0.8,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pousses de soja",
       "price": 0.8,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "rhubarbe",
       "price": 0.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pomme de terre",
       "price": 0.2,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pomme de terre nouvelle",
       "price": 0.25,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "olives noires",
       "price": 1.0,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "olives noires denoyautees",
       "price": 1.2,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "olives vertes",
       "price": 1.0,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "tomates sechees",
       "price": 1.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pomme golden",
       "price": 0.25,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pomme verte",
       "price": 0.3,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "poire conference",
       "price": 0.35,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "fraise fraiche",
       "price": 0.8,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "mure",
       "price": 1.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "grenade",
       "price": 0.8,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "ananas",
       "price": 0.3,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "mangue mure",
       "price": 0.8,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "papaye",
       "price": 1.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "kiwi",
       "price": 0.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pomelo",
       "price": 0.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pamplemousse",
       "price": 0.4,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pamplemousse rose",
       "price": 0.45,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "litchi",
       "price": 1.2,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "fruit de la passion",
       "price": 1.8,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pasteque",
       "price": 0.2,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "melon",
       "price": 0.3,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "cerise",
       "price": 0.8,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "peche",
       "price": 0.4,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "peche blanche",
       "price": 0.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "nectarine",
       "price": 0.4,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "abricot sec",
       "price": 0.8,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "abricots secs",
       "price": 0.8,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "figue",
       "price": 0.8,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "figue fraiche",
       "price": 0.8,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "figue seche",
       "price": 1.2,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "datte",
       "price": 1.0,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "dattes medjool",
       "price": 1.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "date medjool",
       "price": 1.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "raisin sec",
       "price": 0.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "raisin sec golden",
       "price": 0.6,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "orange",
       "price": 0.2,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "orange sanguine",
       "price": 0.3,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "mandarine",
       "price": 0.3,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "clementine",
       "price": 0.3,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "baies de goji",
       "price": 4.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "cranberries sechees",
       "price": 1.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "fruits rouges",
       "price": 1.2,
       "unit": "100g",
-      "source": "Estimation Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Estimation Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "fruits exotiques",
       "price": 0.8,
       "unit": "100g",
-      "source": "Estimation Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Estimation Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "fruits frais",
       "price": 0.5,
       "unit": "100g",
-      "source": "Estimation Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Estimation Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pruneau",
       "price": 1.0,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pruneaux",
       "price": 1.0,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "groseille",
       "price": 1.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "cassis",
       "price": 1.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "mozzarella",
       "price": 1.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "mozzarella di bufala",
       "price": 2.2,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "burrata",
       "price": 2.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "ricotta light",
       "price": 1.2,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "mascarpone",
       "price": 1.4,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "parmesan",
       "price": 2.0,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "comte",
       "price": 2.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "emmental",
       "price": 1.2,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "cheddar",
       "price": 1.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "chevre frais",
       "price": 1.4,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "fromage frais",
       "price": 1.0,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "halloumi",
       "price": 2.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "brie",
       "price": 1.8,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "brie de meaux",
       "price": 2.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "bleu d'auvergne",
       "price": 2.2,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "crottin de chavignol",
       "price": 3.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "crottin de chevre",
       "price": 2.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "labneh",
       "price": 1.8,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "paneer",
       "price": 1.8,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "yaourt grec nature",
       "price": 0.28,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "yaourt brebis",
       "price": 0.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "fromage blanc",
       "price": 0.25,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "fromage blanc 0%",
       "price": 0.3,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "skyr",
       "price": 0.55,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "kefir",
       "price": 0.4,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "lait entier",
       "price": 0.13,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "lait ecreme",
       "price": 0.12,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "creme",
       "price": 0.4,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "creme 15%",
       "price": 0.4,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "creme liquide",
       "price": 0.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "creme liquide entiere",
       "price": 0.55,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "creme liquide legere",
       "price": 0.45,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "creme fraiche epaisse",
       "price": 0.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "beurre doux",
       "price": 1.16,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "beurre demi-sel",
       "price": 1.2,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "beurre clarifie",
       "price": 2.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "ghee",
       "price": 2.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "creme de coco",
       "price": 0.8,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "poulet hache",
       "price": 1.2,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "escalope de poulet",
       "price": 1.4,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "cuisse de poulet",
       "price": 0.9,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "blanc de dinde",
       "price": 1.4,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "escalope de dinde",
       "price": 1.4,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "magret de canard",
       "price": 2.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "rumsteck",
       "price": 2.2,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pave de boeuf",
       "price": 2.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "boeuf",
       "price": 2.0,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "paleron de boeuf",
       "price": 1.4,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "veau",
       "price": 2.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "saute de veau",
       "price": 2.2,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "escalope de veau",
       "price": 3.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "agneau",
       "price": 2.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "agneau hache",
       "price": 2.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "carre d'agneau",
       "price": 3.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "epaule d'agneau",
       "price": 2.2,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "filet mignon de porc",
       "price": 1.8,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "lardons fumes",
       "price": 1.3,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "lardons de volaille",
       "price": 1.2,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "merguez",
       "price": 1.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "chipolata",
       "price": 1.2,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "chipolatas",
       "price": 1.2,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "prosciutto",
       "price": 4.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "saumon frais",
       "price": 2.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "filet de truite",
       "price": 1.8,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "truite",
       "price": 1.8,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "filet de daurade",
       "price": 2.8,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "dos de cabillaud",
       "price": 2.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "cabillaud",
       "price": 2.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "steak de thon",
       "price": 3.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "thon naturel en boite",
       "price": 2.0,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "thon",
       "price": 2.0,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "maquereau",
       "price": 1.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "crevette",
       "price": 2.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "crevette decortiquee",
       "price": 2.8,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "noix de saint-jacques",
       "price": 4.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "moules",
       "price": 0.8,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "calamars",
       "price": 2.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "encornets",
       "price": 2.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "sauce soja legere",
       "price": 0.55,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "sauce nuoc-mam",
       "price": 0.8,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "mirin",
       "price": 1.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "vinaigre blanc",
       "price": 0.15,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "vinaigre de vin blanc",
       "price": 0.3,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "vinaigre de pomme",
       "price": 0.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "vinaigre de riz",
       "price": 0.8,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "vinaigre de xeres",
       "price": 1.2,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "huile d'olive vierge",
       "price": 1.4,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "huile de coco",
       "price": 1.8,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "huile de lin",
       "price": 2.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "huile d'avocat",
       "price": 3.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "huile d'argan",
       "price": 5.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "moutarde",
       "price": 0.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "moutarde de dijon",
       "price": 0.55,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "mayonnaise allegee",
       "price": 0.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pesto",
       "price": 1.8,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pesto vert",
       "price": 1.8,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pesto basilic",
       "price": 1.8,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pate de curry",
       "price": 1.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pate de curry rouge",
       "price": 1.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pate de curry vert",
       "price": 1.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pate de curry doux",
       "price": 1.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pate tikka masala",
       "price": 1.8,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "harissa",
       "price": 1.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pate de tamarin",
       "price": 1.2,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "wasabi",
       "price": 3.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "sriracha",
       "price": 1.2,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "gochujang",
       "price": 1.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "miso",
       "price": 1.2,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "miso blanc",
       "price": 1.2,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "confiture de figue",
       "price": 1.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pepites de chocolat",
       "price": 1.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pepites chocolat noir",
       "price": 1.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "cacao en poudre non sucre",
       "price": 1.8,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "the matcha",
       "price": 8.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "the vert",
       "price": 3.0,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "cafe",
       "price": 2.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "rhum brun",
       "price": 1.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "granola",
       "price": 1.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "muesli sans sucre",
       "price": 1.2,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "feuille de nori",
       "price": 8.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "algues nori",
       "price": 8.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "wakame",
       "price": 6.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "algues wakame sechees",
       "price": 6.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "coriandre fraiche",
       "price": 2.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "basilic frais",
       "price": 3.0,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "basilic thai",
       "price": 4.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "menthe fraiche",
       "price": 2.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "thym frais",
       "price": 3.0,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "romarin frais",
       "price": 3.0,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "romarin",
       "price": 3.0,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "origan seche",
       "price": 3.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "citronnelle",
       "price": 3.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "feuille de laurier",
       "price": 2.0,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "laurier",
       "price": 2.0,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "herbes de provence",
       "price": 2.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "bouquet garni",
       "price": 2.0,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "feuilles de menthe",
       "price": 2.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "feuilles de basilic",
       "price": 3.0,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "bouillon de legumes",
       "price": 0.3,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "bouillon de poulet",
       "price": 0.3,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "bouillon de volaille",
       "price": 0.3,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "bouillon",
       "price": 0.3,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "oeuf dur",
       "price": 0.72,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "blanc d'oeuf",
       "price": 0.3,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "jaune d'oeuf",
       "price": 1.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "tomates cerises",
       "price": 0.6,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "huile neutre",
       "price": 0.4,
       "unit": "100g",
-      "source": "Estimation Q1 2026",
-      "updatedAt": "2026-05",
+      "source": "Estimation Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Tournesol/colza standard"
     },
     {
       "id": "fromage frais type st-moret",
       "price": 1.0,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "houmous",
       "price": 1.2,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "riz brun",
       "price": 0.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "glacons",
       "price": 0.05,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05",
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Eau congelée, négligeable"
     },
     {
       "id": "cebette",
       "price": 0.6,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05",
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "= oignon nouveau"
     },
     {
       "id": "champignons de paris",
       "price": 0.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pave de cabillaud",
       "price": 2.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "filet de cabillaud",
       "price": 2.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "sarrasin",
       "price": 0.55,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05",
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Graines entières"
     },
     {
       "id": "anchois a l'huile",
       "price": 3.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "melange fruits rouges",
       "price": 1.2,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05",
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Surgelés"
     },
     {
       "id": "filet de saumon frais",
       "price": 2.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "galette de mais",
       "price": 1.2,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "galettes de mais",
       "price": 1.2,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "granola maison",
       "price": 1.5,
       "unit": "100g",
-      "source": "Estimation Q1 2026",
-      "updatedAt": "2026-05",
+      "source": "Estimation Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Ratio ingrédients secs"
     },
     {
       "id": "biscotte",
       "price": 0.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "crackers",
       "price": 1.0,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "speculoos",
       "price": 1.2,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "compote",
       "price": 0.3,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05",
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10",
       "notes": "Sans sucre ajouté"
     },
     {
       "id": "puree de tomate",
       "price": 0.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pate a tartiner chocolat-noisette",
       "price": 1.8,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "pate de piment coreenne",
       "price": 1.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "endive",
       "price": 0.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "endives",
       "price": 0.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "cresson",
       "price": 1.2,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "blettes",
       "price": 0.4,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "chou rave",
       "price": 0.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "haricots beurre",
       "price": 0.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "haricots plats",
       "price": 0.5,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "petits oignons grelot",
       "price": 0.8,
       "unit": "100g",
-      "source": "Carrefour Drive Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Carrefour Drive Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     },
     {
       "id": "sirop d'agave",
       "price": 1.5,
       "unit": "100g",
-      "source": "Open Prices, médiane FR Q1 2026",
-      "updatedAt": "2026-05"
+      "source": "Open Prices, médiane FR Q1 2026 · revalidé indice INSEE Alimentation oct. 2026",
+      "updatedAt": "2026-10"
     }
   ]
 }
@@ -12026,7 +12028,7 @@ if ("serviceWorker" in navigator) {
      disponible au démarrage. Lecture/écriture : scripts/recipes_store.py. -->
 <!-- V2.140.2 — ?v= (bumpé par scripts/bump-version.sh) : une page à jour ne doit JAMAIS lire un
      catalogue périmé resté dans le cache de l'ancienne version (SW). -->
-<script src="data/recipes.js?v=2.164.0"></script>
+<script src="data/recipes.js?v=2.165.0"></script>
 <script type="text/babel" data-presets="env,react">
 // ============================================================================
 // MENU IG BAS — V1
@@ -12584,15 +12586,20 @@ function consumptionUnits(profile) {
 }
 
 // V2.99.33 / V2.99.35 — Budget alimentaire hebdomadaire moyen recommandé.
-// Source : CAF Enquête Budget de Famille 2023 (80,82 €/sem/UC moyenne,
-// 66,67 €/UC médiane). https://www.guichetdusavoir.org/question/voir/138330
+// Source : CRÉDOC, enquête « Comportements et attitudes alimentaires en
+// France » (CAF 2023), cahier de recherche C356 (80,82 €/sem/UC moyenne,
+// 66,67 €/UC médiane). https://www.credoc.fr/download/pdf/Rech/C356.pdf
 //
-// V2.99.35 — Correction automatique de l'inflation alimentaire cumulée
-// 2023→2025 = ×1,14 (+12,2 % en 2023, +1,3 % en 2024, INSEE). À ré-éval
-// chaque année quand l'INSEE publie le nouvel indice annuel (mars N+1).
+// V2.165.0 — Facteur d'inflation recalculé. L'enquête a été menée du 11 avril
+// au 10 mai 2023 : les montants sont donc déjà en prix d'avril-mai 2023, la
+// hausse 2023 était presque entièrement passée (l'ancien ×1,14 la comptait
+// deux fois). Indice INSEE Alimentation : avr.-mai 2023 = 130,16 (base 2015),
+// moyenne 2025 = 133,22 (base 2015) = 100 (base 2025), oct. 2026 = 101,42
+// (base 2025) → 133,22 / 130,16 × 1,0142 = ×1,04. Recalculé par
+// scripts/refresh-prices.py (constantes INSEE à mettre à jour).
 const CAF_2023_AVG_PER_UC_PER_WEEK = 80.82;
 const CAF_2023_MEDIAN_PER_UC_PER_WEEK = 66.67;
-const FOOD_INFLATION_FACTOR_2023_TO_NOW = 1.14;
+const FOOD_INFLATION_FACTOR_2023_TO_NOW = 1.04;
 function recommendedWeeklyBudget(profile) {
   const uc = consumptionUnits(profile);
   return {
@@ -24279,7 +24286,7 @@ function BudgetChip({cost, adjustedBudget, budgetTier, budgetAdjust, profile, cu
             </div>
           )}
           <p className={`mt-2 text-[11px] italic ${stale ? "text-amber-700 dark:text-amber-400 font-semibold not-italic" : "text-slate-500 dark:text-slate-400"}`}>
-            {stale ? `⚠ Prix datés de ${ageMonths} mois. ` : ""}Estimation sur les prix médians français (Open Prices, Carrefour Drive, INSEE), Q1 2026.
+            {stale ? `⚠ Prix datés de ${ageMonths} mois. ` : ""}Estimation sur les prix médians français (Open Prices, Carrefour Drive, INSEE), relevés début 2026, revalidés sur l'indice INSEE d'octobre 2026.
           </p>
         </AnchoredBubble>
       )}
@@ -25809,7 +25816,7 @@ function SettingsView({state, update, updateProfile, section = "all", journal: j
               <h3 className="font-bold text-slate-800 dark:text-slate-100">Contraintes pratiques</h3>
               <InfoTip title="Contraintes pratiques" className="ml-auto">
                 <p><strong>Budget</strong> : selon les statistiques officielles, le budget alimentaire moyen d'un foyer comme le tien ({rec.uc.toFixed(1)} unité{rec.uc >= 2 ? "s" : ""} de consommation) est de <strong>{rec.avg} €/semaine</strong> (médiane : {rec.median} €), inflation comprise{positioning ? <> ; ton budget est à {pctOfAvg} % de cette moyenne</> : null}.</p>
-                <p className="mt-1 text-[11px] italic">Source : CAF, Enquête Budget de Famille 2023, échelle OCDE (1er adulte = 1 UC, adulte/ado ≥ 14 ans = 0,5 UC, enfant &lt; 14 ans = 0,3 UC) ; inflation alimentaire 2023-2025 d'environ +14 % (INSEE), appliquée automatiquement.</p>
+                <p className="mt-1 text-[11px] italic">Source : CRÉDOC, enquête Comportements et attitudes alimentaires 2023, échelle OCDE (1er adulte = 1 UC, adulte/ado ≥ 14 ans = 0,5 UC, enfant &lt; 14 ans = 0,3 UC) ; hausse des prix alimentaires d'avril 2023 à octobre 2026 de +4 % (indice INSEE Alimentation), appliquée automatiquement.</p>
                 <p className="mt-2"><strong>Tolérance</strong> : de combien le menu peut dépasser le budget au maximum.</p>
                 <p className="mt-2"><strong>Temps max</strong> : temps de préparation maximum par repas, en semaine et le week-end.</p>
                 <p className="mt-2"><strong>Camping</strong> : avec des moyens de cuisson réduits (réchaud, pas de four), le menu se limite aux recettes réchaud + saladier et met en avant les recettes sans cuisson. Ton équipement habituel revient dès que tu le désactives.</p>
