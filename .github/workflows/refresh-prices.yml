@@ -42,13 +42,22 @@ jobs:
       - name: Open issue if refresh needed
         if: steps.audit.outputs.needs_refresh == 'true'
         uses: actions/github-script@v7
+        # Les sorties de l'audit passent par des variables d'environnement,
+        # jamais collées dans le code JS : une apostrophe dans le texte
+        # (« Médiane d'âge ») cassait le script (échec du 2026-12-02).
+        env:
+          MEDIAN_AGE: ${{ steps.audit.outputs.median_age }}
+          PCT_OVER_9: ${{ steps.audit.outputs.pct_over_9mo }}
+          FACTOR_TH: ${{ steps.audit.outputs.theoretical_factor }}
+          FACTOR_NOW: ${{ steps.audit.outputs.current_factor }}
+          ACTIONS: ${{ steps.audit.outputs.actions }}
         with:
           script: |
-            const median = '${{ steps.audit.outputs.median_age }}';
-            const pctOver9 = '${{ steps.audit.outputs.pct_over_9mo }}';
-            const factorTh = '${{ steps.audit.outputs.theoretical_factor }}';
-            const factorNow = '${{ steps.audit.outputs.current_factor }}';
-            const actions = '${{ steps.audit.outputs.actions }}';
+            const median = process.env.MEDIAN_AGE;
+            const pctOver9 = process.env.PCT_OVER_9;
+            const factorTh = process.env.FACTOR_TH;
+            const factorNow = process.env.FACTOR_NOW;
+            const actions = process.env.ACTIONS;
 
             const body = `## Audit automatique mensuel data-prices
 
