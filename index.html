@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Mijoterie — V2.166.1</title>
+<title>Mijoterie — V2.167.0</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- PWA : permet l'installation sur l'écran d'accueil iOS / Android -->
 <link rel="manifest" href="manifest.json">
@@ -83,7 +83,7 @@ if ("serviceWorker" in navigator) {
      dépendance CDN runtime. Le fichier tailwind.css est compilé depuis
      tailwind-input.css via la CLI tailwindcss (voir CLAUDE.md pour
      procédure rebuild après changement de classes dans index.html). -->
-<link rel="stylesheet" href="tailwind.css?v=2.166.1">
+<link rel="stylesheet" href="tailwind.css?v=2.167.0">
 <script>
   // V2.16.0 — Mode sombre/clair via classe `dark` sur <html>
   // Configuration Tailwind : mode `class` (toggle manuel) configuré dans
@@ -714,6 +714,10 @@ if ("serviceWorker" in navigator) {
         {
           "q": "Comment exporter mes données ?",
           "a": "Paramètres → section « 💾 Sauvegarde / restauration » → bouton « Exporter mes données ». L'app génère un fichier JSON contenant toutes tes données en clair (foyer, membres, allergies, menus, notes, journal) : transfère-le de préférence par câble USB ou en local (AirDrop, KDE Connect) plutôt que par une messagerie, et supprime-le une fois l'import fait. Sur l'autre appareil, même section, bouton « Importer depuis un fichier » pour restaurer."
+        },
+        {
+          "q": "Comment passer mes données sur un autre appareil sans fichier ?",
+          "a": "Paramètres → « 💾 Sauvegarde / restauration » → « 🔑 Code de transfert ». Sur l'appareil qui a tes données : « Envoyer mes données » affiche un code de 20 caractères et un QR code. Sur l'autre appareil : « J'ai un code de transfert », puis scanne le QR ou tape le code ; l'app te demande confirmation avant de remplacer quoi que ce soit. Tes données sont chiffrées sur ton appareil avec une clé tirée du code, que le serveur ne reçoit jamais : il ne stocke que du contenu illisible, l'efface dès la première lecture et au plus tard après 24 h. Elle n'utilise Internet que quand tu la lances. Garde le code pour toi : il ouvre toutes tes données (foyer, allergies, menus)."
         },
         {
           "q": "Comment effacer mes données ?",
@@ -12028,7 +12032,7 @@ if ("serviceWorker" in navigator) {
      disponible au démarrage. Lecture/écriture : scripts/recipes_store.py. -->
 <!-- V2.140.2 — ?v= (bumpé par scripts/bump-version.sh) : une page à jour ne doit JAMAIS lire un
      catalogue périmé resté dans le cache de l'ancienne version (SW). -->
-<script src="data/recipes.js?v=2.166.1"></script>
+<script src="data/recipes.js?v=2.167.0"></script>
 <script type="text/babel" data-presets="env,react">
 // ============================================================================
 // MENU IG BAS — V1
@@ -17677,6 +17681,226 @@ function QrScanner({onResult, onCancel}) {
       <button onClick={onCancel} className="bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 text-slate-800 dark:text-slate-100 px-3 py-1.5 rounded text-xs font-medium">
         Annuler
       </button>
+    </div>
+  );
+}
+
+// ============================================================================
+// D4 (2026-12-05) — Code de transfert : déplacer TOUTES ses données vers une
+// autre adresse (github.io → app.lamijoterie.eu) ou un autre appareil, sans
+// fichier. Le code (20 caractères, 100 bits) ne quitte jamais les appareils :
+// on en tire l'identifiant du dépôt (envoyé au serveur) ET la clé AES-GCM
+// (jamais envoyée). Le serveur ne garde que du chiffré, 24 h, une seule lecture.
+// Bloc extrait tel quel par scripts/test-sync-server.mjs (marqueurs).
+// ============================================================================
+// @@transfer-crypto:start
+const transferCrypto = (() => {
+  const ALPHA = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"; // Crockford : ni I, L, O, U (pas de confusion à la saisie)
+  const enc = new TextEncoder();
+  function toB64url(u8) {
+    let s = "";
+    for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
+    return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function fromB64url(s) {
+    const b = atob(String(s).replace(/-/g, "+").replace(/_/g, "/"));
+    const u = new Uint8Array(b.length);
+    for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+    return u;
+  }
+  // 20 caractères × 5 bits = 100 bits (256 est multiple de 32 → tirage uniforme).
+  const newCode = () => Array.from(crypto.getRandomValues(new Uint8Array(20)), x => ALPHA[x & 31]).join("");
+  // Accepte le code tapé (tirets, espaces, minuscules, O/0, I/L/1) ou le lien du QR.
+  function normalize(input) {
+    let s = String(input || "");
+    const m = s.match(/transfert=([0-9A-Za-z-]+)/);
+    if (m) s = m[1];
+    s = s.toUpperCase().replace(/[^0-9A-Z]/g, "").replace(/O/g, "0").replace(/[IL]/g, "1");
+    return s.length === 20 && [...s].every(c => ALPHA.includes(c)) ? s : null;
+  }
+  const format = code => code.match(/.{4}/g).join("-");
+  const link = code => "https://app.lamijoterie.eu/#transfert=" + format(code);
+  async function derive(code) {
+    const ikm = await crypto.subtle.importKey("raw", enc.encode(code), "HKDF", false, ["deriveBits", "deriveKey"]);
+    const salt = enc.encode("mijoterie-transfert-v1");
+    const tid = toB64url(new Uint8Array(await crypto.subtle.deriveBits(
+      {name: "HKDF", hash: "SHA-256", salt, info: enc.encode("id")}, ikm, 128)));
+    const key = await crypto.subtle.deriveKey({name: "HKDF", hash: "SHA-256", salt, info: enc.encode("cle")},
+      ikm, {name: "AES-GCM", length: 256}, false, ["encrypt", "decrypt"]);
+    return {tid, key};
+  }
+  async function seal(code, text) {
+    const {tid, key} = await derive(code);
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = new Uint8Array(await crypto.subtle.encrypt({name: "AES-GCM", iv, additionalData: enc.encode(tid)}, key, enc.encode(text)));
+    return {tid, iv: toB64url(iv), ct: toB64url(ct)};
+  }
+  async function open(code, {iv, ct}) {
+    const {tid, key} = await derive(code);
+    const pt = await crypto.subtle.decrypt({name: "AES-GCM", iv: fromB64url(iv), additionalData: enc.encode(tid)}, key, fromB64url(ct));
+    return new TextDecoder().decode(pt);
+  }
+  return {newCode, normalize, format, link, derive, seal, open};
+})();
+// @@transfer-crypto:end
+
+// Adresse de l'API : même origine sur lamijoterie.eu (et serveur maison) ;
+// depuis l'ancienne adresse github.io → sync.lamijoterie.eu (CORS autorisé).
+const transferApi = {
+  base() {
+    const h = location.hostname;
+    return (h === "lamijoterie.eu" || h.endsWith(".lamijoterie.eu") || h === "localhost" || h === "127.0.0.1" || h.endsWith(".local"))
+      ? "/api/v1" : "https://sync.lamijoterie.eu/api/v1";
+  },
+  async post(path, body) {
+    let res;
+    try {
+      res = await fetch(this.base() + path, {method: "POST", cache: "no-store",
+        headers: {"Content-Type": "application/json"}, body: JSON.stringify(body || {})});
+    } catch (e) { const err = new Error("OFFLINE"); err.code = "OFFLINE"; throw err; }
+    let j = {};
+    try { j = await res.json(); } catch (e) { /* corps non JSON (proxy) */ }
+    if (!res.ok) { const err = new Error(j.error || "HTTP_" + res.status); err.code = j.error || "HTTP_" + res.status; throw err; }
+    return j;
+  },
+};
+const TRANSFER_ERRORS = {
+  OFFLINE: "Pas de connexion internet. Le transfert a besoin du réseau (pas l'app elle-même).",
+  TRANSFER_UNKNOWN: "Code inconnu, déjà utilisé ou expiré (24 h). Crée un nouveau code sur l'appareil d'origine.",
+  RATE_LIMITED: "Trop d'essais d'affilée. Réessaie dans une heure.",
+  TOO_LARGE: "Tes données sont trop volumineuses pour un code de transfert : utilise « Exporter mes données ».",
+  HTTP_413: "Tes données sont trop volumineuses pour un code de transfert : utilise « Exporter mes données ».",
+  CAPACITY: "Le serveur de transfert est plein pour l'instant. Réessaie plus tard, ou utilise l'export en fichier.",
+  DECRYPT: "Ce code ne permet pas d'ouvrir les données. Vérifie-le, ou crée un nouveau code.",
+};
+const transferErrorText = e => TRANSFER_ERRORS[e?.code] || `Le transfert a échoué (${e?.code || e?.message || e}).`;
+
+// Carte « Code de transfert » (dans 💾 Sauvegarde). getExportText : texte de
+// l'export (même contenu que le fichier) ; onReceived : import (modal habituel).
+function TransferCard({getExportText, onReceived}) {
+  const fromLink = useMemo(() => {
+    const m = (location.hash || "").match(/transfert=([0-9A-Za-z-]+)/);
+    return m ? m[1] : "";
+  }, []);
+  const [mode, setMode] = useState(fromLink ? "receive" : null);
+  const [sent, setSent] = useState(null);       // {code, expiresAt}
+  const [input, setInput] = useState(fromLink);
+  const [scanning, setScanning] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState(null);         // {type, text}
+
+  const send = async () => {
+    setBusy(true); setMsg(null);
+    try {
+      const text = await getExportText();
+      const code = transferCrypto.newCode();
+      const box = await transferCrypto.seal(code, text);
+      const r = await transferApi.post("/transfers", box);
+      setSent({code, expiresAt: r.expiresAt});
+    } catch (e) {
+      console.error("[transfert] envoi :", e);
+      setMsg({type: "error", text: e?.code ? transferErrorText(e) : (e?.message || String(e))});
+    } finally { setBusy(false); }
+  };
+  const receive = async (raw) => {
+    const code = transferCrypto.normalize(raw ?? input);
+    if (!code) { setMsg({type: "error", text: "Le code fait 20 caractères (ex. 7K2M-…). Vérifie la saisie."}); return; }
+    setBusy(true); setMsg(null);
+    try {
+      const {tid} = await transferCrypto.derive(code);
+      const box = await transferApi.post(`/transfers/${tid}/claim`);
+      let text;
+      try { text = await transferCrypto.open(code, box); }
+      catch (e) { const err = new Error("DECRYPT"); err.code = "DECRYPT"; throw err; }
+      if (location.hash.includes("transfert=")) history.replaceState(null, "", location.pathname + location.search);
+      setInput("");
+      onReceived(text);
+    } catch (e) {
+      console.error("[transfert] réception :", e);
+      setMsg({type: "error", text: transferErrorText(e)});
+    } finally { setBusy(false); }
+  };
+
+  return (
+    <div className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-700">
+      <h4 className="font-semibold text-slate-800 dark:text-slate-100 mb-1">🔑 Code de transfert</h4>
+      <p className="text-sm text-slate-600 dark:text-slate-300 mb-3">
+        Pour tout déplacer vers un autre appareil ou la nouvelle adresse de l'app, sans fichier.
+        Tes données sont chiffrées sur cet appareil avec un code que toi seul vois ; le serveur ne
+        reçoit que du contenu illisible, l'efface à la première lecture et au plus tard après 24 h.
+      </p>
+      <div className="flex flex-wrap gap-2">
+        <button onClick={() => { setMode("send"); setMsg(null); }} disabled={busy}
+          className="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded text-sm font-medium">
+          📲 Envoyer mes données
+        </button>
+        <button onClick={() => { setMode("receive"); setMsg(null); }} disabled={busy}
+          className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded text-sm font-medium">
+          📥 J'ai un code de transfert
+        </button>
+      </div>
+
+      {mode === "send" && !sent && (
+        <div className="mt-3 space-y-2">
+          <p className="text-sm text-slate-600 dark:text-slate-300">
+            Un code va être créé pour <strong>toutes</strong> tes données (foyer, allergies, menus, notes).
+            Tes données restent aussi sur cet appareil.
+          </p>
+          <button onClick={send} disabled={busy}
+            className="bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 text-white px-4 py-2 rounded text-sm font-medium">
+            {busy ? "Chiffrement et envoi…" : "Créer le code"}
+          </button>
+        </div>
+      )}
+      {mode === "send" && sent && (
+        <div className="mt-3 space-y-2">
+          <p className="text-sm text-slate-700 dark:text-slate-200">
+            Sur l'autre appareil : <strong>Paramètres → 💾 Sauvegarde → « J'ai un code de transfert »</strong>,
+            puis scanne ce QR code ou tape le code.
+          </p>
+          <QrCodeSvg text={transferCrypto.link(sent.code)} size={200} />
+          <p className="font-mono text-lg font-bold text-slate-800 dark:text-slate-100 select-all">{transferCrypto.format(sent.code)}</p>
+          <p className="text-xs text-slate-500">
+            Valable jusqu'à {new Date(sent.expiresAt).toLocaleString("fr-FR", {weekday: "long", hour: "2-digit", minute: "2-digit"})},
+            une seule fois. Ne le partage qu'avec toi-même : il ouvre toutes tes données.
+          </p>
+          <button onClick={() => { setSent(null); setMode(null); }}
+            className="bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 text-slate-800 dark:text-slate-100 px-3 py-1.5 rounded text-xs font-medium">
+            Terminé
+          </button>
+        </div>
+      )}
+      {mode === "receive" && (
+        <div className="mt-3 space-y-2">
+          {scanning ? (
+            <QrScanner onResult={t => { setScanning(false); setInput(t); receive(t); }} onCancel={() => setScanning(false)} />
+          ) : (
+            <>
+              <input value={input} onChange={e => setInput(e.target.value)} placeholder="XXXX-XXXX-XXXX-XXXX-XXXX"
+                autoCapitalize="characters" autoCorrect="off" spellCheck={false}
+                className="w-full border border-slate-300 dark:border-slate-600 rounded px-2 py-1 text-sm font-mono" />
+              <div className="flex flex-wrap gap-2">
+                <button onClick={() => receive()} disabled={busy || !input.trim()}
+                  className="bg-sky-600 hover:bg-sky-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white px-4 py-2 rounded text-sm font-medium">
+                  {busy ? "Récupération…" : "Récupérer mes données"}
+                </button>
+                <button onClick={() => setScanning(true)} disabled={busy}
+                  className="bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 text-slate-800 dark:text-slate-100 px-4 py-2 rounded text-sm font-medium">
+                  📷 Scanner le QR code
+                </button>
+              </div>
+              <p className="text-xs text-slate-500">
+                Rien n'est remplacé sans ta confirmation : l'app t'affiche la date et la version des données reçues avant l'import.
+              </p>
+            </>
+          )}
+        </div>
+      )}
+      {msg && (
+        <div className={`mt-3 text-sm rounded px-3 py-2 border ${msg.type === "error" ? "bg-red-50 dark:bg-red-950 border-red-300 dark:border-red-700 text-red-800 dark:text-red-200" : "bg-blue-50 border-blue-300 text-blue-800"}`}>
+          {msg.text}
+        </div>
+      )}
     </div>
   );
 }
@@ -25360,35 +25584,41 @@ function SettingsView({state, update, updateProfile, section = "all", journal: j
   // AES locale (IndexedDB) disparaît — typiquement sur "Clear site data" ou
   // changement d'appareil. L'export doit rester portable pour servir de
   // backup.
+  // Contenu de l'export (fichier ET code de transfert D4). Lève une Error au
+  // message lisible par l'utilisateur si rien n'est exportable.
+  const buildExportPayload = async () => {
+    const raw = localStorage.getItem(STORAGE_KEY_V2);
+    if (!raw) throw new Error("Aucune donnée à exporter pour l'instant.");
+    let dataObj;
+    try { dataObj = JSON.parse(raw); }
+    catch (e) {
+      console.error("[export] localStorage non-JSON :", e);
+      throw new Error("Format de stockage invalide.");
+    }
+    if (dataObj?.encrypted) {
+      try {
+        const plaintext = await cryptoStore.decrypt(dataObj);
+        dataObj = JSON.parse(plaintext);
+      } catch (e) {
+        console.error("[export] déchiffrement échoué :", e);
+        throw new Error("Impossible de déchiffrer les données pour l'export (clé locale absente). Export annulé.");
+      }
+    }
+    const appVersion = (document.title.match(/V(\d+\.\d+\.\d+)/)?.[1]) || "?";
+    return {
+      schema: "menu-ig-bas-export",
+      schemaVersion: 1,
+      exportedAt: new Date().toISOString(),
+      appVersion,
+      data: dataObj,
+    };
+  };
+
   const exportData = async () => {
+    let payload;
+    try { payload = await buildExportPayload(); }
+    catch (e) { alert(e.message); return; }
     try {
-      const raw = localStorage.getItem(STORAGE_KEY_V2);
-      if (!raw) { alert("Aucune donnée à exporter pour l'instant."); return; }
-      let dataObj;
-      try { dataObj = JSON.parse(raw); }
-      catch (e) {
-        console.error("[export] localStorage non-JSON :", e);
-        alert("Format de stockage invalide.");
-        return;
-      }
-      if (dataObj?.encrypted) {
-        try {
-          const plaintext = await cryptoStore.decrypt(dataObj);
-          dataObj = JSON.parse(plaintext);
-        } catch (e) {
-          console.error("[export] déchiffrement échoué :", e);
-          alert("Impossible de déchiffrer les données pour l'export (clé locale absente). Export annulé.");
-          return;
-        }
-      }
-      const appVersion = (document.title.match(/V(\d+\.\d+\.\d+)/)?.[1]) || "?";
-      const payload = {
-        schema: "menu-ig-bas-export",
-        schemaVersion: 1,
-        exportedAt: new Date().toISOString(),
-        appVersion,
-        data: dataObj,
-      };
       const blob = new Blob([JSON.stringify(payload, null, 2)], {type: "application/json"});
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -26013,6 +26243,9 @@ function SettingsView({state, update, updateProfile, section = "all", journal: j
             {importStatus.msg}
           </div>
         )}
+        <TransferCard
+          getExportText={async () => JSON.stringify(await buildExportPayload())}
+          onReceived={text => processImportText(text, "(code de transfert)")} />
       </div>
       {/* V3.0 Phase 0.7 — Restauration des snapshots auto (B1) + opt-in UI V3 (C2). */}
       <BackupRestoreCard />

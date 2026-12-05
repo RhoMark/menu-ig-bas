@@ -32,6 +32,10 @@
  *     clé tirée de la phrase de 12 mots ; le serveur ne garde que cet
  *     emballage, un identifiant de recherche (rid) et le sha256 du jeton de
  *     preuve. Sans la phrase, il ne peut ni lire ni déballer.
+ *   - code de transfert (D4, 2026-12-05) : un export chiffré sur l'appareil
+ *     avec une clé tirée d'un code de 20 caractères que le serveur ne voit
+ *     jamais ; il ne garde que le chiffré, sous un identifiant (lui aussi
+ *     tiré du code), 24 h maximum et pour UNE seule lecture.
  *
  * Usage : node --disable-warning=ExperimentalWarning sync-server/server.mjs
  * Env   : MIJOTERIE_SYNC_PORT (8787), MIJOTERIE_SYNC_DB
@@ -52,6 +56,7 @@ export const MAX_DEVICES = 8;
 export const KEEP_VERSIONS = 3;              // dernière + 2 précédentes
 export const RETENTION_MS = 30 * 24 * 3600e3; // 30 jours
 export const CLOCK_SKEW_MS = 120e3;           // ±2 min
+export const TRANSFER_TTL_MS = 24 * 3600e3;   // code de transfert : valable 24 h
 const MAX_BODY = 2.5 * 1024 * 1024;           // corps HTTP max
 const MAX_ENVELOPE = 2 * 1024 * 1024;         // enveloppe foyer max
 // Phase 2·C — exposition sur Internet (VPS) : limites anti-abus. Valeurs par
@@ -62,6 +67,8 @@ export const DEFAULT_LIMITS = {
   maxHouseholds: 5000,       // foyers au total sur le serveur
   maxTotalBytes: 2 * 1024 ** 3, // 2 Go d'enveloppes chiffrées au total
   abandonMs: 180 * 24 * 3600e3, // foyer sans aucun appareil vu depuis 6 mois → supprimé
+  maxTransfers: 500,         // codes de transfert en attente au total
+  maxTransferBytes: 300 * 1024 ** 2, // 300 Mo de transferts chiffrés en attente au total
 };
 
 const sha256 = buf => createHash("sha256").update(buf).digest();
@@ -92,6 +99,9 @@ function openDb(path) {
     CREATE TABLE IF NOT EXISTS recovery (
       hid TEXT PRIMARY KEY, rid TEXT NOT NULL UNIQUE, verifier TEXT NOT NULL, epoch INTEGER NOT NULL,
       wrap TEXT NOT NULL, updated_at INTEGER NOT NULL);
+    CREATE TABLE IF NOT EXISTS transfers (
+      tid TEXT PRIMARY KEY, iv TEXT NOT NULL, ct TEXT NOT NULL,
+      byte_size INTEGER NOT NULL, created_at INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS key_wraps (
       hid TEXT NOT NULL, device_id TEXT NOT NULL, epoch INTEGER NOT NULL, from_device TEXT NOT NULL,
       wrap TEXT NOT NULL, PRIMARY KEY (hid, device_id));
@@ -141,6 +151,11 @@ export function createSyncServer({ dbPath, now = () => Date.now(), origins = [],
       wrap = excluded.wrap, updated_at = excluded.updated_at`),
     rewrapRecovery: db.prepare("UPDATE recovery SET epoch = ?, wrap = ?, updated_at = ? WHERE hid = ?"),
     deleteRecovery: db.prepare("DELETE FROM recovery WHERE hid = ?"),
+    transfer: db.prepare("SELECT * FROM transfers WHERE tid = ?"),
+    insertTransfer: db.prepare("INSERT INTO transfers (tid, iv, ct, byte_size, created_at) VALUES (?, ?, ?, ?, ?)"),
+    deleteTransfer: db.prepare("DELETE FROM transfers WHERE tid = ?"),
+    purgeTransfers: db.prepare("DELETE FROM transfers WHERE created_at < ?"),
+    transferStats: db.prepare("SELECT COUNT(*) AS n, COALESCE(SUM(byte_size), 0) AS bytes FROM transfers"),
     abandoned: db.prepare(`SELECT hid FROM households WHERE created_at < ?
       AND hid NOT IN (SELECT hid FROM devices WHERE last_seen >= ?)`),
   };
@@ -251,7 +266,29 @@ export function createSyncServer({ dbPath, now = () => Date.now(), origins = [],
 
     // GET /api/v1/health — surveillance (aucune donnée)
     if (M === "GET" && r.length === 1 && r[0] === "health") return [200, { ok: true }];
-    rateLimit(req, M === "POST" && r.length === 1 && (r[0] === "households" || r[0] === "join" || r[0] === "recover"));
+    rateLimit(req, M === "POST" && r.length === 1 && (r[0] === "households" || r[0] === "join" || r[0] === "recover" || r[0] === "transfers"));
+
+    // POST /api/v1/transfers {tid, iv, ct} — dépose un export CHIFFRÉ sur
+    // l'appareil (clé tirée du code de transfert, jamais envoyée). 24 h max.
+    if (M === "POST" && r.length === 1 && r[0] === "transfers") {
+      const b = parseJson(bodyBuf);
+      if (!isB64(b.tid, 64) || b.tid.length < 22 || !isB64(b.iv, 64) || !isB64(b.ct, MAX_ENVELOPE)) bad(400, "FIELDS_INVALID");
+      q.purgeTransfers.run(now() - TRANSFER_TTL_MS);
+      const st = q.transferStats.get();
+      if (st.n >= L.maxTransfers || st.bytes + b.ct.length > L.maxTransferBytes) bad(507, "CAPACITY");
+      if (q.transfer.get(b.tid)) bad(409, "TRANSFER_EXISTS");
+      const t = now();
+      q.insertTransfer.run(b.tid, b.iv, b.ct, b.ct.length, t);
+      return [201, { expiresAt: t + TRANSFER_TTL_MS }];
+    }
+    // POST /api/v1/transfers/:tid/claim — UNE seule lecture, puis effacé.
+    if (M === "POST" && r.length === 3 && r[0] === "transfers" && r[2] === "claim") {
+      q.purgeTransfers.run(now() - TRANSFER_TTL_MS);
+      const tr = isB64(r[1], 64) ? q.transfer.get(r[1]) : null;
+      if (!tr) bad(404, "TRANSFER_UNKNOWN"); // inconnu, déjà utilisé ou expiré : même réponse
+      q.deleteTransfer.run(r[1]);
+      return [200, { iv: tr.iv, ct: tr.ct }];
+    }
 
     // POST /api/v1/households — le fondateur crée le foyer (devient admin approuvé)
     if (M === "POST" && r.length === 1 && r[0] === "households") {
@@ -511,9 +548,9 @@ export function createSyncServer({ dbPath, now = () => Date.now(), origins = [],
     });
   });
   const purgeTimer = setInterval(() => {
-    try { q.pruneExpired.run(now() - RETENTION_MS); purgeAbandoned(); sweepBuckets(); } catch { /* noop */ }
+    try { q.pruneExpired.run(now() - RETENTION_MS); purgeAbandoned(); sweepBuckets(); q.purgeTransfers.run(now() - TRANSFER_TTL_MS); } catch { /* noop */ }
   }, 3600e3);
-  server.purgeNow = () => { q.pruneExpired.run(now() - RETENTION_MS); purgeAbandoned(); }; // tests
+  server.purgeNow = () => { q.pruneExpired.run(now() - RETENTION_MS); purgeAbandoned(); q.purgeTransfers.run(now() - TRANSFER_TTL_MS); }; // tests
   purgeTimer.unref();
   server.on("close", () => { clearInterval(purgeTimer); db.close(); });
   return server;
@@ -536,7 +573,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const trustProxy = process.env.MIJOTERIE_SYNC_TRUST_PROXY === "1";
   const limits = {};
   for (const [k, env] of [["perMinute", "MIJOTERIE_SYNC_PER_MINUTE"], ["createPerHour", "MIJOTERIE_SYNC_CREATE_PER_HOUR"],
-                          ["maxHouseholds", "MIJOTERIE_SYNC_MAX_HOUSEHOLDS"], ["maxTotalBytes", "MIJOTERIE_SYNC_MAX_BYTES"]]) {
+                          ["maxHouseholds", "MIJOTERIE_SYNC_MAX_HOUSEHOLDS"], ["maxTotalBytes", "MIJOTERIE_SYNC_MAX_BYTES"],
+                          ["maxTransfers", "MIJOTERIE_SYNC_MAX_TRANSFERS"], ["maxTransferBytes", "MIJOTERIE_SYNC_MAX_TRANSFER_BYTES"]]) {
     if (process.env[env]) limits[k] = Number(process.env[env]);
   }
   createSyncServer({ dbPath, origins, trustProxy, limits }).listen(port, "127.0.0.1", () =>

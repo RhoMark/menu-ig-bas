@@ -10,14 +10,14 @@ Cette page décrit comment l'application **Mijoterie** gère tes données. Le pr
 
 **Aucune donnée n'est collectée par un serveur, par nous, ou par un tiers.**
 
-L'application Mijoterie est une **PWA (Progressive Web App)** qui s'exécute entièrement dans ton navigateur. Il n'y a pas de backend, pas de compte, pas de cloud, pas de système de tracking.
+L'application Mijoterie est une **PWA (Progressive Web App)** qui s'exécute entièrement dans ton navigateur. Il n'y a pas de compte, pas de cloud, pas de système de tracking. Seule exception, et seulement si tu la lances : le **code de transfert** (voir plus bas), qui ne fait transiter que du contenu chiffré, effacé sous 24 h.
 
 Concrètement :
 - ❌ Aucun analytics (Google Analytics, Plausible, Matomo, etc.)
 - ❌ Aucun pixel publicitaire (Facebook, Google Ads, etc.)
 - ❌ Aucun cookie tiers
 - ❌ Aucune connexion réseau pour fonctionner (à part la première installation)
-- ❌ Aucun script externe sauf React et Tailwind via CDN (chargés une fois, mis en cache)
+- ❌ Aucun script externe : React, Babel, Tailwind et les polices sont servis avec l'app elle-même
 
 ---
 
@@ -39,6 +39,19 @@ Tes données restent **uniquement sur ton appareil**, dans la mémoire de ton na
 - Pour ne rien perdre : utilise le bouton **« Exporter »** dans Paramètres → Sauvegarde régulièrement.
 
 **Depuis la V2.10.0**, le contenu du `localStorage` est **chiffré au repos** avec **AES-GCM 256 bits** et une clé maître non-extractable stockée dans IndexedDB. Le navigateur garantit que la clé ne peut jamais sortir de ton appareil, même via un script malveillant. Aucun changement côté usage : transparent pour toi, mais protection réelle si quelqu'un dump ton stockage.
+
+### 🔑 Code de transfert (optionnel, à ta demande uniquement)
+
+Pour passer tes données sur un autre appareil sans fichier (Paramètres → Sauvegarde →
+« Code de transfert ») :
+- l'app **chiffre tout sur ton appareil** (AES-GCM 256 bits) avec une clé tirée d'un code de
+  20 caractères affiché à l'écran. Ce code n'est **jamais envoyé** ;
+- le serveur de Mijoterie (hébergé en Allemagne, chez Hetzner) reçoit uniquement ce contenu
+  chiffré, illisible pour lui, sous un identifiant lui aussi tiré du code ;
+- il l'**efface dès la première récupération**, et dans tous les cas après **24 heures** ;
+- aucun compte, aucune adresse e-mail, aucune adresse IP n'est enregistrée.
+
+Sans code de transfert lancé par toi, rien ne quitte ton appareil.
 
 ⚠️ Conséquence importante : si tu effaces le stockage du site (ou si Safari iOS le purge automatiquement après plusieurs jours sans visite), **la clé est perdue avec**. Une option de récupération est proposée à l'écran : importer un export JSON récent ou tout réinitialiser. **Fais un export JSON régulièrement** depuis Paramètres → Sauvegarde — c'est ton filet de sécurité.
 
@@ -92,7 +105,7 @@ L'application **n'utilise pas de cookies**. La persistance se fait via `localSto
 
 ## 🌐 Transferts internationaux
 
-**Aucun transfert.** Tes données ne quittent jamais ton appareil. Le code de l'application est hébergé sur GitHub Pages (États-Unis) mais il est **statique** : aucune information n'est envoyée du client vers GitHub pendant l'utilisation, sauf le téléchargement initial des fichiers HTML/JS/CSS (comme n'importe quel site web).
+**Aucun transfert de tes données hors de l'Union européenne.** Tes données restent sur ton appareil. Le code de l'application est servi par GitHub Pages (États-Unis) et par `lamijoterie.eu` (serveur Hetzner en Allemagne) : il est **statique**, aucune information n'est envoyée pendant l'utilisation, sauf le téléchargement des fichiers de l'app (comme n'importe quel site web). Le code de transfert, s'il est utilisé, passe uniquement par le serveur en Allemagne, et sous forme chiffrée.
 
 ---
 

@@ -402,6 +402,93 @@ await check("C2 · foyer abandonné (aucun appareil vu depuis 6 mois) purgé, fo
   assert.equal((await newHouse(H, { ip: "198.51.100.14" })).r.status, 201);
 });
 srv2.close();
+
+// ── D4 (2026-12-05) — code de transfert, avec le VRAI bloc transferCrypto ──
+const mt = src.match(/\/\/ @@transfer-crypto:start\n([\s\S]*?)\/\/ @@transfer-crypto:end/);
+if (!mt) { console.error("❌ Bloc @@transfer-crypto introuvable"); process.exit(1); }
+const tc = new Function(`${mt[1]}\nreturn transferCrypto;`)();
+const db3 = join(mkdtempSync(join(tmpdir(), "mij-sync-tr-")), "sync.db");
+const srv3 = createSyncServer({ dbPath: db3, now: () => clock, origins: ["https://rhomark.github.io"],
+  limits: { perMinute: 1000, createPerHour: 50, maxTransfers: 3 } });
+await new Promise(r => srv3.listen(0, "127.0.0.1", r));
+const B3 = `http://127.0.0.1:${srv3.address().port}`;
+const post3 = async (path, body, origin) => {
+  const res = await fetch(B3 + path, { method: "POST", body: JSON.stringify(body || {}),
+    headers: { "Content-Type": "application/json", ...(origin ? { Origin: origin } : {}) } });
+  return { status: res.status, body: await res.json(), cors: res.headers.get("access-control-allow-origin") };
+};
+const exportText = JSON.stringify({ schema: "menu-ig-bas-export", data: { schema: 2, users: [{ name: "Zéphyrine", allergies: ["peanuts"] }] } });
+
+await check("D4 · code : 20 caractères sans I/L/O/U, saisie tolérante (minuscules, tirets, O→0, lien du QR)", async () => {
+  const code = tc.newCode();
+  assert.match(code, /^[0-9A-HJKMNP-TV-Z]{20}$/);
+  assert.equal(tc.normalize(tc.format(code).toLowerCase()), code);
+  assert.equal(tc.normalize(" " + tc.format(code).replace(/-/g, " ") + " "), code);
+  assert.equal(tc.normalize(tc.link(code)), code);
+  assert.equal(tc.normalize("ABCD-EFGH-1JK0-MNPQ-RSTV".replace("1", "I").replace("0", "O")), "ABCDEFGH1JK0MNPQRSTV");
+  assert.equal(tc.normalize("trop court"), null);
+  assert.equal(tc.normalize(code + "Z"), null);
+});
+await check("D4 · transfert de bout en bout depuis github.io (CORS) : dépôt chiffré → récupération identique", async () => {
+  const code = tc.newCode();
+  const box = await tc.seal(code, exportText);
+  const up = await post3("/api/v1/transfers", box, "https://rhomark.github.io");
+  assert.equal(up.status, 201);
+  assert.equal(up.cors, "https://rhomark.github.io");
+  assert.ok(up.body.expiresAt > clock);
+  const { tid } = await tc.derive(tc.normalize(tc.format(code)));
+  const down = await post3(`/api/v1/transfers/${tid}/claim`); // nouvelle app : même origine que l'API
+  assert.equal(down.status, 200);
+  assert.equal(await tc.open(code, down.body), exportText);
+});
+await check("D4 · serveur aveugle : aucun prénom ni allergie en clair, et rien ne reste après lecture", async () => {
+  const code = tc.newCode();
+  const box = await tc.seal(code, exportText);
+  await post3("/api/v1/transfers", box);
+  const db = new DatabaseSync(db3);
+  const rows = db.prepare("SELECT * FROM transfers").all();
+  db.close();
+  const dump = JSON.stringify(rows);
+  assert.ok(rows.length === 1 && !dump.includes("Zéphyrine") && !dump.includes("peanuts") && !dump.includes(code));
+  await post3(`/api/v1/transfers/${box.tid}/claim`);
+  const db_ = new DatabaseSync(db3);
+  assert.equal(db_.prepare("SELECT COUNT(*) AS n FROM transfers").get().n, 0);
+  db_.close();
+});
+await check("D4 · une seule lecture : 2ᵉ récupération = TRANSFER_UNKNOWN", async () => {
+  const code = tc.newCode(), box = await tc.seal(code, exportText);
+  await post3("/api/v1/transfers", box);
+  assert.equal((await post3(`/api/v1/transfers/${box.tid}/claim`)).status, 200);
+  const again = await post3(`/api/v1/transfers/${box.tid}/claim`);
+  assert.equal(again.status, 404);
+  assert.equal(again.body.error, "TRANSFER_UNKNOWN");
+});
+await check("D4 · mauvais code (1 caractère changé) : identifiant différent → rien à récupérer", async () => {
+  const code = tc.newCode(), box = await tc.seal(code, exportText);
+  await post3("/api/v1/transfers", box);
+  const wrong = (code[0] === "A" ? "B" : "A") + code.slice(1);
+  const { tid } = await tc.derive(wrong);
+  assert.notEqual(tid, box.tid);
+  assert.equal((await post3(`/api/v1/transfers/${tid}/claim`)).status, 404);
+  await assert.rejects(tc.open(wrong, box)); // et même avec le chiffré en main, la clé ne l'ouvre pas
+  await post3(`/api/v1/transfers/${box.tid}/claim`); // ménage
+});
+await check("D4 · expiration 24 h, dépôt en double refusé, chiffré altéré refusé, plafond de dépôts", async () => {
+  const code = tc.newCode(), box = await tc.seal(code, exportText);
+  assert.equal((await post3("/api/v1/transfers", box)).status, 201);
+  assert.equal((await post3("/api/v1/transfers", box)).status, 409);
+  clock += 24 * 3600e3 + 1000;
+  assert.equal((await post3(`/api/v1/transfers/${box.tid}/claim`)).status, 404);
+  const c2 = tc.newCode(), b2 = await tc.seal(c2, exportText);
+  const flipped = { ...b2, ct: (b2.ct[0] === "A" ? "B" : "A") + b2.ct.slice(1) };
+  await assert.rejects(tc.open(c2, flipped));
+  assert.equal((await post3("/api/v1/transfers", { tid: "x", iv: b2.iv, ct: b2.ct })).status, 400);
+  const many = [];
+  for (let i = 0; i < 3; i++) many.push(await post3("/api/v1/transfers", await tc.seal(tc.newCode(), "x")));
+  assert.deepEqual(many.map(r => r.status), [201, 201, 201]);
+  assert.equal((await post3("/api/v1/transfers", await tc.seal(tc.newCode(), "x"))).status, 507); // maxTransfers = 3
+});
+srv3.close();
 console.log("━".repeat(28));
 if (process.exitCode) { console.error("❌ serveur de sync : échec"); process.exit(1); }
 console.log(`✅ serveur de sync : ${ok} vérifications OK`);
