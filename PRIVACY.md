@@ -1,8 +1,8 @@
-# Politique de confidentialité — Mijoterie
+# Politique de confidentialité — La Mijoterie
 
 **Dernière mise à jour : 27 avril 2026 (V2.10.0)**
 
-Cette page décrit comment l'application **Mijoterie** gère tes données. Le principe directeur est simple : **rien ne quitte ton appareil**.
+Cette page décrit comment l'application **La Mijoterie** gère tes données. Le principe directeur est simple : **rien ne quitte ton appareil**.
 
 ---
 
@@ -10,7 +10,7 @@ Cette page décrit comment l'application **Mijoterie** gère tes données. Le pr
 
 **Aucune donnée n'est collectée par un serveur, par nous, ou par un tiers.**
 
-L'application Mijoterie est une **PWA (Progressive Web App)** qui s'exécute entièrement dans ton navigateur. Il n'y a pas de compte, pas de cloud, pas de système de tracking. Seule exception, et seulement si tu la lances : le **code de transfert** (voir plus bas), qui ne fait transiter que du contenu chiffré, effacé sous 24 h.
+L'application La Mijoterie est une **PWA (Progressive Web App)** qui s'exécute entièrement dans ton navigateur. Il n'y a pas de compte, pas de cloud, pas de système de tracking. Seule exception, et seulement si tu la lances : le **code de transfert** (voir plus bas), qui ne fait transiter que du contenu chiffré, effacé sous 24 h.
 
 Concrètement :
 - ❌ Aucun analytics (Google Analytics, Plausible, Matomo, etc.)
@@ -46,7 +46,7 @@ Pour passer tes données sur un autre appareil sans fichier (« Technique » ou 
 « Code de transfert ») :
 - l'app **chiffre tout sur ton appareil** (AES-GCM 256 bits) avec une clé tirée d'un code de
   20 caractères affiché à l'écran. Ce code n'est **jamais envoyé** ;
-- le serveur de Mijoterie (hébergé en Allemagne, chez Hetzner) reçoit uniquement ce contenu
+- le serveur de La Mijoterie (hébergé en Allemagne, chez Hetzner) reçoit uniquement ce contenu
   chiffré, illisible pour lui, sous un identifiant lui aussi tiré du code ;
 - il l'**efface dès la première récupération**, et dans tous les cas après **24 heures** ;
 - aucun compte, aucune adresse e-mail, aucune adresse IP n'est enregistrée.

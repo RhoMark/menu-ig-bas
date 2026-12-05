@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Mijoterie — V2.168.0</title>
+<title>La Mijoterie — V2.169.0</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- PWA : permet l'installation sur l'écran d'accueil iOS / Android -->
 <link rel="manifest" href="manifest.json">
@@ -10,7 +10,7 @@
 <link rel="icon" type="image/svg+xml" href="icon-source.svg">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Mijoterie">
+<meta name="apple-mobile-web-app-title" content="La Mijoterie">
 <meta name="theme-color" content="#2E5B4E">
 <!-- Service Worker : permet le mode hors-ligne (HTTPS uniquement) -->
 <script>
@@ -83,7 +83,7 @@ if ("serviceWorker" in navigator) {
      dépendance CDN runtime. Le fichier tailwind.css est compilé depuis
      tailwind-input.css via la CLI tailwindcss (voir CLAUDE.md pour
      procédure rebuild après changement de classes dans index.html). -->
-<link rel="stylesheet" href="tailwind.css?v=2.168.0">
+<link rel="stylesheet" href="tailwind.css?v=2.169.0">
 <script>
   // V2.16.0 — Mode sombre/clair via classe `dark` sur <html>
   // Configuration Tailwind : mode `class` (toggle manuel) configuré dans
@@ -226,7 +226,7 @@ if ("serviceWorker" in navigator) {
 <body class="bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 min-h-screen">
 <div id="root">
   <div style="padding:40px;text-align:center;font-family:sans-serif;">
-    <p>⏳ Chargement de Mijoterie…</p>
+    <p>⏳ Chargement de La Mijoterie…</p>
     <p style="font-size:12px;color:#888;margin-top:8px;">Si rien ne se passe après quelques secondes, essayez de recharger la page. L'application fonctionne 100% hors-ligne (aucune ressource externe).</p>
   </div>
 </div>
@@ -736,7 +736,7 @@ if ("serviceWorker" in navigator) {
       "qa": [
         {
           "q": "Comment installer l'app sur mon téléphone ?",
-          "a": "iOS (Safari) : ouvre menu-ig-bas dans Safari → bouton Partager → « Sur l'écran d'accueil ». Android (Chrome/Brave) : menu ⋮ → « Installer l'application » ou « Ajouter à l'écran d'accueil ». Desktop (Chrome/Edge/Brave) : icône d'installation 💻 dans la barre d'adresse, ou menu → « Installer Mijoterie ». Une fois installée, l'app apparaît comme une vraie app native."
+          "a": "iOS (Safari) : ouvre menu-ig-bas dans Safari → bouton Partager → « Sur l'écran d'accueil ». Android (Chrome/Brave) : menu ⋮ → « Installer l'application » ou « Ajouter à l'écran d'accueil ». Desktop (Chrome/Edge/Brave) : icône d'installation 💻 dans la barre d'adresse, ou menu → « Installer La Mijoterie ». Une fois installée, l'app apparaît comme une vraie app native."
         },
         {
           "q": "Pourquoi l'app fonctionne hors connexion ?",
@@ -12032,7 +12032,7 @@ if ("serviceWorker" in navigator) {
      disponible au démarrage. Lecture/écriture : scripts/recipes_store.py. -->
 <!-- V2.140.2 — ?v= (bumpé par scripts/bump-version.sh) : une page à jour ne doit JAMAIS lire un
      catalogue périmé resté dans le cache de l'ancienne version (SW). -->
-<script src="data/recipes.js?v=2.168.0"></script>
+<script src="data/recipes.js?v=2.169.0"></script>
 <script type="text/babel" data-presets="env,react">
 // ============================================================================
 // MENU IG BAS — V1
@@ -14481,7 +14481,7 @@ const householdCrypto = (() => {
   async function open(envelope, rawKey) {
     if (!envelope || envelope.format !== FORMAT || envelope.v !== 1 || typeof envelope.hid !== "string"
         || typeof envelope.iv !== "string" || typeof envelope.ct !== "string") {
-      throw fail("FORMAT", "Ce fichier n'est pas un fichier foyer Mijoterie");
+      throw fail("FORMAT", "Ce fichier n'est pas un fichier foyer La Mijoterie");
     }
     let pt;
     try {
@@ -14497,7 +14497,7 @@ const householdCrypto = (() => {
   function inviteString(hid, rawKey) { return `${INVITE_PREFIX}${hid}:${toB64url(rawKey)}`; }
   function parseInvite(str) {
     const s = String(str || "").trim();
-    if (!s.startsWith(INVITE_PREFIX)) throw fail("INVITE_INVALID", "Ce QR code n'est pas une invitation Mijoterie");
+    if (!s.startsWith(INVITE_PREFIX)) throw fail("INVITE_INVALID", "Ce QR code n'est pas une invitation La Mijoterie");
     const [hid, k] = s.slice(INVITE_PREFIX.length).split(":");
     const raw = k ? fromB64url(k) : null;
     if (!/^hh_[A-Za-z0-9_-]{16,}$/.test(hid || "") || !raw || raw.length !== 32) {
@@ -17465,7 +17465,7 @@ function ConsentModal({onConsent, onRestore}) {
   return (
     <div className="fixed inset-0 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center z-50 p-4 overflow-auto">
       <div className="bg-white dark:bg-slate-800 rounded-lg shadow-xl border border-slate-200 dark:border-slate-700 max-w-2xl w-full p-6 my-8">
-        <h2 className="text-2xl font-bold text-emerald-700 dark:text-emerald-300 mb-2">Bienvenue sur Mijoterie</h2>
+        <h2 className="text-2xl font-bold text-emerald-700 dark:text-emerald-300 mb-2">Bienvenue sur La Mijoterie</h2>
         <p className="text-sm text-slate-600 dark:text-slate-300 mb-5">
           Avant de commencer, voici comment cette app fonctionne. Trois choses simples à savoir.
         </p>
@@ -17511,7 +17511,7 @@ function ConsentModal({onConsent, onRestore}) {
         {onRestore && (
           <button onClick={onRestore}
             className="mt-2 w-full bg-sky-600 hover:bg-sky-700 text-white font-semibold py-3 rounded-md">
-            📥 J'ai compris — j'avais déjà Mijoterie, récupérer mes données
+            📥 J'ai compris — j'avais déjà La Mijoterie, récupérer mes données
           </button>
         )}
       </div>
@@ -17789,7 +17789,7 @@ function TransferCard({getExportText, onReceived}) {
     return m ? m[1] : "";
   }, []);
   // D5 — ouverture demandée par la bannière « déménagement » (send) ou par
-  // l'écran d'accueil « J'avais déjà Mijoterie » (receive) : drapeau à usage unique.
+  // l'écran d'accueil « J'avais déjà La Mijoterie » (receive) : drapeau à usage unique.
   const asked = useMemo(() => { const a = window.__OPEN_TRANSFER || null; window.__OPEN_TRANSFER = null; return a; }, []);
   const [mode, setMode] = useState(fromLink ? "receive" : asked);
   const cardRef = useRef(null);
@@ -18491,13 +18491,13 @@ function FoyerLabCard({state, update}) {
     document.body.appendChild(f);
     const d = f.contentDocument;
     d.open();
-    d.write(`<!doctype html><meta charset="utf-8"><title>Kit de secours Mijoterie</title>
+    d.write(`<!doctype html><meta charset="utf-8"><title>Kit de secours La Mijoterie</title>
 <body style="font-family:Georgia,serif;padding:32px;color:#222">
-<h1 style="font-size:22px">Mijoterie — Kit de secours du foyer</h1>
+<h1 style="font-size:22px">La Mijoterie — Kit de secours du foyer</h1>
 <p>Imprimé le ${new Date().toLocaleDateString("fr-FR")}. Ces 12 mots permettent de retrouver tout le foyer si tous les appareils sont perdus.</p>
 <ol style="columns:2;font-size:20px;line-height:1.9;font-family:ui-monospace,monospace">${kit.words.map(w => `<li>${w}</li>`).join("")}</ol>
 <p style="margin-top:24px"><b>Range cette feuille en lieu sûr</b> (avec tes papiers importants). Quiconque a ces mots peut ouvrir le foyer : ne la photographie pas, ne l'envoie pas.</p>
-<p>Pour récupérer : Mijoterie → Mon foyer → Foyer partagé → « Récupérer avec la phrase de secours ».</p></body>`);
+<p>Pour récupérer : La Mijoterie → Mon foyer → Foyer partagé → « Récupérer avec la phrase de secours ».</p></body>`);
     d.close();
     setTimeout(() => { try { f.contentWindow.focus(); f.contentWindow.print(); } finally { setTimeout(() => f.remove(), 60000); } }, 200);
   };
@@ -19033,7 +19033,7 @@ function RecoveryView({onResolved}) {
         return;
       }
       if (!v2) {
-        setStatus({type:"error", msg:"Format de fichier non reconnu (besoin d'un export Mijoterie, format V2 en clair)"});
+        setStatus({type:"error", msg:"Format de fichier non reconnu (besoin d'un export La Mijoterie, format V2 en clair)"});
         return;
       }
       // Re-chiffre avec la nouvelle clé locale (qui sera générée par cryptoStore.encrypt).
@@ -19958,7 +19958,7 @@ function App({initialState}) {
       <footer className={`no-print text-center py-3 text-xs ${window.__V3_UI ? "bg-surface-2 text-muted border-t border-line md:pl-60 mb-[calc(4rem+env(safe-area-inset-bottom))] md:mb-0" : "bg-slate-900 text-slate-400 dark:text-slate-500"}`}>
         {/* S3 — 5 touches rapides sur la version = bascule du labo « Foyer partagé »
             (indispensable sur une app iPhone installée : pas de barre d'adresse pour ?sync=lab). */}
-        <span onClick={labTap}>Mijoterie {(/V\d+\.\d+\.\d+/.exec(document.title)?.[0]) || ""}</span> — prototype local • Données stockées dans votre navigateur ·{" "}
+        <span onClick={labTap}>La Mijoterie {(/V\d+\.\d+\.\d+/.exec(document.title)?.[0]) || ""}</span> — prototype local • Données stockées dans votre navigateur ·{" "}
         <a href="https://github.com/RhoMark/menu-ig-bas/blob/main/PRIVACY.md"
           target="_blank" rel="noopener noreferrer"
           className={window.__V3_UI ? "underline hover:text-ink" : "underline hover:text-slate-200"}>Confidentialité</a>
@@ -20115,7 +20115,7 @@ function MovingBanner({onTransfer}) {
   const [open, setOpen] = useState(false);
   return (
     <div className="mb-4 bg-amber-50 dark:bg-amber-950 border border-amber-300 dark:border-amber-700 rounded-lg p-4 text-sm text-amber-900 dark:text-amber-100">
-      <div className="font-semibold mb-1">🏠 Mijoterie déménage sur app.lamijoterie.eu</div>
+      <div className="font-semibold mb-1">🏠 La Mijoterie déménage sur app.lamijoterie.eu</div>
       <p className="mb-2">
         Cette adresse va s'arrêter. Tes données ne suivent pas toutes seules : transfère-les avec un code,
         en 3 minutes. Elles restent aussi ici tant que tu ne les effaces pas.
@@ -20124,7 +20124,7 @@ function MovingBanner({onTransfer}) {
         <ol className="space-y-1 mb-3">
           <li><strong>1.</strong> Ouvre <a href="https://app.lamijoterie.eu" target="_blank" rel="noopener" className="underline font-semibold">app.lamijoterie.eu</a>
             {" "}(sur iPhone / iPad : dans Safari) et installe-la sur l'écran d'accueil, comme cette app-ci.</li>
-          <li><strong>2.</strong> Dans la nouvelle app, choisis « <strong>J'avais déjà Mijoterie</strong> ».</li>
+          <li><strong>2.</strong> Dans la nouvelle app, choisis « <strong>J'avais déjà La Mijoterie</strong> ».</li>
           <li><strong>3.</strong> Reviens ici, appuie sur « <strong>Transférer mes données</strong> », crée le code et copie-le
             (ou scanne le QR si la nouvelle app est sur un autre appareil).</li>
           <li><strong>4.</strong> Colle le code dans la nouvelle app, vérifie ton foyer et tes allergies… c'est fait.</li>
@@ -20159,7 +20159,7 @@ function TopBar({view, setView}) {
         <div className="flex items-center gap-3">
           <img src="icon-source.svg" alt="" className="w-9 h-9" />
           <div>
-            <h1 className="text-xl font-bold leading-tight">Mijoterie</h1>
+            <h1 className="text-xl font-bold leading-tight">La Mijoterie</h1>
             <p className="text-xs text-emerald-100">Planification familiale · V1</p>
           </div>
         </div>
@@ -20356,7 +20356,7 @@ function V3Nav({view, setView, state, onTutorial}) {
   const wordmark = (
     <span className="flex items-center gap-2.5">
       <img src="icon-source.svg" alt="" className="w-8 h-8 flex-shrink-0" />
-      <span className="font-title text-2xl font-semibold text-ink tracking-tight">Mijoterie</span>
+      <span className="font-title text-2xl font-semibold text-ink tracking-tight">La Mijoterie</span>
     </span>
   );
   return (
@@ -25728,7 +25728,7 @@ function SettingsView({state, update, updateProfile, section = "all", journal: j
       const isV2Plain = data?.schema === 2;
       const isEncryptedV2 = data?.encrypted === true && typeof data?.iv === "string" && typeof data?.ct === "string";
       if (payload?.schema !== "menu-ig-bas-export" || !data || (!isV2Plain && !isEncryptedV2)) {
-        setImportStatus({type: "error", msg: "Ce fichier n'est pas un export Mijoterie (V2). Schema détecté : " + (payload?.schema || "absent")});
+        setImportStatus({type: "error", msg: "Ce fichier n'est pas un export La Mijoterie (V2). Schema détecté : " + (payload?.schema || "absent")});
         return false;
       }
       if (isEncryptedV2) {
@@ -26595,7 +26595,7 @@ function PrintMenuPage({weekStart, menu, profile}) {
       `}</style>
       <div className="flex justify-between items-end mb-3 border-b-2 border-emerald-700 pb-2">
         <div>
-          <h1 className="text-xl font-bold text-emerald-800 dark:text-emerald-200">Mijoterie — Semaine du {formatShort(weekStart)} au {formatShort(addDays(weekStart,6))}</h1>
+          <h1 className="text-xl font-bold text-emerald-800 dark:text-emerald-200">La Mijoterie — Semaine du {formatShort(weekStart)} au {formatShort(addDays(weekStart,6))}</h1>
           <p className="text-xs text-slate-600 dark:text-slate-300">{profile.members.length} pers. (≈ {mult.toFixed(1)} adultes équivalents) · {SEASON_FR[getSeason(weekStart)]}</p>
         </div>
         <div className="text-xs text-slate-500 dark:text-slate-400">Imprimé le {new Date().toLocaleDateString("fr-FR")}</div>
@@ -26683,7 +26683,7 @@ function PrintMenuPage({weekStart, menu, profile}) {
       </table>
         );
       })()}
-      <p className="text-[8pt] text-slate-500 dark:text-slate-400 mt-3 text-center">Mijoterie {(/V\d+\.\d+\.\d+/.exec(document.title)?.[0]) || ""} · prototype</p>
+      <p className="text-[8pt] text-slate-500 dark:text-slate-400 mt-3 text-center">La Mijoterie {(/V\d+\.\d+\.\d+/.exec(document.title)?.[0]) || ""} · prototype</p>
     </div>
   );
 }
