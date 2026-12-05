@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>La Mijoterie — V2.169.3</title>
+<title>La Mijoterie — V2.170.0</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- PWA : permet l'installation sur l'écran d'accueil iOS / Android -->
 <link rel="manifest" href="manifest.json">
@@ -83,7 +83,7 @@ if ("serviceWorker" in navigator) {
      dépendance CDN runtime. Le fichier tailwind.css est compilé depuis
      tailwind-input.css via la CLI tailwindcss (voir CLAUDE.md pour
      procédure rebuild après changement de classes dans index.html). -->
-<link rel="stylesheet" href="tailwind.css?v=2.169.3">
+<link rel="stylesheet" href="tailwind.css?v=2.170.0">
 <script>
   // V2.16.0 — Mode sombre/clair via classe `dark` sur <html>
   // Configuration Tailwind : mode `class` (toggle manuel) configuré dans
@@ -128,19 +128,20 @@ if ("serviceWorker" in navigator) {
     } catch (e) { window.__V3_UI = false; }
   })();
 
-  // V3.0 Phase 2·L (S3) — Flag labo « Foyer partagé » (clé de foyer + fichier
-  // foyer chiffré). DÉFAUT OFF : invisible aux beta testeurs (shadow mode).
-  // Activation pour un seul navigateur : ?sync=lab ; retour : ?sync=off.
-  (function resolveSyncLab() {
+  // Synchro du foyer (Phase 2·C, C5 — V2.170.0) : la carte « Synchroniser mes
+  // appareils » est visible pour tous, mais RIEN n'est envoyé tant que
+  // l'utilisateur ne crée ou ne rejoint pas un foyer (INV-4 : opt-in).
+  // Masquer la carte sur ce navigateur : ?sync=off ; la réafficher : ?sync=on.
+  // Pas de synchro sur l'ancienne adresse github.io (aucun serveur derrière, D5).
+  (function resolveSync() {
     try {
       var KEY = 'menu-ig-bas-synclab';
-      // Nettoyage : une ponctuation collée par copier-coller (« ?sync=lab, ») ne doit pas faire échouer.
+      // Nettoyage : une ponctuation collée par copier-coller (« ?sync=off, ») ne doit pas faire échouer.
       var s = (new URLSearchParams(window.location.search).get('sync') || '').replace(/[^a-z]/gi, '').toLowerCase();
-      if (s === 'lab') localStorage.setItem(KEY, 'on');
-      else if (s === 'off') localStorage.removeItem(KEY);
-      // Pas de synchro sur l'ancienne adresse github.io (aucun serveur derrière, déménagement D5).
-      window.__SYNC_LAB = localStorage.getItem(KEY) === 'on' && location.hostname !== 'rhomark.github.io';
-    } catch (e) { window.__SYNC_LAB = false; }
+      if (s === 'on' || s === 'lab') localStorage.setItem(KEY, 'on');
+      else if (s === 'off') localStorage.setItem(KEY, 'off');
+      window.__SYNC_ENABLED = localStorage.getItem(KEY) !== 'off' && location.hostname !== 'rhomark.github.io';
+    } catch (e) { window.__SYNC_ENABLED = false; }
   })();
 </script>
 <!-- V3.0 Phase 2·L (S0) — React/ReactDOM/Babel VENDORISÉS en local (étaient sur
@@ -710,7 +711,7 @@ if ("serviceWorker" in navigator) {
       "qa": [
         {
           "q": "Mes données sont-elles envoyées sur un serveur ?",
-          "a": "NON. Tout est stocké localement dans ton navigateur (localStorage + IndexedDB), chiffré avec une clé AES-GCM 256 bits non extractible. Aucune connexion réseau pour utiliser l'app, aucun compte à créer, aucun suivi statistique, aucun traqueur, aucun cookie tiers. Le code est public sur GitHub (RhoMark/menu-ig-bas). Tu peux vérifier toi-même."
+          "a": "Pas sans ton accord. Tout est stocké sur ton appareil, dans ton navigateur (localStorage + IndexedDB), chiffré avec une clé AES-GCM 256 bits non extractible. Aucun compte, aucun suivi statistique, aucun traqueur, aucun cookie tiers. Deux options, que toi seul déclenches, passent par notre serveur en Allemagne (Hetzner) : le code de transfert et la synchro du foyer partagé. Dans les deux cas, tes données sont chiffrées sur ton appareil avant l'envoi et le serveur ne peut pas les lire. Le code est public sur GitHub (RhoMark/menu-ig-bas) : tu peux vérifier toi-même."
         },
         {
           "q": "Comment exporter mes données ?",
@@ -719,6 +720,18 @@ if ("serviceWorker" in navigator) {
         {
           "q": "Comment passer mes données sur un autre appareil sans fichier ?",
           "a": "« Technique » (ou « Paramètres » dans l'interface classique) → « 💾 Sauvegarde / restauration » → « 🔑 Code de transfert ». Sur l'appareil qui a tes données : « Envoyer mes données » affiche un code de 20 caractères et un QR code. Sur l'autre appareil : « J'ai un code de transfert », puis scanne le QR ou tape le code ; l'app te demande confirmation avant de remplacer quoi que ce soit. Tes données sont chiffrées sur ton appareil avec une clé tirée du code, que le serveur ne reçoit jamais : il ne stocke que du contenu illisible, l'efface dès la première lecture et au plus tard après 24 h. Elle n'utilise Internet que quand tu la lances. Garde le code pour toi : il ouvre toutes tes données (foyer, allergies, menus)."
+        },
+        {
+          "q": "Comment synchroniser mes appareils (téléphone, tablette, ordinateur) ?",
+          "a": "Mon foyer → « 🏠 Foyer partagé ». C'est une option, désactivée tant que tu ne l'actives pas. Sur l'appareil qui a tes données : « Créer le foyer partagé » (tu choisis l'administrateur), puis « ☁ Activer la synchro » et crée le kit de secours (12 mots à garder sur papier ou dans un gestionnaire de mots de passe). Sur chaque autre appareil (jusqu'à 8) : « Rejoindre un foyer existant », scanne le QR code affiché par « Inviter un appareil » (ou tape le code écrit dessous), puis approuve l'appareil depuis l'administrateur. Ensuite tout se met à jour tout seul : à l'ouverture, toutes les 30 secondes et juste après chaque modification. Ton foyer est chiffré sur ton appareil avant l'envoi : le serveur (en Allemagne) ne voit qu'un bloc illisible. Seul un appareil administrateur peut retirer une allergie, changer un profil santé ou les membres."
+        },
+        {
+          "q": "Sur iPhone, iPad ou Mac, la synchro ou la caméra ne marche pas (« mode Isolement »)",
+          "a": "Le mode Isolement d'Apple (Lockdown Mode) retire à Safari le coffre de stockage dont la synchro a besoin pour garder la clé du foyer, ainsi que l'accès à la caméra. Tu peux exclure La Mijoterie seulement : ouvre app.lamijoterie.eu dans Safari → menu de la page (aA) → Réglages du site web → désactive le mode Isolement, puis recharge. Si l'app est installée sur l'écran d'accueil, supprime l'icône et réinstalle-la depuis Safari après ce réglage. Sans caméra, tape à la main le code affiché sous le QR code. Exclure un site réduit un peu la protection du mode Isolement pour ce site : c'est à toi de choisir."
+        },
+        {
+          "q": "Comment arrêter la synchro et effacer mon foyer du serveur ?",
+          "a": "Depuis un appareil administrateur : Mon foyer → Foyer partagé → « 🗑 Supprimer le foyer du serveur ». Tout ce que le serveur gardait (foyer chiffré, appareils, kit de secours) est effacé ; tes données restent sur chacun de tes appareils. Pour retirer un seul appareil : « 📱 Appareils » → « Retirer » (la clé du foyer est alors changée pour que l'appareil retiré ne puisse plus rien lire). Un foyer dont aucun appareil ne s'est connecté depuis 6 mois est effacé automatiquement du serveur."
         },
         {
           "q": "Comment effacer mes données ?",
@@ -776,7 +789,7 @@ if ("serviceWorker" in navigator) {
         },
         {
           "q": "Le code est ouvert ?",
-          "a": "Oui — dépôt public github.com/RhoMark/menu-ig-bas. Servi via GitHub Pages pour permettre l'installation PWA depuis une URL fixe. Tout le code (front + données + service worker) est lisible. Aucun secret, clé d'API ou identifiant n'est commité. Les données utilisateur ne quittent jamais ton appareil."
+          "a": "Oui — dépôt public github.com/RhoMark/menu-ig-bas. Servi via GitHub Pages pour permettre l'installation PWA depuis une URL fixe. Tout le code (front + données + service worker) est lisible. Aucun secret, clé d'API ou identifiant n'est commité. Les données utilisateur ne quittent ton appareil que si tu lances un code de transfert ou la synchro, et toujours chiffrées."
         },
         {
           "q": "Comment contribuer ou signaler un bug ?",
@@ -12033,7 +12046,7 @@ if ("serviceWorker" in navigator) {
      disponible au démarrage. Lecture/écriture : scripts/recipes_store.py. -->
 <!-- V2.140.2 — ?v= (bumpé par scripts/bump-version.sh) : une page à jour ne doit JAMAIS lire un
      catalogue périmé resté dans le cache de l'ancienne version (SW). -->
-<script src="data/recipes.js?v=2.169.3"></script>
+<script src="data/recipes.js?v=2.170.0"></script>
 <script type="text/babel" data-presets="env,react">
 // ============================================================================
 // MENU IG BAS — V1
@@ -14412,7 +14425,7 @@ const cryptoStore = (() => {
 
 // ============================================================================
 // V3.0 Phase 2·L (S3) — Clé de foyer + fichier foyer chiffré (labo, gated
-// window.__SYNC_LAB). DISTINCTE de la clé maître au repos (cryptoStore) :
+// window.__SYNC_ENABLED). DISTINCTE de la clé maître au repos (cryptoStore) :
 // - clé maître = propre à CET appareil, non extractible, chiffre localStorage ;
 // - clé de foyer = PARTAGÉE entre les appareils de la famille (QR / code de
 //   secours, jamais via un serveur — INV-2), chiffre le « blob » du foyer.
@@ -14993,7 +15006,15 @@ function actorContext(state) {
   // Un appareil perso administrateur du serveur peut déjà faire entrer un appareil
   // (donc donner accès à tout le foyer) : il garde aussi la gestion du foyer.
   const deviceAdmin = deviceMode === "personal" && !!dev.server?.isAdmin;
-  const canAdmin = deviceAdmin || ((role === "admin" || role === "coadmin") && (deviceMode === "personal" || !!actor?.pin));
+  // V2.170.0 (revue de sécurité) — Un appareil perso INSCRIT sur le serveur de synchro
+  // n'a les droits admin que si le serveur le dit admin (deviceAdmin) : sinon, un
+  // appareil approuvé pourrait se déclarer « Papa » à l'étape « Qui es-tu ? » et
+  // retirer une allergie pour tout le foyer. Un admin promeut un autre appareil
+  // avec « Rendre admin ». Avant l'inscription au serveur (foyer tout juste créé),
+  // la règle d'origine s'applique.
+  const onServer = dev.server?.hid === house.syncMeta.hid;
+  const canAdmin = deviceAdmin || ((role === "admin" || role === "coadmin")
+    && (deviceMode === "personal" ? !onServer : !!actor?.pin));
   return {shared: true, deviceMode, actorId, actor, role, canAdmin, canPromote: deviceAdmin || (canAdmin && role === "admin")};
 }
 function useActorContext(state) {
@@ -17360,7 +17381,7 @@ const TUTORIAL_STEPS = [
   {
     emoji: "✅",
     title: "Profil configuré, place à la cuisine !",
-    body: "Ton foyer est paramétré (famille, profils santé, allergènes, préférences). Voici un tour express des fonctions clés pour bien démarrer. Toutes tes données restent sur ton appareil — aucun serveur, aucun tracking.",
+    body: "Ton foyer est paramétré (famille, profils santé, allergènes, préférences). Voici un tour express des fonctions clés pour bien démarrer. Tes données restent sur ton appareil, sans compte ni pistage ; la synchro entre appareils est une option chiffrée, désactivée par défaut.",
     highlight: "Tour rapide en 6 étapes (≈ 2 min). Tu peux passer à tout moment et reprendre depuis Paramètres.",
   },
   {
@@ -17473,21 +17494,20 @@ function ConsentModal({onConsent, onRestore}) {
 
         <div className="space-y-4 text-sm">
           <div className="bg-emerald-50 dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-800 rounded p-3">
-            <div className="font-semibold text-emerald-900 dark:text-emerald-100 mb-1">🔒 Tes données restent chez toi, point.</div>
+            <div className="font-semibold text-emerald-900 dark:text-emerald-100 mb-1">🔒 Tes données restent chez toi.</div>
             <ul className="list-disc list-inside text-slate-700 dark:text-slate-200 space-y-0.5">
-              <li>Tout est stocké dans <strong>la mémoire de ton navigateur</strong> sur ce device.</li>
-              <li><strong>Aucun serveur</strong>, aucun compte à créer, aucune connexion réseau pour utiliser l'app.</li>
+              <li>Tout est stocké <strong>sur cet appareil</strong>, chiffré, dans la mémoire de ton navigateur.</li>
+              <li><strong>Aucun compte</strong> à créer, et l'app fonctionne même sans connexion.</li>
               <li>Aucun analytics, aucun tracker, aucun cookie tiers, aucun pixel publicitaire.</li>
-              <li>Le code est <strong>open source</strong>, hébergé publiquement sur GitHub.</li>
             </ul>
           </div>
 
           <div className="bg-amber-50 dark:bg-amber-950 border border-amber-200 dark:border-amber-800 rounded p-3">
             <div className="font-semibold text-amber-900 dark:text-amber-100 mb-1">⚠ Ce que ça implique</div>
             <ul className="list-disc list-inside text-slate-700 dark:text-slate-200 space-y-0.5">
-              <li><strong>Pas de synchronisation</strong> automatique entre tes appareils (une option arrivera plus tard, opt-in).</li>
-              <li>Si tu vides le cache de ton navigateur, <strong>tes données disparaissent</strong>.</li>
-              <li><strong>Fais des exports JSON</strong> régulièrement (Paramètres → Sauvegarde) pour ne rien perdre.</li>
+              <li>La <strong>synchro entre tes appareils</strong> est une option, <strong>désactivée par défaut</strong> (Mon foyer → Foyer partagé). Si tu l'actives, ton foyer est chiffré sur ton appareil avant d'aller sur notre serveur en Allemagne, qui ne peut pas le lire.</li>
+              <li>Sans synchro, si tu effaces les données de ton navigateur, <strong>tes données disparaissent</strong>.</li>
+              <li><strong>Fais des sauvegardes</strong> régulièrement (Sauvegarde → Exporter) ou active la synchro pour ne rien perdre.</li>
             </ul>
           </div>
 
@@ -17576,7 +17596,7 @@ function BackupRestoreCard() {
 }
 
 // ============================================================================
-// V3.0 Phase 2·L (S3) — Carte labo « Foyer partagé » (gated window.__SYNC_LAB).
+// V3.0 Phase 2·L (S3) — Carte labo « Foyer partagé » (gated window.__SYNC_ENABLED).
 // Créer la clé de foyer → l'inviter (QR + code de secours) → transporter le
 // foyer dans un FICHIER CHIFFRÉ (en attendant le serveur maison, S4) →
 // rejoindre sur un autre appareil + « Qui es-tu ? ». Rien n'est envoyé où que
@@ -18118,7 +18138,7 @@ function homeSyncContext(st) {
   const uid = st._session?.activeUserId;
   const hid = st._households?.[ah]?.syncMeta?.hid;
   const srv = st._users?.[uid]?.device?.server;
-  const active = !!(window.__SYNC_LAB && hid && srv?.hid === hid && srv?.approved);
+  const active = !!(window.__SYNC_ENABLED && hid && srv?.hid === hid && srv?.approved);
   return {ah, uid, hid, srv, active};
 }
 const patchServer = (update, uid, patch) => update(s => {
@@ -18283,7 +18303,7 @@ function FoyerLabCard(props) {
   if (typeof indexedDB !== "undefined") return <FoyerLabCardInner {...props} />;
   return (
     <div className="bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-slate-200 dark:border-slate-700 p-5">
-      <h3 className="font-bold text-slate-800 dark:text-slate-100 mb-2">🏠 Foyer partagé (labo)</h3>
+      <h3 className="font-bold text-slate-800 dark:text-slate-100 mb-2">🏠 Foyer partagé : synchroniser mes appareils</h3>
       <div className="border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950 rounded p-3 text-sm text-amber-900 dark:text-amber-100 space-y-2">
         <p>⚠ Ce navigateur bloque le coffre de stockage dont la synchro a besoin pour garder la clé du foyer en sécurité.</p>
         <p>C'est le cas sur iPhone, iPad et Mac quand le <strong>mode Isolement</strong> (Lockdown Mode) est activé. Pour cette app seulement : ouvre app.lamijoterie.eu dans Safari → menu de la page (<strong>aA</strong>) → Réglages du site web → désactiver le mode Isolement, puis recharger. Tes autres sites restent protégés. Si l'app est installée sur l'écran d'accueil et que le message reste, supprime l'icône puis réinstalle-la depuis Safari après ce réglage.</p>
@@ -18683,9 +18703,9 @@ function FoyerLabCardInner({state, update}) {
 
   return (
     <div className="bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-slate-200 dark:border-slate-700 p-5">
-      <h3 className="font-bold text-slate-800 dark:text-slate-100 mb-1">🏠 Foyer partagé (labo)</h3>
+      <h3 className="font-bold text-slate-800 dark:text-slate-100 mb-1">🏠 Foyer partagé : synchroniser mes appareils</h3>
       <p className="text-xs text-slate-500 dark:text-slate-400 mb-3">
-        Fonction en test, visible seulement sur cet appareil (désactiver : ajoute <code>?sync=off</code> à l'adresse).
+        Option désactivée tant que tu ne crées ou ne rejoins pas un foyer. Ton foyer est chiffré sur ton appareil avant l'envoi : le serveur (en Allemagne) ne peut pas le lire.
       </p>
 
       {meta?.hid && hasKey && (
@@ -25971,7 +25991,7 @@ function SettingsView({state, update, updateProfile, section = "all", journal: j
           🔒 Foyer partagé : {actor.actor ? <>tu es <strong>{actor.actor.name}</strong></> : "personne n'est sélectionné sur cet appareil"}.
           Retirer une allergie, changer un profil santé, ajouter ou retirer un membre et régler les menus sont réservés à l'admin et aux co-admins.
           {actor.actor ? " Tu peux ajouter une allergie à ton profil et modifier tes goûts." : ""}
-          {actor.deviceMode === "shared" ? " Choisis qui utilise la tablette dans Paramètres → Foyer partagé (labo)." : ""}
+          {actor.deviceMode === "shared" ? " Choisis qui utilise la tablette dans Mon foyer → Foyer partagé." : ""}
         </p>
       )}
 
@@ -26116,7 +26136,7 @@ function SettingsView({state, update, updateProfile, section = "all", journal: j
       </div>
       </fieldset>
       {/* Nouvelle interface : le foyer partagé (labo) termine « Mon foyer ». */}
-      {section === "foyer" && window.__SYNC_LAB && <FoyerLabCard state={state} update={update} />}
+      {section === "foyer" && window.__SYNC_ENABLED && <FoyerLabCard state={state} update={update} />}
       </>)}
 
       {/* Réglages des menus — classique : ordre d'origine ; nouvelle interface :
@@ -26379,7 +26399,7 @@ function SettingsView({state, update, updateProfile, section = "all", journal: j
       {/* V3.0 Phase 0.7 — Restauration des snapshots auto (B1) + opt-in UI V3 (C2). */}
       <BackupRestoreCard />
 {section === "all" && (<>
-      {window.__SYNC_LAB && <FoyerLabCard state={state} update={update} />}
+      {window.__SYNC_ENABLED && <FoyerLabCard state={state} update={update} />}
 </>)}
       {/* Refonte design — V2.126.0 : nouvelle interface ouverte à tous en
           bêta (opt-in) ; retour à l'interface classique toujours possible. */}
@@ -26404,7 +26424,7 @@ function SettingsView({state, update, updateProfile, section = "all", journal: j
         <h3 className="font-bold text-slate-800 dark:text-slate-100 mb-3">🔒 Données et confidentialité</h3>
         <p className="text-sm text-slate-600 dark:text-slate-300 mb-3">
           Cette app stocke tes données <strong>uniquement dans la mémoire de ton navigateur</strong>, sur ce device.
-          Aucun serveur ne reçoit tes données, sauf si tu lances toi-même un code de transfert : contenu chiffré sur ton appareil, illisible pour le serveur, effacé sous 24 h.
+          Aucun serveur ne reçoit tes données, sauf si tu le choisis : un code de transfert (contenu chiffré sur ton appareil, effacé sous 24 h) ou la synchro du foyer partagé (foyer chiffré sur ton appareil, gardé tant que tu l'utilises). Dans les deux cas, le serveur ne peut pas lire le contenu.
         </p>
         <div className="bg-emerald-50 dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-800 rounded p-3 mb-3 text-xs text-emerald-900 dark:text-emerald-100">
           <span className="font-semibold">🔐 Chiffrement actif (depuis V2.10.0)</span> — Tes données sont chiffrées

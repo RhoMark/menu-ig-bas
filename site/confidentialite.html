@@ -20,7 +20,7 @@
   <h1>Politique de confidentialité</h1>
   <p class="updated">Dernière mise à jour : 5 décembre 2026</p>
 
-  <p class="note">En résumé : tes données restent sur ton appareil, chiffrées. Pas de compte, pas de publicité, pas de pistage, pas de cookie. Le seul envoi possible vers notre serveur est le code de transfert, que tu lances toi-même, et il ne contient que du contenu chiffré illisible pour nous.</p>
+  <p class="note">En résumé : tes données restent sur ton appareil, chiffrées. Pas de compte, pas de publicité, pas de pistage, pas de cookie. Deux options, que tu lances toi-même, passent par notre serveur : le code de transfert et la synchro entre tes appareils. Elles n'envoient que du contenu chiffré sur ton appareil, illisible pour nous.</p>
 
   <h2>Ce que nous ne collectons pas</h2>
   <ul>
@@ -32,7 +32,7 @@
 
   <h2>Tes données dans l'application</h2>
   <p>Ton foyer, les allergies, les profils de santé, les menus, les notes et le journal sont enregistrés <strong>uniquement dans la mémoire de ton navigateur</strong>, sur ton appareil. Ils sont chiffrés (AES-GCM 256 bits) avec une clé que le navigateur garde sur l'appareil et ne laisse jamais sortir.</p>
-  <p>Conséquence : si tu effaces les données du site dans ton navigateur, tes données disparaissent. Fais un export de temps en temps (rubrique Sauvegarde de l'application).</p>
+  <p>Conséquence : sans synchro, si tu effaces les données du site dans ton navigateur, tes données disparaissent. Fais un export de temps en temps (rubrique Sauvegarde de l'application).</p>
 
   <h2>Le code de transfert</h2>
   <p>Pour passer tes données sur un autre appareil sans fichier, l'application propose un code de transfert. Quand tu l'utilises :</p>
@@ -43,15 +43,25 @@
   </ul>
   <p>Base légale : ton action volontaire pour exécuter le service demandé. Aucune autre utilisation n'en est faite.</p>
 
+  <h2>La synchro entre tes appareils (option)</h2>
+  <p>Tu peux choisir de synchroniser ton foyer entre plusieurs appareils (8 au maximum), dans l'application : Mon foyer → Foyer partagé. Tant que tu ne crées ou ne rejoins pas un foyer partagé, rien n'est envoyé.</p>
+  <ul>
+    <li>Ton foyer est chiffré <strong>sur ton appareil</strong> (AES-GCM 256 bits) avant l'envoi. La clé du foyer ne passe jamais par notre serveur : elle va d'un appareil à l'autre par QR code.</li>
+    <li>Notre serveur garde : un identifiant de foyer tiré au hasard, le foyer chiffré (la version actuelle et les deux précédentes, les plus anciennes étant effacées après 30 jours), les clés publiques des appareils et leur nom chiffré, des dates techniques. Si tu crées un kit de secours, il garde aussi la clé du foyer emballée par ta phrase de 12 mots, qu'il ne connaît pas.</li>
+    <li>Il ne peut lire ni les prénoms, ni les allergies, ni les profils de santé, ni les menus.</li>
+    <li>Un foyer dont aucun appareil ne s'est connecté depuis 6 mois est effacé automatiquement du serveur. Tu peux aussi l'effacer à tout moment depuis un appareil administrateur (« Supprimer le foyer du serveur ») : tes données restent sur tes appareils.</li>
+  </ul>
+  <p>Base légale : ton choix d'activer cette option, pour exécuter le service demandé. Aucune autre utilisation n'en est faite.</p>
+
   <h2>Hébergement</h2>
-  <p>Le site et l'application sont hébergés en Allemagne par Hetzner Online GmbH (voir les <a href="mentions-legales.html">mentions légales</a>). Pour assurer la connexion sécurisée (HTTPS), ton adresse IP est nécessairement traitée le temps de la requête ; elle n'est pas enregistrée. Pour limiter les abus, le serveur de transfert compte les requêtes à partir d'une empreinte de l'adresse IP, gardée en mémoire deux heures au plus, jamais écrite sur disque.</p>
+  <p>Le site et l'application sont hébergés en Allemagne par Hetzner Online GmbH (voir les <a href="mentions-legales.html">mentions légales</a>). Pour assurer la connexion sécurisée (HTTPS), ton adresse IP est nécessairement traitée le temps de la requête ; elle n'est pas enregistrée. Pour limiter les abus, le serveur de transfert et de synchro compte les requêtes à partir d'une empreinte de l'adresse IP, gardée en mémoire deux heures au plus, jamais écrite sur disque.</p>
 
   <h2>Tes droits</h2>
-  <p>Comme tes données restent chez toi, tu les exerces directement dans l'application :</p>
+  <p>Tu les exerces directement dans l'application :</p>
   <ul>
     <li><strong>Accès et rectification</strong> : tout est visible et modifiable dans l'application.</li>
     <li><strong>Portabilité</strong> : export complet au format JSON (rubrique Sauvegarde).</li>
-    <li><strong>Effacement</strong> : bouton « Tout effacer » de l'application. Un code de transfert non utilisé s'efface seul sous 24 heures.</li>
+    <li><strong>Effacement</strong> : bouton « Tout effacer » de l'application pour ton appareil, « Supprimer le foyer du serveur » pour la synchro. Un code de transfert non utilisé s'efface seul sous 24 heures.</li>
   </ul>
   <p>Pour toute question : <a href="mailto:contact@lamijoterie.eu">contact@lamijoterie.eu</a>. Tu peux aussi saisir la CNIL (<a href="https://www.cnil.fr">cnil.fr</a>).</p>
 

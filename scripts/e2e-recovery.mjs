@@ -63,7 +63,7 @@ window.$click = t => { const b = $btn(t); if (!b) throw new Error("bouton introu
 window.$set = (el, v) => { const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
   Object.getOwnPropertyDescriptor(proto, "value").set.call(el, v); el.dispatchEvent(new Event("input", {bubbles: true})); };
 window.$text = () => document.body.innerText;
-window.$foyer = () => { if (!document.body.innerText.includes("Foyer partagé (labo)")) { const b = [...document.querySelectorAll("button")].find(x => x.textContent.trim() === "Mon foyer"); if (b) b.click(); } return true; };
+window.$foyer = () => { if (!document.body.innerText.includes("Foyer partagé : synchroniser")) { const b = [...document.querySelectorAll("button")].find(x => x.textContent.trim() === "Mon foyer"); if (b) b.click(); } return true; };
 `;
 globalThis.HELPERS = helpers;
 async function waitFor(b, expr, label, ms = 30000) {
@@ -92,7 +92,7 @@ async function boot1(b, names) {
   await waitFor(b, `document.body.innerText.includes("Planning") || document.body.innerText.includes("Mon foyer")`, "boot2", 60000);
   await b.ev(helpers + "true");
   await b.ev(`[...document.querySelectorAll("button")].find(x => x.textContent.trim() === "Mon foyer").click(); true`);
-  await waitFor(b, `document.body.innerText.includes("Foyer partagé (labo)")`, "foyer");
+  await waitFor(b, `document.body.innerText.includes("Foyer partagé : synchroniser")`, "foyer");
 }
 const log = (...a) => console.log("•", ...a);
 let fails = 0;

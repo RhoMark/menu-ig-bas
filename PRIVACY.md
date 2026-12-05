@@ -1,88 +1,120 @@
 # Politique de confidentialité — La Mijoterie
 
-**Dernière mise à jour : 27 avril 2026 (V2.10.0)**
+**Dernière mise à jour : 5 décembre 2026 (V2.170.0)**
 
-Cette page décrit comment l'application **La Mijoterie** gère tes données. Le principe directeur est simple : **rien ne quitte ton appareil**.
+Cette page décrit comment l'application **La Mijoterie** gère tes données. Le principe directeur est simple : **tes données restent sur ton appareil**, et rien n'en sort sans que tu le décides. Quand tu le décides (code de transfert, synchro entre appareils), elles partent **chiffrées sur ton appareil** : le serveur ne peut pas les lire.
 
 ---
 
 ## 🔒 Ce qui est collecté
 
-**Aucune donnée n'est collectée par un serveur, par nous, ou par un tiers.**
+**Aucune donnée n'est collectée par nous ou par un tiers.**
 
-L'application La Mijoterie est une **PWA (Progressive Web App)** qui s'exécute entièrement dans ton navigateur. Il n'y a pas de compte, pas de cloud, pas de système de tracking. Seule exception, et seulement si tu la lances : le **code de transfert** (voir plus bas), qui ne fait transiter que du contenu chiffré, effacé sous 24 h.
+L'application La Mijoterie est une **PWA (Progressive Web App)** qui s'exécute entièrement dans ton navigateur. Il n'y a pas de compte, pas de système de suivi. Deux options passent par notre serveur, **seulement si tu les lances** :
+- le **code de transfert**, pour passer tes données sur un autre appareil (contenu chiffré, effacé sous 24 h) ;
+- la **synchro du foyer partagé**, pour garder tes appareils à jour (foyer chiffré, voir plus bas).
 
 Concrètement :
 - ❌ Aucun analytics (Google Analytics, Plausible, Matomo, etc.)
 - ❌ Aucun pixel publicitaire (Facebook, Google Ads, etc.)
-- ❌ Aucun cookie tiers
-- ❌ Aucune connexion réseau pour fonctionner (à part la première installation)
+- ❌ Aucun cookie
+- ❌ Aucun compte, aucune adresse e-mail demandée
 - ❌ Aucun script externe : React, Babel, Tailwind et les polices sont servis avec l'app elle-même
 
 ---
 
 ## 💾 Ce qui est stocké, et où
 
-Tes données restent **uniquement sur ton appareil**, dans la mémoire de ton navigateur :
+Tes données restent **sur ton appareil**, dans la mémoire de ton navigateur :
 
 | Type de donnée | Où c'est stocké |
 |---|---|
-| Profil familial (membres, âges) | `localStorage` du navigateur |
-| Allergies, intolérances, exclusions | `localStorage` du navigateur |
-| Menus générés et historique | `localStorage` du navigateur |
-| Notes de recettes | `localStorage` du navigateur |
-| Préférences (équipement, budget, etc.) | `localStorage` du navigateur |
+| Profil familial (membres, âges) | `localStorage` du navigateur, chiffré |
+| Allergies, intolérances, exclusions | `localStorage` du navigateur, chiffré |
+| Menus générés et historique | `localStorage` du navigateur, chiffré |
+| Notes de recettes, journal | `localStorage` du navigateur, chiffré |
+| Préférences (équipement, budget, etc.) | `localStorage` du navigateur, chiffré |
+| Clés de chiffrement (non extractibles) | `IndexedDB` du navigateur |
 
 **Conséquences à connaître :**
-- Si tu vides le cache de ton navigateur, **tes données sont perdues**.
-- Si tu utilises plusieurs navigateurs ou appareils, **chacun a ses propres données** (pas de synchronisation automatique).
-- Pour ne rien perdre : utilise le bouton **« Exporter »** dans Paramètres → Sauvegarde régulièrement.
+- Sans synchro, si tu effaces les données de ton navigateur, **tes données sont perdues**.
+- Sans synchro, chaque navigateur ou appareil a **ses propres données**.
+- Pour ne rien perdre : fais régulièrement une sauvegarde (**Sauvegarde → Exporter**), ou active la synchro.
 
-**Depuis la V2.10.0**, le contenu du `localStorage` est **chiffré au repos** avec **AES-GCM 256 bits** et une clé maître non-extractable stockée dans IndexedDB. Le navigateur garantit que la clé ne peut jamais sortir de ton appareil, même via un script malveillant. Aucun changement côté usage : transparent pour toi, mais protection réelle si quelqu'un dump ton stockage.
+Le contenu du `localStorage` est **chiffré au repos** avec **AES-GCM 256 bits** et une clé maître non extractible stockée dans IndexedDB : le navigateur garantit que cette clé ne peut pas sortir de ton appareil, même via un script malveillant.
+
+⚠️ Si tu effaces le stockage du site (ou si Safari iOS le purge automatiquement après plusieurs jours sans visite), **la clé est perdue avec**. Une option de récupération est proposée à l'écran : importer une sauvegarde récente, récupérer le foyer partagé (kit de secours), ou tout réinitialiser.
 
 ### 🔑 Code de transfert (optionnel, à ta demande uniquement)
 
-Pour passer tes données sur un autre appareil sans fichier (« Technique » ou « Paramètres » → Sauvegarde →
-« Code de transfert ») :
-- l'app **chiffre tout sur ton appareil** (AES-GCM 256 bits) avec une clé tirée d'un code de
-  20 caractères affiché à l'écran. Ce code n'est **jamais envoyé** ;
-- le serveur de La Mijoterie (hébergé en Allemagne, chez Hetzner) reçoit uniquement ce contenu
-  chiffré, illisible pour lui, sous un identifiant lui aussi tiré du code ;
-- il l'**efface dès la première récupération**, et dans tous les cas après **24 heures** ;
-- aucun compte, aucune adresse e-mail, aucune adresse IP n'est enregistrée.
+Pour passer tes données sur un autre appareil sans fichier (« Technique » ou « Paramètres » → Sauvegarde → « Code de transfert ») :
+- l'app **chiffre tout sur ton appareil** (AES-GCM 256 bits) avec une clé tirée d'un code de 20 caractères affiché à l'écran. Ce code n'est **jamais envoyé** ;
+- le serveur de La Mijoterie (hébergé en Allemagne, chez Hetzner) reçoit uniquement ce contenu chiffré, illisible pour lui, sous un identifiant lui aussi tiré du code ;
+- il l'**efface dès la première récupération**, et dans tous les cas après **24 heures**.
 
-Sans code de transfert lancé par toi, rien ne quitte ton appareil.
+---
 
-⚠️ Conséquence importante : si tu effaces le stockage du site (ou si Safari iOS le purge automatiquement après plusieurs jours sans visite), **la clé est perdue avec**. Une option de récupération est proposée à l'écran : importer un export JSON récent ou tout réinitialiser. **Fais un export JSON régulièrement** depuis Paramètres → Sauvegarde — c'est ton filet de sécurité.
+## 🔄 Synchronisation entre tes appareils (option, désactivée par défaut)
+
+Tu peux choisir de synchroniser ton foyer entre plusieurs appareils (téléphone, tablette, ordinateur ; 8 au maximum). **Tant que tu ne crées ou ne rejoins pas un foyer partagé, rien n'est envoyé.**
+
+### Comment ça marche
+- Ton foyer est **chiffré sur ton appareil** (AES-GCM 256 bits) avant d'être envoyé. La clé du foyer ne passe **jamais** par le serveur : elle va d'un appareil à l'autre par QR code (ou par le code écrit dessous).
+- Le serveur est **aveugle** : il stocke un bloc chiffré qu'il ne peut pas lire.
+- Chaque appareil a sa propre clé de signature ; un nouvel appareil doit être **approuvé** par un appareil administrateur du foyer.
+- **Kit de secours** (optionnel) : une phrase de 12 mots, que toi seul connais, permet de récupérer le foyer si tous tes appareils sont perdus. Le serveur ne garde que la clé du foyer **emballée** par cette phrase : sans elle, il ne peut rien ouvrir.
+
+### Ce que le serveur conserve
+| Conservé | Jamais en clair sur le serveur |
+|---|---|
+| Un identifiant de foyer aléatoire (`hh_…`) | Prénoms, âges, allergies, profils santé |
+| Le foyer chiffré (version actuelle + 2 précédentes ; les anciennes versions sont effacées après 30 jours) | Menus, notes, liste de courses, budget |
+| Les clés **publiques** des appareils, leur nom **chiffré**, leur statut (approuvé, administrateur) | La clé du foyer, la phrase de secours |
+| Si tu crées un kit de secours : la clé du foyer emballée par ta phrase, et une empreinte qui permet de vérifier la phrase | |
+| Dates techniques (création, dernière synchro, n° de version) | |
+
+### Ce que le serveur ne conserve pas
+- **Aucune adresse IP** n'est enregistrée : pas de journal d'accès. Pour limiter les abus, le serveur compte les requêtes en mémoire, sous forme d'empreinte (jamais l'adresse elle-même), pendant deux heures au plus, puis oublie tout.
+- Aucun compte, aucun e-mail, aucun cookie, aucun traceur.
+
+### Durée de conservation
+- Anciennes versions du foyer : effacées après 30 jours (la plus récente et les 2 précédentes sont gardées).
+- Foyer dont **aucun appareil ne s'est connecté depuis 6 mois** : effacé automatiquement du serveur (les données restent sur tes appareils).
 
 ---
 
 ## 📜 Tes droits RGPD
 
-Le RGPD européen te donne plusieurs droits sur tes données. Comme on ne collecte rien, ces droits s'appliquent à ce qui est stocké chez toi :
+Le RGPD européen te donne plusieurs droits sur tes données.
 
 ### ✅ Droit d'accès
-**Toutes tes données sont visibles dans l'application** (Paramètres → Famille, Allergies, Préférences ; vue Historique pour les menus passés ; etc.). Tu peux aussi inspecter le `localStorage` directement via les DevTools de ton navigateur.
+**Toutes tes données sont visibles dans l'application** (Mon foyer, Planning, Courses, Suivi, etc.). Le contenu du serveur étant chiffré avec ta clé, la sauvegarde (Sauvegarde → Exporter) reste la copie lisible de tes données.
 
 ### ✅ Droit de rectification
 Tu peux modifier **toutes les données** depuis l'interface (membres, allergies, notes de recettes, etc.).
 
 ### ✅ Droit à l'effacement
-Le bouton **« Tout effacer et recommencer »** dans Paramètres → Zone dangereuse supprime l'intégralité de tes données.
-
-Tu peux aussi vider le `localStorage` via les paramètres de ton navigateur.
+- Sur ton appareil : **« Tout effacer et recommencer »** dans Paramètres → Zone dangereuse.
+- Sur le serveur : depuis un appareil administrateur, **Mon foyer → Foyer partagé → « Supprimer le foyer du serveur »**. Le foyer chiffré, les appareils et le kit de secours sont effacés ; tes données restent sur tes appareils. Un administrateur peut aussi retirer un seul appareil (la clé du foyer est alors changée).
 
 ### ✅ Droit à la portabilité
-Le bouton **« Exporter »** dans Paramètres → Sauvegarde télécharge un fichier JSON contenant **toutes tes données dans un format lisible et standard**. Tu peux l'utiliser pour migrer vers une autre instance, faire un backup, ou inspecter le contenu.
+**Sauvegarde → Exporter** télécharge un fichier JSON contenant **toutes tes données dans un format lisible et standard**.
 
 ---
 
 ## 🛡️ Sécurité
 
-- Le code de l'application est **open source** et public sur GitHub : [RhoMark/menu-ig-bas](https://github.com/RhoMark/menu-ig-bas). Tu peux l'auditer, le forker, ou contribuer.
-- Le code est servi via **GitHub Pages** sur HTTPS (certificat valide, signé par Let's Encrypt).
-- **Depuis la V2.10.0**, les données stockées localement sont chiffrées AES-GCM 256 avec clé non-extractable en IndexedDB.
-- Aucun cookie. Aucune donnée envoyée par le réseau pendant l'usage.
+- L'app est servie en HTTPS depuis **app.lamijoterie.eu** (serveur Hetzner en Allemagne, certificat Let's Encrypt), avec des en-têtes de sécurité stricts.
+- Les données stockées sur ton appareil sont chiffrées (AES-GCM 256 bits, clé non extractible).
+- Tout ce qui part vers le serveur (code de transfert, synchro) est chiffré **sur ton appareil** avant l'envoi.
+- Le serveur de synchro n'écoute qu'en local derrière le serveur web, et ne tient aucun journal d'accès.
+
+---
+
+## 🏢 Hébergement
+
+- Hébergeur : **Hetzner Online GmbH**, Industriestr. 25, 91710 Gunzenhausen, Allemagne (Union européenne).
+- Le serveur reçoit le code de transfert et le foyer partagé, toujours chiffrés par tes appareils.
 
 ---
 
@@ -92,47 +124,34 @@ Depuis la V2.126.0, les photos des recettes sont des **images générées par in
 
 - Elles ont été créées **sur l'ordinateur du projet**, avec le modèle ouvert **FLUX.2 [klein]** de Black Forest Labs (Allemagne, licence Apache 2.0) : aucun service en ligne, aucun compte, aucune clé d'API.
 - Elles sont produites **uniquement à partir du nom de la recette et de ses ingrédients**. **Aucune donnée personnelle** (foyer, allergies, menus, notes) n'est utilisée ni transmise.
-- Elles sont publiées avec le code (dossier `assets/recipes/`) et mises en cache par ton navigateur comme le reste de l'app.
 - Les **menus ne sont pas générés par IA** : ils sont calculés par des règles fixes, sur ton appareil.
 
 ---
 
 ## 🍪 Cookies
 
-L'application **n'utilise pas de cookies**. La persistance se fait via `localStorage` et `IndexedDB`, qui sont des mécanismes de stockage navigateur, distincts des cookies, et qui ne sont jamais transmis automatiquement à un serveur.
+L'application **n'utilise pas de cookies**. La persistance se fait via `localStorage` et `IndexedDB`, des mécanismes de stockage du navigateur qui ne sont jamais transmis automatiquement à un serveur.
 
 ---
 
 ## 🌐 Transferts internationaux
 
-**Aucun transfert de tes données hors de l'Union européenne.** Tes données restent sur ton appareil. Le code de l'application est servi par GitHub Pages (États-Unis) et par `lamijoterie.eu` (serveur Hetzner en Allemagne) : il est **statique**, aucune information n'est envoyée pendant l'utilisation, sauf le téléchargement des fichiers de l'app (comme n'importe quel site web). Le code de transfert, s'il est utilisé, passe uniquement par le serveur en Allemagne, et sous forme chiffrée.
+**Aucun transfert de tes données hors de l'Union européenne.** L'app et son serveur sont hébergés en Allemagne. L'ancienne adresse (GitHub Pages, États-Unis) ne sert que les fichiers de l'app, le temps du déménagement vers app.lamijoterie.eu : elle ne reçoit aucune donnée. Depuis cette ancienne adresse, le code de transfert envoie ton contenu chiffré directement au serveur en Allemagne ; la synchro n'y est pas proposée.
 
 ---
 
 ## 🧒 Mineurs
 
-L'application peut être utilisée pour planifier des repas pour des enfants (membres mineurs du foyer). Les données les concernant (prénom, année de naissance, allergies) ne quittent pas l'appareil et ne font l'objet d'aucun traitement automatisé en dehors du calcul des quantités.
+L'application peut être utilisée pour planifier des repas pour des enfants (membres mineurs du foyer). Les données les concernant (prénom, année de naissance, allergies) suivent les mêmes règles : stockées sur l'appareil, et chiffrées sur l'appareil si tu utilises le transfert ou la synchro. Elles ne font l'objet d'aucun traitement automatisé en dehors du calcul des menus et des quantités.
 
 ---
 
 ## 📞 Contact
 
-Pour toute question sur cette politique :
-- Ouvre une issue publique : [github.com/RhoMark/menu-ig-bas/issues](https://github.com/RhoMark/menu-ig-bas/issues)
-- Le contact est l'email noreply GitHub associé au compte mainteneur (visible dans l'historique git).
+Pour toute question sur cette politique : **contact@lamijoterie.eu**.
+
+Tu peux aussi adresser une réclamation à la CNIL (www.cnil.fr).
 
 ---
 
-## 🔄 Évolutions futures
-
-Ce projet pourrait à terme proposer une option **opt-in** de synchronisation multi-appareil. Si cela arrive :
-- Ce sera **explicitement opt-in** (jamais activé par défaut).
-- Le chiffrement sera **end-to-end** : le serveur ne pourra jamais lire le contenu.
-- Une mise à jour de cette politique sera publiée avec les détails.
-- Le code restera open source et auditable.
-
-Tant que cette option n'existe pas, **tes données restent strictement locales**.
-
----
-
-*Cette politique est versionnée dans le code source. Tout changement passe par un commit public et est tracé dans l'historique git.*
+*Cette politique est versionnée avec le code source de l'application.*
