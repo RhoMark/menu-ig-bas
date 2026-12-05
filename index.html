@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Mijoterie — V2.167.0</title>
+<title>Mijoterie — V2.168.0</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- PWA : permet l'installation sur l'écran d'accueil iOS / Android -->
 <link rel="manifest" href="manifest.json">
@@ -83,7 +83,7 @@ if ("serviceWorker" in navigator) {
      dépendance CDN runtime. Le fichier tailwind.css est compilé depuis
      tailwind-input.css via la CLI tailwindcss (voir CLAUDE.md pour
      procédure rebuild après changement de classes dans index.html). -->
-<link rel="stylesheet" href="tailwind.css?v=2.167.0">
+<link rel="stylesheet" href="tailwind.css?v=2.168.0">
 <script>
   // V2.16.0 — Mode sombre/clair via classe `dark` sur <html>
   // Configuration Tailwind : mode `class` (toggle manuel) configuré dans
@@ -717,7 +717,7 @@ if ("serviceWorker" in navigator) {
         },
         {
           "q": "Comment passer mes données sur un autre appareil sans fichier ?",
-          "a": "Paramètres → « 💾 Sauvegarde / restauration » → « 🔑 Code de transfert ». Sur l'appareil qui a tes données : « Envoyer mes données » affiche un code de 20 caractères et un QR code. Sur l'autre appareil : « J'ai un code de transfert », puis scanne le QR ou tape le code ; l'app te demande confirmation avant de remplacer quoi que ce soit. Tes données sont chiffrées sur ton appareil avec une clé tirée du code, que le serveur ne reçoit jamais : il ne stocke que du contenu illisible, l'efface dès la première lecture et au plus tard après 24 h. Elle n'utilise Internet que quand tu la lances. Garde le code pour toi : il ouvre toutes tes données (foyer, allergies, menus)."
+          "a": "« Technique » (ou « Paramètres » dans l'interface classique) → « 💾 Sauvegarde / restauration » → « 🔑 Code de transfert ». Sur l'appareil qui a tes données : « Envoyer mes données » affiche un code de 20 caractères et un QR code. Sur l'autre appareil : « J'ai un code de transfert », puis scanne le QR ou tape le code ; l'app te demande confirmation avant de remplacer quoi que ce soit. Tes données sont chiffrées sur ton appareil avec une clé tirée du code, que le serveur ne reçoit jamais : il ne stocke que du contenu illisible, l'efface dès la première lecture et au plus tard après 24 h. Elle n'utilise Internet que quand tu la lances. Garde le code pour toi : il ouvre toutes tes données (foyer, allergies, menus)."
         },
         {
           "q": "Comment effacer mes données ?",
@@ -12032,7 +12032,7 @@ if ("serviceWorker" in navigator) {
      disponible au démarrage. Lecture/écriture : scripts/recipes_store.py. -->
 <!-- V2.140.2 — ?v= (bumpé par scripts/bump-version.sh) : une page à jour ne doit JAMAIS lire un
      catalogue périmé resté dans le cache de l'ancienne version (SW). -->
-<script src="data/recipes.js?v=2.167.0"></script>
+<script src="data/recipes.js?v=2.168.0"></script>
 <script type="text/babel" data-presets="env,react">
 // ============================================================================
 // MENU IG BAS — V1
@@ -17461,7 +17461,7 @@ function OnboardingTour({onComplete, onSkip}) {
   );
 }
 
-function ConsentModal({onConsent}) {
+function ConsentModal({onConsent, onRestore}) {
   return (
     <div className="fixed inset-0 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center z-50 p-4 overflow-auto">
       <div className="bg-white dark:bg-slate-800 rounded-lg shadow-xl border border-slate-200 dark:border-slate-700 max-w-2xl w-full p-6 my-8">
@@ -17508,6 +17508,12 @@ function ConsentModal({onConsent}) {
           className="mt-4 w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-md">
           J'ai compris, commencer
         </button>
+        {onRestore && (
+          <button onClick={onRestore}
+            className="mt-2 w-full bg-sky-600 hover:bg-sky-700 text-white font-semibold py-3 rounded-md">
+            📥 J'ai compris — j'avais déjà Mijoterie, récupérer mes données
+          </button>
+        )}
       </div>
     </div>
   );
@@ -17782,7 +17788,12 @@ function TransferCard({getExportText, onReceived}) {
     const m = (location.hash || "").match(/transfert=([0-9A-Za-z-]+)/);
     return m ? m[1] : "";
   }, []);
-  const [mode, setMode] = useState(fromLink ? "receive" : null);
+  // D5 — ouverture demandée par la bannière « déménagement » (send) ou par
+  // l'écran d'accueil « J'avais déjà Mijoterie » (receive) : drapeau à usage unique.
+  const asked = useMemo(() => { const a = window.__OPEN_TRANSFER || null; window.__OPEN_TRANSFER = null; return a; }, []);
+  const [mode, setMode] = useState(fromLink ? "receive" : asked);
+  const cardRef = useRef(null);
+  useEffect(() => { if (fromLink || asked) cardRef.current?.scrollIntoView({behavior: "smooth", block: "start"}); }, []);
   const [sent, setSent] = useState(null);       // {code, expiresAt}
   const [input, setInput] = useState(fromLink);
   const [scanning, setScanning] = useState(false);
@@ -17822,7 +17833,7 @@ function TransferCard({getExportText, onReceived}) {
   };
 
   return (
-    <div className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-700">
+    <div ref={cardRef} className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-700">
       <h4 className="font-semibold text-slate-800 dark:text-slate-100 mb-1">🔑 Code de transfert</h4>
       <p className="text-sm text-slate-600 dark:text-slate-300 mb-3">
         Pour tout déplacer vers un autre appareil ou la nouvelle adresse de l'app, sans fichier.
@@ -17855,11 +17866,22 @@ function TransferCard({getExportText, onReceived}) {
       {mode === "send" && sent && (
         <div className="mt-3 space-y-2">
           <p className="text-sm text-slate-700 dark:text-slate-200">
-            Sur l'autre appareil : <strong>Paramètres → 💾 Sauvegarde → « J'ai un code de transfert »</strong>,
+            Sur l'autre appareil : <strong>« Technique » (ou « Paramètres ») → 💾 Sauvegarde → « J'ai un code de transfert »</strong>,
             puis scanne ce QR code ou tape le code.
           </p>
           <QrCodeSvg text={transferCrypto.link(sent.code)} size={200} />
           <p className="font-mono text-lg font-bold text-slate-800 dark:text-slate-100 select-all">{transferCrypto.format(sent.code)}</p>
+          {navigator.clipboard?.writeText && (
+            <button onClick={() => navigator.clipboard.writeText(transferCrypto.format(sent.code))
+                .then(() => setMsg({type: "info", text: "Code copié. Colle-le dans la nouvelle app (« J'ai un code de transfert » → 📋 Coller)."}))
+                .catch(() => setMsg({type: "error", text: "Copie impossible : recopie le code à la main."}))}
+              className="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded text-sm font-medium">
+              📋 Copier le code
+            </button>
+          )}
+          <p className="text-xs text-slate-500">
+            Même téléphone ou tablette ? Copie le code puis colle-le dans la nouvelle app. Deux appareils ? Scanne le QR.
+          </p>
           <p className="text-xs text-slate-500">
             Valable jusqu'à {new Date(sent.expiresAt).toLocaleString("fr-FR", {weekday: "long", hour: "2-digit", minute: "2-digit"})},
             une seule fois. Ne le partage qu'avec toi-même : il ouvre toutes tes données.
@@ -17884,6 +17906,14 @@ function TransferCard({getExportText, onReceived}) {
                   className="bg-sky-600 hover:bg-sky-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white px-4 py-2 rounded text-sm font-medium">
                   {busy ? "Récupération…" : "Récupérer mes données"}
                 </button>
+                {navigator.clipboard?.readText && (
+                  <button onClick={() => navigator.clipboard.readText().then(t => setInput(t.trim())).catch(() =>
+                      setMsg({type: "error", text: "Le presse-papier n'est pas accessible : appui long dans la case → Coller."}))}
+                    disabled={busy}
+                    className="bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 text-slate-800 dark:text-slate-100 px-4 py-2 rounded text-sm font-medium">
+                    📋 Coller
+                  </button>
+                )}
                 <button onClick={() => setScanning(true)} disabled={busy}
                   className="bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 text-slate-800 dark:text-slate-100 px-4 py-2 rounded text-sm font-medium">
                   📷 Scanner le QR code
@@ -19086,7 +19116,9 @@ function RecoveryView({onResolved}) {
 function App({initialState}) {
   const [state, setState] = useState(initialState);
   const [currentWeek, setCurrentWeek] = useState(() => weekStartOf(new Date(), initialState?.profile?.shoppingDay ?? 1));
-  const [view, setView] = useState(state.onboarded ? "menu" : "setup");
+  // La carte 💾 Sauvegarde (code de transfert) vit dans « Technique » en UI V3, « Paramètres » sinon.
+  const backupView = window.__V3_UI ? "technique" : "settings";
+  const [view, setView] = useState(/transfert=/.test(location.hash) ? backupView : (state.onboarded ? "menu" : "setup"));
   const [selectedRecipe, setSelectedRecipe] = useState(null);
   const [printMode, setPrintMode] = useState(null); // null | "menu" | "shopping"
 
@@ -19753,7 +19785,8 @@ function App({initialState}) {
   // On le rend en plus du reste pour ne pas dérouter l'utilisateur (pas
   // d'écran blanc), mais le z-50 backdrop-blur assure le côté bloquant.
   if (!state.consentedAt) {
-    return <ConsentModal onConsent={() => update({consentedAt: new Date().toISOString()})} />;
+    return <ConsentModal onConsent={() => update({consentedAt: new Date().toISOString()})}
+      onRestore={() => { window.__OPEN_TRANSFER = "receive"; setView(backupView); update({consentedAt: new Date().toISOString()}); }} />;
   }
 
   // V2.57.0 (issue #84) — Tour onboarding affiché 1× après le setup initial.
@@ -19795,6 +19828,10 @@ function App({initialState}) {
       {/* V2.164.0 — Planning : pas de plafond 1280 px (7 jours jusqu'à 240 px chacun,
           plafond posé sur MenuView). Les autres vues gardent max-w-7xl. */}
       <main className={`flex-1 container mx-auto px-4 py-6 ${view === "menu" ? "max-w-none" : "max-w-7xl"} ${window.__V3_UI ? "pb-28 md:pb-6 md:pl-64" : ""}`}>
+        {/* #apercu-demenagement : aperçu de la bannière ailleurs que sur github.io (tests) */}
+        {(location.hostname === "rhomark.github.io" || location.hash === "#apercu-demenagement") && (
+          <MovingBanner onTransfer={() => { window.__OPEN_TRANSFER = "send"; setView(backupView); }} />
+        )}
         {view === "foyer" && window.__V3_UI && (
           <SettingsView state={state} update={update} updateProfile={updateProfile} section="foyer" />
         )}
@@ -20066,6 +20103,41 @@ function FaqView() {
 
       <div className="bg-emerald-50 dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-800 rounded-lg p-4 text-sm text-emerald-900 dark:text-emerald-100">
         💡 Question manquante ? Ouvre une <a href="https://github.com/RhoMark/menu-ig-bas/issues" target="_blank" rel="noopener noreferrer" className="font-semibold underline hover:text-emerald-700 dark:hover:text-emerald-300">issue sur GitHub</a> ou propose une amélioration directement.
+      </div>
+    </div>
+  );
+}
+
+// D5 (2026-12-05) — Déménagement github.io → app.lamijoterie.eu. Affichée
+// UNIQUEMENT sur l'ancienne adresse. Aucune redirection automatique : les
+// données (allergies !) ne suivent que par le code de transfert.
+function MovingBanner({onTransfer}) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="mb-4 bg-amber-50 dark:bg-amber-950 border border-amber-300 dark:border-amber-700 rounded-lg p-4 text-sm text-amber-900 dark:text-amber-100">
+      <div className="font-semibold mb-1">🏠 Mijoterie déménage sur app.lamijoterie.eu</div>
+      <p className="mb-2">
+        Cette adresse va s'arrêter. Tes données ne suivent pas toutes seules : transfère-les avec un code,
+        en 3 minutes. Elles restent aussi ici tant que tu ne les effaces pas.
+      </p>
+      {open && (
+        <ol className="space-y-1 mb-3">
+          <li><strong>1.</strong> Ouvre <a href="https://app.lamijoterie.eu" target="_blank" rel="noopener" className="underline font-semibold">app.lamijoterie.eu</a>
+            {" "}(sur iPhone / iPad : dans Safari) et installe-la sur l'écran d'accueil, comme cette app-ci.</li>
+          <li><strong>2.</strong> Dans la nouvelle app, choisis « <strong>J'avais déjà Mijoterie</strong> ».</li>
+          <li><strong>3.</strong> Reviens ici, appuie sur « <strong>Transférer mes données</strong> », crée le code et copie-le
+            (ou scanne le QR si la nouvelle app est sur un autre appareil).</li>
+          <li><strong>4.</strong> Colle le code dans la nouvelle app, vérifie ton foyer et tes allergies… c'est fait.</li>
+        </ol>
+      )}
+      <div className="flex flex-wrap gap-2">
+        <button onClick={onTransfer} className="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded text-sm font-medium">
+          🔑 Transférer mes données
+        </button>
+        <button onClick={() => setOpen(o => !o)}
+          className="bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 text-slate-800 dark:text-slate-100 px-4 py-2 rounded text-sm font-medium">
+          {open ? "Masquer les étapes" : "Comment faire ?"}
+        </button>
       </div>
     </div>
   );
@@ -26275,7 +26347,7 @@ function SettingsView({state, update, updateProfile, section = "all", journal: j
         <h3 className="font-bold text-slate-800 dark:text-slate-100 mb-3">🔒 Données et confidentialité</h3>
         <p className="text-sm text-slate-600 dark:text-slate-300 mb-3">
           Cette app stocke tes données <strong>uniquement dans la mémoire de ton navigateur</strong>, sur ce device.
-          Aucun serveur ne reçoit ni ne stocke quoi que ce soit. Le code est open source et auditable.
+          Aucun serveur ne reçoit tes données, sauf si tu lances toi-même un code de transfert : contenu chiffré sur ton appareil, illisible pour le serveur, effacé sous 24 h.
         </p>
         <div className="bg-emerald-50 dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-800 rounded p-3 mb-3 text-xs text-emerald-900 dark:text-emerald-100">
           <span className="font-semibold">🔐 Chiffrement actif (depuis V2.10.0)</span> — Tes données sont chiffrées

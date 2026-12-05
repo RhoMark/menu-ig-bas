@@ -42,7 +42,7 @@ Tes données restent **uniquement sur ton appareil**, dans la mémoire de ton na
 
 ### 🔑 Code de transfert (optionnel, à ta demande uniquement)
 
-Pour passer tes données sur un autre appareil sans fichier (Paramètres → Sauvegarde →
+Pour passer tes données sur un autre appareil sans fichier (« Technique » ou « Paramètres » → Sauvegarde →
 « Code de transfert ») :
 - l'app **chiffre tout sur ton appareil** (AES-GCM 256 bits) avec une clé tirée d'un code de
   20 caractères affiché à l'écran. Ce code n'est **jamais envoyé** ;
