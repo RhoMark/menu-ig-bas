@@ -5182,7 +5182,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l28",
-      "name": "Chili con pavo (dinde hachée et haricots rouges)",
+      "name": "Chili de dinde hachée aux haricots rouges",
       "type": "lunch",
       "cuisine": "mexicain",
       "seasons": [
@@ -16954,7 +16954,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d60",
-      "name": "Spaghetti vongole (palourdes, ail, vin blanc, persil)",
+      "name": "Spaghetti aux palourdes, ail, vin blanc et persil (alle vongole)",
       "type": "dinner",
       "cuisine": "italien",
       "seasons": [
@@ -17361,7 +17361,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l64",
-      "name": "Rösti pomme de terre, jambon et fromage frais",
+      "name": "Galette de pommes de terre râpées (rösti), jambon et fromage frais",
       "type": "lunch",
       "cuisine": "universel",
       "seasons": [
@@ -18512,7 +18512,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l69",
-      "name": "M'jadra — riz aux lentilles et oignons caramélisés",
+      "name": "Riz aux lentilles et oignons caramélisés (m'jadra)",
       "type": "lunch",
       "cuisine": "universel",
       "seasons": [
@@ -27681,7 +27681,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s26",
-      "name": "Carrot cake bites cru (datte-noix-carotte-épices)",
+      "name": "Bouchées crues façon carrot cake (datte-noix-carotte-épices)",
       "type": "snack",
       "cuisine": "universel",
       "seasons": [
@@ -33753,7 +33753,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s31",
-      "name": "Brochettes melon-feta-menthe (no-cook)",
+      "name": "Brochettes melon-feta-menthe (sans cuisson)",
       "type": "snack",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -35738,7 +35738,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l133",
-      "name": "Harira marocaine légère (sans vermicelles)",
+      "name": "Soupe marocaine légère aux lentilles et pois chiches, sans vermicelles (harira)",
       "type": "lunch",
       "cuisine": "maghrebin",
       "seasons": [
@@ -36138,7 +36138,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s32",
-      "name": "Zaalouk d'aubergine et tomate",
+      "name": "Caviar d'aubergine à la tomate (zaalouk)",
       "type": "snack",
       "cuisine": "maghrebin",
       "seasons": [
@@ -36249,7 +36249,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s33",
-      "name": "Pinchos tomate cerise, mozzarella et basilic",
+      "name": "Brochettes apéritives tomate cerise, mozzarella et basilic",
       "type": "snack",
       "cuisine": "italien",
       "seasons": [
@@ -41211,7 +41211,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s45",
-      "name": "Pinchos halloumi grillé et poivron rouge",
+      "name": "Brochettes de halloumi grillé et poivron rouge",
       "type": "snack",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -44594,7 +44594,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l135",
-      "name": "Pozole verde au poulet (tomatillo, sans hominy)",
+      "name": "Soupe de poulet aux tomatilles, pois chiches et jalapeño (pozole verde)",
       "type": "lunch",
       "cuisine": "mexicain",
       "seasons": [
@@ -44721,7 +44721,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l136",
-      "name": "Sopa de lima yucatèque (poulet, citron vert)",
+      "name": "Soupe yucatèque au poulet et citron vert (sopa de lima)",
       "type": "lunch",
       "cuisine": "mexicain",
       "seasons": [
@@ -45731,7 +45731,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d160",
-      "name": "Chich taouk au yaourt-citron, fattouche en garniture",
+      "name": "Brochettes de poulet marinées yaourt-citron (chich taouk), salade fattouche",
       "type": "dinner",
       "cuisine": "maghrebin",
       "seasons": [
@@ -45890,7 +45890,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s57",
-      "name": "Briouates dattes-amandes au four (sans friture)",
+      "name": "Feuilletés dattes-amandes au four, sans friture (briouates)",
       "type": "snack",
       "cuisine": "maghrebin",
       "seasons": [
@@ -46128,7 +46128,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d161",
-      "name": "Saag paneer, riz basmati complet",
+      "name": "Épinards mijotés au fromage indien, riz basmati complet (saag paneer)",
       "type": "dinner",
       "cuisine": "indien",
       "seasons": [
@@ -47507,7 +47507,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d165",
-      "name": "Caprese revisitée burrata, tomates anciennes et pesto",
+      "name": "Salade de tomates anciennes, burrata et pesto (caprese revisitée)",
       "type": "dinner",
       "cuisine": "italien",
       "seasons": [
@@ -50473,7 +50473,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d175",
-      "name": "Pasta con le sarde sicilienne (sardines, fenouil et raisins secs)",
+      "name": "Pâtes aux sardines, fenouil et raisins secs à la sicilienne (pasta con le sarde)",
       "type": "dinner",
       "cuisine": "italien",
       "seasons": [
@@ -51360,7 +51360,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d177",
-      "name": "Enchiladas verdes au poulet et tomatillo (sans tortilla : en gratin)",
+      "name": "Enchiladas vertes au poulet et tomatille (sans tortilla : en gratin)",
       "type": "dinner",
       "cuisine": "mexicain",
       "seasons": [
@@ -51915,7 +51915,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l171",
-      "name": "Panzanella toscane (salade pain rassis-tomates-concombre)",
+      "name": "Salade toscane de pain rassis, tomates et concombre (panzanella)",
       "type": "lunch",
       "cuisine": "italien",
       "seasons": [
@@ -53787,7 +53787,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d182",
-      "name": "Tinga de pollo (poulet effiloché chipotle), chou rouge mariné",
+      "name": "Poulet effiloché sauce tomate-chipotle (tinga de pollo), chou rouge mariné",
       "type": "dinner",
       "cuisine": "mexicain",
       "seasons": [
@@ -54116,7 +54116,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d183",
-      "name": "Bibimbap simplifié bœuf, légumes sautés et riz brun (sans œuf)",
+      "name": "Bol de riz brun au bœuf et légumes sautés à la coréenne, sans œuf (bibimbap)",
       "type": "dinner",
       "cuisine": "asiatique",
       "seasons": [
@@ -55333,7 +55333,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s67",
-      "name": "Onigiri saumon-avocat-sésame",
+      "name": "Boulettes de riz japonaises saumon-avocat-sésame (onigiri)",
       "type": "snack",
       "cuisine": "asiatique",
       "seasons": [
@@ -55590,7 +55590,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s68",
-      "name": "Pakoras pois chiches-épinards au four",
+      "name": "Beignets pois chiches-épinards au four (pakoras)",
       "type": "snack",
       "cuisine": "indien",
       "seasons": [
@@ -55771,7 +55771,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b70",
-      "name": "Huevos rancheros sur galette de sarrasin",
+      "name": "Œufs sauce tomate épicée sur galette de sarrasin (huevos rancheros)",
       "type": "breakfast",
       "cuisine": "mexicain",
       "seasons": [
@@ -55884,7 +55884,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s69",
-      "name": "Mini-tostadas maïs-guacamole-haricots noirs",
+      "name": "Mini-tortillas de maïs croustillantes, guacamole et haricots noirs (tostadas)",
       "type": "snack",
       "cuisine": "mexicain",
       "seasons": [
@@ -56510,7 +56510,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b73",
-      "name": "Upma de sarrasin aux légumes croquants",
+      "name": "Semoule de sarrasin épicée aux légumes croquants (upma)",
       "type": "breakfast",
       "cuisine": "indien",
       "seasons": [
@@ -56624,7 +56624,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s72",
-      "name": "Chaat de pois chiches au chutney coriandre-menthe",
+      "name": "Salade épicée de pois chiches au chutney coriandre-menthe (chaat)",
       "type": "snack",
       "cuisine": "indien",
       "seasons": [
@@ -56733,7 +56733,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des71",
-      "name": "Phirni quinoa-cardamome aux pistaches",
+      "name": "Crème de quinoa à la cardamome et aux pistaches (phirni)",
       "type": "dessert",
       "cuisine": "indien",
       "seasons": [
@@ -56915,7 +56915,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s73",
-      "name": "Sopes mini maïs-haricots noirs-fromage frais",
+      "name": "Mini-galettes de maïs épaisses, haricots noirs et fromage frais (sopes)",
       "type": "snack",
       "cuisine": "mexicain",
       "seasons": [
@@ -57030,7 +57030,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s74",
-      "name": "Pico de gallo et chips de maïs au four",
+      "name": "Salsa fraîche tomate-oignon-coriandre et chips de maïs au four (pico de gallo)",
       "type": "snack",
       "cuisine": "mexicain",
       "seasons": [
@@ -57237,7 +57237,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s75",
-      "name": "Briouates au thon-coriandre au four",
+      "name": "Triangles de brick au thon et à la coriandre, au four (briouates)",
       "type": "snack",
       "cuisine": "maghrebin",
       "seasons": [
@@ -57354,7 +57354,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des72",
-      "name": "Mhalbiya à l'amande et fleur d'oranger",
+      "name": "Crème à l'amande et fleur d'oranger (mhalbiya)",
       "type": "dessert",
       "cuisine": "maghrebin",
       "seasons": [
@@ -57795,7 +57795,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des75",
-      "name": "Kheer quinoa-cardamome à l'eau de rose et amandes",
+      "name": "Quinoa au lait à la cardamome, eau de rose et amandes (kheer)",
       "type": "dessert",
       "cuisine": "indien",
       "seasons": [
@@ -57975,7 +57975,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b78",
-      "name": "Bowl ranchero quinoa-haricots-œuf-avocat",
+      "name": "Bowl quinoa-haricots-œuf-avocat à la mexicaine",
       "type": "breakfast",
       "cuisine": "mexicain",
       "seasons": [
@@ -58906,7 +58906,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b84",
-      "name": "Masala chai porridge avoine-épices",
+      "name": "Porridge d'avoine aux épices masala chai",
       "type": "breakfast",
       "cuisine": "indien",
       "seasons": [
@@ -59009,7 +59009,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b85",
-      "name": "Idli vapeur quinoa-sarrasin et chutney coriandre",
+      "name": "Galettes vapeur quinoa-sarrasin (idli) et chutney coriandre",
       "type": "breakfast",
       "cuisine": "indien",
       "seasons": [
@@ -59238,7 +59238,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s78",
-      "name": "Bhel puri (mélange riz soufflé-pois chiches-grenade)",
+      "name": "Mélange croquant riz soufflé-pois chiches-grenade (bhel puri)",
       "type": "snack",
       "cuisine": "indien",
       "seasons": [
@@ -59351,7 +59351,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des79",
-      "name": "Carrot halwa léger au lait d'amande et cardamome",
+      "name": "Fondant de carottes léger au lait d'amande et cardamome (gajar halwa)",
       "type": "dessert",
       "cuisine": "indien",
       "seasons": [
@@ -59435,7 +59435,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b86",
-      "name": "Chilaquiles allégés tortillas au four et sauce verte",
+      "name": "Tortillas grillées au four en sauce verte, version allégée (chilaquiles)",
       "type": "breakfast",
       "cuisine": "mexicain",
       "seasons": [
@@ -59547,7 +59547,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s79",
-      "name": "Salsa verde tomatillos et chips de maïs maison",
+      "name": "Salsa verte aux tomatilles et chips de maïs maison",
       "type": "snack",
       "cuisine": "mexicain",
       "seasons": [
@@ -60231,7 +60231,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d185",
-      "name": "Pollo a la veracruzana (poulet sauce tomate-olives-câpres)",
+      "name": "Poulet sauce tomate-olives-câpres (pollo a la veracruzana)",
       "type": "dinner",
       "cuisine": "mexicain",
       "seasons": [
@@ -60593,7 +60593,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l181",
-      "name": "Harira allégée aux lentilles, pois chiches et coriandre",
+      "name": "Soupe marocaine allégée aux lentilles, pois chiches et coriandre (harira)",
       "type": "lunch",
       "cuisine": "maghrebin",
       "seasons": [
@@ -61710,7 +61710,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d189",
-      "name": "Crevettes a la diabla, riz brun et coriandre",
+      "name": "Crevettes à la diable sauce pimentée, riz brun et coriandre",
       "type": "dinner",
       "cuisine": "mexicain",
       "seasons": [
@@ -61836,7 +61836,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d190",
-      "name": "Pollo asado au four, salsa verde tomatille, patate douce rôtie",
+      "name": "Poulet grillé au four (pollo asado), salsa verte aux tomatilles, patate douce rôtie",
       "type": "dinner",
       "cuisine": "mexicain",
       "seasons": [
@@ -63259,7 +63259,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l191",
-      "name": "Pozole verde au poulet, tomatille et sarrasin",
+      "name": "Soupe verte au poulet, tomatille et sarrasin (pozole verde)",
       "type": "lunch",
       "cuisine": "mexicain",
       "seasons": [
@@ -63396,7 +63396,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d195",
-      "name": "Tilapia veracruzano au four, tomate-câpres-olives",
+      "name": "Tilapia au four, sauce tomate-câpres-olives à la mode de Veracruz",
       "type": "dinner",
       "cuisine": "mexicain",
       "seasons": [
@@ -63535,7 +63535,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d196",
-      "name": "Enchiladas suizas au poulet, salsa verde et cottage cheese gratiné",
+      "name": "Enchiladas au poulet gratinées, sauce verte et cottage cheese (enchiladas suizas)",
       "type": "dinner",
       "cuisine": "mexicain",
       "seasons": [
@@ -64310,7 +64310,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l194",
-      "name": "Bowl rajma (curry haricots rouges) et riz basmati complet",
+      "name": "Bowl curry de haricots rouges (rajma) et riz basmati complet",
       "type": "lunch",
       "cuisine": "indien",
       "seasons": [
@@ -64625,7 +64625,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d199",
-      "name": "Saag chicken : curry de poulet aux épinards et yaourt",
+      "name": "Curry de poulet aux épinards et yaourt (saag chicken)",
       "type": "dinner",
       "cuisine": "indien",
       "seasons": [
@@ -64791,7 +64791,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d200",
-      "name": "Cabillaud kerala au lait de coco, curry de courgettes",
+      "name": "Cabillaud au lait de coco façon Kerala, curry de courgettes",
       "type": "dinner",
       "cuisine": "indien",
       "seasons": [
@@ -65089,7 +65089,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l197",
-      "name": "Sopa de lima yucatèque au poulet, citron vert et riz brun",
+      "name": "Soupe yucatèque au poulet, citron vert et riz brun (sopa de lima)",
       "type": "lunch",
       "cuisine": "mexicain",
       "seasons": [
@@ -65232,7 +65232,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d201",
-      "name": "Tinga de pollo : poulet effiloché chipotle-tomate, riz brun et avocat",
+      "name": "Poulet effiloché chipotle-tomate (tinga de pollo), riz brun et avocat",
       "type": "dinner",
       "cuisine": "mexicain",
       "seasons": [
@@ -65370,7 +65370,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l198",
-      "name": "Bowl chakchouka revisitée : œuf mollet, poivrons et kasha",
+      "name": "Bowl chakchouka revisitée : œuf mollet, poivrons et sarrasin (kasha)",
       "type": "lunch",
       "cuisine": "maghrebin",
       "seasons": [
@@ -65507,7 +65507,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l199",
-      "name": "Fattouche aux pois chiches grillés et halloumi rôti",
+      "name": "Salade de pain pita grillé, pois chiches grillés et halloumi rôti (fattouche)",
       "type": "lunch",
       "cuisine": "maghrebin",
       "seasons": [
@@ -65787,7 +65787,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l200",
-      "name": "Bowl jeera rice, dal jaune et raïta concombre-menthe",
+      "name": "Bowl riz au cumin, dal jaune et raïta concombre-menthe",
       "type": "lunch",
       "cuisine": "indien",
       "seasons": [
@@ -66424,7 +66424,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des81",
-      "name": "M'halbi maghrébin à la fleur d'oranger, amandes et pistaches",
+      "name": "Crème lactée maghrébine à la fleur d'oranger, amandes et pistaches (m'halbi)",
       "type": "dessert",
       "cuisine": "maghrebin",
       "seasons": [
@@ -66666,7 +66666,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b90",
-      "name": "Upma au sarrasin, légumes printaniers et coriandre",
+      "name": "Semoule de sarrasin épicée aux légumes printaniers et coriandre (upma)",
       "type": "breakfast",
       "cuisine": "indien",
       "seasons": [
@@ -66786,7 +66786,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b91",
-      "name": "Huevos rancheros revisités : œufs sauce tomate-haricots noirs",
+      "name": "Œufs sauce tomate-haricots noirs (huevos rancheros revisités)",
       "type": "breakfast",
       "cuisine": "mexicain",
       "seasons": [
@@ -67572,7 +67572,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b99",
-      "name": "Tartines complètes au labneh, concombre, radis et zaatar",
+      "name": "Tartines complètes au yaourt égoutté (labneh), concombre, radis et zaatar",
       "type": "breakfast",
       "cuisine": "universel",
       "seasons": [
@@ -67778,7 +67778,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b101",
-      "name": "Crostini complet à l'avocat, tomate et burrata",
+      "name": "Petits toasts complets à l'avocat, tomate et burrata (crostini)",
       "type": "breakfast",
       "cuisine": "italien",
       "seasons": [
@@ -67884,7 +67884,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b102",
-      "name": "Congee de riz brun aux œufs mollets et oignons nouveaux",
+      "name": "Bouillie de riz brun aux œufs mollets et oignons nouveaux (congee)",
       "type": "breakfast",
       "cuisine": "asiatique",
       "seasons": [
@@ -68381,7 +68381,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des84",
-      "name": "Shrikhand allégé safran-cardamome aux pistaches",
+      "name": "Skyr sucré safran-cardamome aux pistaches, allégé (shrikhand)",
       "type": "dessert",
       "cuisine": "indien",
       "seasons": [
@@ -68734,7 +68734,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s85",
-      "name": "Briouates feta-menthe au miel d'oranger",
+      "name": "Triangles de brick feta-menthe au miel d'oranger (briouates)",
       "type": "snack",
       "cuisine": "maghrebin",
       "seasons": [
@@ -69285,7 +69285,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s88",
-      "name": "Aloo tikki au four (galettes pomme de terre-pois cassés aux épices)",
+      "name": "Galettes pomme de terre-pois cassés aux épices au four (aloo tikki)",
       "type": "snack",
       "cuisine": "indien",
       "seasons": [
@@ -69537,7 +69537,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s90",
-      "name": "Esquites — salade de maïs grillé, lime et cotija (style street food Mexico)",
+      "name": "Salade de maïs grillé, lime et fromage cotija (esquites)",
       "type": "snack",
       "cuisine": "mexicain",
       "seasons": [
@@ -70238,7 +70238,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b108",
-      "name": "Onigirazu quinoa-saumon-avocat-nori (sandwich japonais nouvelle gen)",
+      "name": "Sandwich japonais de quinoa, saumon, avocat et nori (onigirazu)",
       "type": "breakfast",
       "cuisine": "asiatique",
       "seasons": [
@@ -70362,7 +70362,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b109",
-      "name": "Banh mi végétarien au tofu mariné et pickles carotte-daikon",
+      "name": "Sandwich vietnamien au tofu mariné et pickles carotte-radis blanc (banh mi)",
       "type": "breakfast",
       "cuisine": "asiatique",
       "seasons": [
@@ -70491,7 +70491,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s91",
-      "name": "Pickles concombre gingembre-piment à la coréenne (kimchi quick)",
+      "name": "Pickles de concombre gingembre-piment à la coréenne (kimchi express)",
       "type": "snack",
       "cuisine": "asiatique",
       "seasons": [
@@ -70885,7 +70885,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des94",
-      "name": "Phirni au safran, cardamome et pistaches (riz au lait fin)",
+      "name": "Riz au lait fin au safran, cardamome et pistaches (phirni)",
       "type": "dessert",
       "cuisine": "indien",
       "seasons": [
@@ -70986,7 +70986,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des95",
-      "name": "Gajar halwa allégé (halwa de carotte aux amandes et cardamome)",
+      "name": "Fondant de carottes aux amandes et cardamome, allégé (gajar halwa)",
       "type": "dessert",
       "cuisine": "indien",
       "seasons": [
@@ -71090,7 +71090,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des96",
-      "name": "Paletas mangue-yaourt-chia (sorbets sur bâton)",
+      "name": "Sucettes glacées mangue-yaourt-chia (paletas)",
       "type": "dessert",
       "cuisine": "mexicain",
       "seasons": [
@@ -71177,7 +71177,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des97",
-      "name": "Agua fresca pastèque-basilic-citron vert au piment doux",
+      "name": "Boisson fraîche pastèque-basilic-citron vert au piment doux (agua fresca)",
       "type": "dessert",
       "cuisine": "mexicain",
       "seasons": [
@@ -71487,7 +71487,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b110",
-      "name": "Msemen complet (galettes feuilletées au beurre)",
+      "name": "Galettes feuilletées complètes au beurre (msemen)",
       "type": "breakfast",
       "cuisine": "maghrebin",
       "seasons": [
@@ -71569,7 +71569,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b111",
-      "name": "Bissara aux fèves et cumin (purée chaude du Rif)",
+      "name": "Purée chaude de fèves au cumin (bissara)",
       "type": "breakfast",
       "cuisine": "maghrebin",
       "seasons": [
@@ -71662,7 +71662,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des98",
-      "name": "Sellou allégé en boules (poudre de blé grillé-amandes-miel)",
+      "name": "Boules de blé grillé, amandes et miel, allégées (sellou)",
       "type": "dessert",
       "cuisine": "maghrebin",
       "seasons": [
@@ -71751,7 +71751,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des99",
-      "name": "Loukoumades légers à l'eau de fleur d'oranger (au four)",
+      "name": "Petits beignets légers au four à l'eau de fleur d'oranger (loukoumades)",
       "type": "dessert",
       "cuisine": "maghrebin",
       "seasons": [
@@ -71981,7 +71981,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s96",
-      "name": "Bhel puri (snack croquant tomate-tamarind-coriandre)",
+      "name": "Snack croquant galette de riz, tomate, tamarin et coriandre (bhel puri)",
       "type": "snack",
       "cuisine": "indien",
       "seasons": [
@@ -72092,7 +72092,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b112",
-      "name": "Idli légères au sarrasin (galettes vapeur du sud)",
+      "name": "Galettes vapeur légères au sarrasin (idli)",
       "type": "breakfast",
       "cuisine": "indien",
       "seasons": [
@@ -72193,7 +72193,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b113",
-      "name": "Poha au curcuma (riz aplati aux légumes et cacahuètes)",
+      "name": "Riz aplati au curcuma, légumes et cacahuètes (poha)",
       "type": "breakfast",
       "cuisine": "indien",
       "seasons": [
@@ -72314,7 +72314,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s97",
-      "name": "Tostadas haricots noirs-avocat-radis (mini)",
+      "name": "Mini-tortillas de maïs croustillantes haricots noirs-avocat-radis (tostadas)",
       "type": "snack",
       "cuisine": "mexicain",
       "seasons": [
@@ -72529,7 +72529,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b114",
-      "name": "Huevos rancheros (œufs sur tortilla salsa épicée)",
+      "name": "Œufs sur tortilla, salsa épicée (huevos rancheros)",
       "type": "breakfast",
       "cuisine": "mexicain",
       "seasons": [
@@ -72641,7 +72641,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b115",
-      "name": "Chilaquiles verdes au four (tortillas-salsa verte-œuf)",
+      "name": "Tortillas au four en salsa verte et œuf, version petit-déj (chilaquiles verdes)",
       "type": "breakfast",
       "cuisine": "mexicain",
       "seasons": [
@@ -72761,7 +72761,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des100",
-      "name": "Polvorones aux amandes et cannelle (sablés mexicains)",
+      "name": "Sablés mexicains aux amandes et cannelle (polvorones)",
       "type": "dessert",
       "cuisine": "mexicain",
       "seasons": [
@@ -72855,7 +72855,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des101",
-      "name": "Sopapillas allégées au four miel-cannelle",
+      "name": "Beignets allégés au four, miel et cannelle (sopapillas)",
       "type": "dessert",
       "cuisine": "mexicain",
       "seasons": [
@@ -72943,7 +72943,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des102",
-      "name": "Sheer khurma (vermicelle au lait safran-dattes-amandes)",
+      "name": "Vermicelles au lait safran-dattes-amandes (sheer khurma)",
       "type": "dessert",
       "cuisine": "indien",
       "seasons": [
@@ -73038,7 +73038,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des103",
-      "name": "Mango lassi popsicles (sorbets lassi sur bâton)",
+      "name": "Sucettes glacées de lassi à la mangue",
       "type": "dessert",
       "cuisine": "indien",
       "seasons": [
@@ -73440,7 +73440,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s100",
-      "name": "Caprese skewers (brochettes tomate cerise-mozzarella-basilic)",
+      "name": "Brochettes tomate cerise-mozzarella-basilic",
       "type": "snack",
       "cuisine": "italien",
       "seasons": [
@@ -73532,7 +73532,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des104",
-      "name": "Mochi au chocolat-noisette version IG bas",
+      "name": "Petits gâteaux de riz gluant au chocolat-noisette, version IG bas (mochi)",
       "type": "dessert",
       "cuisine": "asiatique",
       "seasons": [
@@ -73612,7 +73612,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des105",
-      "name": "Pudding chia coco-passion (no-cook overnight)",
+      "name": "Pudding chia coco-passion (sans cuisson, à préparer la veille)",
       "type": "dessert",
       "cuisine": "asiatique",
       "seasons": [
@@ -74354,7 +74354,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b120",
-      "name": "Bao buns vapeur farce thon-mayo-épinards",
+      "name": "Petits pains vapeur farcis thon-mayo-épinards (bao)",
       "type": "breakfast",
       "cuisine": "asiatique",
       "seasons": [
@@ -74466,7 +74466,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b121",
-      "name": "Bibimbap végétarien petit-déj (riz complet, légumes, œuf)",
+      "name": "Bol de riz complet, légumes et œuf à la coréenne pour le petit-déj (bibimbap)",
       "type": "breakfast",
       "cuisine": "asiatique",
       "seasons": [
@@ -74582,7 +74582,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s101",
-      "name": "Gyozas vapeur poulet-chou-gingembre (au four)",
+      "name": "Raviolis japonais vapeur poulet-chou-gingembre, au four (gyozas)",
       "type": "snack",
       "cuisine": "asiatique",
       "seasons": [
@@ -74694,7 +74694,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s102",
-      "name": "Zaalouk (caviar d'aubergine grillée tomate-coriandre)",
+      "name": "Caviar d'aubergine grillée tomate-coriandre (zaalouk)",
       "type": "snack",
       "cuisine": "maghrebin",
       "seasons": [
@@ -74805,7 +74805,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s103",
-      "name": "Maakouda (galette de pomme de terre au four épices)",
+      "name": "Galettes de pomme de terre aux épices, au four (maakouda)",
       "type": "snack",
       "cuisine": "maghrebin",
       "seasons": [
@@ -74910,7 +74910,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s104",
-      "name": "Salsa pico de gallo et chips de tortilla complètes",
+      "name": "Salsa fraîche tomate-oignon et chips de tortilla complètes (pico de gallo)",
       "type": "snack",
       "cuisine": "mexicain",
       "seasons": [
@@ -75106,7 +75106,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b122",
-      "name": "Baghrir (crêpes mille trous au miel et amandes)",
+      "name": "Crêpes mille trous au miel et amandes (baghrir)",
       "type": "breakfast",
       "cuisine": "maghrebin",
       "seasons": [
@@ -75315,7 +75315,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des111",
-      "name": "Mhalbi à la fleur d'oranger et cannelle",
+      "name": "Crème lactée à la fleur d'oranger et cannelle (mhalbi)",
       "type": "dessert",
       "cuisine": "maghrebin",
       "seasons": [
@@ -75787,7 +75787,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s109",
-      "name": "Bocconcini de pain croustillant-aubergine-tomate confite",
+      "name": "Bouchées de pain croustillant, aubergine et tomate confite",
       "type": "snack",
       "cuisine": "italien",
       "seasons": [
@@ -75893,7 +75893,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s110",
-      "name": "Chana chaat (salade pois chiches au cumin et tamarind)",
+      "name": "Salade de pois chiches au cumin et tamarin (chana chaat)",
       "type": "snack",
       "cuisine": "indien",
       "seasons": [
@@ -76004,7 +76004,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s111",
-      "name": "Pakoras épinards-pois chiche au four épicés",
+      "name": "Beignets épicés épinards-pois chiche au four (pakoras)",
       "type": "snack",
       "cuisine": "indien",
       "seasons": [
@@ -76558,7 +76558,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b128",
-      "name": "Masala omelette aux oignons-tomates-coriandre",
+      "name": "Omelette épicée aux oignons-tomates-coriandre (masala omelette)",
       "type": "breakfast",
       "cuisine": "indien",
       "seasons": [
@@ -76675,7 +76675,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b129",
-      "name": "Upma (semoule épicée petit-déj sud-indien)",
+      "name": "Semoule épicée du petit-déj sud-indien (upma)",
       "type": "breakfast",
       "cuisine": "indien",
       "seasons": [
@@ -76802,7 +76802,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s112",
-      "name": "Spring rolls cuits aux légumes-tofu (au four)",
+      "name": "Rouleaux de printemps cuits au four aux légumes et tofu",
       "type": "snack",
       "cuisine": "asiatique",
       "seasons": [
@@ -77025,7 +77025,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s114",
-      "name": "Mtawem (croquettes pois chiches-cumin-épinards au four)",
+      "name": "Croquettes pois chiches-cumin-épinards au four (mtawem)",
       "type": "snack",
       "cuisine": "maghrebin",
       "seasons": [
@@ -77238,7 +77238,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des114",
-      "name": "Coconut ladoo (boules coco-lait condensé express)",
+      "name": "Boules coco-lait condensé express (coconut ladoo)",
       "type": "dessert",
       "cuisine": "indien",
       "seasons": [
@@ -77330,7 +77330,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des115",
-      "name": "Champurrado allégé (chocolat-maïs chaud épicé)",
+      "name": "Chocolat chaud épicé à la farine de maïs, allégé (champurrado)",
       "type": "dessert",
       "cuisine": "mexicain",
       "seasons": [
@@ -77686,7 +77686,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b130",
-      "name": "Cantucci aux amandes-anis et skyr (petit-déj toscan)",
+      "name": "Biscuits toscans aux amandes et à l'anis (cantucci), skyr",
       "type": "breakfast",
       "cuisine": "italien",
       "seasons": [
@@ -78076,7 +78076,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b134",
-      "name": "Cong you bing (galettes chinoises aux oignons nouveaux)",
+      "name": "Galettes chinoises aux oignons nouveaux (cong you bing)",
       "type": "breakfast",
       "cuisine": "asiatique",
       "seasons": [
@@ -78939,7 +78939,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s117",
-      "name": "Crostini complet ricotta-tomate-basilic à l'origan",
+      "name": "Petits toasts complets ricotta-tomate-basilic à l'origan (crostini)",
       "type": "snack",
       "cuisine": "italien",
       "seasons": [
@@ -79535,7 +79535,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b138",
-      "name": "Paratha épinards-pois chiches et raita coriandre-menthe",
+      "name": "Galette de blé épinards-pois chiches (paratha) et raïta coriandre-menthe",
       "type": "breakfast",
       "cuisine": "indien",
       "seasons": [
@@ -79668,7 +79668,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b139",
-      "name": "Vegetable uttapam (galette riz-lentilles fermentée aux légumes)",
+      "name": "Galette fermentée riz-lentilles aux légumes (uttapam)",
       "type": "breakfast",
       "cuisine": "indien",
       "seasons": [
@@ -79805,7 +79805,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s121",
-      "name": "Dhokla cake vapeur gram flour",
+      "name": "Gâteau vapeur salé à la farine de pois chiche (dhokla)",
       "type": "snack",
       "cuisine": "indien",
       "seasons": [
@@ -79913,7 +79913,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s122",
-      "name": "Makhana grillé épices indiennes",
+      "name": "Graines de lotus soufflées grillées aux épices indiennes (makhana)",
       "type": "snack",
       "cuisine": "indien",
       "seasons": [
@@ -79993,7 +79993,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des124",
-      "name": "Shrikhand mangue cardamome",
+      "name": "Yaourt égoutté à la mangue et cardamome (shrikhand)",
       "type": "dessert",
       "cuisine": "indien",
       "seasons": [
@@ -80072,7 +80072,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des125",
-      "name": "Halwa carottes amandes léger",
+      "name": "Fondant de carottes aux amandes léger (halwa)",
       "type": "dessert",
       "cuisine": "indien",
       "seasons": [
@@ -80146,7 +80146,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b140",
-      "name": "Molletes pain levain haricots avocat",
+      "name": "Tartines de pain au levain, haricots noirs, avocat et fromage frais (molletes)",
       "type": "breakfast",
       "cuisine": "mexicain",
       "seasons": [
@@ -80775,7 +80775,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b143",
-      "name": "Tartine zaalouk œuf poché",
+      "name": "Tartine de caviar d'aubergine (zaalouk) et œuf poché",
       "type": "breakfast",
       "cuisine": "maghrebin",
       "seasons": [
@@ -80880,7 +80880,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s125",
-      "name": "Slata mechouia poivrons grillés tomate",
+      "name": "Salade de poivrons grillés et tomate (slata mechouia)",
       "type": "snack",
       "cuisine": "maghrebin",
       "seasons": [
@@ -81272,7 +81272,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des128",
-      "name": "Mhencha figues séchées amandes",
+      "name": "Gâteau en spirale de brick aux figues séchées et amandes (mhencha)",
       "type": "dessert",
       "cuisine": "maghrebin",
       "seasons": [
@@ -81440,7 +81440,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des130",
-      "name": "Briouates noix cannelle au four",
+      "name": "Triangles de brick noix-cannelle au four (briouates)",
       "type": "dessert",
       "cuisine": "maghrebin",
       "seasons": [
@@ -81617,7 +81617,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b144",
-      "name": "Bircher muesli pommes noisettes cannelle",
+      "name": "Muesli trempé aux pommes, noisettes et cannelle (bircher)",
       "type": "breakfast",
       "cuisine": "francais",
       "seasons": [
@@ -81969,7 +81969,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s130",
-      "name": "Caponata sicilienne aubergine câpres olives",
+      "name": "Aubergines aigres-douces aux câpres et olives (caponata sicilienne)",
       "type": "snack",
       "cuisine": "italien",
       "seasons": [
@@ -82085,7 +82085,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s131",
-      "name": "Polpette aubergine ricotta basilic au four",
+      "name": "Boulettes d'aubergine, ricotta et basilic au four (polpette)",
       "type": "snack",
       "cuisine": "italien",
       "seasons": [
@@ -82189,7 +82189,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des133",
-      "name": "Pesche ripiene amaretti amande",
+      "name": "Pêches farcies aux amaretti et amandes (pesche ripiene)",
       "type": "dessert",
       "cuisine": "italien",
       "seasons": [
@@ -82277,7 +82277,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des134",
-      "name": "Semifreddo yaourt amaretti fruits rouges",
+      "name": "Parfait glacé au yaourt, amaretti et fruits rouges (semifreddo)",
       "type": "dessert",
       "cuisine": "italien",
       "seasons": [
@@ -82566,7 +82566,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des135",
-      "name": "Halwa tahini semoule miel pistache",
+      "name": "Douceur de semoule au tahini, miel et pistache (halwa)",
       "type": "dessert",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -82734,7 +82734,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b148",
-      "name": "Khao tom porridge thaï crevettes gingembre",
+      "name": "Porridge de riz thaï aux crevettes et gingembre (khao tom)",
       "type": "breakfast",
       "cuisine": "asiatique",
       "seasons": [
@@ -83024,7 +83024,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s133",
-      "name": "Lettuce wraps poulet cacahuète gingembre",
+      "name": "Wraps de laitue au poulet, cacahuète et gingembre",
       "type": "snack",
       "cuisine": "asiatique",
       "seasons": [
@@ -83291,7 +83291,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b150",
-      "name": "Pongal riz lentilles cumin curry leaves",
+      "name": "Riz aux lentilles, cumin et feuilles de curry (pongal)",
       "type": "breakfast",
       "cuisine": "indien",
       "seasons": [
@@ -83404,7 +83404,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b151",
-      "name": "Baked oats mangue cardamome amande",
+      "name": "Gâteau d'avoine au four mangue-cardamome-amande (baked oats)",
       "type": "breakfast",
       "cuisine": "indien",
       "seasons": [
@@ -83488,7 +83488,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s134",
-      "name": "Sundal lentilles corail noix de coco moutarde",
+      "name": "Lentilles corail sautées à la noix de coco et moutarde (sundal)",
       "type": "snack",
       "cuisine": "indien",
       "seasons": [
@@ -83584,7 +83584,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s135",
-      "name": "Murmura masala riz soufflé épicé",
+      "name": "Riz soufflé épicé (murmura masala)",
       "type": "snack",
       "cuisine": "indien",
       "seasons": [
@@ -83682,7 +83682,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des139",
-      "name": "Sandesh bengali ricotta cardamome rose",
+      "name": "Bouchées bengalies de ricotta à la cardamome et rose (sandesh)",
       "type": "dessert",
       "cuisine": "indien",
       "seasons": [
@@ -83767,7 +83767,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des140",
-      "name": "Falooda rose vermicelle léger",
+      "name": "Dessert lacté à la rose, vermicelles et graines de basilic (falooda)",
       "type": "dessert",
       "cuisine": "indien",
       "seasons": [
@@ -83856,7 +83856,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b152",
-      "name": "Tlacoyos pâte maïs haricots noirs épinards",
+      "name": "Galettes de maïs farcies aux haricots noirs et épinards (tlacoyos)",
       "type": "breakfast",
       "cuisine": "mexicain",
       "seasons": [
@@ -83979,7 +83979,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b153",
-      "name": "Migas œufs tortilla maïs salsa fraîche",
+      "name": "Œufs brouillés aux morceaux de tortilla de maïs, salsa fraîche (migas)",
       "type": "breakfast",
       "cuisine": "mexicain",
       "seasons": [
@@ -84277,7 +84277,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des141",
-      "name": "Tres leches allégé vanille cannelle",
+      "name": "Gâteau aux trois laits allégé vanille-cannelle (tres leches)",
       "type": "dessert",
       "cuisine": "mexicain",
       "seasons": [
@@ -84640,7 +84640,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des145",
-      "name": "Buñuelos miniature cannelle au four",
+      "name": "Mini-beignets à la cannelle au four (buñuelos)",
       "type": "dessert",
       "cuisine": "mexicain",
       "seasons": [
@@ -84745,7 +84745,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des146",
-      "name": "Capirotada pain levain amandes cannelle",
+      "name": "Pudding de pain au levain, amandes, raisins et cannelle (capirotada)",
       "type": "dessert",
       "cuisine": "mexicain",
       "seasons": [
@@ -84858,7 +84858,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b154",
-      "name": "Bsissa orge pois chiches lait amande dattes",
+      "name": "Bouillie d'orge et pois chiches au lait d'amande et dattes (bsissa)",
       "type": "breakfast",
       "cuisine": "maghrebin",
       "seasons": [
@@ -85571,7 +85571,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l203",
-      "name": "Khichdi riz-lentilles légumes one-pot",
+      "name": "Riz-lentilles aux légumes en un seul plat (khichdi)",
       "type": "lunch",
       "cuisine": "indien",
       "seasons": [
@@ -85690,7 +85690,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d204",
-      "name": "Korma de légumes allégé noix de cajou",
+      "name": "Curry doux de légumes aux noix de cajou, allégé (korma)",
       "type": "dinner",
       "cuisine": "indien",
       "seasons": [
@@ -85817,7 +85817,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d205",
-      "name": "Chana masala épicé pois chiches tomate",
+      "name": "Curry épicé de pois chiches à la tomate (chana masala)",
       "type": "dinner",
       "cuisine": "indien",
       "seasons": [
@@ -85940,7 +85940,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l204",
-      "name": "Bowl mole poblano poulet allégé riz brun",
+      "name": "Bowl poulet sauce chocolat-tomate allégée, riz brun (mole poblano)",
       "type": "lunch",
       "cuisine": "mexicain",
       "seasons": [
@@ -86071,7 +86071,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l205",
-      "name": "Bowl camarones citron vert riz brun haricots",
+      "name": "Bowl crevettes citron vert, riz brun et haricots",
       "type": "lunch",
       "cuisine": "mexicain",
       "seasons": [
@@ -86188,7 +86188,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d206",
-      "name": "Chiles rellenos au four poivrons farcis",
+      "name": "Poivrons farcis au four (chiles rellenos)",
       "type": "dinner",
       "cuisine": "mexicain",
       "seasons": [
@@ -86301,7 +86301,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d207",
-      "name": "Albondigas dinde sauce tomate chipotle",
+      "name": "Boulettes de dinde sauce tomate-chipotle (albóndigas)",
       "type": "dinner",
       "cuisine": "mexicain",
       "seasons": [
@@ -86413,7 +86413,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l206",
-      "name": "Loubia haricots blancs tomate cumin semoule",
+      "name": "Haricots blancs à la tomate et au cumin, semoule (loubia)",
       "type": "lunch",
       "cuisine": "maghrebin",
       "seasons": [
@@ -86526,7 +86526,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l207",
-      "name": "Bowl freekeh légumes grillés pois chiches chermoula",
+      "name": "Bowl de blé vert grillé (freekeh), légumes grillés, pois chiches et chermoula",
       "type": "lunch",
       "cuisine": "maghrebin",
       "seasons": [
@@ -86996,7 +86996,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l209",
-      "name": "Parmigiana d'aubergines allégée au four",
+      "name": "Gratin d'aubergines à la tomate et au parmesan, allégé (parmigiana)",
       "type": "lunch",
       "cuisine": "italien",
       "seasons": [
@@ -87095,7 +87095,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l210",
-      "name": "Aloo gobi curry chou-fleur pomme de terre",
+      "name": "Curry chou-fleur et pomme de terre (aloo gobi)",
       "type": "lunch",
       "cuisine": "indien",
       "seasons": [
@@ -87226,7 +87226,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l211",
-      "name": "Bowl sambar lentilles légumes du Sud riz basmati",
+      "name": "Bowl de lentilles aux légumes du Sud de l'Inde (sambar), riz basmati",
       "type": "lunch",
       "cuisine": "indien",
       "seasons": [
@@ -87351,7 +87351,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l212",
-      "name": "Sopa de frijoles negros lime avocat",
+      "name": "Soupe de haricots noirs, lime et avocat",
       "type": "lunch",
       "cuisine": "mexicain",
       "seasons": [
@@ -87471,7 +87471,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l213",
-      "name": "Bowl calabacitas courgette maïs quinoa haricots",
+      "name": "Bowl courgette-maïs, quinoa et haricots",
       "type": "lunch",
       "cuisine": "mexicain",
       "seasons": [
@@ -87586,7 +87586,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d210",
-      "name": "Camarones al ajillo crevettes ail courgettes",
+      "name": "Crevettes à l'ail et courgettes (camarones al ajillo)",
       "type": "dinner",
       "cuisine": "mexicain",
       "seasons": [
@@ -87685,7 +87685,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d211",
-      "name": "Pescado a la talla cabillaud adobo salsa verde",
+      "name": "Cabillaud mariné aux épices, salsa verte (pescado a la talla)",
       "type": "dinner",
       "cuisine": "mexicain",
       "seasons": [
@@ -87802,7 +87802,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l214",
-      "name": "Berkoukes légumes pois chiches plombs maghrébins",
+      "name": "Pâtes plombs complètes aux légumes et pois chiches (berkoukes)",
       "type": "lunch",
       "cuisine": "maghrebin",
       "seasons": [
@@ -88145,7 +88145,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d213",
-      "name": "Mderbel aubergines pois chiches tomate cumin",
+      "name": "Aubergines mijotées aux pois chiches, tomate et cumin (mderbel)",
       "type": "dinner",
       "cuisine": "maghrebin",
       "seasons": [
@@ -88598,7 +88598,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b164",
-      "name": "Uova in cocotte tomate parmesan basilic",
+      "name": "Œufs cocotte tomate, parmesan et basilic",
       "type": "breakfast",
       "cuisine": "italien",
       "seasons": [
@@ -89334,7 +89334,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s141",
-      "name": "Aguachile de crevettes citron vert concombre",
+      "name": "Crevettes marinées au citron vert et concombre (aguachile)",
       "type": "snack",
       "cuisine": "mexicain",
       "seasons": [
@@ -89517,7 +89517,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s143",
-      "name": "Concombre smashed sésame gingembre",
+      "name": "Concombre écrasé au sésame et gingembre",
       "type": "snack",
       "cuisine": "asiatique",
       "seasons": [
@@ -89614,7 +89614,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s144",
-      "name": "Kachumber concombre tomate oignon citron",
+      "name": "Salade concombre-tomate-oignon au citron (kachumber)",
       "type": "snack",
       "cuisine": "indien",
       "seasons": [
@@ -89706,7 +89706,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s145",
-      "name": "Insalata melon bresaola roquette",
+      "name": "Salade de melon, bœuf séché (bresaola) et roquette",
       "type": "snack",
       "cuisine": "italien",
       "seasons": [
@@ -89920,7 +89920,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des152",
-      "name": "Jelly agar coco mangue bicolore",
+      "name": "Gelée bicolore coco-mangue à l'agar-agar",
       "type": "dessert",
       "cuisine": "asiatique",
       "seasons": [
@@ -89997,7 +89997,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des153",
-      "name": "Kulfi mangue cardamome pistache",
+      "name": "Glace indienne mangue-cardamome-pistache (kulfi)",
       "type": "dessert",
       "cuisine": "indien",
       "seasons": [
@@ -90390,7 +90390,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b166",
-      "name": "Overnight oats pêche amande fleur d'oranger",
+      "name": "Avoine trempée la veille, pêche, amande et fleur d'oranger",
       "type": "breakfast",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -90731,7 +90731,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b170",
-      "name": "Shrikhand bowl mangue safran granola",
+      "name": "Bowl de yaourt égoutté mangue-safran et granola (shrikhand)",
       "type": "breakfast",
       "cuisine": "indien",
       "seasons": [
@@ -90820,7 +90820,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b171",
-      "name": "Fruit chaat petit-déj épicé citron",
+      "name": "Salade de fruits épicée au citron (fruit chaat)",
       "type": "breakfast",
       "cuisine": "indien",
       "seasons": [
@@ -91088,7 +91088,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des155",
-      "name": "Affogato yaourt glacé café expresso",
+      "name": "Yaourt glacé noyé d'un café expresso (affogato)",
       "type": "dessert",
       "cuisine": "italien",
       "seasons": [
@@ -91233,7 +91233,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s146",
-      "name": "Ajlouk de courgettes ail carvi",
+      "name": "Purée de courgettes à l'ail et carvi (ajlouk)",
       "type": "snack",
       "cuisine": "maghrebin",
       "seasons": [
@@ -91501,7 +91501,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s149",
-      "name": "Vitello tonnato léger en bouchées",
+      "name": "Bouchées de veau froid, sauce légère thon-câpres (vitello tonnato)",
       "type": "snack",
       "cuisine": "italien",
       "seasons": [
@@ -91597,7 +91597,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s150",
-      "name": "Sunomono wakame concombre sésame",
+      "name": "Salade japonaise vinaigrée concombre-wakame-sésame (sunomono)",
       "type": "snack",
       "cuisine": "asiatique",
       "seasons": [
@@ -91796,7 +91796,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s152",
-      "name": "Aloo chaat froid pommes de terre épicées",
+      "name": "Pommes de terre froides épicées (aloo chaat)",
       "type": "snack",
       "cuisine": "indien",
       "seasons": [
@@ -91906,7 +91906,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s153",
-      "name": "Mango chaat mangue verte épices citron",
+      "name": "Mangue verte aux épices et citron (mango chaat)",
       "type": "snack",
       "cuisine": "indien",
       "seasons": [
@@ -92006,7 +92006,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des157",
-      "name": "Mango pomelo sago au lait de coco",
+      "name": "Mangue, pomelo et perles de tapioca au lait de coco (mango pomelo sago)",
       "type": "dessert",
       "cuisine": "asiatique",
       "seasons": [
@@ -92173,7 +92173,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des159",
-      "name": "Aam ras purée de mangue cardamome",
+      "name": "Purée de mangue à la cardamome (aam ras)",
       "type": "dessert",
       "cuisine": "indien",
       "seasons": [
@@ -92249,7 +92249,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des160",
-      "name": "Thandai popsicles lait amande épices safran",
+      "name": "Sucettes glacées lait d'amande, épices et safran (thandai)",
       "type": "dessert",
       "cuisine": "indien",
       "seasons": [
@@ -92642,7 +92642,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s154",
-      "name": "Mangonada mangue glacée chili citron vert",
+      "name": "Mangue glacée pimentée au citron vert (mangonada)",
       "type": "snack",
       "cuisine": "mexicain",
       "seasons": [
@@ -92705,7 +92705,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s155",
-      "name": "Pico de gallo de pastèque concombre lime",
+      "name": "Salsa fraîche pastèque-concombre-lime",
       "type": "snack",
       "cuisine": "mexicain",
       "seasons": [
@@ -93802,7 +93802,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b182",
-      "name": "Overnight oats mangue cardamome amande",
+      "name": "Flocons d'avoine trempés la veille mangue-cardamome-amande (overnight oats)",
       "type": "breakfast",
       "cuisine": "indien",
       "seasons": [
@@ -93973,7 +93973,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b184",
-      "name": "Licuado de fresa fraise banane avoine",
+      "name": "Smoothie fraise-banane-avoine (licuado)",
       "type": "breakfast",
       "cuisine": "mexicain",
       "seasons": [
@@ -94046,7 +94046,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b185",
-      "name": "Bowl pitaya mangue chia lime",
+      "name": "Bowl fruit du dragon, mangue, chia et lime",
       "type": "breakfast",
       "cuisine": "mexicain",
       "seasons": [
@@ -94769,7 +94769,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s158",
-      "name": "Crostini asperges ricotta citron",
+      "name": "Petits toasts asperges, ricotta et citron (crostini)",
       "type": "snack",
       "cuisine": "italien",
       "seasons": [
@@ -95254,7 +95254,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l220",
-      "name": "Curry matar petits pois épinards paneer léger",
+      "name": "Curry léger petits pois-épinards-paneer",
       "type": "lunch",
       "cuisine": "indien",
       "seasons": [
@@ -95376,7 +95376,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d218",
-      "name": "Orzo crémeux asperges petits pois citron",
+      "name": "Petites pâtes orzo crémeuses aux asperges, petits pois et citron",
       "type": "dinner",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -95488,7 +95488,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d219",
-      "name": "Marqa printanière fèves blettes œuf coriandre",
+      "name": "Ragoût printanier fèves-blettes, œuf et coriandre (marqa)",
       "type": "dinner",
       "cuisine": "maghrebin",
       "seasons": [
@@ -96690,7 +96690,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b188",
-      "name": "Menemen œufs brouillés tomate poivron",
+      "name": "Œufs brouillés à la turque, tomate et poivron (menemen)",
       "type": "breakfast",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -96869,7 +96869,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des169",
-      "name": "Paletas fraise citron vert chia",
+      "name": "Sucettes glacées fraise-citron vert-chia (paletas)",
       "type": "dessert",
       "cuisine": "mexicain",
       "seasons": [
@@ -96938,7 +96938,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des170",
-      "name": "Nieve de coco citron vert menthe",
+      "name": "Sorbet coco-citron vert-menthe (nieve de coco)",
       "type": "dessert",
       "cuisine": "mexicain",
       "seasons": [
@@ -97248,7 +97248,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l229",
-      "name": "Ojja tunisienne crevettes poivrons œuf",
+      "name": "Crevettes, poivrons et œufs en sauce tomate pimentée (ojja tunisienne)",
       "type": "lunch",
       "cuisine": "maghrebin",
       "seasons": [
@@ -97468,7 +97468,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l231",
-      "name": "Gado-gado légumes vapeur tofu sauce cacahuète",
+      "name": "Salade indonésienne de légumes vapeur et tofu, sauce cacahuète (gado-gado)",
       "type": "lunch",
       "cuisine": "asiatique",
       "seasons": [
@@ -97817,7 +97817,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d224",
-      "name": "Tikka de poisson grillé salade kachumber",
+      "name": "Poisson tikka grillé, salade concombre-tomate-oignon (kachumber)",
       "type": "dinner",
       "cuisine": "indien",
       "seasons": [
@@ -97938,7 +97938,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d225",
-      "name": "Brochettes poulet al pastor grillées ananas",
+      "name": "Brochettes de poulet mariné à l'ananas grillé (al pastor)",
       "type": "dinner",
       "cuisine": "mexicain",
       "seasons": [
@@ -98046,7 +98046,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d226",
-      "name": "Dorade all'acqua pazza tomates câpres olives",
+      "name": "Dorade pochée à la tomate, câpres et olives (all'acqua pazza)",
       "type": "dinner",
       "cuisine": "italien",
       "seasons": [
@@ -98425,7 +98425,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l233",
-      "name": "Slata tounsia tomate concombre poivron thon œuf",
+      "name": "Salade tunisienne tomate-concombre-poivron, thon et œuf (slata tounsia)",
       "type": "lunch",
       "cuisine": "maghrebin",
       "seasons": [
@@ -98646,7 +98646,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l235",
-      "name": "Som tam salade papaye verte crevettes cacahuète",
+      "name": "Salade de papaye verte aux crevettes et cacahuète (som tam)",
       "type": "lunch",
       "cuisine": "asiatique",
       "seasons": [
@@ -99095,7 +99095,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d229",
-      "name": "Calabacitas rellenas courgettes farcies haricots maïs",
+      "name": "Courgettes farcies aux haricots et maïs",
       "type": "dinner",
       "cuisine": "mexicain",
       "seasons": [
@@ -99319,7 +99319,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d231",
-      "name": "Involtini d'aubergines ricotta épinards sauce tomate",
+      "name": "Roulés d'aubergines à la ricotta et aux épinards, sauce tomate (involtini)",
       "type": "dinner",
       "cuisine": "italien",
       "seasons": [
@@ -99877,7 +99877,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l240",
-      "name": "Sopa fría de aguacate avocat concombre lime",
+      "name": "Soupe froide avocat-concombre-lime",
       "type": "lunch",
       "cuisine": "mexicain",
       "seasons": [
@@ -100107,7 +100107,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d233",
-      "name": "Poisson grillé mangue coco style goan",
+      "name": "Poisson grillé mangue-coco façon Goa",
       "type": "dinner",
       "cuisine": "indien",
       "seasons": [
@@ -100340,7 +100340,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d235",
-      "name": "Escalope de poulet alla pizzaiola tomate mozzarella",
+      "name": "Escalope de poulet à la pizzaiola, tomate et mozzarella",
       "type": "dinner",
       "cuisine": "italien",
       "seasons": [
@@ -101595,7 +101595,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l246",
-      "name": "Ribollita toscane (chou noir, haricots blancs, pain complet)",
+      "name": "Soupe toscane au chou noir, haricots blancs et pain complet (ribollita)",
       "type": "lunch",
       "cuisine": "italien",
       "seasons": [
@@ -101710,7 +101710,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l247",
-      "name": "Pasta e fagioli (soupe pâtes complètes et haricots)",
+      "name": "Soupe de pâtes complètes aux haricots (pasta e fagioli)",
       "type": "lunch",
       "cuisine": "italien",
       "seasons": [
@@ -101922,7 +101922,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l249",
-      "name": "Minestra di lenticchie (soupe de lentilles à l'italienne)",
+      "name": "Soupe de lentilles à l'italienne",
       "type": "lunch",
       "cuisine": "italien",
       "seasons": [
@@ -102122,7 +102122,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l251",
-      "name": "Zuppa toscana chou kale, haricots et saucisse de volaille",
+      "name": "Soupe toscane au chou kale, haricots et saucisse de volaille",
       "type": "lunch",
       "cuisine": "italien",
       "seasons": [
@@ -102521,7 +102521,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d244",
-      "name": "Saltimbocca de dinde à la sauge et jambon cru",
+      "name": "Escalopes de dinde à la sauge et au jambon cru (saltimbocca)",
       "type": "dinner",
       "cuisine": "italien",
       "seasons": [
@@ -102604,7 +102604,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d245",
-      "name": "Spezzatino de bœuf aux légumes d'hiver",
+      "name": "Ragoût de bœuf aux légumes d'hiver (spezzatino)",
       "type": "dinner",
       "cuisine": "italien",
       "seasons": [
@@ -102717,7 +102717,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d246",
-      "name": "Orecchiette complètes aux brocolis, ail et piment",
+      "name": "Pâtes orecchiette complètes aux brocolis, ail et piment",
       "type": "dinner",
       "cuisine": "italien",
       "seasons": [
@@ -102904,7 +102904,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l253",
-      "name": "Congee de riz complet au poulet et gingembre",
+      "name": "Bouillie de riz complet au poulet et gingembre (congee)",
       "type": "lunch",
       "cuisine": "asiatique",
       "seasons": [
@@ -103092,7 +103092,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l255",
-      "name": "Laksa léger aux crevettes et lait de coco",
+      "name": "Soupe-curry légère aux crevettes, vermicelles de riz et lait de coco (laksa)",
       "type": "lunch",
       "cuisine": "asiatique",
       "seasons": [
@@ -103187,7 +103187,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l256",
-      "name": "Kare raisu (curry japonais) bœuf et légumes, riz complet",
+      "name": "Curry japonais de bœuf et légumes, riz complet (kare raisu)",
       "type": "lunch",
       "cuisine": "asiatique",
       "seasons": [
@@ -103283,7 +103283,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l257",
-      "name": "Oyakodon (donburi poulet-œuf) sur riz complet",
+      "name": "Bol de riz complet au poulet et à l'œuf (oyakodon)",
       "type": "lunch",
       "cuisine": "asiatique",
       "seasons": [
@@ -103368,7 +103368,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d247",
-      "name": "Nabe (fondue japonaise) poulet, chou chinois et champignons",
+      "name": "Fondue japonaise au poulet, chou chinois et champignons (nabe)",
       "type": "dinner",
       "cuisine": "asiatique",
       "seasons": [
@@ -103457,7 +103457,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d248",
-      "name": "Mapo tofu allégé",
+      "name": "Tofu au bœuf haché, sauce soja pimentée, allégé (mapo tofu)",
       "type": "dinner",
       "cuisine": "asiatique",
       "seasons": [
@@ -103553,7 +103553,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d249",
-      "name": "Bún bò Huế léger (soupe bœuf-citronnelle épicée)",
+      "name": "Soupe épicée bœuf-citronnelle, légère (bún bò Huế)",
       "type": "dinner",
       "cuisine": "asiatique",
       "seasons": [
@@ -103729,7 +103729,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d251",
-      "name": "Gyoza maison poulet-chou en bouillon",
+      "name": "Raviolis japonais maison poulet-chou en bouillon (gyoza)",
       "type": "dinner",
       "cuisine": "asiatique",
       "seasons": [
@@ -103812,7 +103812,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d252",
-      "name": "Bulgogi de bœuf, chou sauté et riz complet",
+      "name": "Bœuf mariné à la coréenne (bulgogi), chou sauté et riz complet",
       "type": "dinner",
       "cuisine": "asiatique",
       "seasons": [
@@ -103906,7 +103906,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l258",
-      "name": "Bissara (velouté de fèves sèches au cumin)",
+      "name": "Velouté de fèves sèches au cumin (bissara)",
       "type": "lunch",
       "cuisine": "maghrebin",
       "seasons": [
@@ -104195,7 +104195,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l261",
-      "name": "Adès (soupe de lentilles corail au cumin)",
+      "name": "Soupe de lentilles corail au cumin (adès)",
       "type": "lunch",
       "cuisine": "maghrebin",
       "seasons": [
@@ -104392,7 +104392,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l263",
-      "name": "Chakhchoukha légère (semoule émiettée en sauce tomate-légumes)",
+      "name": "Semoule émiettée en sauce tomate-légumes, légère (chakhchoukha)",
       "type": "lunch",
       "cuisine": "maghrebin",
       "seasons": [
@@ -104820,7 +104820,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d256",
-      "name": "Rfissa allégée poulet, lentilles et fenugrec",
+      "name": "Poulet aux lentilles et fenugrec sur pain émietté, allégé (rfissa)",
       "type": "dinner",
       "cuisine": "maghrebin",
       "seasons": [
@@ -105135,7 +105135,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l264",
-      "name": "Caldo tlalpeño (soupe poulet, pois chiches et chipotle)",
+      "name": "Soupe de poulet, pois chiches et chipotle (caldo tlalpeño)",
       "type": "lunch",
       "cuisine": "mexicain",
       "seasons": [
@@ -105241,7 +105241,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l265",
-      "name": "Crema de elote (velouté de maïs au piment doux)",
+      "name": "Velouté de maïs au piment doux (crema de elote)",
       "type": "lunch",
       "cuisine": "mexicain",
       "seasons": [
@@ -105349,7 +105349,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l266",
-      "name": "Sopa de albóndigas (soupe de boulettes de dinde au riz)",
+      "name": "Soupe de boulettes de dinde au riz (sopa de albóndigas)",
       "type": "lunch",
       "cuisine": "mexicain",
       "seasons": [
@@ -105455,7 +105455,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l267",
-      "name": "Frijoles charros (haricots pinto mijotés)",
+      "name": "Haricots pinto mijotés (frijoles charros)",
       "type": "lunch",
       "cuisine": "mexicain",
       "seasons": [
@@ -105549,7 +105549,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l268",
-      "name": "Chilaquiles verdes au four (tortilla, salsa verde, œuf)",
+      "name": "Tortillas au four en salsa verte et œuf (chilaquiles verdes)",
       "type": "lunch",
       "cuisine": "mexicain",
       "seasons": [
@@ -105657,7 +105657,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l269",
-      "name": "Picadillo de dinde aux légumes",
+      "name": "Hachis de dinde aux légumes (picadillo)",
       "type": "lunch",
       "cuisine": "mexicain",
       "seasons": [
@@ -105755,7 +105755,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d259",
-      "name": "Caldo de res (pot-au-feu mexicain bœuf et légumes)",
+      "name": "Pot-au-feu mexicain de bœuf et légumes (caldo de res)",
       "type": "dinner",
       "cuisine": "mexicain",
       "seasons": [
@@ -105860,7 +105860,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d260",
-      "name": "Cochinita pibil léger (porc mariné à l'achiote)",
+      "name": "Porc mariné à l'achiote, version légère (cochinita pibil)",
       "type": "dinner",
       "cuisine": "mexicain",
       "seasons": [
@@ -105952,7 +105952,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d261",
-      "name": "Rajas con crema (poblanos, maïs et crème)",
+      "name": "Lanières de piments poblanos, maïs et crème (rajas con crema)",
       "type": "dinner",
       "cuisine": "mexicain",
       "seasons": [
@@ -106040,7 +106040,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d262",
-      "name": "Birria de res légère (ragoût de bœuf épicé)",
+      "name": "Ragoût de bœuf épicé léger (birria de res)",
       "type": "dinner",
       "cuisine": "mexicain",
       "seasons": [
@@ -106145,7 +106145,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d263",
-      "name": "Estofado de pollo (ragoût de poulet aux légumes)",
+      "name": "Ragoût de poulet aux légumes (estofado de pollo)",
       "type": "dinner",
       "cuisine": "mexicain",
       "seasons": [
@@ -106251,7 +106251,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d264",
-      "name": "Tinga de champignons (setas effilochées chipotle)",
+      "name": "Pleurotes effilochées sauce tomate-chipotle (tinga)",
       "type": "dinner",
       "cuisine": "mexicain",
       "seasons": [
@@ -106338,7 +106338,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l270",
-      "name": "Fasolada (soupe de haricots blancs à la grecque)",
+      "name": "Soupe de haricots blancs à la grecque (fasolada)",
       "type": "lunch",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -106440,7 +106440,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l271",
-      "name": "Fakes (soupe de lentilles grecque au vinaigre)",
+      "name": "Soupe grecque de lentilles au vinaigre (fakes)",
       "type": "lunch",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -106549,7 +106549,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l272",
-      "name": "Revithosoupa (soupe de pois chiches citron-romarin)",
+      "name": "Soupe de pois chiches citron-romarin (revithosoupa)",
       "type": "lunch",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -106640,7 +106640,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l273",
-      "name": "Avgolemono (soupe grecque poulet, riz et citron)",
+      "name": "Soupe grecque au poulet, riz et citron (avgolemono)",
       "type": "lunch",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -106727,7 +106727,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l274",
-      "name": "Spanakorizo (épinards et riz complet au citron)",
+      "name": "Riz complet aux épinards et au citron (spanakorizo)",
       "type": "lunch",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -106823,7 +106823,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l275",
-      "name": "Mujadara (lentilles, riz complet et oignons dorés)",
+      "name": "Lentilles, riz complet et oignons dorés (mujadara)",
       "type": "lunch",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -106913,7 +106913,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d265",
-      "name": "Gigantes plaki (haricots géants au four à la tomate)",
+      "name": "Haricots géants au four à la tomate (gigantes plaki)",
       "type": "dinner",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -107008,7 +107008,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d266",
-      "name": "Stifado de bœuf aux petits oignons et cannelle",
+      "name": "Ragoût de bœuf aux petits oignons et cannelle (stifado)",
       "type": "dinner",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -107108,7 +107108,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d267",
-      "name": "Youvetsi de poulet à l'orzo et tomate",
+      "name": "Poulet aux petites pâtes orzo et à la tomate (youvetsi)",
       "type": "dinner",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -107216,7 +107216,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d268",
-      "name": "Imam bayildi (aubergines fondantes farcies oignon-tomate)",
+      "name": "Aubergines fondantes farcies oignon-tomate (imam bayildi)",
       "type": "dinner",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -107306,7 +107306,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d269",
-      "name": "Briam (légumes d'automne rôtis au four à la grecque)",
+      "name": "Légumes d'automne rôtis au four à la grecque (briam)",
       "type": "dinner",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -107405,7 +107405,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d270",
-      "name": "Chou farci au riz et herbes, sauce avgolemono",
+      "name": "Chou farci au riz et aux herbes, sauce œuf-citron (avgolemono)",
       "type": "dinner",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -107506,7 +107506,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l276",
-      "name": "Mulligatawny (soupe de lentilles, pomme et curry)",
+      "name": "Soupe de lentilles, pomme et curry (mulligatawny)",
       "type": "lunch",
       "cuisine": "indien",
       "seasons": [
@@ -107615,7 +107615,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l277",
-      "name": "Rasam (soupe sud-indienne tamarin-tomate épicée)",
+      "name": "Soupe sud-indienne tamarin-tomate épicée (rasam)",
       "type": "lunch",
       "cuisine": "indien",
       "seasons": [
@@ -107711,7 +107711,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l278",
-      "name": "Baingan bharta (aubergine fumée écrasée aux épices)",
+      "name": "Aubergine fumée écrasée aux épices (baingan bharta)",
       "type": "lunch",
       "cuisine": "indien",
       "seasons": [
@@ -107804,7 +107804,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l279",
-      "name": "Lobia (curry de haricots cornille)",
+      "name": "Curry de haricots cornille (lobia)",
       "type": "lunch",
       "cuisine": "indien",
       "seasons": [
@@ -107904,7 +107904,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l280",
-      "name": "Kadhi léger (sauce yaourt-besan, beignets de légumes au four)",
+      "name": "Sauce légère yaourt-pois chiche, beignets de légumes au four (kadhi)",
       "type": "lunch",
       "cuisine": "indien",
       "seasons": [
@@ -108005,7 +108005,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l281",
-      "name": "Vegetable jalfrezi (légumes sautés épicés aux poivrons)",
+      "name": "Légumes sautés épicés aux poivrons (jalfrezi)",
       "type": "lunch",
       "cuisine": "indien",
       "seasons": [
@@ -108109,7 +108109,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d271",
-      "name": "Rogan josh d'agneau (curry cachemiri)",
+      "name": "Curry d'agneau cachemiri (rogan josh)",
       "type": "dinner",
       "cuisine": "indien",
       "seasons": [
@@ -108315,7 +108315,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d273",
-      "name": "Keema matar (dinde hachée et petits pois épicés)",
+      "name": "Dinde hachée et petits pois épicés (keema matar)",
       "type": "dinner",
       "cuisine": "indien",
       "seasons": [
@@ -108419,7 +108419,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d274",
-      "name": "Egg curry (œufs durs en sauce tomate-épices)",
+      "name": "Curry d'œufs durs en sauce tomate-épices",
       "type": "dinner",
       "cuisine": "indien",
       "seasons": [
@@ -108519,7 +108519,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d275",
-      "name": "Kadai paneer (paneer et poivrons épicés)",
+      "name": "Fromage indien et poivrons sautés aux épices (kadai paneer)",
       "type": "dinner",
       "cuisine": "indien",
       "seasons": [
@@ -108625,7 +108625,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d276",
-      "name": "Curry de champignons et petits pois (mushroom matar)",
+      "name": "Curry de champignons et petits pois",
       "type": "dinner",
       "cuisine": "indien",
       "seasons": [
@@ -109903,7 +109903,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des178",
-      "name": "Pere al vino rosso (poires pochées au vin rouge épicé)",
+      "name": "Poires pochées au vin rouge épicé (pere al vino rosso)",
       "type": "dessert",
       "cuisine": "italien",
       "seasons": [
@@ -109974,7 +109974,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des179",
-      "name": "Budino al cioccolato fondente (flan léger chocolat noir)",
+      "name": "Flan léger au chocolat noir (budino al cioccolato)",
       "type": "dessert",
       "cuisine": "italien",
       "seasons": [
@@ -110038,7 +110038,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des180",
-      "name": "Castagnaccio (gâteau de farine de châtaigne, romarin et noix)",
+      "name": "Gâteau de farine de châtaigne, romarin et noix (castagnaccio)",
       "type": "dessert",
       "cuisine": "italien",
       "seasons": [
@@ -110110,7 +110110,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des181",
-      "name": "Zabaione léger aux fruits rouges",
+      "name": "Sabayon léger aux fruits rouges (zabaione)",
       "type": "dessert",
       "cuisine": "italien",
       "seasons": [
@@ -110169,7 +110169,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des182",
-      "name": "Mela al forno (pomme au four farcie amandes-cannelle)",
+      "name": "Pomme au four farcie amandes-cannelle",
       "type": "dessert",
       "cuisine": "italien",
       "seasons": [
@@ -110584,7 +110584,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des188",
-      "name": "Kheer léger (riz au lait indien à la cardamome)",
+      "name": "Riz au lait indien léger à la cardamome (kheer)",
       "type": "dessert",
       "cuisine": "indien",
       "seasons": [
@@ -110650,7 +110650,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des189",
-      "name": "Mhalbi léger (crème de riz à la fleur d'oranger)",
+      "name": "Crème de riz légère à la fleur d'oranger (mhalbi)",
       "type": "dessert",
       "cuisine": "maghrebin",
       "seasons": [
@@ -111441,7 +111441,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l288",
-      "name": "Pasta e ceci (pâtes complètes et pois chiches au romarin)",
+      "name": "Pâtes complètes et pois chiches au romarin (pasta e ceci)",
       "type": "lunch",
       "cuisine": "italien",
       "seasons": [
@@ -111537,7 +111537,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l289",
-      "name": "Zuppa di farro (soupe d'épeautre toscane aux légumes)",
+      "name": "Soupe d'épeautre toscane aux légumes (zuppa di farro)",
       "type": "lunch",
       "cuisine": "italien",
       "seasons": [
@@ -111747,7 +111747,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l291",
-      "name": "Polenta concia (polenta crémeuse au fromage de montagne)",
+      "name": "Polenta crémeuse au fromage de montagne (polenta concia)",
       "type": "lunch",
       "cuisine": "italien",
       "seasons": [
@@ -111928,7 +111928,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l293",
-      "name": "Stracciatella romana (bouillon à l'œuf, parmesan et épinards)",
+      "name": "Bouillon à l'œuf, parmesan et épinards (stracciatella romana)",
       "type": "lunch",
       "cuisine": "italien",
       "seasons": [
@@ -112008,7 +112008,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d283",
-      "name": "Pollo alla cacciatora (poulet chasseur tomate-olives)",
+      "name": "Poulet chasseur tomate-olives (pollo alla cacciatora)",
       "type": "dinner",
       "cuisine": "italien",
       "seasons": [
@@ -112108,7 +112108,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d284",
-      "name": "Brasato al vino rosso (bœuf braisé au vin)",
+      "name": "Bœuf braisé au vin rouge (brasato)",
       "type": "dinner",
       "cuisine": "italien",
       "seasons": [
@@ -112214,7 +112214,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d285",
-      "name": "Polpette al sugo (boulettes à la sauce tomate)",
+      "name": "Boulettes à la sauce tomate (polpette al sugo)",
       "type": "dinner",
       "cuisine": "italien",
       "seasons": [
@@ -112315,7 +112315,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d286",
-      "name": "Baccalà in umido (morue mijotée tomate-olives)",
+      "name": "Morue mijotée tomate-olives (baccalà in umido)",
       "type": "dinner",
       "cuisine": "italien",
       "seasons": [
@@ -112409,7 +112409,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d287",
-      "name": "Parmigiana di zucca (gratin de courge, tomate et parmesan)",
+      "name": "Gratin de courge, tomate et parmesan (parmigiana di zucca)",
       "type": "dinner",
       "cuisine": "italien",
       "seasons": [
@@ -112504,7 +112504,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d288",
-      "name": "Salsiccia e lenticchie (saucisse italienne et lentilles)",
+      "name": "Saucisse italienne aux lentilles",
       "type": "dinner",
       "cuisine": "italien",
       "seasons": [
@@ -112604,7 +112604,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "b190",
-      "name": "Overnight oats cerises, amande et chia",
+      "name": "Flocons d'avoine trempés la veille, cerises, amande et chia (overnight oats)",
       "type": "breakfast",
       "cuisine": "universel",
       "seasons": [
@@ -114677,7 +114677,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l304",
-      "name": "Loubia — haricots blancs mijotés à la tomate et au cumin",
+      "name": "Haricots blancs mijotés à la tomate et au cumin (loubia)",
       "type": "lunch",
       "cuisine": "maghrebin",
       "seasons": [
@@ -115536,7 +115536,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l306",
-      "name": "Rajma — curry de haricots rouges à la tomate et garam masala",
+      "name": "Curry de haricots rouges à la tomate et garam masala (rajma)",
       "type": "lunch",
       "cuisine": "indien",
       "seasons": [
@@ -117980,7 +117980,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l316",
-      "name": "Orzotto (risotto d'orge) aux champignons et œuf mollet",
+      "name": "Risotto d'orge aux champignons et œuf mollet (orzotto)",
       "type": "lunch",
       "cuisine": "italien",
       "seasons": [
@@ -119900,7 +119900,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l328",
-      "name": "Cochinita pibil de dinde, tortillas de maïs et pickles d'oignon",
+      "name": "Dinde marinée orange-épices (cochinita pibil), tortillas de maïs et pickles d'oignon",
       "type": "lunch",
       "cuisine": "mexicain",
       "seasons": [
@@ -120401,7 +120401,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l333",
-      "name": "Korma de légumes d'hiver aux noix de cajou",
+      "name": "Curry doux de légumes d'hiver aux noix de cajou (korma)",
       "type": "lunch",
       "cuisine": "indien",
       "seasons": [
@@ -120530,7 +120530,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l334",
-      "name": "Kitchari express (riz complet, lentilles corail et épices)",
+      "name": "Riz complet, lentilles corail et épices express (kitchari)",
       "type": "lunch",
       "cuisine": "indien",
       "seasons": [
@@ -120958,7 +120958,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d316",
-      "name": "Keftedes grecs (boulettes de bœuf à la menthe), sauce tomate et épinards",
+      "name": "Boulettes de bœuf grecques à la menthe (keftedes), sauce tomate et épinards",
       "type": "dinner",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -121527,7 +121527,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l337",
-      "name": "Kuru fasulye — haricots blancs mijotés à la turque, tomate et paprika",
+      "name": "Haricots blancs mijotés à la turque, tomate et paprika (kuru fasulye)",
       "type": "lunch",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -121637,7 +121637,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l338",
-      "name": "Sayadieh libanais — riz basmati complet aux oignons caramélisés et au cabillaud",
+      "name": "Riz basmati complet aux oignons caramélisés et cabillaud (sayadieh libanais)",
       "type": "lunch",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -121741,7 +121741,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l339",
-      "name": "Hmiss tunisien — salade cuite de poivrons et tomates à l'ail, œuf dur",
+      "name": "Salade cuite de poivrons et tomates à l'ail, œuf dur (hmiss tunisien)",
       "type": "lunch",
       "cuisine": "maghrebin",
       "seasons": [
@@ -121859,7 +121859,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l340",
-      "name": "Karantika algérienne — flan de farine de pois chiche au cumin et salade fraîche",
+      "name": "Flan de farine de pois chiche au cumin et salade fraîche (karantika)",
       "type": "lunch",
       "cuisine": "maghrebin",
       "seasons": [
@@ -122077,7 +122077,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d320",
-      "name": "Türlü güveç — ragoût de légumes d'hiver turc au four",
+      "name": "Ragoût turc de légumes d'hiver au four (türlü güveç)",
       "type": "dinner",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -122193,7 +122193,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d321",
-      "name": "Psari plaki — poisson blanc au four à la grecque, tomate et céleri",
+      "name": "Poisson blanc au four à la grecque, tomate et céleri (psari plaki)",
       "type": "dinner",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -122303,7 +122303,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d322",
-      "name": "Soutzoukakia — boulettes grecques au cumin, sauce tomate au vin rouge",
+      "name": "Boulettes grecques au cumin, sauce tomate au vin rouge (soutzoukakia)",
       "type": "dinner",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -122415,7 +122415,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d323",
-      "name": "Chtitha djaj — poulet mijoté algérien à la tomate, paprika et ail, œuf poché",
+      "name": "Poulet mijoté algérien à la tomate, paprika et ail, œuf poché (chtitha djaj)",
       "type": "dinner",
       "cuisine": "maghrebin",
       "seasons": [
@@ -122531,7 +122531,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d324",
-      "name": "Dolma — courgettes et poivrons farcis au bœuf et riz basmati complet",
+      "name": "Courgettes et poivrons farcis au bœuf et riz basmati complet (dolma)",
       "type": "dinner",
       "cuisine": "maghrebin",
       "seasons": [
@@ -122646,7 +122646,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des204",
-      "name": "Mouhallabieh — crème de lait à la fleur d'oranger et pistaches concassées",
+      "name": "Crème de lait à la fleur d'oranger et pistaches concassées (mouhallabieh)",
       "type": "dessert",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -122799,7 +122799,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l342",
-      "name": "Japchae coréen (nouilles de patate douce, bœuf et légumes sautés au sésame)",
+      "name": "Nouilles de patate douce sautées au bœuf, légumes et sésame (japchae)",
       "type": "lunch",
       "cuisine": "asiatique",
       "seasons": [
@@ -122925,7 +122925,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l343",
-      "name": "Khao soi (soupe-curry de nouilles au poulet et lait de coco, nord de la Thaïlande)",
+      "name": "Soupe-curry de nouilles au poulet et lait de coco, nord de la Thaïlande (khao soi)",
       "type": "lunch",
       "cuisine": "asiatique",
       "seasons": [
@@ -123047,7 +123047,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l344",
-      "name": "Sarson ka saag (épinards et feuilles de moutarde mijotés aux épices) et galette de maïs",
+      "name": "Épinards et feuilles de moutarde mijotés aux épices (sarson ka saag), galette de maïs",
       "type": "lunch",
       "cuisine": "indien",
       "seasons": [
@@ -123172,7 +123172,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l345",
-      "name": "Egg bhurji (œufs brouillés épicés oignon-tomate-coriandre) et pain complet",
+      "name": "Œufs brouillés épicés oignon-tomate-coriandre (egg bhurji) et pain complet",
       "type": "lunch",
       "cuisine": "indien",
       "seasons": [
@@ -123400,7 +123400,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d325",
-      "name": "Massaman curry de bœuf (lait de coco, cacahuètes et pomme de terre)",
+      "name": "Curry massaman de bœuf au lait de coco, cacahuètes et pomme de terre",
       "type": "dinner",
       "cuisine": "asiatique",
       "seasons": [
@@ -123504,7 +123504,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d326",
-      "name": "Nikujaga (bœuf et pommes de terre mijotés à la japonaise, sauce soja-gingembre)",
+      "name": "Bœuf et pommes de terre mijotés à la japonaise, sauce soja-gingembre (nikujaga)",
       "type": "dinner",
       "cuisine": "asiatique",
       "seasons": [
@@ -123598,7 +123598,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d327",
-      "name": "Dum aloo (pommes de terre mijotées en sauce tomate-yaourt épicée)",
+      "name": "Pommes de terre mijotées en sauce tomate-yaourt épicée (dum aloo)",
       "type": "dinner",
       "cuisine": "indien",
       "seasons": [
@@ -123709,7 +123709,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d328",
-      "name": "Methi murgh (poulet au fenugrec frais et épices)",
+      "name": "Poulet au fenugrec frais et épices (methi murgh)",
       "type": "dinner",
       "cuisine": "indien",
       "seasons": [
@@ -123995,7 +123995,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des207",
-      "name": "Shrikhand (skyr égoutté à la cardamome, safran et pistaches)",
+      "name": "Skyr égoutté à la cardamome, safran et pistaches (shrikhand)",
       "type": "dessert",
       "cuisine": "indien",
       "seasons": [
@@ -124283,7 +124283,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l349",
-      "name": "Pasta e patate",
+      "name": "Soupe de pâtes complètes et pommes de terre (pasta e patate)",
       "type": "lunch",
       "cuisine": "italien",
       "seasons": [
@@ -124390,7 +124390,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l350",
-      "name": "Jota triestina",
+      "name": "Soupe de haricots, choucroute et pommes de terre de Trieste (jota)",
       "type": "lunch",
       "cuisine": "italien",
       "seasons": [
@@ -124790,7 +124790,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d332",
-      "name": "Cacciucco léger",
+      "name": "Ragoût léger de poisson et fruits de mer à la tomate (cacciucco)",
       "type": "dinner",
       "cuisine": "italien",
       "seasons": [
@@ -124894,7 +124894,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d333",
-      "name": "Cotoletta alla milanese au four",
+      "name": "Escalope de veau panée à la milanaise, au four",
       "type": "dinner",
       "cuisine": "italien",
       "seasons": [
@@ -125238,7 +125238,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l352",
-      "name": "Pozole rojo de poulet",
+      "name": "Soupe de poulet au maïs et piment guajillo (pozole rojo)",
       "type": "lunch",
       "cuisine": "mexicain",
       "seasons": [
@@ -125361,7 +125361,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l353",
-      "name": "Enfrijoladas (tortillas nappées de sauce haricots noirs, œuf poché)",
+      "name": "Tortillas nappées de sauce haricots noirs, œuf poché (enfrijoladas)",
       "type": "lunch",
       "cuisine": "mexicain",
       "seasons": [
@@ -125485,7 +125485,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l354",
-      "name": "Koshari égyptien (riz, lentilles et pâtes, sauce tomate, oignons dorés)",
+      "name": "Riz, lentilles et pâtes, sauce tomate et oignons dorés (koshari égyptien)",
       "type": "lunch",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -125604,7 +125604,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l355",
-      "name": "Youvarlakia (boulettes de bœuf au riz, sauce avgolemono)",
+      "name": "Boulettes de bœuf au riz, sauce œuf-citron (youvarlakia)",
       "type": "lunch",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -125820,7 +125820,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d335",
-      "name": "Carne en su jugo (émincé de bœuf mijoté aux haricots pinto et tomatillo)",
+      "name": "Émincé de bœuf mijoté aux haricots pinto et tomatille (carne en su jugo)",
       "type": "dinner",
       "cuisine": "mexicain",
       "seasons": [
@@ -125943,7 +125943,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d336",
-      "name": "Hünkar beğendi (bœuf mijoté sur purée d'aubergine fumée au fromage)",
+      "name": "Bœuf mijoté sur purée d'aubergine fumée au fromage (hünkar beğendi)",
       "type": "dinner",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -126068,7 +126068,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d337",
-      "name": "Bamia (ragoût de gombos à la tomate et à l'agneau)",
+      "name": "Ragoût de gombos à la tomate et à l'agneau (bamia)",
       "type": "dinner",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -126176,7 +126176,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d338",
-      "name": "Rechta algérienne (pâtes en sauce blanche, poulet, navet, pois chiche)",
+      "name": "Pâtes en sauce blanche au poulet, navet et pois chiches (rechta algérienne)",
       "type": "dinner",
       "cuisine": "maghrebin",
       "seasons": [
@@ -126394,7 +126394,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des210",
-      "name": "Calabaza en tacha (courge mijotée à la cannelle, orange et sirop d'érable)",
+      "name": "Courge mijotée à la cannelle, orange et sirop d'érable (calabaza en tacha)",
       "type": "dessert",
       "cuisine": "mexicain",
       "seasons": [
@@ -126545,7 +126545,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l357",
-      "name": "Farinata génoise et salade de roquette",
+      "name": "Galette de pois chiche au romarin (farinata génoise) et salade de roquette",
       "type": "lunch",
       "cuisine": "italien",
       "seasons": [
@@ -126637,7 +126637,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l358",
-      "name": "Zuppa di ceci e castagne (soupe pois chiches-châtaignes)",
+      "name": "Soupe de pois chiches et châtaignes",
       "type": "lunch",
       "cuisine": "italien",
       "seasons": [
@@ -127046,7 +127046,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d340",
-      "name": "Peposo toscan (bœuf mijoté au poivre noir et vin rouge)",
+      "name": "Bœuf mijoté au poivre noir et vin rouge (peposo toscan)",
       "type": "dinner",
       "cuisine": "italien",
       "seasons": [
@@ -127148,7 +127148,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d341",
-      "name": "Spezzatino di maiale e peperoni (porc mijoté aux poivrons)",
+      "name": "Porc mijoté aux poivrons",
       "type": "dinner",
       "cuisine": "italien",
       "seasons": [
@@ -127563,7 +127563,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des212",
-      "name": "Torta caprese légère (amande-chocolat noir, sans farine)",
+      "name": "Gâteau léger amande-chocolat noir, sans farine (torta caprese)",
       "type": "dessert",
       "cuisine": "italien",
       "seasons": [
@@ -127725,7 +127725,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l362",
-      "name": "Bhindi masala (gombos sautés aux épices et tomate) et pain complet",
+      "name": "Gombos sautés aux épices et tomate (bhindi masala), pain complet",
       "type": "lunch",
       "cuisine": "indien",
       "seasons": [
@@ -127835,7 +127835,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l363",
-      "name": "Pongal salé (riz complet et lentilles mung au poivre, gingembre et cumin)",
+      "name": "Riz complet et lentilles mung au poivre, gingembre et cumin (pongal)",
       "type": "lunch",
       "cuisine": "indien",
       "seasons": [
@@ -127933,7 +127933,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l364",
-      "name": "Nasi goreng allégé (riz complet sauté au poulet, œuf et légumes)",
+      "name": "Riz complet sauté au poulet, œuf et légumes, allégé (nasi goreng)",
       "type": "lunch",
       "cuisine": "asiatique",
       "seasons": [
@@ -128038,7 +128038,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l365",
-      "name": "Khao man gai (poulet poché au gingembre, riz complet et bouillon)",
+      "name": "Poulet poché au gingembre, riz complet et bouillon (khao man gai)",
       "type": "lunch",
       "cuisine": "asiatique",
       "seasons": [
@@ -128252,7 +128252,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d345",
-      "name": "Dhansak (curry parsi de lentilles, courge butternut et agneau)",
+      "name": "Curry parsi de lentilles, courge butternut et agneau (dhansak)",
       "type": "dinner",
       "cuisine": "indien",
       "seasons": [
@@ -128366,7 +128366,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d346",
-      "name": "Poulet bhuna (mijoté d'épices à sauce réduite, oignon-tomate-gingembre)",
+      "name": "Poulet mijoté aux épices, sauce oignon-tomate-gingembre (bhuna)",
       "type": "dinner",
       "cuisine": "indien",
       "seasons": [
@@ -128474,7 +128474,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d347",
-      "name": "Rendang de bœuf allégé (mijoté sec au lait de coco et épices)",
+      "name": "Bœuf mijoté sec au lait de coco et épices, allégé (rendang)",
       "type": "dinner",
       "cuisine": "asiatique",
       "seasons": [
@@ -128591,7 +128591,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d348",
-      "name": "Char kway teow allégé (nouilles de riz sautées aux crevettes et germes de soja)",
+      "name": "Nouilles de riz sautées aux crevettes et germes de soja, allégées (char kway teow)",
       "type": "dinner",
       "cuisine": "asiatique",
       "seasons": [
@@ -128783,7 +128783,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des214",
-      "name": "Phirni (crème de riz complet au lait, cardamome et pistaches)",
+      "name": "Crème de riz complet au lait, cardamome et pistaches (phirni)",
       "type": "dessert",
       "cuisine": "indien",
       "seasons": [
@@ -128932,7 +128932,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l367",
-      "name": "Fabada asturienne allégée (haricots blancs, chorizo doux de volaille, paprika fumé)",
+      "name": "Ragoût allégé de haricots blancs, chorizo doux de volaille et paprika fumé (fabada)",
       "type": "lunch",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -129036,7 +129036,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l368",
-      "name": "Lentejas a la española (lentilles mijotées aux légumes et chorizo doux)",
+      "name": "Lentilles mijotées à l'espagnole, légumes et chorizo doux",
       "type": "lunch",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -129146,7 +129146,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l369",
-      "name": "Menemen (œufs brouillés turcs aux poivrons et tomates) et pain complet",
+      "name": "Œufs brouillés turcs aux poivrons et tomates (menemen), pain complet",
       "type": "lunch",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -129258,7 +129258,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l370",
-      "name": "Fatteh de pois chiches (pois chiches, yaourt, pain pita grillé, pignons)",
+      "name": "Pois chiches au yaourt, pain pita grillé et pignons (fatteh)",
       "type": "lunch",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -129471,7 +129471,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d350",
-      "name": "Marmitako (ragoût basque de thon et pommes de terre au piment doux)",
+      "name": "Ragoût basque de thon et pommes de terre au piment doux (marmitako)",
       "type": "dinner",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -129593,7 +129593,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d351",
-      "name": "Karnıyarık (aubergines farcies à la viande hachée, au four, turque)",
+      "name": "Aubergines farcies à la viande hachée au four, à la turque (karnıyarık)",
       "type": "dinner",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -129696,7 +129696,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d352",
-      "name": "Bacalao a la vizcaína (morue dessalée en sauce tomate-poivrons)",
+      "name": "Morue dessalée en sauce tomate-poivrons (bacalao a la vizcaína)",
       "type": "dinner",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -129803,7 +129803,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d353",
-      "name": "Maqluba légère (riz complet renversé aux aubergines et poulet)",
+      "name": "Riz complet renversé aux aubergines et poulet, léger (maqluba)",
       "type": "dinner",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -130005,7 +130005,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des216",
-      "name": "Crema catalana allégée (crème vanille-citron, fin voile de caramel)",
+      "name": "Crème catalane allégée vanille-citron, fin voile de caramel",
       "type": "dessert",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -130248,7 +130248,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l373",
-      "name": "Entomatadas (tortillas de maïs en sauce tomate-chipotle, fromage frais)",
+      "name": "Tortillas de maïs en sauce tomate-chipotle, fromage frais (entomatadas)",
       "type": "lunch",
       "cuisine": "mexicain",
       "seasons": [
@@ -130359,7 +130359,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l374",
-      "name": "Doubara de Biskra (soupe de fèves et pois chiches au cumin et harissa)",
+      "name": "Soupe de fèves et pois chiches au cumin et harissa (doubara de Biskra)",
       "type": "lunch",
       "cuisine": "maghrebin",
       "seasons": [
@@ -130476,7 +130476,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l375",
-      "name": "Maakouda (galette de pommes de terre au four, cumin et persil) et salade",
+      "name": "Galette de pommes de terre au four, cumin et persil (maakouda), et salade",
       "type": "lunch",
       "cuisine": "maghrebin",
       "seasons": [
@@ -130804,7 +130804,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d356",
-      "name": "Mole de olla (soupe-ragoût de bœuf et légumes au piment guajillo)",
+      "name": "Soupe-ragoût de bœuf et légumes au piment guajillo (mole de olla)",
       "type": "dinner",
       "cuisine": "mexicain",
       "seasons": [
@@ -130927,7 +130927,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d357",
-      "name": "Barbacoa de bœuf effiloché épicée, chou rouge mariné",
+      "name": "Bœuf effiloché épicé (barbacoa), chou rouge mariné",
       "type": "dinner",
       "cuisine": "mexicain",
       "seasons": [
@@ -131064,7 +131064,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d358",
-      "name": "Mtewem (boulettes de bœuf à l'ail et cumin, sauce blanche aux pois chiches)",
+      "name": "Boulettes de bœuf à l'ail et cumin, sauce blanche aux pois chiches (mtewem)",
       "type": "dinner",
       "cuisine": "maghrebin",
       "seasons": [
@@ -131298,7 +131298,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des218",
-      "name": "Arroz con leche allégé (riz complet au lait et cannelle)",
+      "name": "Riz complet au lait et cannelle, allégé (arroz con leche)",
       "type": "dessert",
       "cuisine": "mexicain",
       "seasons": [
@@ -131437,7 +131437,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l377",
-      "name": "Vitello tonnato (fines tranches de veau froid, sauce thon-câpres)",
+      "name": "Fines tranches de veau froid, sauce thon-câpres (vitello tonnato)",
       "type": "lunch",
       "cuisine": "italien",
       "seasons": [
@@ -131727,7 +131727,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d360",
-      "name": "Branzino al forno (bar entier au four, tomates cerises, olives et herbes)",
+      "name": "Bar entier au four, tomates cerises, olives et herbes",
       "type": "dinner",
       "cuisine": "italien",
       "seasons": [
@@ -132056,7 +132056,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d363",
-      "name": "Guazzetto de fruits de mer à la tomate (ragoût de poissons et coquillages)",
+      "name": "Ragoût de poissons et fruits de mer à la tomate (guazzetto)",
       "type": "dinner",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -132162,7 +132162,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s174",
-      "name": "Crostini de pain complet, ricotta, figue fraîche et jambon cru",
+      "name": "Petits toasts complets, ricotta, figue fraîche et jambon cru (crostini)",
       "type": "snack",
       "cuisine": "italien",
       "seasons": [
@@ -132591,7 +132591,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l380",
-      "name": "Tataki de thon au sésame, salade croquante et sauce ponzu",
+      "name": "Thon mi-cuit au sésame (tataki), salade croquante et sauce soja-agrumes",
       "type": "lunch",
       "cuisine": "asiatique",
       "seasons": [
@@ -133158,7 +133158,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d366",
-      "name": "Malai kofta de fête (boulettes paneer-légumes, sauce crémeuse aux noix de cajou)",
+      "name": "Boulettes paneer-légumes de fête, sauce crémeuse aux noix de cajou (malai kofta)",
       "type": "dinner",
       "cuisine": "indien",
       "seasons": [
@@ -133417,7 +133417,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s176",
-      "name": "Siu mai aux crevettes et gingembre (bouchées vapeur festives)",
+      "name": "Bouchées vapeur festives aux crevettes et gingembre (siu mai)",
       "type": "snack",
       "cuisine": "asiatique",
       "seasons": [
@@ -133509,7 +133509,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s177",
-      "name": "Pakoras de chou-fleur au four (beignets de farine de pois chiche épicés)",
+      "name": "Beignets de chou-fleur au four à la farine de pois chiche (pakoras)",
       "type": "snack",
       "cuisine": "indien",
       "seasons": [
@@ -133611,7 +133611,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des223",
-      "name": "Kulfi express à la pistache et cardamome (glace indienne légère)",
+      "name": "Glace indienne express pistache-cardamome (kulfi)",
       "type": "dessert",
       "cuisine": "indien",
       "seasons": [
@@ -133753,7 +133753,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des225",
-      "name": "Sooji halwa (semoule dorée au ghee, cardamome et amandes)",
+      "name": "Semoule dorée au ghee, cardamome et amandes (sooji halwa)",
       "type": "dessert",
       "cuisine": "indien",
       "seasons": [
@@ -135014,7 +135014,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l387",
-      "name": "Briouates au four au poulet, amandes et cannelle",
+      "name": "Triangles de brick au four au poulet, amandes et cannelle (briouates)",
       "type": "lunch",
       "cuisine": "maghrebin",
       "seasons": [
@@ -135187,7 +135187,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d372",
-      "name": "Crevettes al mojo de ajo (crevettes à l'ail, citron vert et piment)",
+      "name": "Crevettes à l'ail, citron vert et piment (al mojo de ajo)",
       "type": "dinner",
       "cuisine": "mexicain",
       "seasons": [
@@ -136063,7 +136063,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l390",
-      "name": "Spanakopita allégée (épinards-feta en filo, portion raisonnable)",
+      "name": "Feuilleté épinards-feta en pâte filo, allégé (spanakopita)",
       "type": "lunch",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -136158,7 +136158,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l391",
-      "name": "Dolmades (feuilles de vigne farcies au riz complet et herbes)",
+      "name": "Feuilles de vigne farcies au riz complet et aux herbes (dolmades)",
       "type": "lunch",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -136353,7 +136353,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l393",
-      "name": "Zaalouk d'aubergines grillées (caviar d'aubergine) et œuf dur, pain complet",
+      "name": "Caviar d'aubergines grillées (zaalouk), œuf dur et pain complet",
       "type": "lunch",
       "cuisine": "maghrebin",
       "seasons": [
@@ -136465,7 +136465,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d376",
-      "name": "Souvlaki de porc grillé, tzatziki et salade concombre-tomate",
+      "name": "Brochettes de porc grillé (souvlaki), tzatziki et salade concombre-tomate",
       "type": "dinner",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -138189,7 +138189,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des235",
-      "name": "Shahi tukda léger (pain complet doré au lait safrané, cardamome et pistaches)",
+      "name": "Pain complet doré au lait safrané, cardamome et pistaches (shahi tukda)",
       "type": "dessert",
       "cuisine": "indien",
       "seasons": [
@@ -138366,7 +138366,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l400",
-      "name": "Aguachile de crevettes (ceviche vert piquant, concombre, citron vert)",
+      "name": "Crevettes marinées au citron vert et piment vert, concombre (aguachile)",
       "type": "lunch",
       "cuisine": "mexicain",
       "seasons": [
@@ -138460,7 +138460,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l401",
-      "name": "Tostadas de thon frais à l'avocat et pico de gallo (tortilla de maïs)",
+      "name": "Tortillas de maïs croustillantes au thon frais, avocat et pico de gallo (tostadas)",
       "type": "lunch",
       "cuisine": "mexicain",
       "seasons": [
@@ -138558,7 +138558,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l402",
-      "name": "Caponata sicilienne (aubergines aigre-douces aux câpres) et burrata",
+      "name": "Aubergines aigres-douces aux câpres (caponata sicilienne) et burrata",
       "type": "lunch",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -139003,7 +139003,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d388",
-      "name": "Pescado zarandeado (poisson grillé mariné épices-citron vert)",
+      "name": "Poisson grillé mariné épices-citron vert (pescado zarandeado)",
       "type": "dinner",
       "cuisine": "mexicain",
       "seasons": [
@@ -139325,7 +139325,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des236",
-      "name": "Paletas mangue-fruit de la passion (sucettes glacées peu sucrées)",
+      "name": "Sucettes glacées mangue-fruit de la passion peu sucrées (paletas)",
       "type": "dessert",
       "cuisine": "mexicain",
       "seasons": [
@@ -139762,7 +139762,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l407",
-      "name": "Caprese di melone (melon, mozzarella, basilic et jambon cru)",
+      "name": "Melon, mozzarella, basilic et jambon cru",
       "type": "lunch",
       "cuisine": "italien",
       "seasons": [
@@ -140911,7 +140911,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l412",
-      "name": "Chaat de pois chiches croustillants, yaourt, tamarin et grenade",
+      "name": "Pois chiches croustillants, yaourt, tamarin et grenade (chaat)",
       "type": "lunch",
       "cuisine": "indien",
       "seasons": [
@@ -141724,7 +141724,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l414",
-      "name": "Pulpo a la gallega (poulpe, pommes de terre et paprika fumé)",
+      "name": "Poulpe, pommes de terre et paprika fumé à la galicienne (pulpo a la gallega)",
       "type": "lunch",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -141797,7 +141797,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l415",
-      "name": "Salmorejo cordouan (soupe froide tomate-pain complet, œuf dur, jambon de volaille)",
+      "name": "Soupe froide tomate-pain complet, œuf dur et jambon de volaille (salmorejo)",
       "type": "lunch",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -142157,7 +142157,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d401",
-      "name": "Brochettes de poulet au citron, pimientos de padrón grillés",
+      "name": "Brochettes de poulet au citron, petits piments de Padrón grillés",
       "type": "dinner",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -142234,7 +142234,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d402",
-      "name": "Sardines grillées et escalivada (légumes grillés catalans)",
+      "name": "Sardines grillées et légumes grillés à la catalane (escalivada)",
       "type": "dinner",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -142919,7 +142919,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l421",
-      "name": "Insalata di riso (salade de riz complet, thon et légumes d'été)",
+      "name": "Salade de riz complet, thon et légumes d'été",
       "type": "lunch",
       "cuisine": "italien",
       "seasons": [
@@ -143017,7 +143017,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l422",
-      "name": "Panzanella des Pouilles (pain complet, tomates et mozzarella)",
+      "name": "Salade de pain complet, tomates et mozzarella des Pouilles (panzanella)",
       "type": "lunch",
       "cuisine": "italien",
       "seasons": [
@@ -143410,7 +143410,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d408",
-      "name": "Involtini de dinde, tomate et mozzarella au basilic",
+      "name": "Roulés de dinde, tomate et mozzarella au basilic (involtini)",
       "type": "dinner",
       "cuisine": "italien",
       "seasons": [
@@ -143505,7 +143505,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d409",
-      "name": "Spiedini de cabillaud et légumes à l'italienne, gremolata",
+      "name": "Brochettes de cabillaud et légumes à l'italienne, gremolata",
       "type": "dinner",
       "cuisine": "italien",
       "seasons": [
@@ -144041,7 +144041,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l426",
-      "name": "Orzotto aux girolles et thym (risotto d'orge aux champignons des bois)",
+      "name": "Risotto d'orge aux girolles et au thym (orzotto)",
       "type": "lunch",
       "cuisine": "italien",
       "seasons": [
@@ -144560,7 +144560,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d413",
-      "name": "Tagliata de bœuf aux cèpes et roquette",
+      "name": "Bœuf tranché grillé aux cèpes et roquette (tagliata)",
       "type": "dinner",
       "cuisine": "italien",
       "seasons": [
@@ -147552,7 +147552,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l438",
-      "name": "Zuppa de haricots blancs et farro (épeautre) à la toscane",
+      "name": "Soupe toscane de haricots blancs et d'épeautre",
       "type": "lunch",
       "cuisine": "italien",
       "seasons": [
@@ -147671,7 +147671,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l439",
-      "name": "Harira de fête aux lentilles, pois chiches et dattes",
+      "name": "Soupe marocaine de fête aux lentilles, pois chiches et dattes (harira)",
       "type": "lunch",
       "cuisine": "maghrebin",
       "seasons": [
@@ -149183,7 +149183,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l441",
-      "name": "Pipián verde de pollo (poulet en sauce aux graines de courge et tomatillos), riz complet",
+      "name": "Poulet en sauce aux graines de courge et tomatilles (pipián verde), riz complet",
       "type": "lunch",
       "cuisine": "mexicain",
       "seasons": [
@@ -149311,7 +149311,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l442",
-      "name": "Bowl de calabaza asada : courge rôtie, haricots pinto, quinoa et salsa de pepitas",
+      "name": "Bowl de courge rôtie, haricots pinto, quinoa et salsa aux graines de courge",
       "type": "lunch",
       "cuisine": "mexicain",
       "seasons": [
@@ -149436,7 +149436,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d429",
-      "name": "Pescado a la talla au four (cabillaud mariné guajillo-ail), chou rouge et avocat",
+      "name": "Cabillaud mariné guajillo-ail au four (pescado a la talla), chou rouge et avocat",
       "type": "dinner",
       "cuisine": "mexicain",
       "seasons": [
@@ -149558,7 +149558,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l443",
-      "name": "Gobi matar masala (chou-fleur et petits pois épicés), dal moong et riz basmati complet",
+      "name": "Chou-fleur et petits pois épicés (gobi matar), dal moong et riz basmati complet",
       "type": "lunch",
       "cuisine": "indien",
       "seasons": [
@@ -149691,7 +149691,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d430",
-      "name": "Murgh yakhni shorba (bouillon de poulet épicé au gingembre, chou-fleur et légumes d'hiver)",
+      "name": "Bouillon de poulet épicé au gingembre, chou-fleur et légumes d'hiver (yakhni shorba)",
       "type": "dinner",
       "cuisine": "indien",
       "seasons": [
@@ -149832,7 +149832,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d431",
-      "name": "Shalgam masala (navets mijotés aux épices et à la tomate), pois chiches et raïta",
+      "name": "Navets mijotés aux épices et à la tomate (shalgam masala), pois chiches et raïta",
       "type": "dinner",
       "cuisine": "indien",
       "seasons": [
@@ -149977,7 +149977,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l444",
-      "name": "Doenjang jjigae (ragoût coréen de pâte de soja, tofu, potimarron et champignons), riz complet",
+      "name": "Ragoût coréen à la pâte de soja, tofu, potimarron et champignons (doenjang jjigae)",
       "type": "lunch",
       "cuisine": "asiatique",
       "seasons": [
@@ -150089,7 +150089,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l445",
-      "name": "Teishoku d'hiver : saumon grillé au sel, potimarron mijoté façon nimono et riz complet",
+      "name": "Plateau japonais d'hiver : saumon grillé au sel, potimarron mijoté, riz complet (teishoku)",
       "type": "lunch",
       "cuisine": "asiatique",
       "seasons": [
@@ -150203,7 +150203,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d432",
-      "name": "Sukiyaki léger (bœuf émincé, tofu, chou chinois et shiitakés mijotés au bouillon soja-mirin)",
+      "name": "Bœuf, tofu, chou chinois et shiitakés mijotés soja-mirin, léger (sukiyaki)",
       "type": "dinner",
       "cuisine": "asiatique",
       "seasons": [
@@ -150310,7 +150310,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l446",
-      "name": "Silq bel hommos (ragoût tunisien de blettes et pois chiches au cumin), boulgour complet",
+      "name": "Ragoût tunisien de blettes et pois chiches au cumin, boulgour (silq bel hommos)",
       "type": "lunch",
       "cuisine": "maghrebin",
       "seasons": [
@@ -150426,7 +150426,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d433",
-      "name": "Lablabi léger (soupe tunisienne de pois chiches à l'ail, cumin et harissa, œuf mollet)",
+      "name": "Soupe tunisienne de pois chiches à l'ail, cumin et harissa, œuf mollet (lablabi)",
       "type": "dinner",
       "cuisine": "maghrebin",
       "seasons": [
@@ -150654,7 +150654,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l447",
-      "name": "Machher jhol (curry bengali léger de lieu noir aux légumes d'hiver), riz basmati complet",
+      "name": "Curry bengali léger de lieu noir aux légumes d'hiver (machher jhol), riz basmati complet",
       "type": "lunch",
       "cuisine": "indien",
       "seasons": [
@@ -150781,7 +150781,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l448",
-      "name": "Caldo de pescado (soupe de poisson mexicaine tomate-guajillo, légumes et citron vert)",
+      "name": "Soupe de poisson tomate-guajillo, légumes et citron vert (caldo de pescado)",
       "type": "lunch",
       "cuisine": "mexicain",
       "seasons": [
@@ -150909,7 +150909,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l449",
-      "name": "Insalata tiepida di lenticchie, sgombro e finocchio (lentilles tièdes, maquereau, fenouil et orange)",
+      "name": "Salade tiède de lentilles, maquereau, fenouil et orange",
       "type": "lunch",
       "cuisine": "italien",
       "seasons": [
@@ -151018,7 +151018,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d435",
-      "name": "Caballa en escabeche (maquereau mariné aux légumes vinaigrés et origan), haricots noirs",
+      "name": "Maquereau mariné aux légumes vinaigrés et origan (escabeche), haricots noirs",
       "type": "dinner",
       "cuisine": "mexicain",
       "seasons": [
@@ -151144,7 +151144,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d436",
-      "name": "Tinga de lentejas (lentilles mijotées tomate-chipotle) en feuilles de laitue, pico de gallo",
+      "name": "Lentilles mijotées tomate-chipotle en feuilles de laitue (tinga), pico de gallo",
       "type": "dinner",
       "cuisine": "mexicain",
       "seasons": [
@@ -151276,7 +151276,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d437",
-      "name": "Psarosoupa avgolemono (soupe grecque de poisson et légumes, liée œuf-citron)",
+      "name": "Soupe grecque de poisson et légumes, liée œuf-citron (psarosoupa)",
       "type": "dinner",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -151391,7 +151391,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des253",
-      "name": "Budino di ricotta (petits flans de ricotta au citron et à la clémentine)",
+      "name": "Petits flans de ricotta au citron et à la clémentine (budino di ricotta)",
       "type": "dessert",
       "cuisine": "italien",
       "seasons": [
@@ -151467,7 +151467,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des254",
-      "name": "Torta di carote e mandorle (gâteau carottes-amandes sans farine, peu sucré)",
+      "name": "Gâteau carottes-amandes sans farine, peu sucré",
       "type": "dessert",
       "cuisine": "italien",
       "seasons": [
@@ -151555,7 +151555,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des255",
-      "name": "Ensalada de frutas de invierno (agrumes, grenade et pomme au citron vert, pointe de piment)",
+      "name": "Salade de fruits d'hiver (agrumes, grenade, pomme) au citron vert, pointe de piment",
       "type": "dessert",
       "cuisine": "mexicain",
       "seasons": [
@@ -151859,7 +151859,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l450",
-      "name": "Pescado al mojo de ajo (merlu à l'ail doré et au citron vert), riz complet, haricots noirs et chou rouge mariné",
+      "name": "Merlu à l'ail doré et citron vert (mojo de ajo), riz complet, haricots noirs, chou rouge mariné",
       "type": "lunch",
       "cuisine": "mexicain",
       "seasons": [
@@ -151974,7 +151974,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d438",
-      "name": "Sopa de habas (soupe mexicaine de fèves sèches à la tomate, au cumin et à la menthe), graines de courge grillées",
+      "name": "Soupe de fèves sèches à la tomate, cumin et menthe (sopa de habas), graines de courge grillées",
       "type": "dinner",
       "cuisine": "mexicain",
       "seasons": [
@@ -152102,7 +152102,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d439",
-      "name": "Uskumru pilaki (maquereau mijoté à la turque, carottes, céleri-rave et citron, servi tiède)",
+      "name": "Maquereau mijoté à la turque, carottes, céleri-rave et citron (uskumru pilaki)",
       "type": "dinner",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -152215,7 +152215,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d440",
-      "name": "Chorba hout (soupe algérienne de poisson blanc au frik, tomate, pois chiches et coriandre)",
+      "name": "Chorba algérienne de poisson blanc au frik, tomate, pois chiches et coriandre",
       "type": "dinner",
       "cuisine": "maghrebin",
       "seasons": [
@@ -152356,7 +152356,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l451",
-      "name": "Merluzzo alla livornese (cabillaud en sauce tomate, olives et câpres), petit épeautre et blettes à l'ail",
+      "name": "Cabillaud à la livournaise (tomate, olives, câpres), petit épeautre et blettes à l'ail",
       "type": "lunch",
       "cuisine": "italien",
       "seasons": [
@@ -152458,7 +152458,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "d441",
-      "name": "Rajma masala (haricots rouges en sauce tomate-oignon épicée du Pendjab), riz basmati complet et yaourt au cumin",
+      "name": "Haricots rouges en sauce tomate-oignon épicée (rajma masala), riz basmati complet, yaourt au cumin",
       "type": "dinner",
       "cuisine": "indien",
       "seasons": [
@@ -152587,7 +152587,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des259",
-      "name": "Fan shu tong sui (soupe sucrée cantonaise de patate douce au gingembre, filet de lait de coco)",
+      "name": "Soupe sucrée cantonaise de patate douce au gingembre et lait de coco (fan shu tong sui)",
       "type": "dessert",
       "cuisine": "asiatique",
       "seasons": [
@@ -152652,7 +152652,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des260",
-      "name": "Geung jap pong naai (lait caillé au gingembre, dessert cantonais d'hiver servi tiède)",
+      "name": "Lait caillé au gingembre, dessert cantonais d'hiver servi tiède (geung jap pong naai)",
       "type": "dessert",
       "cuisine": "asiatique",
       "seasons": [
@@ -152709,7 +152709,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des261",
-      "name": "Elma hoşafı (compote turque de pommes et pruneaux à la cannelle et au clou de girofle), yaourt grec",
+      "name": "Compote turque pommes-pruneaux, cannelle et girofle, yaourt grec (elma hoşafı)",
       "type": "dessert",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -152783,7 +152783,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des262",
-      "name": "Kabak tatlısı léger (potiron fondant à la cannelle, tahini et noix, dessert turc d'hiver)",
+      "name": "Potiron fondant léger à la cannelle, tahini et noix (kabak tatlısı)",
       "type": "dessert",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -152857,7 +152857,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des263",
-      "name": "Jericalla (flan de Guadalajara à la cannelle et au zeste d'orange, dessus caramélisé, peu sucré)",
+      "name": "Flan cannelle-zeste d'orange, dessus caramélisé, peu sucré (jericalla)",
       "type": "dessert",
       "cuisine": "mexicain",
       "seasons": [
@@ -152936,7 +152936,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des264",
-      "name": "Panna cotta allo yogurt (crème prise au yaourt et à la vanille), oranges sanguines de Sicile au miel",
+      "name": "Panna cotta au yaourt et à la vanille, oranges sanguines de Sicile au miel",
       "type": "dessert",
       "cuisine": "italien",
       "seasons": [
@@ -153009,7 +153009,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s194",
-      "name": "Fettunta al cavolo nero (pain complet grillé frotté à l'ail, chou noir de Toscane et huile d'olive)",
+      "name": "Pain complet grillé à l'ail, chou noir de Toscane et huile d'olive (fettunta)",
       "type": "snack",
       "cuisine": "italien",
       "seasons": [
@@ -153084,7 +153084,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s195",
-      "name": "Pinzimonio d'hiver (bâtonnets de fenouil, céleri et carotte) et crème de cannellini au romarin",
+      "name": "Bâtonnets de fenouil, céleri et carotte, crème de haricots blancs au romarin",
       "type": "snack",
       "cuisine": "italien",
       "seasons": [
@@ -153184,7 +153184,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s196",
-      "name": "Pera, Parmigiano e noci (poire, copeaux de parmesan et cerneaux de noix)",
+      "name": "Poire, copeaux de parmesan et cerneaux de noix",
       "type": "snack",
       "cuisine": "italien",
       "seasons": [
@@ -153239,7 +153239,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "s197",
-      "name": "Pepitas enchiladas (graines de courge grillées au piment et citron vert) et clémentines",
+      "name": "Graines de courge grillées au piment et citron vert (pepitas), clémentines",
       "type": "snack",
       "cuisine": "mexicain",
       "seasons": [
@@ -153317,7 +153317,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l452",
-      "name": "Tostadas de sardina (sardines à la tomate et au chipotle sur tortilla de maïs croustillante), chou et avocat",
+      "name": "Sardines tomate-chipotle sur tortilla de maïs croustillante (tostadas), chou et avocat",
       "type": "lunch",
       "cuisine": "mexicain",
       "seasons": [
@@ -153428,11 +153428,12 @@ window.__DATA_RECIPES = {
         "Émince le chou (coupe-le en lanières très fines, comme des cheveux) et arrose-le avec le jus d'un quart de citron vert et une pincée de sel. Mélange avec les mains 30 secondes : il devient un peu plus souple.",
         "Coupe l'avocat en deux, retire le noyau, prends la chair avec une cuillère et coupe-la en fines tranches.",
         "Monte la tostada juste avant de manger (sinon elle ramollit) : étale le mélange sardines-tomate, ajoute le chou, l'avocat, la coriandre hachée et un filet de citron vert."
-      ]
+      ],
+      "photo": "assets/recipes/l452.webp"
     },
     {
       "id": "l453",
-      "name": "Sopa de lentejas (soupe de lentilles mexicaine à la tomate, au cumin et au citron vert), graines de courge grillées",
+      "name": "Soupe de lentilles tomate-cumin-citron vert (sopa de lentejas), graines de courge grillées",
       "type": "lunch",
       "cuisine": "mexicain",
       "seasons": [
@@ -153563,11 +153564,12 @@ window.__DATA_RECIPES = {
         "Verse les tomates concassées, les lentilles et le bouillon. Porte à ébullition (grosses bulles), puis baisse le feu, couvre en laissant un petit espace et laisse mijoter (cuire doucement à petits bouillons) 25 à 30 minutes. Les lentilles sont cuites quand elles s'écrasent facilement entre deux doigts. Ajoute un peu d'eau si la soupe devient trop épaisse.",
         "Pendant ce temps, fais griller les graines de courge dans une petite poêle sèche (sans huile) à feu moyen 2 à 3 minutes en remuant : elles gonflent, sautent un peu et commencent à dorer. Retire-les tout de suite.",
         "Goûte la soupe et sale. Sers-la bien chaude avec des dés d'avocat, les graines de courge, la coriandre hachée et un bon filet de citron vert pressé juste avant de manger. Elle se garde 4 jours au frais."
-      ]
+      ],
+      "photo": "assets/recipes/l453.webp"
     },
     {
       "id": "l454",
-      "name": "Arroz con pollo (riz basmati complet à la tomate et au cumin, poulet, petits pois et carotte)",
+      "name": "Poulet au riz basmati complet, tomate, cumin, petits pois et carotte (arroz con pollo)",
       "type": "lunch",
       "cuisine": "mexicain",
       "seasons": [
@@ -153689,11 +153691,12 @@ window.__DATA_RECIPES = {
         "Ajoute l'ail, le cumin, l'origan et les tomates concassées, mélange, puis verse le bouillon chaud et remets le poulet. Porte à ébullition, baisse le feu au minimum et couvre.",
         "Laisse cuire 30 minutes sans soulever le couvercle (la vapeur cuit le riz). Ajoute alors les petits pois encore surgelés par-dessus, recouvre et laisse 5 minutes : le riz complet est cuit quand il a bu tout le liquide et reste un peu ferme sous la dent. Si c'est encore dur, ajoute 3 cuillères d'eau et prolonge 5 minutes.",
         "Éteins le feu et laisse reposer 5 minutes couvert. Égrène le riz (sépare les grains) avec une fourchette, parsème de coriandre hachée et sers avec un quartier de citron vert. Se garde 3 jours au frais."
-      ]
+      ],
+      "photo": "assets/recipes/l454.webp"
     },
     {
       "id": "d442",
-      "name": "Tofu adobado (tofu mariné au piment guajillo et à l'orange), haricots pinto et chou rouge mariné",
+      "name": "Tofu mariné au piment guajillo et à l'orange (adobado), haricots pinto, chou rouge mariné",
       "type": "dinner",
       "cuisine": "mexicain",
       "seasons": [
@@ -153813,11 +153816,12 @@ window.__DATA_RECIPES = {
         "Fais chauffer l'huile dans une poêle à feu moyen. Pose les tranches de tofu (garde la marinade qui reste) et fais-les cuire 4 minutes de chaque côté, sans les bouger, jusqu'à ce qu'elles soient bien colorées avec des bords un peu croustillants.",
         "Retire le tofu, verse les haricots pinto rincés et le reste de marinade dans la poêle avec 3 cuillères à soupe d'eau. Remue 3 minutes à feu doux jusqu'à ce que les haricots soient chauds et enrobés de sauce.",
         "Sers le tofu sur les haricots, avec le chou rouge mariné à côté et la coriandre hachée par-dessus."
-      ]
+      ],
+      "photo": "assets/recipes/d442.webp"
     },
     {
       "id": "d443",
-      "name": "Pescado a la naranja (lieu noir à l'orange et au citron vert façon Yucatán), purée de chou-fleur au cumin et haricots noirs",
+      "name": "Lieu noir à l'orange et au citron vert façon Yucatán, purée de chou-fleur au cumin, haricots noirs",
       "type": "dinner",
       "cuisine": "mexicain",
       "seasons": [
@@ -153931,11 +153935,12 @@ window.__DATA_RECIPES = {
         "Coupe l'oignon rouge en fines lamelles et le jalapeño en rondelles fines (retire les graines pour moins de piquant).",
         "Fais chauffer le reste de l'huile dans une poêle à feu moyen. Égoutte le poisson (garde la marinade) et fais-le cuire 3 minutes par face : il est cuit quand sa chair devient blanche, opaque et se sépare en lamelles. Verse le reste du jus et de la marinade, ajoute l'oignon et le jalapeño, et laisse bouillonner 1 minute pour que la sauce réduise un peu.",
         "Sers le poisson et sa sauce sur la purée de chou-fleur, avec les haricots noirs et la coriandre hachée."
-      ]
+      ],
+      "photo": "assets/recipes/d443.webp"
     },
     {
       "id": "d444",
-      "name": "Huevos ahogados (œufs pochés dans un bouillon tomate-guajillo), épinards et tortilla de maïs grillée",
+      "name": "Œufs pochés dans un bouillon tomate-piment (huevos ahogados), épinards et tortilla de maïs grillée",
       "type": "dinner",
       "cuisine": "mexicain",
       "seasons": [
@@ -154049,11 +154054,12 @@ window.__DATA_RECIPES = {
         "Avec une cuillère, creuse deux petits trous dans la sauce et casse un œuf dans chacun. Couvre et laisse pocher (cuire doucement dans le liquide) 5 à 6 minutes à feu doux : le blanc doit être entièrement blanc et pris, le jaune encore un peu mou quand tu le touches du bout de la cuillère.",
         "Pendant ce temps, fais griller la tortilla dans une poêle sèche (sans huile) 1 minute de chaque côté, jusqu'à ce qu'elle ait des taches dorées, puis coupe-la en lanières.",
         "Sers dans une assiette creuse : œufs et bouillon, feta émiettée (elle remplace le queso fresco mexicain), coriandre hachée et lanières de tortilla à tremper."
-      ]
+      ],
+      "photo": "assets/recipes/d444.webp"
     },
     {
       "id": "l455",
-      "name": "Orzotto al salmone e porri (risotto d'orge perlé au saumon, poireaux, petits pois et citron)",
+      "name": "Risotto d'orge perlé au saumon, poireaux, petits pois et citron (orzotto)",
       "type": "lunch",
       "cuisine": "italien",
       "seasons": [
@@ -154159,11 +154165,12 @@ window.__DATA_RECIPES = {
         "Pendant ce temps, coupe le saumon en cubes de 2 cm et sale-les légèrement.",
         "5 minutes avant la fin, ajoute les petits pois encore surgelés, puis pose les cubes de saumon sur l'orge, couvre et laisse cuire 3 à 4 minutes à feu doux : le saumon est cuit quand il devient rose pâle et opaque à cœur.",
         "Éteins le feu, ajoute le reste d'huile, le zeste de citron, un filet de jus de citron, du poivre et le persil haché. Mélange délicatement pour ne pas trop casser le saumon et sers aussitôt."
-      ]
+      ],
+      "photo": "assets/recipes/l455.webp"
     },
     {
       "id": "l456",
-      "name": "Zimino di ceci (pois chiches mijotés aux blettes, à la tomate et au romarin, à la ligure)",
+      "name": "Pois chiches mijotés aux blettes, tomate et romarin, à la ligure (zimino)",
       "type": "lunch",
       "cuisine": "italien",
       "seasons": [
@@ -154269,11 +154276,12 @@ window.__DATA_RECIPES = {
         "Ajoute les tomates concassées et les pois chiches rincés, avec 100 ml d'eau. Couvre et laisse mijoter (cuire doucement à petits bouillons) 10 minutes.",
         "Ajoute les feuilles de blettes, mélange et laisse cuire encore 5 minutes sans couvercle : elles tombent (réduisent beaucoup) et la sauce épaissit jusqu'à napper les pois chiches, comme un ragoût. Retire la branche de romarin.",
         "Goûte, sale et poivre, puis écrase grossièrement quelques pois chiches à la fourchette dans la sauteuse pour rendre le tout plus crémeux. Sers avec un filet d'huile d'olive crue. Encore meilleur réchauffé le lendemain (se garde 4 jours au frais)."
-      ]
+      ],
+      "photo": "assets/recipes/l456.webp"
     },
     {
       "id": "l457",
-      "name": "Pollo al rosmarino (poulet au romarin), polenta grillée et radicchio braisé au balsamique",
+      "name": "Poulet au romarin, polenta grillée et radicchio braisé au balsamique",
       "type": "lunch",
       "cuisine": "italien",
       "seasons": [
@@ -154373,11 +154381,12 @@ window.__DATA_RECIPES = {
         "Fais griller les escalopes 3 à 4 minutes par face : le poulet est cuit quand le jus qui sort est transparent et que l'intérieur est blanc, sans trace rose.",
         "Fais griller les quartiers de radicchio 2 minutes de chaque côté : ils ramollissent et brunissent un peu sur les bords. Arrose-les tout de suite du vinaigre balsamique et d'un filet d'huile (ça adoucit leur amertume).",
         "Sers le poulet tranché avec un filet de citron, la polenta grillée et le radicchio."
-      ]
+      ],
+      "photo": "assets/recipes/l457.webp"
     },
     {
       "id": "d445",
-      "name": "Merluzzo al cartoccio (cabillaud en papillote au fenouil, à l'orange et aux olives), épeautre au persil",
+      "name": "Cabillaud en papillote au fenouil, orange et olives, épeautre au persil",
       "type": "dinner",
       "cuisine": "italien",
       "seasons": [
@@ -154473,11 +154482,12 @@ window.__DATA_RECIPES = {
         "Ferme la papillote : rabats les bords du papier l'un sur l'autre et roule-les plusieurs fois sur eux-mêmes pour que la vapeur ne s'échappe pas. Pose-la sur une plaque et enfourne 18 à 20 minutes : la papillote gonfle, c'est bon signe.",
         "Mélange l'épeautre égoutté avec le reste d'huile, le jus du citron et le persil haché.",
         "Ouvre la papillote à table (attention à la vapeur très chaude) : le poisson est cuit quand sa chair est blanche, opaque et se sépare en lamelles. Parsème des feuilles de fenouil et sers avec l'épeautre."
-      ]
+      ],
+      "photo": "assets/recipes/d445.webp"
     },
     {
       "id": "d446",
-      "name": "Carciofi alla romana (artichauts braisés à la menthe et à l'ail), épeautre au pecorino et haricots blancs",
+      "name": "Artichauts à la romaine, menthe et ail, épeautre au pecorino et haricots blancs",
       "type": "dinner",
       "cuisine": "italien",
       "seasons": [
@@ -154576,11 +154586,12 @@ window.__DATA_RECIPES = {
         "Pose les artichauts tête en bas, tiges vers le haut, serrés dans une petite casserole. Verse l'huile et de l'eau jusqu'à mi-hauteur des artichauts. Couvre et fais cuire à feu doux 25 à 30 minutes : ils sont prêts quand la pointe d'un couteau s'enfonce dans le cœur comme dans du beurre.",
         "Réchauffe les haricots rincés 3 minutes dans une poêle avec 2 cuillères à soupe du jus de cuisson des artichauts, puis ajoute l'épeautre et mélange.",
         "Sers les artichauts arrosés de leur jus, avec l'épeautre et les haricots, et le pecorino râpé (ou en copeaux faits à l'économe) par-dessus."
-      ]
+      ],
+      "photo": "assets/recipes/d446.webp"
     },
     {
       "id": "d447",
-      "name": "Straccetti di manzo al rosmarino (lanières de bœuf saisies au romarin), chou noir et cannellini à l'ail",
+      "name": "Lanières de bœuf saisies au romarin, chou noir et haricots blancs à l'ail",
       "type": "dinner",
       "cuisine": "italien",
       "seasons": [
@@ -154678,11 +154689,12 @@ window.__DATA_RECIPES = {
         "Fais griller le pain coupé en petits cubes 2 minutes dans une poêle sèche (sans huile), jusqu'à ce qu'ils soient dorés et croustillants : ce sont des croûtons.",
         "Dans la même poêle, fais chauffer le reste de l'huile à feu très vif avec le romarin et le reste de l'ail. Quand l'huile fume légèrement, ajoute les lanières de bœuf en une seule couche et laisse-les 1 minute sans toucher, puis remue 1 minute de plus : elles doivent être dorées dehors et encore rosées dedans. Sale et poivre.",
         "Sers le bœuf sur le chou et les cannellini, avec un filet de jus de citron et les croûtons par-dessus."
-      ]
+      ],
+      "photo": "assets/recipes/d447.webp"
     },
     {
       "id": "l458",
-      "name": "Tajine tunisien (gratin d'œufs au four) aux épinards, pois chiches et persil, pain complet",
+      "name": "Gratin d'œufs au four aux épinards, pois chiches et persil, pain complet (tajine tunisien)",
       "type": "lunch",
       "cuisine": "maghrebin",
       "seasons": [
@@ -154803,11 +154815,12 @@ window.__DATA_RECIPES = {
         "Verse le tout dans le plat et enfourne 20 à 25 minutes : le tajine est cuit quand le dessus est doré et que la lame d'un couteau plantée au centre ressort sèche (sans œuf liquide).",
         "Laisse reposer 5 minutes hors du four (il se tient mieux et se coupe plus facilement), puis coupe-le en carrés.",
         "Sers avec le pain complet et la salade verte assaisonnée d'un filet de jus de citron. En Tunisie, ce « tajine » n'a rien à voir avec le plat marocain mijoté : c'est une sorte de gratin d'œufs épais, qui se mange aussi froid le lendemain."
-      ]
+      ],
+      "photo": "assets/recipes/l458.webp"
     },
     {
       "id": "l459",
-      "name": "Jelbana tunisienne (ragoût de petits pois et poulet au carvi), pain complet",
+      "name": "Ragoût tunisien de petits pois et poulet au carvi, pain complet (jelbana)",
       "type": "lunch",
       "cuisine": "maghrebin",
       "seasons": [
@@ -154929,11 +154942,12 @@ window.__DATA_RECIPES = {
         "Ajoute la carotte, le navet et les petits pois encore surgelés. Couvre de nouveau et laisse cuire 15 minutes : les légumes sont cuits quand la pointe d'un couteau rentre dans un cube de navet sans résistance.",
         "Retire le couvercle et laisse réduire 3 à 5 minutes : la sauce doit épaissir et napper les légumes (elle ne doit plus être aussi liquide qu'une soupe).",
         "Parsème de persil haché et sers bien chaud dans une assiette creuse, avec le pain complet pour saucer."
-      ]
+      ],
+      "photo": "assets/recipes/l459.webp"
     },
     {
       "id": "l460",
-      "name": "Kousksi bel hout (couscous d'orge tunisien au maquereau, navet, carotte et chou)",
+      "name": "Couscous d'orge tunisien au maquereau, navet, carotte et chou (kousksi bel hout)",
       "type": "lunch",
       "cuisine": "maghrebin",
       "seasons": [
@@ -155061,11 +155075,12 @@ window.__DATA_RECIPES = {
         "Ajoute le chou et les pois chiches dans le bouillon. Coupe les filets de maquereau en 2 ou 3 morceaux, pose-les dessus, côté peau vers le haut, et laisse frémir 8 minutes sans remuer : le poisson est cuit quand sa chair devient opaque et se détache en lamelles.",
         "Goûte le bouillon et rajoute un peu de sel si besoin : il doit être rouge orangé et légèrement piquant.",
         "Dans une assiette creuse, mets le couscous, arrose-le de 2 louches de bouillon (il doit être bien imbibé, c'est la tradition tunisienne), dispose les légumes et le poisson par-dessus, puis la coriandre hachée et un filet de citron."
-      ]
+      ],
+      "photo": "assets/recipes/l460.webp"
     },
     {
       "id": "d448",
-      "name": "Kamounia tunisienne (bœuf mijoté au cumin), pois chiches et blettes",
+      "name": "Bœuf mijoté au cumin, pois chiches et blettes (kamounia tunisienne)",
       "type": "dinner",
       "cuisine": "maghrebin",
       "seasons": [
@@ -155173,7 +155188,8 @@ window.__DATA_RECIPES = {
         "Ajoute les côtes de blettes et les pois chiches égouttés dans la cocotte, puis 10 minutes plus tard les feuilles vertes. Laisse cuire encore 5 minutes à découvert : les feuilles doivent devenir souples et vert foncé.",
         "Ajoute le reste du cumin à la fin (c'est ce qui donne à la kamounia son parfum puissant, le nom vient de « kammoun », le cumin). La sauce doit être épaisse et brune ; si elle est trop liquide, laisse-la réduire quelques minutes à feu plus fort.",
         "Sers parsemé de persil haché, avec un filet de jus de citron."
-      ]
+      ],
+      "photo": "assets/recipes/d448.webp"
     },
     {
       "id": "d449",
@@ -155291,11 +155307,12 @@ window.__DATA_RECIPES = {
         "Ajoute les pois chiches et le citron confit, puis pose le poisson sur les légumes. Couvre et laisse frémir 8 à 10 minutes sans remuer (le lieu est fragile) : il est cuit quand sa chair devient blanche, opaque, et se sépare en gros flocons.",
         "Si la sauce est trop liquide, retire délicatement le poisson et laisse réduire 2 minutes à feu plus fort jusqu'à ce qu'elle nappe le dos d'une cuillère.",
         "Sers dans une assiette creuse, parsemé de coriandre hachée."
-      ]
+      ],
+      "photo": "assets/recipes/d449.webp"
     },
     {
       "id": "l461",
-      "name": "Chana sundal (pois chiches sautés à la coco et aux feuilles de curry) et cabbage thoran (chou-carotte sauté du Kerala)",
+      "name": "Pois chiches sautés coco-feuilles de curry (sundal), chou-carotte sauté du Kerala (thoran)",
       "type": "lunch",
       "cuisine": "indien",
       "seasons": [
@@ -155407,11 +155424,12 @@ window.__DATA_RECIPES = {
         "Ajoute les pois chiches égouttés et une pincée de sel, fais-les sauter 4 minutes à feu moyen : ils doivent être bien chauds et légèrement dorés par endroits. Ajoute le reste de la coco râpée et remue 30 secondes.",
         "Arrose les pois chiches d'un filet de jus de citron vert et parsème de coriandre hachée.",
         "Sers le thoran de chou et le sundal côte à côte dans une assiette, comme dans un repas d'Inde du Sud. Les feuilles de curry se trouvent en épicerie indienne (fraîches ou surgelées) : elles n'ont rien à voir avec la poudre de curry."
-      ]
+      ],
+      "photo": "assets/recipes/l461.webp"
     },
     {
       "id": "l462",
-      "name": "Tofu methi matar (tofu, petits pois et fenugrec en sauce tomate-oignon), riz basmati complet",
+      "name": "Tofu, petits pois et fenugrec en sauce tomate-oignon (methi matar), riz basmati complet",
       "type": "lunch",
       "cuisine": "indien",
       "seasons": [
@@ -155531,11 +155549,12 @@ window.__DATA_RECIPES = {
         "Écrase les feuilles de fenugrec séché entre tes paumes au-dessus de la poêle (ça libère leur parfum, un peu sirop d'érable-céleri) et ajoute les petits pois encore surgelés avec 80 ml d'eau. Laisse cuire 5 minutes.",
         "Remets le tofu dans la sauce et laisse mijoter 3 minutes pour qu'il prenne le goût. La sauce doit napper le tofu sans être liquide.",
         "Sers avec le riz égoutté et la coriandre hachée."
-      ]
+      ],
+      "photo": "assets/recipes/l462.webp"
     },
     {
       "id": "d450",
-      "name": "Gaad te gogji (truite cachemirie mijotée aux navets, fenouil et gingembre), riz basmati complet",
+      "name": "Truite mijotée aux navets, fenouil et gingembre (gaad te gogji), riz basmati complet",
       "type": "dinner",
       "cuisine": "indien",
       "seasons": [
@@ -155640,11 +155659,12 @@ window.__DATA_RECIPES = {
         "Verse 250 ml d'eau chaude, ajoute le fenouil et le gingembre moulus, une pincée de sel, puis remets les navets. Couvre et laisse cuire 12 minutes à feu doux : les navets doivent être tendres sous la pointe du couteau.",
         "Pose les morceaux de truite dans la sauce et laisse frémir 6 à 8 minutes sans remuer : la truite est cuite quand sa chair devient rose pâle opaque et se détache en lamelles. La sauce cachemirie est rouge et assez liquide, c'est normal.",
         "Retire les gousses de cardamome et sers avec le riz et la coriandre hachée."
-      ]
+      ],
+      "photo": "assets/recipes/d450.webp"
     },
     {
       "id": "d451",
-      "name": "Poulet chettinad (curry tamoul au poivre noir et coco torréfiée), chou-fleur rôti au curcuma et riz basmati complet",
+      "name": "Poulet au poivre noir et coco torréfiée (chettinad), chou-fleur rôti au curcuma, riz basmati complet",
       "type": "dinner",
       "cuisine": "indien",
       "seasons": [
@@ -155779,11 +155799,12 @@ window.__DATA_RECIPES = {
         "Ajoute l'ail et le gingembre (1 minute), puis le poulet : fais-le revenir 4 minutes jusqu'à ce qu'il soit blanc à l'extérieur.",
         "Ajoute la tomate concassée, la poudre chettinad et 120 ml d'eau. Couvre et laisse mijoter 15 minutes à feu doux : le poulet est cuit quand il n'est plus rose à cœur (coupe un morceau pour vérifier). La sauce doit être épaisse, brune et napper les morceaux.",
         "Sers le poulet avec le riz et le chou-fleur rôti, parsemé de coriandre hachée. Le chettinad est un plat du Tamil Nadu réputé pour son piquant au poivre : diminue le poivre si tu préfères plus doux."
-      ]
+      ],
+      "photo": "assets/recipes/d451.webp"
     },
     {
       "id": "d452",
-      "name": "Dalma d'Odisha (lentilles corail et légumes d'hiver mijotés, cumin torréfié)",
+      "name": "Lentilles corail et légumes d'hiver mijotés au cumin torréfié (dalma)",
       "type": "dinner",
       "cuisine": "indien",
       "seasons": [
@@ -155901,11 +155922,12 @@ window.__DATA_RECIPES = {
         "Pendant ce temps, fais torréfier (griller à sec) les graines de cumin dans une petite poêle sans matière grasse 1 à 2 minutes, jusqu'à ce qu'elles brunissent et sentent fort. Écrase-en la moitié au mortier ou sous le fond d'un verre.",
         "Tadka (huile parfumée) : dans la même petite poêle, fais fondre le ghee (beurre clarifié), ajoute le piment rouge coupé en deux et les graines de cumin entières restantes, 20 secondes, puis verse le tout sur le dalma : ça grésille, c'est normal.",
         "Saupoudre du cumin torréfié écrasé, de la coco râpée et de la coriandre hachée. Retire le laurier avant de servir. Le dalma doit avoir la consistance d'un ragoût épais, pas d'une soupe."
-      ]
+      ],
+      "photo": "assets/recipes/d452.webp"
     },
     {
       "id": "l463",
-      "name": "Sarde a beccafico (sardines farcies pignons-raisins secs-orange, Sicile), salade de fenouil, orange et olives noires",
+      "name": "Sardines farcies pignons-raisins secs à la sicilienne, salade fenouil-orange-olives",
       "type": "lunch",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -156021,11 +156043,12 @@ window.__DATA_RECIPES = {
         "Pendant ce temps, coupe le fenouil en lamelles très fines (presque transparentes). Pèle l'orange à vif (retire l'écorce et la peau blanche au couteau) et coupe-la en petits morceaux. Coupe les olives en deux.",
         "Mélange le fenouil, l'orange, les olives, le reste du persil, le reste de l'huile et le jus de citron. Sale et poivre.",
         "Sers les sardines (retire le laurier, il ne se mange pas) avec la salade. « Beccafico » est un petit oiseau : à Palerme, ces sardines roulées queue en l'air en imitaient la forme, version des pauvres d'un plat de riches."
-      ]
+      ],
+      "photo": "assets/recipes/l463.webp"
     },
     {
       "id": "l464",
-      "name": "Fava de Santorin (purée de pois cassés jaunes au citron), oignon rouge, câpres, salade de chou rouge et pita complète",
+      "name": "Purée de pois cassés jaunes au citron (fava), oignon rouge, câpres, chou rouge et pita",
       "type": "lunch",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -156158,11 +156181,12 @@ window.__DATA_RECIPES = {
         "Coupe l'oignon rouge en très fines rondelles et rince les câpres.",
         "Étale la fava encore tiède dans une assiette creuse, creuse un petit sillon avec le dos d'une cuillère et verse le reste d'huile dedans. Dépose l'oignon rouge, les câpres et l'origan, puis presse le reste du citron par-dessus.",
         "Sers avec la salade de chou rouge, le persil haché et le pain pita toasté 1 minute à la poêle sèche, coupé en triangles pour tremper dans la fava. À Santorin, la fava se mange tiède ou à température ambiante, souvent en plat principal."
-      ]
+      ],
+      "photo": "assets/recipes/l464.webp"
     },
     {
       "id": "l465",
-      "name": "Ochazuke au saumon grillé (riz complet, bouillon de thé vert, nori et sésame)",
+      "name": "Riz complet au saumon grillé, bouillon de thé vert, nori et sésame (ochazuke)",
       "type": "lunch",
       "cuisine": "asiatique",
       "seasons": [
@@ -156258,11 +156282,12 @@ window.__DATA_RECIPES = {
         "Retire la peau du saumon et émiette-le en gros morceaux avec les doigts. Coupe l'oignon nouveau en fines rondelles et la feuille de nori en fines lanières avec des ciseaux.",
         "Mets le riz chaud dans un grand bol, pose les épinards et le saumon émietté dessus, puis verse le thé vert bien chaud mélangé à la sauce soja jusqu'à mi-hauteur du riz.",
         "Parsème de nori, d'oignon nouveau et de sésame. Ajoute le wasabi sur le bord du bol (c'est très piquant : mélanges-en un tout petit peu à la fois) et mange tout de suite, avant que la nori ne ramollisse complètement."
-      ]
+      ],
+      "photo": "assets/recipes/l465.webp"
     },
     {
       "id": "l466",
-      "name": "Sundubu jjigae léger (ragoût coréen de tofu soyeux, champignons et chou chinois), riz complet",
+      "name": "Ragoût coréen léger de tofu soyeux, champignons, chou chinois, riz complet (sundubu jjigae)",
       "type": "lunch",
       "cuisine": "asiatique",
       "seasons": [
@@ -156371,7 +156396,8 @@ window.__DATA_RECIPES = {
         "Prends le tofu soyeux à la cuillère à soupe et dépose de grosses cuillerées dans le bouillon. Ne remue pas : il est très fragile et doit rester en gros morceaux tremblotants. Laisse chauffer 3 minutes.",
         "Casse l'œuf au centre du ragoût, couvre et laisse cuire 2 à 3 minutes à feu doux : le blanc doit devenir blanc opaque, le jaune peut rester coulant.",
         "Parsème d'oignon nouveau coupé en rondelles et sers bouillonnant, avec le riz à côté dans un bol. Attention, le ragoût est très chaud : souffle sur chaque cuillerée."
-      ]
+      ],
+      "photo": "assets/recipes/l466.webp"
     },
     {
       "id": "l467",
@@ -156483,11 +156509,12 @@ window.__DATA_RECIPES = {
         "Dans la même poêle, fais sauter (remuer sans arrêt à feu vif) le gingembre et l'ail 30 secondes, puis les carottes et les côtes blanches du chou 3 minutes : elles doivent rester un peu croquantes.",
         "Ajoute les feuilles vertes du chou, les champignons noirs, le poulet, le reste de sauce soja, la sauce huître et 2 cuillères à soupe d'eau. Remue 1 à 2 minutes : la sauce épaissit et nappe les légumes d'un voile brillant.",
         "Hors du feu, ajoute l'huile de sésame et la ciboule coupée en tronçons. Sers sur le riz chaud."
-      ]
+      ],
+      "photo": "assets/recipes/l467.webp"
     },
     {
       "id": "d453",
-      "name": "Saba no misoni (maquereau mijoté au miso et gingembre), navet et épinards",
+      "name": "Maquereau mijoté au miso et gingembre, navet et épinards (saba no misoni)",
       "type": "dinner",
       "cuisine": "asiatique",
       "seasons": [
@@ -156577,11 +156604,12 @@ window.__DATA_RECIPES = {
         "Laisse mijoter 10 minutes à feu doux sans couvercle, en arrosant le poisson avec la sauce toutes les 2 minutes à l'aide d'une cuillère. La sauce réduit et devient épaisse et brillante, le poisson est cuit quand sa chair est opaque et se détache.",
         "Pendant ce temps, fais tomber les épinards : mets-les dans une poêle chaude avec 1 cuillère à soupe d'eau et remue 2 minutes jusqu'à ce qu'ils ramollissent et réduisent beaucoup de volume. Presse-les légèrement pour enlever l'eau et parsème de sésame.",
         "Sers le maquereau et les navets nappés de sauce au miso, avec les épinards, une petite portion de riz et l'oignon nouveau coupé en fines rondelles."
-      ]
+      ],
+      "photo": "assets/recipes/d453.webp"
     },
     {
       "id": "d454",
-      "name": "Oseng tempeh (tempeh sauté indonésien au chou, carotte et piment), riz complet",
+      "name": "Tempeh sauté indonésien au chou, carotte et piment, riz complet (oseng tempeh)",
       "type": "dinner",
       "cuisine": "asiatique",
       "seasons": [
@@ -156681,7 +156709,8 @@ window.__DATA_RECIPES = {
         "Ajoute la carotte et le chou et fais-les sauter (remuer sans arrêt) 4 à 5 minutes : le chou doit diminuer de volume mais rester un peu croquant sous la dent.",
         "Mélange dans un bol la sauce soja, la sriracha et 2 cuillères à soupe d'eau. Remets le tempeh dans la poêle, verse la sauce et remue 1 à 2 minutes jusqu'à ce que tout soit enrobé et que la sauce ait presque disparu (elle colle légèrement aux morceaux).",
         "Goûte : ajoute un peu de sriracha si tu aimes plus piquant. Sers avec le riz et un quartier de citron vert à presser par-dessus."
-      ]
+      ],
+      "photo": "assets/recipes/d454.webp"
     },
     {
       "id": "d455",
@@ -156788,11 +156817,12 @@ window.__DATA_RECIPES = {
         "Ajoute les moules et le pak choï, couvre et laisse cuire à feu vif 5 à 6 minutes en secouant la casserole 2 fois (tiens bien le couvercle). Les moules sont cuites quand elles sont toutes grandes ouvertes ; jette celles qui restent fermées.",
         "Hors du feu, ajoute la sauce de poisson et le jus du citron vert, remue et parsème de coriandre hachée.",
         "Sers dans une assiette creuse avec beaucoup de bouillon, le riz à côté. Retire les tronçons de citronnelle, qui ne se mangent pas. Utilise une coquille vide comme pince pour attraper les autres moules."
-      ]
+      ],
+      "photo": "assets/recipes/d455.webp"
     },
     {
       "id": "d456",
-      "name": "Ezogelin çorbası (soupe turque de lentilles corail, boulgour et menthe séchée)",
+      "name": "Soupe turque de lentilles corail, boulgour et menthe séchée (ezogelin)",
       "type": "dinner",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -156899,11 +156929,12 @@ window.__DATA_RECIPES = {
         "Mixe grossièrement avec un mixeur plongeant (quelques secondes suffisent : la soupe doit rester un peu texturée). Ajoute le boulgour et laisse cuire encore 10 minutes à feu doux : il gonfle et épaissit la soupe. Ajoute un peu d'eau si elle devient trop épaisse.",
         "Dans une petite poêle, chauffe le reste de l'huile et ajoute la menthe séchée 15 secondes seulement (elle grésille et sent fort), puis verse ce filet d'huile parfumée sur la soupe.",
         "Sers bien chaud avec un quartier de citron à presser : en Turquie, c'est indispensable, l'acidité réveille le goût des lentilles. Se garde 4 jours au frais."
-      ]
+      ],
+      "photo": "assets/recipes/d456.webp"
     },
     {
       "id": "d457",
-      "name": "Merluza en salsa verde (merlu basque à l'ail, persil et vin blanc), petits pois et pommes de terre",
+      "name": "Merlu basque à l'ail, persil et vin blanc, petits pois et pommes de terre",
       "type": "dinner",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -156996,11 +157027,12 @@ window.__DATA_RECIPES = {
         "Ajoute la moitié du persil, puis pose le merlu peau dessous dans la sauce avec les petits pois et les rondelles de pomme de terre autour.",
         "Laisse cuire 6 à 8 minutes à feu doux en secouant doucement la poêle d'avant en arrière toutes les minutes : ce mouvement fait sortir la gélatine du poisson qui lie la sauce et la rend onctueuse. Le merlu est cuit quand sa chair est blanche et opaque à cœur.",
         "Parsème du reste de persil, poivre et sers directement dans la poêle."
-      ]
+      ],
+      "photo": "assets/recipes/d457.webp"
     },
     {
       "id": "d458",
-      "name": "Pollo al ajillo (poulet à l'ail espagnol), blettes à la catalane aux raisins secs et pignons",
+      "name": "Poulet à l'ail à l'espagnole, blettes à la catalane aux raisins secs et pignons",
       "type": "dinner",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -157109,7 +157141,8 @@ window.__DATA_RECIPES = {
         "Dans la même poêle, chauffe le reste d'huile et fais cuire les côtes de blettes 5 minutes, puis ajoute les feuilles, les pois chiches et les raisins égouttés. Remue 3 minutes jusqu'à ce que les feuilles soient tombées (ramollies et vert foncé). Sale légèrement et ajoute les pignons.",
         "Retire le laurier du poulet, presse les gousses d'ail confites hors de leur peau dans la sauce (elles sont fondantes comme une purée) et mélange.",
         "Sers le poulet nappé de sa sauce à l'ail avec les blettes à la catalane, parsemé de persil haché."
-      ]
+      ],
+      "photo": "assets/recipes/d458.webp"
     },
     {
       "id": "l468",
@@ -157234,7 +157267,8 @@ window.__DATA_RECIPES = {
         "Pendant ce temps, prépare la vinaigrette : hache finement l'échalote, mélange-la avec la moutarde, le vinaigre, l'huile, sel et poivre. Ajoute les lentilles tièdes et mélange : elles absorbent bien la sauce quand elles sont encore chaudes.",
         "Fais griller le pain de seigle au grille-pain et coupe-le en bâtonnets (les mouillettes), pour les tremper dans le jaune.",
         "Parsème les œufs de ciboulette ciselée (coupée finement aux ciseaux) et sers avec la salade de lentilles et les mouillettes."
-      ]
+      ],
+      "photo": "assets/recipes/l468.webp"
     },
     {
       "id": "d459",
@@ -157336,7 +157370,8 @@ window.__DATA_RECIPES = {
         "Sèche le filet de truite avec du papier absorbant (sinon la peau ne croustille pas) et sale-le. Chauffe l'huile dans une poêle antiadhésive à feu moyen-vif et pose le filet côté peau.",
         "Laisse cuire 4 minutes côté peau sans le bouger : la chair devient opaque du bas vers le haut. Quand il ne reste qu'une fine bande rose translucide sur le dessus, retourne-le 30 secondes et sors-le.",
         "Sers la truite peau croustillante sur le dessus, posée sur l'embeurrée de chou, avec un filet de jus de citron."
-      ]
+      ],
+      "photo": "assets/recipes/d459.webp"
     },
     {
       "id": "d460",
@@ -157448,11 +157483,12 @@ window.__DATA_RECIPES = {
         "Retire le laurier, sale, poivre et mixe avec un mixeur plongeant jusqu'à obtenir un potage bien lisse et vert-jaune. S'il est trop épais (il doit couler de la louche comme une crème), ajoute un peu d'eau chaude.",
         "Coupe le pain de seigle en petits cubes et fais-les dorer 3 minutes dans une poêle sèche en remuant, jusqu'à ce qu'ils soient croustillants.",
         "Sers le potage avec une cuillère de crème au centre et les croûtons parsemés au dernier moment, pour qu'ils restent croquants. Le potage se garde 4 jours au frais et épaissit en refroidissant : rallonge-le avec un peu d'eau en le réchauffant."
-      ]
+      ],
+      "photo": "assets/recipes/d460.webp"
     },
     {
       "id": "des265",
-      "name": "Torta di mele all'olio (gâteau de pommes à l'huile d'olive)",
+      "name": "Gâteau aux pommes à l'huile d'olive (torta di mele)",
       "type": "dessert",
       "cuisine": "italien",
       "seasons": [
@@ -157544,11 +157580,12 @@ window.__DATA_RECIPES = {
         "Verse la pâte dans le moule, lisse le dessus et pose les lamelles de pomme en rosace (en cercle, qui se chevauchent un peu comme des tuiles).",
         "Enfourne 30 à 35 minutes : le gâteau est cuit quand le dessus est doré, que les pommes sont tendres et qu'une lame de couteau plantée au centre ressort sèche.",
         "Laisse tiédir 15 minutes dans le moule avant de démouler, sinon il se casse. Se garde 3 jours au frais dans une boîte."
-      ]
+      ],
+      "photo": "assets/recipes/des265.webp"
     },
     {
       "id": "des266",
-      "name": "Salame di cioccolato léger aux noisettes et figues",
+      "name": "Saucisson au chocolat léger, noisettes et figues (salame di cioccolato)",
       "type": "dessert",
       "cuisine": "italien",
       "seasons": [
@@ -157630,11 +157667,12 @@ window.__DATA_RECIPES = {
         "Verse-le sur une feuille de papier cuisson, puis roule le papier autour pour former un boudin bien serré de 4 cm de diamètre, comme un saucisson. Torsade les deux bouts comme un bonbon.",
         "Mets au frais au moins 3 heures, jusqu'à ce que le boudin soit dur sous le doigt.",
         "Déroule, roule le saucisson dans le cacao pour imiter la peau d'un vrai salame, puis coupe des tranches de 1 cm avec un couteau bien aiguisé. Se garde 1 semaine au frais."
-      ]
+      ],
+      "photo": "assets/recipes/des266.webp"
     },
     {
       "id": "des267",
-      "name": "Ponche navideño en compotée (pommes, poires et pruneaux mijotés à la cannelle et à l'orange)",
+      "name": "Compotée de pommes, poires et pruneaux à la cannelle et à l'orange (ponche navideño)",
       "type": "dessert",
       "cuisine": "mexicain",
       "seasons": [
@@ -157703,11 +157741,12 @@ window.__DATA_RECIPES = {
         "Ajoute les cubes de pomme et les pruneaux, couvre et laisse mijoter (cuire doucement à petit feu) 10 minutes.",
         "Ajoute la poire, qui cuit plus vite, et poursuis 10 à 12 minutes à couvert : les fruits sont prêts quand la pointe d'un couteau s'y enfonce sans résistance mais qu'ils gardent leur forme.",
         "Retire la cannelle et le zeste. Sers tiède dans un bol avec un peu du jus parfumé. Se garde 4 jours au frais et se réchauffe très bien."
-      ]
+      ],
+      "photo": "assets/recipes/des267.webp"
     },
     {
       "id": "des268",
-      "name": "Ate con queso léger (pâte de coing express au citron vert, fromage frais)",
+      "name": "Pâte de coing express au citron vert et fromage frais (ate con queso)",
       "type": "dessert",
       "cuisine": "mexicain",
       "seasons": [
@@ -157780,11 +157819,12 @@ window.__DATA_RECIPES = {
         "Porte à ébullition en remuant sans arrêt, puis laisse bouillir 2 minutes : l'agar-agar n'agit que s'il a bien bouilli. Attention, la purée fait des bulles qui éclaboussent, baisse le feu si besoin.",
         "Verse dans un petit moule rectangulaire tapissé de film alimentaire, sur 2 cm d'épaisseur. Laisse refroidir puis mets au frais au moins 2 heures, jusqu'à ce que la pâte soit ferme et se coupe nettement.",
         "Démoule, coupe des tranches d'1 cm et sers chaque tranche avec une tranche de fromage frais. Se garde 1 semaine au frais, bien emballé."
-      ]
+      ],
+      "photo": "assets/recipes/des268.webp"
     },
     {
       "id": "des269",
-      "name": "Zhi ma hu, crème chaude de sésame noir",
+      "name": "Crème chaude de sésame noir (zhi ma hu)",
       "type": "dessert",
       "cuisine": "asiatique",
       "seasons": [
@@ -157848,11 +157888,12 @@ window.__DATA_RECIPES = {
         "Chauffe à feu moyen jusqu'aux premières petites bulles, puis verse la farine délayée en fouettant sans arrêt.",
         "Laisse cuire 3 à 4 minutes à feu doux en fouettant : la crème est prête quand elle nappe le dos d'une cuillère (si tu passes ton doigt dessus, la trace reste nette).",
         "Verse dans un bol, parsème de sésame grillé et déguste chaud. Si la crème épaissit trop en refroidissant, ajoute une cuillère d'eau chaude et remue."
-      ]
+      ],
+      "photo": "assets/recipes/des269.webp"
     },
     {
       "id": "des270",
-      "name": "Mikan kanten (gelée japonaise de clémentines à l'agar-agar)",
+      "name": "Gelée japonaise de clémentines à l'agar-agar (mikan kanten)",
       "type": "dessert",
       "cuisine": "asiatique",
       "seasons": [
@@ -157916,11 +157957,12 @@ window.__DATA_RECIPES = {
         "Hors du feu, ajoute le jus d'orange et le miel et mélange bien. Le liquide doit être légèrement doré et bien homogène.",
         "Verse doucement sur les clémentines, jusqu'à ce qu'elles soient juste recouvertes. Laisse refroidir 10 minutes à température ambiante : la gelée commence déjà à prendre.",
         "Mets au frais au moins 2 heures. La gelée est prête quand elle ne bouge plus si tu penches le verre. Se garde 3 jours au frais."
-      ]
+      ],
+      "photo": "assets/recipes/des270.webp"
     },
     {
       "id": "des271",
-      "name": "Melomakarona légers (biscuits grecs de Noël à l'orange, huile d'olive, miel et noix)",
+      "name": "Biscuits grecs de Noël légers à l'orange, huile d'olive, miel et noix (melomakarona)",
       "type": "dessert",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -158006,11 +158048,12 @@ window.__DATA_RECIPES = {
         "Pendant la cuisson, concasse finement les noix (écrase-les en petits morceaux) au couteau. Dans une petite casserole, tiédis le miel avec 1 cuillère à café d'eau, juste pour le rendre bien liquide.",
         "À la sortie du four, badigeonne chaque biscuit chaud de miel au pinceau, pour qu'il l'absorbe, puis parsème aussitôt de noix concassées qui vont coller dessus.",
         "Laisse refroidir complètement sur une grille. Se gardent 1 semaine dans une boîte en fer."
-      ]
+      ],
+      "photo": "assets/recipes/des271.webp"
     },
     {
       "id": "des272",
-      "name": "Aşure léger, pudding turc aux fruits secs et grenade",
+      "name": "Pudding turc léger aux fruits secs et grenade (aşure)",
       "type": "dessert",
       "cuisine": "mediterraneen",
       "seasons": [
@@ -158109,11 +158152,12 @@ window.__DATA_RECIPES = {
         "Verse dans des bols et laisse refroidir : il épaissit encore en refroidissant.",
         "Pendant ce temps, concasse les noix (écrase-les en morceaux) et égrène la grenade : coupe-la en deux et tape sur la peau avec une cuillère en bois au-dessus d'un bol pour faire tomber les grains rouges.",
         "Au moment de servir, parsème de noix et de grains de grenade. Se garde 4 jours au frais."
-      ]
+      ],
+      "photo": "assets/recipes/des272.webp"
     },
     {
       "id": "des273",
-      "name": "Seffa sucrée légère (couscous complet à la cannelle, amandes grillées et dattes)",
+      "name": "Couscous complet sucré léger à la cannelle, amandes grillées et dattes (seffa)",
       "type": "dessert",
       "cuisine": "maghrebin",
       "seasons": [
@@ -158194,11 +158238,12 @@ window.__DATA_RECIPES = {
         "Mélange les dés de dattes au couscous.",
         "Forme un petit dôme dans une assiette en tassant légèrement le couscous dans un petit bol puis en le retournant.",
         "Décore de lignes de cannelle (comme les rayons d'un soleil, du sommet vers le bas) en alternant avec des lignes d'amandes concassées. Sers tiède."
-      ]
+      ],
+      "photo": "assets/recipes/des273.webp"
     },
     {
       "id": "des274",
-      "name": "Ghriba aux amandes et zeste d'orange (biscuits craquelés sans farine)",
+      "name": "Biscuits craquelés aux amandes et zeste d'orange, sans farine (ghriba)",
       "type": "dessert",
       "cuisine": "maghrebin",
       "seasons": [
@@ -158270,11 +158315,12 @@ window.__DATA_RECIPES = {
         "Roule chaque boule dans le reste du sucre de coco, pose-la sur la plaque et aplatis-la légèrement avec le pouce : c'est ce qui fait apparaître les craquelures.",
         "Enfourne 12 à 15 minutes : les ghribas sont prêtes quand elles sont craquelées sur le dessus et à peine dorées sur les bords. Elles sont encore molles à la sortie du four, c'est normal.",
         "Laisse-les refroidir complètement sur la plaque avant de les décoller : elles durcissent en refroidissant. Se gardent 1 semaine dans une boîte en fer."
-      ]
+      ],
+      "photo": "assets/recipes/des274.webp"
     },
     {
       "id": "des275",
-      "name": "Til ladoo aux dattes (bouchées de sésame grillé de Makar Sankranti, sans sucre ajouté)",
+      "name": "Bouchées de sésame grillé aux dattes, sans sucre ajouté (til ladoo)",
       "type": "dessert",
       "cuisine": "indien",
       "seasons": [
@@ -158341,11 +158387,12 @@ window.__DATA_RECIPES = {
         "Ouvre la gousse de cardamome avec l'ongle, récupère les petites graines noires et écrase-les finement avec le dos d'une cuillère. Ajoute-les au mixeur avec les trois quarts du sésame et la noix de coco, puis mixe encore quelques secondes : le mélange doit former une boule quand tu le presses dans ta main, en gardant des graines entières.",
         "Enduis tes paumes d'un peu d'huile de coco pour que ça ne colle pas, puis roule des boules de la taille d'une bille (environ 3 par personne) en serrant bien.",
         "Roule chaque boule dans le reste du sésame pour l'enrober. Se gardent 2 semaines dans une boîte hermétique."
-      ]
+      ],
+      "photo": "assets/recipes/des275.webp"
     },
     {
       "id": "des276",
-      "name": "Seb ki kheer, crème de pomme au lait safrané",
+      "name": "Crème de pomme au lait safrané (seb ki kheer)",
       "type": "dessert",
       "cuisine": "indien",
       "seasons": [
@@ -158423,11 +158470,12 @@ window.__DATA_RECIPES = {
         "Pendant ce temps, épluche la pomme, retire le cœur et râpe-la avec le côté gros trous de la râpe. Presse légèrement la pomme râpée entre tes mains pour retirer un peu de jus.",
         "Incorpore la pomme râpée au lait froid et mélange.",
         "Concasse les pistaches (écrase-les en petits morceaux au couteau). Verse le kheer dans des bols, parsème d'amandes effilées et de pistaches, puis mets au frais 1 heure. Sers bien frais, le jour même."
-      ]
+      ],
+      "photo": "assets/recipes/des276.webp"
     },
     {
       "id": "s198",
-      "name": "Farinata ligure (galette fine de farine de pois chiche au romarin)",
+      "name": "Galette fine de farine de pois chiche au romarin (farinata ligure)",
       "type": "snack",
       "cuisine": "italien",
       "seasons": [
@@ -158498,11 +158546,12 @@ window.__DATA_RECIPES = {
         "Verse la pâte d'un coup : elle doit faire à peine 3 à 5 mm d'épaisseur. Parsème les aiguilles de romarin détachées de la branche.",
         "Enfourne 15 à 20 minutes, jusqu'à ce que le dessus soit doré avec des bords bien bruns et croustillants, et que le centre ne tremble plus quand tu secoues le moule.",
         "Laisse tiédir 2 minutes, poivre généreusement et coupe en parts triangulaires. En Ligurie (région de Gênes), on la mange tiède, à la main, comme une part de pizza fine."
-      ]
+      ],
+      "photo": "assets/recipes/s198.webp"
     },
     {
       "id": "s199",
-      "name": "Ricotta al forno (ricotta cuite au four aux herbes, parmesan et zeste de citron) et bâtonnets de fenouil",
+      "name": "Ricotta au four aux herbes, parmesan et citron, bâtonnets de fenouil",
       "type": "snack",
       "cuisine": "italien",
       "seasons": [
@@ -158590,11 +158639,12 @@ window.__DATA_RECIPES = {
         "Enfourne 20 à 25 minutes, jusqu'à ce que le dessus soit doré avec des taches brunes et que la ricotta ait gonflé et soit ferme au toucher au centre.",
         "Pendant la cuisson, coupe le fenouil en deux, retire la base dure, puis taille-le en bâtonnets de la taille d'un doigt.",
         "Laisse tiédir 5 minutes (la ricotta se raffermit encore) et sers-la tiède, à tartiner sur les bâtonnets de fenouil croquants. Elle se garde 3 jours au frais."
-      ]
+      ],
+      "photo": "assets/recipes/s199.webp"
     },
     {
       "id": "s200",
-      "name": "Castagnaccio toscan (gâteau à la farine de châtaigne, pignons, noix et romarin)",
+      "name": "Gâteau toscan à la farine de châtaigne, pignons, noix et romarin (castagnaccio)",
       "type": "snack",
       "cuisine": "italien",
       "seasons": [
@@ -158671,11 +158721,12 @@ window.__DATA_RECIPES = {
         "Parsème la pâte avec les pignons, les noix cassées en morceaux et les aiguilles de romarin. Arrose avec le reste d'huile.",
         "Enfourne 30 minutes : c'est cuit quand la surface se craquelle en petites fissures et que les pignons sont dorés. Le centre reste fondant, c'est voulu.",
         "Laisse refroidir dans le moule avant de couper en parts. Il se garde 4 jours dans une boîte fermée."
-      ]
+      ],
+      "photo": "assets/recipes/s200.webp"
     },
     {
       "id": "s201",
-      "name": "Tostadas de tinga de poulet (poulet effiloché tomate-paprika fumé) et chou rouge",
+      "name": "Mini-tortillas croustillantes au poulet effiloché tomate-paprika fumé (tinga), chou rouge",
       "type": "snack",
       "cuisine": "mexicain",
       "seasons": [
@@ -158779,7 +158830,8 @@ window.__DATA_RECIPES = {
         "Coupe la tortilla en deux demi-lunes, pose-les sur une plaque et passe-la 6 à 8 minutes au four à 200 °C, jusqu'à ce qu'elle soit dure et croustillante comme une chips : c'est une « tostada ».",
         "Émince le chou rouge très finement et arrose-le de jus de citron vert avec une pincée de sel.",
         "Étale la tinga sur les tostadas, garnis de chou rouge et mange tout de suite, avant que la tostada ne ramollisse. La tinga se garde 3 jours au frais."
-      ]
+      ],
+      "photo": "assets/recipes/s201.webp"
     },
     {
       "id": "s202",
@@ -158852,11 +158904,12 @@ window.__DATA_RECIPES = {
         "Retire du feu dès que de petites bulles apparaissent sur les bords : il ne faut pas que le lait bouille, sinon il déborde et accroche au fond.",
         "Ajoute le sirop d'érable et la vanille, puis fouette énergiquement 20 secondes pour faire mousser le dessus : au Mexique, on fait mousser avec un petit batteur en bois, le « molinillo ».",
         "Verse dans une tasse et bois chaud."
-      ]
+      ],
+      "photo": "assets/recipes/s202.webp"
     },
     {
       "id": "s203",
-      "name": "Mini-chillas de moong dal (crêpes de lentilles mung) et chutney coriandre-citron",
+      "name": "Mini-crêpes de lentilles mung (chillas) et chutney coriandre-citron",
       "type": "snack",
       "cuisine": "indien",
       "seasons": [
@@ -158951,11 +159004,12 @@ window.__DATA_RECIPES = {
         "Verse une petite louche de pâte et étale-la en rond avec le dos de la louche, comme une petite crêpe de 10 cm. Laisse cuire 2 minutes, jusqu'à ce que les bords se décollent tout seuls et que le dessous soit doré.",
         "Retourne avec une spatule et cuis encore 1 minute. Recommence avec le reste de la pâte.",
         "Sers les chillas chaudes, avec le chutney à tremper. En Inde du Nord, c'est un en-cas très courant, riche en protéines."
-      ]
+      ],
+      "photo": "assets/recipes/s203.webp"
     },
     {
       "id": "s204",
-      "name": "Gajar halwa léger (carotte mijotée au lait, cardamome et pistaches)",
+      "name": "Carotte mijotée au lait, cardamome et pistaches, version légère (gajar halwa)",
       "type": "snack",
       "cuisine": "indien",
       "seasons": [
@@ -159025,7 +159079,8 @@ window.__DATA_RECIPES = {
         "Écrase les gousses de cardamome avec le plat d'un couteau pour les ouvrir. Ajoute le lait, la datte et la cardamome. Laisse mijoter à feu doux 15 à 20 minutes en remuant souvent, jusqu'à ce que le lait ait presque complètement disparu et que le mélange soit épais et brillant.",
         "Pendant ce temps, concasse les pistaches (écrase-les grossièrement au couteau).",
         "Retire les gousses de cardamome. Sers le halwa tiède dans un petit bol, parsemé de pistaches. Il se garde 3 jours au frais et se réchauffe 30 secondes au micro-ondes."
-      ]
+      ],
+      "photo": "assets/recipes/s204.webp"
     },
     {
       "id": "s205",
@@ -159135,11 +159190,12 @@ window.__DATA_RECIPES = {
         "Enfile sur des piques en bois en alternant paneer, chou-fleur et oignon. Pose-les sur la plaque.",
         "Enfourne 12 à 15 minutes, en retournant à mi-cuisson : c'est prêt quand le paneer a des taches dorées et légèrement grillées sur les bords et que le chou-fleur se pique facilement avec la pointe d'un couteau.",
         "Sers chaud. Attention, les piques sont brûlantes à la sortie du four."
-      ]
+      ],
+      "photo": "assets/recipes/s205.webp"
     },
     {
       "id": "s206",
-      "name": "Bissara (purée de fèves sèches au cumin et huile d'olive)",
+      "name": "Purée de fèves sèches au cumin et huile d'olive (bissara)",
       "type": "snack",
       "cuisine": "maghrebin",
       "seasons": [
@@ -159215,7 +159271,8 @@ window.__DATA_RECIPES = {
         "Mixe les fèves et l'ail avec un peu de leur eau de cuisson, le cumin et le sel, jusqu'à obtenir une purée lisse et onctueuse, comme une soupe très épaisse. Ajoute de l'eau de cuisson si c'est trop compact.",
         "Verse dans un petit bol, fais un creux avec le dos d'une cuillère et remplis-le d'huile d'olive. Saupoudre de paprika et d'une pincée de cumin, et presse quelques gouttes de citron.",
         "Au Maroc, on mange la bissara bien chaude en hiver, souvent au petit-déjeuner ou au goûter. Elle se garde 4 jours au frais et épaissit en refroidissant : rajoute un peu d'eau en la réchauffant."
-      ]
+      ],
+      "photo": "assets/recipes/s206.webp"
     },
     {
       "id": "s207",
@@ -159282,11 +159339,12 @@ window.__DATA_RECIPES = {
         "Arrose de quelques gouttes d'eau de fleur d'oranger : c'est très parfumé, n'en mets pas trop.",
         "Saupoudre de cannelle, parsème d'amandes grillées et de feuilles de menthe ciselées (coupées en fines lanières aux ciseaux).",
         "Sers bien frais. Au Maroc, c'est la fin de repas et le goûter typique de l'hiver, quand les oranges sont à leur meilleur."
-      ]
+      ],
+      "photo": "assets/recipes/s207.webp"
     },
     {
       "id": "s208",
-      "name": "Mayak gyeran (œufs mollets marinés au tamari, ail et cébette à la coréenne)",
+      "name": "Œufs mollets marinés au tamari, ail et cébette à la coréenne (mayak gyeran)",
       "type": "snack",
       "cuisine": "asiatique",
       "seasons": [
@@ -159377,11 +159435,12 @@ window.__DATA_RECIPES = {
         "Dans une petite boîte, mélange la sauce tamari (sauce soja sans blé), l'eau, le vinaigre de riz, le miel, l'ail haché finement, la cébette (oignon vert) coupée en fines rondelles, le piment et le sésame.",
         "Plonge les œufs dans la marinade : ils doivent être presque recouverts. Ferme et laisse au frais au moins 8 heures, en les retournant une fois si tu y penses.",
         "Le lendemain, les œufs ont pris une couleur caramel à l'extérieur. Coupe-les en deux et sers-les avec une cuillère de marinade et de cébette par-dessus. En Corée, on les appelle « œufs drogués » tellement ils sont addictifs. Ils se gardent 3 jours au frais."
-      ]
+      ],
+      "photo": "assets/recipes/s208.webp"
     },
     {
       "id": "s209",
-      "name": "Baesuk (poire cuite à la vapeur au gingembre, miel et poivre à la coréenne)",
+      "name": "Poire cuite à la vapeur au gingembre, miel et poivre à la coréenne (baesuk)",
       "type": "snack",
       "cuisine": "asiatique",
       "seasons": [
@@ -159441,7 +159500,8 @@ window.__DATA_RECIPES = {
         "Repose le chapeau, mets la poire dans un petit bol et place le bol dans le panier vapeur au-dessus d'une eau qui bout.",
         "Laisse cuire 20 à 25 minutes à couvert : c'est prêt quand la pointe d'un couteau entre dans la chair sans résistance et qu'un sirop parfumé s'est formé au fond du bol.",
         "Retire les grains de poivre avant de manger. Sers tiède, à la cuillère, avec son jus. En Corée, c'est le remède de grand-mère contre la toux en hiver."
-      ]
+      ],
+      "photo": "assets/recipes/s209.webp"
     }
   ]
 };

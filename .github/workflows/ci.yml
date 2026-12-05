@@ -139,6 +139,9 @@ jobs:
       - name: Emoji icons coverage
         run: python3 scripts/audit-emoji-icons.py
 
+      - name: Recipe photos (chaque recette a sa photo)
+        run: python3 scripts/audit-photos.py
+
       # ── 5. HTML basique ─────────────────────────────────────────────
       - name: HTML basic checks
         run: |

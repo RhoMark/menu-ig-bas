@@ -82,6 +82,13 @@ Si une recette tolère plusieurs variantes, l'écrire explicitement :
 (`canonicalName`) supprime les parenthèses pour l'agrégation, mais
 le label affiché conserve l'option pour l'utilisateur.
 
+### Noms de recettes en français (V2.166.0+)
+Le titre commence par une **description française** du plat, compréhensible
+par un cuisinier amateur (« Gâteau aux pommes à l'huile d'olive », pas
+« Torta di mele all'olio »). Le nom d'origine peut suivre **entre
+parenthèses** s'il s'agit d'un vrai plat traditionnel. Les mots passés dans
+l'usage courant en France (risotto, couscous, curry, tacos, wok…) restent.
+
 ### Cuisines (taxonomie V2.39.0+, issue #2)
 8 cuisines fermées dans `data-cuisines` : `francais`, `italien`,
 `mediterraneen`, `asiatique`, `indien`, `mexicain`, `maghrebin`,
@@ -307,8 +314,17 @@ python3 scripts/auto-enrich-glycemic.py /tmp/lot65-recipes.py --apply
 # 5. Re-lint
 python3 scripts/lint-new-recipes.py /tmp/lot65-recipes.py --varname LOT65
 
-# 6. Injection + bump + commit
+# 6. Injection
 python3 scripts/inject-lot.py /tmp/lot65-recipes.py LOT65   # écrit data/recipes.js
+
+# 7. Photos (OBLIGATOIRE depuis V2.166.0 — bloquant pre-commit + CI)
+python3 scripts/generate-photos.py --ids <ids du Lot>   # local FLUX.2, ~40 s/photo
+#    relire CHAQUE photo (tâches/galerie-photos.html, ou convertir en PNG et
+#    les regarder) ; refaire les ratées : --ids X --overwrite --seed 11
+python3 scripts/generate-photos.py --apply
+python3 scripts/audit-photos.py
+
+# 8. Bump + commit
 bash scripts/bump-version.sh --auto patch
 echo "<count>" > .expected-recipe-count
 python3 scripts/validate-recipe-data.py
