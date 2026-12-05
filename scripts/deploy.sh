@@ -46,7 +46,16 @@ APP_FILES=(index.html sw.js manifest.json tailwind.css html2pdf.bundle.min.js
   icon-1024.png icon-maskable-512.png icon-source.svg assets data vendor)
 
 local_version() { git show HEAD:sw.js | grep -oE 'CACHE_VERSION *= *"[^"]+"' | grep -oE '"[^"]+"' | tr -d '"'; }
-remote_version() { curl -fsS --max-time 15 "$1/sw.js" 2>/dev/null | grep -oE 'CACHE_VERSION *= *"[^"]+"' | grep -oE '"[^"]+"' | tr -d '"' || true; }
+# Vérifications envoyées directement au VPS (IP lue dans ~/.ssh/config) : un
+# cache DNS local encore périmé ne doit pas faire croire à un échec.
+VPS_IP="$(ssh -G "$HOST" 2>/dev/null | awk '/^hostname /{print $2}')"
+vcurl() { # vcurl <url> [options curl…]
+  local u="$1"; shift; local h="${u#https://}"; h="${h%%/*}"
+  if [[ "$u" == https://* && "$VPS_IP" =~ ^[0-9.]+$ ]]; then
+    curl --resolve "$h:443:$VPS_IP" "$@" "$u"
+  else curl "$@" "$u"; fi
+}
+remote_version() { vcurl "$1/sw.js" -fsS --max-time 15 2>/dev/null | grep -oE 'CACHE_VERSION *= *"[^"]+"' | grep -oE '"[^"]+"' | tr -d '"' || true; }
 # Noms <AAAAMMJJ-HHMMSS>-… → l'ordre alphabétique est l'ordre chronologique.
 releases() { rsync --list-only "$HOST:$DIR/releases/" 2>/dev/null | awk '$1 ~ /^d/ && $NF!="." {print $NF}' | sort; }
 current_release() { rsync --list-only -l "$HOST:$DIR/current" 2>/dev/null | sed -n 's#.* -> releases/##p' || true; }
@@ -122,7 +131,7 @@ switch_to "$REL"
 
 # ---------- Vérification + retour arrière automatique ----------
 ok=1
-code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 "$URL/") || true
+code=$(vcurl "$URL/" -s -o /dev/null -w '%{http_code}' --max-time 15) || true
 [ "$code" = "200" ] || { echo "❌ $URL/ répond $code"; ok=0; }
 if [ "$TARGET" != "site" ] && [ "$ok" = 1 ]; then
   [ "$(remote_version "$URL")" = "$VERSION" ] || { echo "❌ $URL/sw.js ne sert pas $VERSION"; ok=0; }
