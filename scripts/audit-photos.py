@@ -25,7 +25,7 @@ if no_field or no_file:
         print(f"❌ {len(no_field)} recette(s) sans photo : {', '.join(no_field)}")
     if no_file:
         print(f"❌ {len(no_file)} photo(s) introuvable(s) : {', '.join(no_file)}")
-    print("→ python3 scripts/generate-photos.py --ids <ids> ; relire tâches/galerie-photos.html ; "
+    print("→ python3 scripts/generate-photos.py --ids <ids> ; relire tâches/05-recettes/galerie-photos.html ; "
           "python3 scripts/generate-photos.py --apply")
     sys.exit(1)
 print(f"✅ Photos : {len(items)}/{len(items)} recettes")

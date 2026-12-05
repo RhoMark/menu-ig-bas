@@ -13,7 +13,7 @@ mini-PC : aucun compte, aucune clé API, rien ne sort de la maison.
 ÉTAPES :
   1. Générer (reprend là où ça s'est arrêté : les photos déjà faites sont sautées)
        python3 scripts/generate-photos.py --count 100
-     → assets/recipes/<id>.webp (1024×576, ~45 Ko) + tâches/galerie-photos.html
+     → assets/recipes/<id>.webp (1024×576, ~45 Ko) + tâches/05-recettes/galerie-photos.html
   2. Relire la galerie ; refaire une photo ratée avec une autre graine :
        python3 scripts/generate-photos.py --ids d434,l12 --overwrite --seed 11
   3. Publier : ajoute le champ `photo` aux recettes dont la photo existe
@@ -42,7 +42,7 @@ from recipes_store import load_recipes, save_recipes  # catalogue data/recipes.j
 
 REPO = Path(__file__).resolve().parent.parent
 ASSETS = REPO / "assets" / "recipes"
-GALLERY = REPO / "tâches" / "galerie-photos.html"
+GALLERY = REPO / "tâches" / "05-recettes" / "galerie-photos.html"
 CONFIG = Path(__file__).resolve().parent / "photo-prompts.json"
 IA = Path(os.environ.get("MIJOTERIE_IA_DIR", Path.home() / "ia-photos"))
 
@@ -215,7 +215,7 @@ def main():
             failed.append(r["id"])
             print(f"[{k}/{len(todo)}] ❌ {r['id']} — voir {png}.log", flush=True)
     print(f"━━━ {done} photo(s) en {(time.time() - t0) / 60:.0f} min ; échecs : {failed or 'aucun'}")
-    print("→ relire tâches/galerie-photos.html, puis : python3 scripts/generate-photos.py --apply")
+    print("→ relire tâches/05-recettes/galerie-photos.html, puis : python3 scripts/generate-photos.py --apply")
 
 
 if __name__ == "__main__":

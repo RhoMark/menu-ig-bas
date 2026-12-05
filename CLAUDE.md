@@ -319,7 +319,7 @@ python3 scripts/inject-lot.py /tmp/lot65-recipes.py LOT65   # écrit data/recipe
 
 # 7. Photos (OBLIGATOIRE depuis V2.166.0 — bloquant pre-commit + CI)
 python3 scripts/generate-photos.py --ids <ids du Lot>   # local FLUX.2, ~40 s/photo
-#    relire CHAQUE photo (tâches/galerie-photos.html, ou convertir en PNG et
+#    relire CHAQUE photo (tâches/05-recettes/galerie-photos.html, ou convertir en PNG et
 #    les regarder) ; refaire les ratées : --ids X --overwrite --seed 11
 python3 scripts/generate-photos.py --apply
 python3 scripts/audit-photos.py

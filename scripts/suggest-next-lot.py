@@ -8,7 +8,7 @@ Analyse le catalogue existant et propose 12 recettes pour le prochain Lot :
   - IDs prévus (l+next, d+next, etc.)
   - Tags suggérés (batch-friendly, vegan, etc.)
 
-Output : brief markdown stdout + sauvegarde dans tâches/
+Output : brief markdown stdout + sauvegarde dans tâches/05-recettes/briefs-lots/
 
 Usage:
   python3 scripts/suggest-next-lot.py
@@ -278,7 +278,7 @@ def main():
     parser.add_argument("--target", type=int, default=15,
                         help="cible recettes par cellule (défaut 15)")
     parser.add_argument("--output", type=str,
-                        help="path output (défaut : tâches/next-lot-brief-YYYY-MM-DD.md)")
+                        help="path output (défaut : tâches/05-recettes/briefs-lots/next-lot-brief-YYYY-MM-DD.md)")
     parser.add_argument("--stdout", action="store_true",
                         help="affiche au lieu de fichier")
     args = parser.parse_args()
@@ -294,7 +294,7 @@ def main():
             out_path = Path(args.output)
         else:
             today = dt.date.today().isoformat()
-            out_path = (Path(__file__).resolve().parent.parent / "tâches"
+            out_path = (Path(__file__).resolve().parent.parent / "tâches" / "05-recettes" / "briefs-lots"
                         / f"next-lot-brief-{today}.md")
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(brief, encoding="utf-8")

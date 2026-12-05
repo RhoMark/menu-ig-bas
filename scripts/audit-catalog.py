@@ -11,7 +11,7 @@ Produit un rapport markdown analysant :
 
 Usage:
   python3 scripts/audit-catalog.py
-  python3 scripts/audit-catalog.py --output tâches/audit-2026-05-18.md
+  python3 scripts/audit-catalog.py --output tâches/06-audits-catalogue/audit-2026-05-18.md
   python3 scripts/audit-catalog.py --stdout    # affiche au lieu de fichier
 """
 
@@ -204,7 +204,7 @@ def build_report(recipes):
 def main():
     parser = argparse.ArgumentParser(description="Audit du catalogue recettes")
     parser.add_argument("--output", type=str,
-                        help="path output (défaut : tâches/audit-catalog-YYYY-MM-DD.md)")
+                        help="path output (défaut : tâches/06-audits-catalogue/audit-catalog-YYYY-MM-DD.md)")
     parser.add_argument("--stdout", action="store_true",
                         help="affiche au lieu de fichier")
     parser.add_argument("--index", default=None,
@@ -230,7 +230,7 @@ def main():
             out_path = Path(args.output)
         else:
             today = dt.date.today().isoformat()
-            out_path = (Path(__file__).resolve().parent.parent / "tâches"
+            out_path = (Path(__file__).resolve().parent.parent / "tâches" / "06-audits-catalogue"
                         / f"audit-catalog-{today}.md")
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(report, encoding="utf-8")
