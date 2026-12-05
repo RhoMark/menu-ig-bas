@@ -107,6 +107,8 @@ fi
 # ---------- Envoi ----------
 # Release actuellement en ligne (cible du lien current), si elle existe.
 PREV="$(current_release)"
+# Jamais réécrire la release en ligne (2 mises en ligne dans la même seconde).
+while [ "$REL" = "$PREV" ] || [ -n "$(rsync --list-only "$HOST:$DIR/releases/$REL" 2>/dev/null)" ]; do REL="$REL-b"; done
 # --link-dest : les fichiers identiques à la release en ligne sont liés (hard
 # link) au lieu d'être recopiés → seules les différences transitent et le
 # disque ne grossit que des fichiers modifiés. Chemin ancré à la racine du
