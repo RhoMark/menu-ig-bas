@@ -1,0 +1,116 @@
+# ============================================================================
+# Mijoterie — lamijoterie.eu sur le VPS (plan de déploiement, étape D2)
+# ============================================================================
+# À copier dans /etc/caddy/sites/lamijoterie.caddy, importé par le Caddyfile
+# principal (ligne « import sites/*.caddy »). Cf. deploy/README.md.
+#
+# Chaque site sert le lien « current » de son dossier : une mise en ligne
+# = bascule de ce lien vers une nouvelle release (scripts/deploy.sh) ;
+# revenir en arrière = rebasculer le lien. Aucun redémarrage de Caddy.
+#
+# Vie privée : AUCUNE directive « log » → aucun journal d'accès, aucune IP
+# conservée. Aucun cookie, aucun traceur, aucune ressource externe (CSP).
+# ----------------------------------------------------------------------------
+
+# --- Briques communes -------------------------------------------------------
+
+(securite) {
+	# Certificats : Let's Encrypt uniquement (cohérent avec l'enregistrement
+	# DNS CAA « 0 issue letsencrypt.org »).
+	tls {
+		issuer acme
+	}
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "no-referrer"
+		X-Frame-Options "DENY"
+		Cross-Origin-Opener-Policy "same-origin"
+		-Server
+	}
+	# Rien d'autre que les fichiers publics : ni .git, ni fichiers cachés.
+	@caches path /.*
+	respond @caches 404
+}
+
+(cache_app) {
+	# index.html, sw.js, manifest et data/ : toujours revalidés (sinon les
+	# utilisateurs restent bloqués sur une vieille version).
+	@frais path / /index.html /sw.js /manifest.json /data/*
+	header @frais Cache-Control "no-cache"
+	# Photos, polices, icônes : versionnées par le Service Worker → cache long.
+	@statique path /assets/* /vendor/* /*.png /*.svg /*.woff2
+	header @statique Cache-Control "public, max-age=604800"
+}
+
+(csp_app) {
+	# L'app transpile son JSX dans le navigateur (Babel) → 'unsafe-eval' et
+	# scripts inline nécessaires. Tout le reste est verrouillé sur l'origine.
+	header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+	# Caméra : uniquement pour scanner le QR code (jonction foyer / transfert).
+	header Permissions-Policy "camera=(self), microphone=(), geolocation=(), interest-cohort=()"
+}
+
+(api_synchro) {
+	# Serveur de synchro aveugle (sync-server/), écoute 127.0.0.1:8787.
+	# Même origine que l'app → pas de CORS nécessaire.
+	request_body /api/* {
+		max_size 3MB
+	}
+	reverse_proxy /api/* 127.0.0.1:8787
+}
+
+# --- Site vitrine -----------------------------------------------------------
+
+www.lamijoterie.eu {
+	import securite
+	redir https://lamijoterie.eu{uri} permanent
+}
+
+lamijoterie.eu {
+	import securite
+	header Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+	header Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+	root * /srv/mijoterie/site/current
+	file_server
+}
+
+# --- Application (production) -------------------------------------------------
+
+app.lamijoterie.eu {
+	import securite
+	import csp_app
+	import cache_app
+	import api_synchro
+	root * /srv/mijoterie/app/current
+	file_server
+}
+
+# --- Préproduction (shadow) ----------------------------------------------------
+# Même build que l'app, testé ici AVANT chaque mise en production.
+# Non référencé par les moteurs de recherche.
+
+beta.lamijoterie.eu {
+	import securite
+	import csp_app
+	import cache_app
+	import api_synchro
+	header X-Robots-Tag "noindex, nofollow"
+	root * /srv/mijoterie/beta/current
+	file_server
+}
+
+# --- Synchro seule (accès depuis l'ancienne adresse github.io : transfert) ---
+
+sync.lamijoterie.eu {
+	import securite
+	# handle : sinon « respond » (prioritaire dans l'ordre Caddy) répondrait
+	# 404 avant même le reverse_proxy.
+	handle /api/* {
+		import api_synchro
+	}
+	handle {
+		respond 404
+	}
+}

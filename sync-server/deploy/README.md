@@ -4,8 +4,7 @@ Serveur **aveugle** : il ne stocke que des foyers chiffrés par les appareils et
 publiques des appareils. Aucune IP n'est journalisée (pas de `log` dans le bloc Caddy, limites
 de requêtes en mémoire sous forme d'empreinte salée).
 
-Cible testée : Debian 12 arm64 + Caddy. `SYNC_DOMAIN` = le sous-domaine de l'API
-(ex. `sync.exemple.eu`), avec un enregistrement DNS A/AAAA vers le VPS.
+Cible testée : Debian 12 arm64 + Caddy. Domaine : lamijoterie.eu (cf. `deploy/README.md`).
 
 ## 1. Node 22 (binaire officiel, vérifié par somme SHA-256)
 
@@ -31,28 +30,19 @@ sudo systemctl enable --now mijoterie-sync mijoterie-sync-backup.timer
 curl -s http://127.0.0.1:8787/api/v1/health    # {"ok":true}
 ```
 
-## 3. Caddy : ajouter ce bloc à /etc/caddy/Caddyfile
+## 3. Caddy
 
-```caddy
-SYNC_DOMAIN {
-	# Pas de directive « log » : aucun journal d'accès, donc aucune IP conservée.
-	header {
-		Strict-Transport-Security "max-age=31536000; includeSubDomains"
-		X-Content-Type-Options "nosniff"
-		Referrer-Policy "no-referrer"
-		-Server
-	}
-	request_body {
-		max_size 3MB
-	}
-	reverse_proxy /api/* 127.0.0.1:8787
-	respond 404
-}
-```
+La configuration Caddy de lamijoterie.eu (app, beta, site, synchro) est dans
+`deploy/lamijoterie.caddy` ; installation : `deploy/README.md`. L'API est servie à
+la **même origine** que l'app (`https://app.lamijoterie.eu/api/…`) et sur
+`https://sync.lamijoterie.eu/api/…` (accès depuis l'ancienne adresse github.io).
+
+⚠️ Ne pas écrire `reverse_proxy /api/*` suivi d'un `respond 404` sans matcher : dans
+l'ordre des directives Caddy, `respond` passe AVANT `reverse_proxy` → tout répondrait
+404. Utiliser des blocs `handle` (cf. le bloc `sync.lamijoterie.eu`).
 
 ```bash
-sudo caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy
-curl -s https://SYNC_DOMAIN/api/v1/health
+curl -s https://sync.lamijoterie.eu/api/v1/health    # {"ok":true}
 ```
 
 ## 4. Mise à jour du serveur

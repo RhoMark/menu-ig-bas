@@ -1,0 +1,106 @@
+# Déploiement de Mijoterie sur le VPS — lamijoterie.eu
+
+| Adresse | Dossier sur le VPS | Contenu |
+|---|---|---|
+| `lamijoterie.eu` (`www` → redirection) | `/srv/mijoterie/site/current` | site vitrine (pour l'instant : page « bientôt », `deploy/placeholder/`) |
+| `app.lamijoterie.eu` | `/srv/mijoterie/app/current` | l'application (production) |
+| `beta.lamijoterie.eu` | `/srv/mijoterie/beta/current` | préproduction : chaque version y passe AVANT la production |
+| `sync.lamijoterie.eu` | — | API du serveur de synchro (`sync-server/`), aussi servie sous `app…/api/` |
+
+Configuration Caddy : `deploy/lamijoterie.caddy` (HTTPS Let's Encrypt, aucun journal
+d'accès, en-têtes de sécurité, CSP). Mise en ligne : `scripts/deploy.sh`.
+
+## Installation sur le VPS (une seule fois, commandes `sudo` lancées par HedgeX)
+
+### 1. Utilisateur de déploiement + dossiers
+
+```bash
+sudo useradd --create-home --shell /bin/bash mijoterie-deploy
+sudo install -d -o mijoterie-deploy -g mijoterie-deploy -m 0755 \
+  /srv/mijoterie /srv/mijoterie/site /srv/mijoterie/app /srv/mijoterie/beta \
+  /srv/mijoterie/site/releases /srv/mijoterie/app/releases /srv/mijoterie/beta/releases
+which rrsync || ls /usr/share/doc/rsync/scripts/    # rrsync = rsync restreint à un dossier
+```
+
+`mijoterie-deploy` n'a **pas** de sudo. Sa clé ne peut rien faire d'autre qu'un rsync dans
+`/srv/mijoterie` (étape 3).
+
+### 2. Clé de déploiement sur le mini-PC (YubiKey)
+
+```bash
+ssh-keygen -t ed25519-sk -f ~/.ssh/mijoterie_deploy_sk -C "mijoterie-deploy"
+```
+
+Clé « -sk » : la partie secrète reste dans la YubiKey, chaque mise en ligne demande de la
+toucher. Ajouter à `~/.ssh/config` :
+
+```
+Host mijoterie-deploy
+    HostName 178.105.55.216
+    User mijoterie-deploy
+    IdentityFile ~/.ssh/mijoterie_deploy_sk
+    IdentitiesOnly yes
+    IdentityAgent none
+    # Une seule connexion (donc un seul contact YubiKey) par mise en ligne
+    ControlMaster auto
+    ControlPath ~/.ssh/cm-%r@%h:%p
+    ControlPersist 120
+```
+
+### 3. Autoriser la clé, limitée à rsync dans /srv/mijoterie
+
+Sur le VPS, une seule ligne dans `/home/mijoterie-deploy/.ssh/authorized_keys` (contenu de
+`~/.ssh/mijoterie_deploy_sk.pub` après le préfixe) :
+
+```
+command="/usr/bin/rrsync /srv/mijoterie",restrict sk-ssh-ed25519@openssh.com AAAA… mijoterie-deploy
+```
+
+```bash
+sudo install -d -o mijoterie-deploy -g mijoterie-deploy -m 0700 /home/mijoterie-deploy/.ssh
+sudo nano /home/mijoterie-deploy/.ssh/authorized_keys
+sudo chown mijoterie-deploy: /home/mijoterie-deploy/.ssh/authorized_keys
+sudo chmod 0600 /home/mijoterie-deploy/.ssh/authorized_keys
+sudo sshd -T | grep -iE '^(allowusers|allowgroups)'   # si une liste existe : y ajouter mijoterie-deploy
+```
+
+Test depuis le mini-PC : `rsync --list-only mijoterie-deploy:` → liste `app beta site`.
+
+### 4. Caddy
+
+```bash
+sudo install -d /etc/caddy/sites
+sudo install -m 0644 lamijoterie.caddy /etc/caddy/sites/lamijoterie.caddy
+grep -q 'import sites/\*.caddy' /etc/caddy/Caddyfile || echo 'import sites/*.caddy' | sudo tee -a /etc/caddy/Caddyfile
+sudo caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy
+```
+
+Caddy obtient seul les certificats HTTPS dès que le DNS pointe sur le VPS.
+
+### 5. Premières mises en ligne (depuis le mini-PC)
+
+```bash
+bash scripts/deploy.sh site     # page « bientôt » sur lamijoterie.eu
+bash scripts/deploy.sh beta     # l'app actuelle sur beta.lamijoterie.eu
+```
+
+`app.lamijoterie.eu` reste vide tant que le transfert des données (étape D4 du plan) n'est
+pas prêt : les utilisateurs actuels restent sur l'adresse github.io.
+
+## Utilisation courante
+
+```bash
+bash scripts/deploy.sh beta             # 1. préproduction
+#    → tester sur iPhone + ordi
+bash scripts/deploy.sh prod             # 2. production (refuse si beta n'a pas la même version)
+bash scripts/deploy.sh prod --rollback  # retour à la release précédente (instantané)
+bash scripts/deploy.sh beta --dry-run   # simulation
+```
+
+- On déploie uniquement ce qui est **commité** (`git archive HEAD`).
+- Chaque mise en ligne crée `releases/<date>-<version>/` ; les fichiers inchangés sont des
+  liens physiques vers la release précédente (seules les différences sont envoyées).
+- Après chaque mise en ligne, le script vérifie l'adresse (code 200 + version de `sw.js`).
+  En cas d'échec, il revient tout seul à la release précédente.
+- Ménage des vieilles releases : `rsync --list-only mijoterie-deploy:app/releases/`, puis
+  suppression manuelle sur le VPS (garder au moins les 3 dernières).
