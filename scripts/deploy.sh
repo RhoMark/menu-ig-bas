@@ -80,7 +80,7 @@ fi
 
 # ---------- Préparation ----------
 if [ "$TARGET" = "site" ]; then
-  PATHS=(deploy/placeholder icon-192.png icon-512.png vendor/fonts)
+  PATHS=(site scripts/build-site.sh icon-source.svg icon-192.png apple-touch-icon.png vendor/fonts assets/recipes)
 else
   PATHS=("${APP_FILES[@]}")
 fi
@@ -101,10 +101,8 @@ fi
 BUILD="$(mktemp -d)"; trap 'rm -r "$BUILD"' EXIT
 git archive HEAD "${PATHS[@]}" | tar -x -C "$BUILD"
 if [ "$TARGET" = "site" ]; then
-  OUT="$BUILD/out"; mkdir "$OUT"
-  cp -r "$BUILD/deploy/placeholder/." "$OUT/"
-  cp "$BUILD"/icon-192.png "$BUILD"/icon-512.png "$OUT/"
-  cp "$BUILD"/vendor/fonts/*.woff2 "$OUT/"
+  OUT="$BUILD/out"
+  bash "$BUILD/scripts/build-site.sh" "$BUILD" "$OUT"
   REL="$(date +%Y%m%d-%H%M%S)-site"
 else
   OUT="$BUILD"

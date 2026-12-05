@@ -2,7 +2,7 @@
 
 | Adresse | Dossier sur le VPS | Contenu |
 |---|---|---|
-| `lamijoterie.eu` (`www` → redirection) | `/srv/mijoterie/site/current` | site vitrine (pour l'instant : page « bientôt », `deploy/placeholder/`) |
+| `lamijoterie.eu` (`www` → redirection) | `/srv/mijoterie/site/current` | site vitrine : sources dans `site/`, assemblé par `scripts/build-site.sh` (aperçu local : voir son en-tête) |
 | `app.lamijoterie.eu` | `/srv/mijoterie/app/current` | l'application (production) |
 | `beta.lamijoterie.eu` | `/srv/mijoterie/beta/current` | préproduction : chaque version y passe AVANT la production |
 | `sync.lamijoterie.eu` | — | API du serveur de synchro (`sync-server/`), aussi servie sous `app…/api/` |

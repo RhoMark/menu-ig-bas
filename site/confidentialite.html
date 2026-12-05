@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confidentialité — Mijoterie</title>
+<meta name="theme-color" content="#2E5B4E">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="logo.svg" alt="" width="36" height="36">Mijoterie</a>
+    <nav aria-label="Navigation principale"><a class="btn small" href="https://app.lamijoterie.eu">Ouvrir l'app</a></nav>
+  </div>
+</header>
+
+<main class="doc">
+  <h1>Politique de confidentialité</h1>
+  <p class="updated">Dernière mise à jour : 5 décembre 2026</p>
+
+  <p class="note">En résumé : tes données restent sur ton appareil, chiffrées. Pas de compte, pas de publicité, pas de pistage, pas de cookie. Le seul envoi possible vers notre serveur est le code de transfert, que tu lances toi-même, et il ne contient que du contenu chiffré illisible pour nous.</p>
+
+  <h2>Ce que nous ne collectons pas</h2>
+  <ul>
+    <li>Aucun compte : ni nom, ni e-mail, ni mot de passe, ni téléphone.</li>
+    <li>Aucune mesure d'audience, aucun pixel publicitaire, aucun cookie, sur ce site comme dans l'application.</li>
+    <li>Aucun journal des visites : le serveur n'enregistre pas les adresses IP des visiteurs.</li>
+    <li>Aucune ressource tierce : polices, scripts et images sont servis depuis nos propres serveurs.</li>
+  </ul>
+
+  <h2>Tes données dans l'application</h2>
+  <p>Ton foyer, les allergies, les profils de santé, les menus, les notes et le journal sont enregistrés <strong>uniquement dans la mémoire de ton navigateur</strong>, sur ton appareil. Ils sont chiffrés (AES-GCM 256 bits) avec une clé que le navigateur garde sur l'appareil et ne laisse jamais sortir.</p>
+  <p>Conséquence : si tu effaces les données du site dans ton navigateur, tes données disparaissent. Fais un export de temps en temps (rubrique Sauvegarde de l'application).</p>
+
+  <h2>Le code de transfert</h2>
+  <p>Pour passer tes données sur un autre appareil sans fichier, l'application propose un code de transfert. Quand tu l'utilises :</p>
+  <ul>
+    <li>tes données sont chiffrées <strong>sur ton appareil</strong> avec une clé tirée d'un code de 20 caractères affiché à l'écran. Ce code n'est jamais envoyé ;</li>
+    <li>notre serveur, situé en Allemagne, reçoit uniquement ce contenu chiffré, qu'il ne peut pas lire ;</li>
+    <li>il l'efface dès la première récupération, et dans tous les cas au bout de 24 heures.</li>
+  </ul>
+  <p>Base légale : ton action volontaire pour exécuter le service demandé. Aucune autre utilisation n'en est faite.</p>
+
+  <h2>Hébergement</h2>
+  <p>Le site et l'application sont hébergés en Allemagne par Hetzner Online GmbH (voir les <a href="mentions-legales.html">mentions légales</a>). Pour assurer la connexion sécurisée (HTTPS), ton adresse IP est nécessairement traitée le temps de la requête ; elle n'est pas enregistrée. Pour limiter les abus, le serveur de transfert compte les requêtes à partir d'une empreinte de l'adresse IP, gardée en mémoire deux heures au plus, jamais écrite sur disque.</p>
+
+  <h2>Tes droits</h2>
+  <p>Comme tes données restent chez toi, tu les exerces directement dans l'application :</p>
+  <ul>
+    <li><strong>Accès et rectification</strong> : tout est visible et modifiable dans l'application.</li>
+    <li><strong>Portabilité</strong> : export complet au format JSON (rubrique Sauvegarde).</li>
+    <li><strong>Effacement</strong> : bouton « Tout effacer » de l'application. Un code de transfert non utilisé s'efface seul sous 24 heures.</li>
+  </ul>
+  <p>Pour toute question : <a href="mailto:contact@lamijoterie.eu">contact@lamijoterie.eu</a>. Tu peux aussi saisir la CNIL (<a href="https://www.cnil.fr">cnil.fr</a>).</p>
+
+  <h2>Photos et intelligence artificielle</h2>
+  <p>Les photos de recettes sont des illustrations générées par intelligence artificielle. La composition des menus, elle, repose sur un algorithme déterministe : aucune IA ne traite tes données.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Mijoterie</span>
+    <nav aria-label="Liens légaux">
+      <a href="./">Accueil</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="mailto:contact@lamijoterie.eu">Contact</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
