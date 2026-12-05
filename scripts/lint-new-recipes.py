@@ -410,6 +410,8 @@ def check_allergens_consistency(recipes, report):
     NO_SULPHITE = re.compile(r"(graines?|feuilles?) de moutarde|non trait[ée]")
     DASHI_ONLY = re.compile(r"^bouillon dashi \(kombu\)$")
     GLUTEN_FREE_LABEL = re.compile(r"sans gluten|\btamari\b")
+    CHOCOLATE = re.compile(r"\bchocolat\b")
+    HOMEMADE = re.compile(r"\bmaison\b")
 
     for r in recipes:
         rid = r.get("id", "?")
@@ -456,6 +458,14 @@ def check_allergens_consistency(recipes, report):
                         detected.setdefault(allergen, []).append(ing_entry[0])
                         break
 
+            # V2.167.0 — Chocolat du commerce : « peut contenir » lait, fruits à
+            # coque et soja (lécithine) sur la quasi-totalité des étiquettes.
+            # Règle projet : les TRACES comptent (CLAUDE.md, allergies). Une
+            # préparation « maison » (cacao + purée…) n'est pas concernée.
+            if CHOCOLATE.search(ing_name) and not HOMEMADE.search(ing_name):
+                for allergen in ("lactose", "nuts", "soy"):
+                    detected.setdefault(allergen, []).append(ing_entry[0] + " (traces)")
+
         for allergen, triggers in detected.items():
             if allergen not in declared:
                 example = triggers[0]
@@ -490,9 +500,17 @@ def check_tags_consistency(recipes, report):
         rid = r.get("id", "?")
         tags = set(r.get("tags", []))
         allergens = set(r.get("allergens", []))
+        # Chocolat noir : « lactose » déclaré pour les TRACES possibles, ce qui
+        # ne contredit pas le tag vegan (aucun ingrédient laitier réel).
+        dairy_only_traces = not any(
+            re.search(r"\b(lait|yaourt|skyr|fromage|cr[èe]me|beurre|ghee|ricotta|mascarpone|feta|parmesan|mozzarella|ch[èe]vre)\b", i[0].lower())
+            and not re.search(r"\blait\s+(de\s+|d')?(coco|amande|soja|avoine|riz|noisette)|\b(beurre|cr[èe]me)\s+(de|d')", i[0].lower())
+            for i in r.get("ing", []) if i)
         for tag, forbidden_allergens in TAG_CONFLICTS:
             if tag in tags:
                 conflicts = set(forbidden_allergens) & allergens
+                if tag == "vegan" and dairy_only_traces:
+                    conflicts.discard("lactose")
                 if conflicts:
                     report.err(rid, f"tag `{tag}` incompatible avec allergens : {conflicts}")
         # quick + (prep+cook)>30

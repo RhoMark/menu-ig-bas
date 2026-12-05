@@ -6832,7 +6832,9 @@ window.__DATA_RECIPES = {
       ],
       "allergens": [
         "eggs",
-        "lactose"
+        "lactose",
+        "nuts",
+        "soy"
       ],
       "ing": [
         [
@@ -7146,7 +7148,8 @@ window.__DATA_RECIPES = {
       "allergens": [
         "eggs",
         "lactose",
-        "nuts"
+        "nuts",
+        "soy"
       ],
       "ing": [
         [
@@ -7616,7 +7619,8 @@ window.__DATA_RECIPES = {
         "eggs",
         "gluten",
         "lactose",
-        "nuts"
+        "nuts",
+        "soy"
       ],
       "ing": [
         [
@@ -7996,7 +8000,8 @@ window.__DATA_RECIPES = {
       "allergens": [
         "eggs",
         "lactose",
-        "nuts"
+        "nuts",
+        "soy"
       ],
       "ing": [
         [
@@ -8071,7 +8076,11 @@ window.__DATA_RECIPES = {
       "eq": [
         "stove"
       ],
-      "allergens": [],
+      "allergens": [
+        "lactose",
+        "nuts",
+        "soy"
+      ],
       "ing": [
         [
           "Poire mûre",
@@ -10989,7 +10998,9 @@ window.__DATA_RECIPES = {
       "eq": [],
       "allergens": [
         "eggs",
-        "nuts"
+        "nuts",
+        "lactose",
+        "soy"
       ],
       "ing": [
         [
@@ -29016,7 +29027,9 @@ window.__DATA_RECIPES = {
         "blender"
       ],
       "allergens": [
-        "nuts"
+        "nuts",
+        "lactose",
+        "soy"
       ],
       "ing": [
         [
@@ -35412,7 +35425,9 @@ window.__DATA_RECIPES = {
       "allergens": [
         "gluten",
         "lactose",
-        "eggs"
+        "eggs",
+        "nuts",
+        "soy"
       ],
       "ing": [
         [
@@ -41085,7 +41100,9 @@ window.__DATA_RECIPES = {
       ],
       "allergens": [
         "lactose",
-        "eggs"
+        "eggs",
+        "nuts",
+        "soy"
       ],
       "ing": [
         [
@@ -45500,7 +45517,9 @@ window.__DATA_RECIPES = {
       ],
       "allergens": [
         "eggs",
-        "lactose"
+        "lactose",
+        "nuts",
+        "soy"
       ],
       "ing": [
         [
@@ -55137,7 +55156,9 @@ window.__DATA_RECIPES = {
       ],
       "allergens": [
         "eggs",
-        "lactose"
+        "lactose",
+        "nuts",
+        "soy"
       ],
       "ing": [
         [
@@ -68576,7 +68597,9 @@ window.__DATA_RECIPES = {
         "stove"
       ],
       "allergens": [
-        "lactose"
+        "lactose",
+        "nuts",
+        "soy"
       ],
       "rest": 120,
       "advance": "2 h au frais",
@@ -73532,7 +73555,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "des104",
-      "name": "Petits gâteaux de riz gluant au chocolat-noisette, version IG bas (mochi)",
+      "name": "Petits gâteaux de riz gluant fourrés chocolat-noisette (mochi)",
       "type": "dessert",
       "cuisine": "asiatique",
       "seasons": [
@@ -73545,7 +73568,7 @@ window.__DATA_RECIPES = {
       "cook": 8,
       "diff": 3,
       "cost": 3,
-      "kcal": 141,
+      "kcal": 171,
       "tags": [
         "vegetarian",
         "festif",
@@ -73564,21 +73587,15 @@ window.__DATA_RECIPES = {
       "ing": [
         [
           "Farine de riz gluant (mochiko)",
-          10,
+          8,
           "g",
           "pantry"
         ],
         [
           "Lait d'amande",
-          25,
+          20,
           "ml",
           "dairy"
-        ],
-        [
-          "Sirop d'érable",
-          0.25,
-          "c.à.s",
-          "pantry"
         ],
         [
           "Cacao en poudre non sucré (pour la pâte et le plan)",
@@ -73600,13 +73617,13 @@ window.__DATA_RECIPES = {
         ]
       ],
       "steps": [
-        "Dans un bol micro-ondes-able, mélange : farine de riz gluant + lait d'amande + sirop d'érable + une pincée de cacao + sel jusqu'à pâte lisse.",
+        "Dans un bol micro-ondes-able, mélange : farine de riz gluant + lait d'amande + une pincée de cacao + sel jusqu'à pâte lisse.",
         "Cuis au micro-ondes 1 min à 700 W. Sors, mélange énergiquement à la spatule. Recuis 30 sec, mélange. Recuis 30 sec : la pâte devient brillante, élastique, translucide. Tu obtiens le mochi cuit.",
         "Saupoudre un plan de travail du reste de cacao en poudre (technique : la pâte de mochi colle énormément, le cacao l'empêche d'attacher et lui donne un goût chocolaté).",
         "Verse la pâte cuite sur le plan, saupoudre dessus aussi. Laisse tiédir 5 min.",
         "Forme un boudin et coupe-le en petits morceaux. Aplatis chaque morceau en disque fin entre tes mains poudrées de cacao.",
         "Au centre de chaque disque, dépose une petite cuillerée de pâte à tartiner. Refais une boule en pinçant les bords vers le centre. Roule entre les paumes pour lisser. Pose côté fermé en dessous.",
-        "Réfrigère 1 h minimum (la pâte se raffermit). Sers à température ambiante (sortis 5 min avant). Mochi = friandise japonaise traditionnelle (Daifuku au fourrage). Cette version utilise un fourrage cacao moins sucré. Festif Saint-Valentin / anniversaire / fête asiatique."
+        "Réfrigère 1 h minimum (la pâte se raffermit). Sers à température ambiante (sortis 5 min avant). Mochi = friandise japonaise traditionnelle (Daifuku au fourrage). Ici la pâte n'est pas sucrée : seul le fourrage apporte la douceur, ce qui garde la charge glycémique basse. Festif Saint-Valentin / anniversaire / fête asiatique."
       ],
       "photo": "assets/recipes/des104.webp"
     },
@@ -77351,7 +77368,9 @@ window.__DATA_RECIPES = {
         "stove"
       ],
       "allergens": [
-        "lactose"
+        "lactose",
+        "nuts",
+        "soy"
       ],
       "ing": [
         [
@@ -77446,7 +77465,9 @@ window.__DATA_RECIPES = {
       ],
       "allergens": [
         "eggs",
-        "lactose"
+        "lactose",
+        "nuts",
+        "soy"
       ],
       "rest": 240,
       "advance": "4 h au frais",
@@ -84579,7 +84600,9 @@ window.__DATA_RECIPES = {
         "blender"
       ],
       "allergens": [
-        "lactose"
+        "lactose",
+        "nuts",
+        "soy"
       ],
       "ing": [
         [
@@ -85940,7 +85963,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l204",
-      "name": "Bowl poulet sauce chocolat-tomate allégée, riz brun (mole poblano)",
+      "name": "Bowl poulet sauce tomate-cacao au piment doux, riz brun (mole poblano simplifié)",
       "type": "lunch",
       "cuisine": "mexicain",
       "seasons": [
@@ -85961,7 +85984,9 @@ window.__DATA_RECIPES = {
       ],
       "allergens": [
         "nuts",
-        "sesame"
+        "sesame",
+        "lactose",
+        "soy"
       ],
       "ing": [
         [
@@ -109993,7 +110018,9 @@ window.__DATA_RECIPES = {
         "stove"
       ],
       "allergens": [
-        "lactose"
+        "lactose",
+        "nuts",
+        "soy"
       ],
       "ing": [
         [
@@ -110400,7 +110427,8 @@ window.__DATA_RECIPES = {
       "allergens": [
         "gluten",
         "lactose",
-        "nuts"
+        "nuts",
+        "soy"
       ],
       "ing": [
         [
@@ -111100,7 +111128,9 @@ window.__DATA_RECIPES = {
       ],
       "allergens": [
         "nuts",
-        "sulphites"
+        "sulphites",
+        "lactose",
+        "soy"
       ],
       "ing": [
         [
@@ -119900,7 +119930,7 @@ window.__DATA_RECIPES = {
     },
     {
       "id": "l328",
-      "name": "Dinde marinée orange-épices (cochinita pibil), tortillas de maïs et pickles d'oignon",
+      "name": "Dinde effilochée orange-citron vert façon cochinita pibil, tortillas de maïs et pickles d'oignon",
       "type": "lunch",
       "cuisine": "mexicain",
       "seasons": [
@@ -119912,7 +119942,7 @@ window.__DATA_RECIPES = {
       "cook": 60,
       "diff": 2,
       "cost": 3.2,
-      "kcal": 556,
+      "kcal": 520,
       "tags": [
         "festif",
         "batch-friendly"
@@ -119930,7 +119960,7 @@ window.__DATA_RECIPES = {
         ],
         [
           "Tortilla de maïs complète",
-          1.5,
+          1,
           "u",
           "bread"
         ],
@@ -125187,7 +125217,9 @@ window.__DATA_RECIPES = {
         "bowl"
       ],
       "allergens": [
-        "soy"
+        "soy",
+        "lactose",
+        "nuts"
       ],
       "rest": 120,
       "advance": "2h au frais avant de servir",
@@ -127585,7 +127617,8 @@ window.__DATA_RECIPES = {
       "allergens": [
         "nuts",
         "eggs",
-        "lactose"
+        "lactose",
+        "soy"
       ],
       "ing": [
         [
@@ -134707,7 +134740,9 @@ window.__DATA_RECIPES = {
       ],
       "allergens": [
         "eggs",
-        "lactose"
+        "lactose",
+        "nuts",
+        "soy"
       ],
       "ing": [
         [
@@ -135787,7 +135822,11 @@ window.__DATA_RECIPES = {
       "eq": [
         "blender"
       ],
-      "allergens": [],
+      "allergens": [
+        "lactose",
+        "nuts",
+        "soy"
+      ],
       "ing": [
         [
           "Avocat mûr",
@@ -148738,7 +148777,9 @@ window.__DATA_RECIPES = {
         "bowl"
       ],
       "allergens": [
-        "lactose"
+        "lactose",
+        "nuts",
+        "soy"
       ],
       "ing": [
         [
@@ -148900,7 +148941,8 @@ window.__DATA_RECIPES = {
       ],
       "allergens": [
         "lactose",
-        "nuts"
+        "nuts",
+        "soy"
       ],
       "ing": [
         [
@@ -151659,7 +151701,9 @@ window.__DATA_RECIPES = {
         "blender"
       ],
       "allergens": [
-        "soy"
+        "soy",
+        "lactose",
+        "nuts"
       ],
       "ing": [
         [
@@ -157611,7 +157655,9 @@ window.__DATA_RECIPES = {
       ],
       "allergens": [
         "nuts",
-        "gluten"
+        "gluten",
+        "lactose",
+        "soy"
       ],
       "ing": [
         [
