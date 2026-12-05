@@ -124,7 +124,9 @@ while [ "$REL" = "$PREV" ] || [ -n "$(rsync --list-only "$HOST:$DIR/releases/$RE
 # dossier autorisé (/srv/mijoterie) : rrsync refuse les « .. ».
 LINK=(); [ -n "$PREV" ] && LINK=(--link-dest="/$DIR/releases/$PREV/")
 echo "⬆️  $TARGET : envoi de releases/$REL${PREV:+ (base : $PREV)}"
-rsync -a --delete $DRY "${LINK[@]}" "$OUT/" "$HOST:$DIR/releases/$REL/"
+# --chmod : lisible par tous (Caddy tourne sous un autre utilisateur). Sans ça,
+# le dossier temporaire (mktemp, 700) imposait ses droits à la release → 403.
+rsync -a --delete --chmod=D755,F644 $DRY "${LINK[@]}" "$OUT/" "$HOST:$DIR/releases/$REL/"
 [ -n "$DRY" ] && { echo "(simulation : rien n'a été modifié)"; exit 0; }
 
 switch_to "$REL"
