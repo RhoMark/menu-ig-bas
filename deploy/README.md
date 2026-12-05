@@ -28,8 +28,11 @@ which rrsync || ls /usr/share/doc/rsync/scripts/    # rrsync = rsync restreint �
 ### 2. Clé de déploiement sur le mini-PC (YubiKey)
 
 ```bash
-ssh-keygen -t ed25519-sk -f ~/.ssh/mijoterie_deploy_sk -C "mijoterie-deploy"
+ssh-keygen -t ecdsa-sk -f ~/.ssh/mijoterie_deploy_sk -C "mijoterie-deploy"
 ```
+
+(Type `ecdsa-sk` : `ed25519-sk` est refusé par la YubiKey 5Ci firmware 5.4.3 avec
+OpenSSH 10.6, message « Key enrollment failed ».)
 
 Clé « -sk » : la partie secrète reste dans la YubiKey, chaque mise en ligne demande de la
 toucher. Ajouter à `~/.ssh/config` :
@@ -53,7 +56,7 @@ Sur le VPS, une seule ligne dans `/home/mijoterie-deploy/.ssh/authorized_keys` (
 `~/.ssh/mijoterie_deploy_sk.pub` après le préfixe) :
 
 ```
-command="/usr/bin/rrsync /srv/mijoterie",restrict sk-ssh-ed25519@openssh.com AAAA… mijoterie-deploy
+command="/usr/bin/rrsync /srv/mijoterie",restrict sk-ecdsa-sha2-nistp256@openssh.com AAAA… mijoterie-deploy
 ```
 
 ```bash
