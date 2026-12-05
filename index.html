@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>La Mijoterie — V2.169.1</title>
+<title>La Mijoterie — V2.169.2</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- PWA : permet l'installation sur l'écran d'accueil iOS / Android -->
 <link rel="manifest" href="manifest.json">
@@ -83,7 +83,7 @@ if ("serviceWorker" in navigator) {
      dépendance CDN runtime. Le fichier tailwind.css est compilé depuis
      tailwind-input.css via la CLI tailwindcss (voir CLAUDE.md pour
      procédure rebuild après changement de classes dans index.html). -->
-<link rel="stylesheet" href="tailwind.css?v=2.169.1">
+<link rel="stylesheet" href="tailwind.css?v=2.169.2">
 <script>
   // V2.16.0 — Mode sombre/clair via classe `dark` sur <html>
   // Configuration Tailwind : mode `class` (toggle manuel) configuré dans
@@ -12033,7 +12033,7 @@ if ("serviceWorker" in navigator) {
      disponible au démarrage. Lecture/écriture : scripts/recipes_store.py. -->
 <!-- V2.140.2 — ?v= (bumpé par scripts/bump-version.sh) : une page à jour ne doit JAMAIS lire un
      catalogue périmé resté dans le cache de l'ancienne version (SW). -->
-<script src="data/recipes.js?v=2.169.1"></script>
+<script src="data/recipes.js?v=2.169.2"></script>
 <script type="text/babel" data-presets="env,react">
 // ============================================================================
 // MENU IG BAS — V1
@@ -18846,9 +18846,24 @@ function FoyerLabCard({state, update}) {
       )}
 
       {meta?.hid && hasKey === false && (
-        <p className="text-sm text-amber-800 dark:text-amber-200 mb-3">
-          Ce foyer est partagé mais la clé du foyer n'est pas sur cet appareil. Utilise « Rejoindre un foyer » ci-dessous.
-        </p>
+        <div className="border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950 rounded p-3 space-y-2 mb-4">
+          <p className="text-sm text-amber-900 dark:text-amber-100">
+            Ces données viennent d'un foyer partagé, mais la clé de ce foyer n'est pas sur cet appareil.
+            Si un autre appareil de ton foyer est déjà synchronisé ici, utilise plutôt « Rejoindre un foyer existant » ci-dessous.
+          </p>
+          {/* V2.169.2 — Données importées (code de transfert, export) depuis un foyer partagé
+              d'une autre adresse (ex. serveur maison) : la clé n'a pas suivi, on repart d'un
+              nouveau foyer avec ces données. L'ancien foyer n'est pas touché. */}
+          <p className="text-sm text-amber-900 dark:text-amber-100">
+            Ton ancien foyer partagé était ailleurs (serveur maison, ancienne adresse) ? Crée un <strong>nouveau</strong> foyer partagé avec ces données. Qui est l'administrateur ?
+          </p>
+          <select value={founderId ?? ""} onChange={e => setFounderId(Number(e.target.value))}
+            className="border border-slate-300 dark:border-slate-600 dark:bg-slate-900 rounded px-2 py-1.5 text-sm">
+            {members.map(m => <option key={m.id} value={m.id}>{m.name}</option>)}
+          </select>
+          <div><button onClick={() => { if (window.confirm("Créer un nouveau foyer partagé avec les données de cet appareil ? Les autres appareils devront le rejoindre en scannant le nouveau QR code.")) createFoyer(); }}
+            disabled={busy} className={btnMain}>🔑 Créer un nouveau foyer partagé</button></div>
+        </div>
       )}
 
       {!meta?.hid && !join && orphanHids.length > 0 && (
