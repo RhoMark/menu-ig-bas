@@ -17,9 +17,18 @@ cd /tmp && curl -fsSLO https://nodejs.org/dist/$NODE/node-$NODE-linux-arm64.tar.
   && sudo ln -sf /opt/node-$NODE-linux-arm64/bin/node /usr/local/bin/node && node -v
 ```
 
-## 2. Utilisateur dédié + fichiers (depuis le dossier `sync-server/` copié sur le VPS)
+## 2. Utilisateur dédié + fichiers
+
+Copie des fichiers depuis le mini-PC, par la clé de déploiement (dossier non servi par Caddy) :
 
 ```bash
+rsync -r --chmod=D755,F644 sync-server/ mijoterie-deploy:sync-server/
+```
+
+Puis sur le VPS :
+
+```bash
+cd /srv/mijoterie/sync-server
 sudo useradd --system --no-create-home --shell /usr/sbin/nologin mijoterie-sync
 sudo install -d -m 0755 /opt/mijoterie-sync
 sudo install -m 0644 server.mjs deploy/backup.mjs /opt/mijoterie-sync/
@@ -48,7 +57,8 @@ curl -s https://sync.lamijoterie.eu/api/v1/health    # {"ok":true}
 ## 4. Mise à jour du serveur
 
 ```bash
-sudo install -m 0644 server.mjs /opt/mijoterie-sync/ && sudo systemctl restart mijoterie-sync
+# mini-PC : rsync -r --chmod=D755,F644 sync-server/ mijoterie-deploy:sync-server/
+sudo install -m 0644 /srv/mijoterie/sync-server/server.mjs /opt/mijoterie-sync/ && sudo systemctl restart mijoterie-sync
 ```
 
 ## Réglages (variables d'environnement, dans le .service)
