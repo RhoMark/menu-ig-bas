@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>La Mijoterie — V2.170.0</title>
+<title>La Mijoterie — V2.171.0</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- PWA : permet l'installation sur l'écran d'accueil iOS / Android -->
 <link rel="manifest" href="manifest.json">
@@ -83,7 +83,7 @@ if ("serviceWorker" in navigator) {
      dépendance CDN runtime. Le fichier tailwind.css est compilé depuis
      tailwind-input.css via la CLI tailwindcss (voir CLAUDE.md pour
      procédure rebuild après changement de classes dans index.html). -->
-<link rel="stylesheet" href="tailwind.css?v=2.170.0">
+<link rel="stylesheet" href="tailwind.css?v=2.171.0">
 <script>
   // V2.16.0 — Mode sombre/clair via classe `dark` sur <html>
   // Configuration Tailwind : mode `class` (toggle manuel) configuré dans
@@ -728,6 +728,10 @@ if ("serviceWorker" in navigator) {
         {
           "q": "Sur iPhone, iPad ou Mac, la synchro ou la caméra ne marche pas (« mode Isolement »)",
           "a": "Le mode Isolement d'Apple (Lockdown Mode) retire à Safari le coffre de stockage dont la synchro a besoin pour garder la clé du foyer, ainsi que l'accès à la caméra. Tu peux exclure La Mijoterie seulement : ouvre app.lamijoterie.eu dans Safari → menu de la page (aA) → Réglages du site web → désactive le mode Isolement, puis recharge. Si l'app est installée sur l'écran d'accueil, supprime l'icône et réinstalle-la depuis Safari après ce réglage. Sans caméra, tape à la main le code affiché sous le QR code. Exclure un site réduit un peu la protection du mode Isolement pour ce site : c'est à toi de choisir."
+        },
+        {
+          "q": "Avec la synchro, quelqu'un peut-il retirer une allergie depuis un autre appareil ?",
+          "a": "Non, seul un appareil administrateur peut le faire. Chaque appareil administrateur signe la partie sécurité du foyer (allergies, profils santé, rôles, membres) avec sa clé personnelle. Chaque appareil qui reçoit le foyer vérifie cette signature : une allergie retirée sans l'accord d'un appareil administrateur est remise automatiquement, et un bandeau rouge te prévient. Ajouter une allergie reste possible depuis n'importe quel appareil (c'est plus sûr). Quand un administrateur retire vraiment une allergie, un bandeau rouge l'annonce aussi sur les autres appareils, pour que personne ne soit surpris. Pour donner les droits à un autre appareil d'adulte : Mon foyer → Foyer partagé → « 📱 Appareils » → « Rendre admin »."
         },
         {
           "q": "Comment arrêter la synchro et effacer mon foyer du serveur ?",
@@ -12046,7 +12050,7 @@ if ("serviceWorker" in navigator) {
      disponible au démarrage. Lecture/écriture : scripts/recipes_store.py. -->
 <!-- V2.140.2 — ?v= (bumpé par scripts/bump-version.sh) : une page à jour ne doit JAMAIS lire un
      catalogue périmé resté dans le cache de l'ancienne version (SW). -->
-<script src="data/recipes.js?v=2.170.0"></script>
+<script src="data/recipes.js?v=2.171.0"></script>
 <script type="text/babel" data-presets="env,react">
 // ============================================================================
 // MENU IG BAS — V1
@@ -14890,7 +14894,7 @@ const householdCrypto = (() => {
   // serveur) : membre retiré → remis ; membre ajouté → écarté ; allergie
   // retirée → remise ; profil santé / rôle → remis ; PIN : seul le membre
   // lui-même change le sien. Ajouter une allergie passe toujours (plus sûr).
-  function guardSecurity(ref, cand, actorId = null) {
+  function guardSecurity(ref, cand, actorId = null, opts = {}) {
     if (!isObj(ref) || !isObj(cand)) return {house: cand, refused: 0};
     let refused = 0;
     const out = JSON.parse(JSON.stringify(cand));
@@ -14904,7 +14908,7 @@ const householdCrypto = (() => {
       const fixed = {...m};
       const lost = (rm.allergies || []).filter(a => !(m.allergies || []).some(x => same(x, a)));
       if (lost.length) { fixed.allergies = [...(m.allergies || []), ...lost]; refused += lost.length; }
-      for (const f of ["healthProfile", "role", ...(String(rm.id) === String(actorId) ? [] : ["pin"])]) {
+      for (const f of ["healthProfile", "role", ...(opts.skipPin || String(rm.id) === String(actorId) ? [] : ["pin"])]) {
         if (same(m[f], rm[f])) continue;
         refused++;
         if (rm[f] === undefined) delete fixed[f]; else fixed[f] = rm[f];
@@ -14922,9 +14926,82 @@ const householdCrypto = (() => {
     return refused ? {house: out, refused} : {house: cand, refused: 0};
   }
 
+  // ── D6.6 — INV-3 à la RÉCEPTION : sceau de sécurité signé par un appareil admin ──
+  // Le serveur ne voit que du chiffré : il ne peut pas vérifier qui a retiré une
+  // allergie. Chaque appareil ADMIN signe (clé ECDSA de l'appareil, non extractible)
+  // la « projection de sécurité » du foyer qu'il envoie : membres, allergies, profils
+  // santé, rôles, allergies du foyer, fondateur. Un appareil qui reçoit le foyer
+  // le ramène au niveau du sceau admin valide le plus récent : une allergie retirée
+  // (ou un profil santé, un rôle, un membre changés) sans sceau admin est remise.
+  // Ajouter une allergie passe toujours (plus sûr). Le PIN n'est pas couvert (verrou
+  // familial seulement, l'auteur d'un changement de PIN n'est pas connu ici).
+  const SEC_DOMAIN = "mijoterie-sceau-securite-v1\n"; // ≠ des chaînes de requête (« MÉTHODE\n… »)
+  const sortStable = a => [...(Array.isArray(a) ? a : [])].sort((x, y) => (stable(x) < stable(y) ? -1 : stable(x) > stable(y) ? 1 : 0));
+  function secProjection(house) {
+    const ms = Array.isArray(house?.members) ? house.members : [];
+    return {
+      members: ms.map(m => ({id: m.id, allergies: sortStable(m.allergies), healthProfile: m.healthProfile ?? null, role: m.role ?? null}))
+        .sort((a, b) => (String(a.id) < String(b.id) ? -1 : String(a.id) > String(b.id) ? 1 : 0)),
+      globalAllergies: sortStable(house?.preferences?.globalAllergies),
+      founder: house?.syncMeta?.founderMemberId ?? null,
+    };
+  }
+  async function signSecurity(house, dev, prev = null, now = Date.now()) {
+    const body = {v: 1, n: (prev?.n || 0) + 1, at: now, deviceId: dev.id, pub: dev.pub, proj: secProjection(house)};
+    const sig = await crypto.subtle.sign({name: "ECDSA", hash: "SHA-256"}, dev.kp.privateKey, enc.encode(SEC_DOMAIN + stable(body)));
+    return {...body, sig: toB64url(new Uint8Array(sig))};
+  }
+  // Vrai seulement si le sceau est signé par un appareil que le serveur déclare
+  // administrateur ET approuvé (adminIds), avec la clé publique de CET appareil
+  // (deviceId = empreinte de la clé publique).
+  async function verifySecurity(stamp, adminIds) {
+    try {
+      if (!isObj(stamp) || stamp.v !== 1 || !isObj(stamp.proj) || !adminIds?.has(stamp.deviceId)) return false;
+      const raw = fromB64url(stamp.pub);
+      if ((await deviceIdOf(raw)) !== stamp.deviceId) return false;
+      const key = await crypto.subtle.importKey("raw", raw, {name: "ECDSA", namedCurve: "P-256"}, false, ["verify"]);
+      const {sig, ...body} = stamp;
+      return await crypto.subtle.verify({name: "ECDSA", hash: "SHA-256"}, key, fromB64url(sig), enc.encode(SEC_DOMAIN + stable(body)));
+    } catch (e) { return false; }
+  }
+  const newerStamp = (a, b) => (!b ? a || null : !a ? b : ((a.n - b.n) || (a.at - b.at)) >= 0 ? a : b);
+  const sameProjection = (house, stamp) => !!stamp && stable(secProjection(house)) === stable(stamp.proj);
+  // Ramène `house` au niveau du sceau : copie des membres la plus complète connue
+  // (house, sinon fallback) pour remettre un membre retiré ; ordre des membres de `house`.
+  function enforceSecurity(stamp, house, fallback = null) {
+    if (!isObj(stamp?.proj) || !isObj(house)) return {house, refused: 0};
+    const p = stamp.proj;
+    const pool = new Map();
+    for (const h of [fallback, house]) for (const m of (Array.isArray(h?.members) ? h.members : [])) pool.set(String(m.id), m);
+    const order = new Map((Array.isArray(house.members) ? house.members : []).map((m, i) => [String(m.id), i]));
+    const pm = [...p.members].sort((a, b) => (order.get(String(a.id)) ?? 1e9) - (order.get(String(b.id)) ?? 1e9));
+    const ref = JSON.parse(JSON.stringify(house));
+    ref.members = pm.map(x => {
+      const m = {...JSON.parse(JSON.stringify(pool.get(String(x.id)) || {id: x.id})), allergies: x.allergies};
+      for (const f of ["healthProfile", "role"]) { if (x[f] === null) delete m[f]; else m[f] = x[f]; }
+      return m;
+    });
+    ref.preferences = {...(ref.preferences || {}), globalAllergies: p.globalAllergies};
+    if (p.founder !== null) ref.syncMeta = {...(ref.syncMeta || {}), founderMemberId: p.founder};
+    return guardSecurity(ref, house, null, {skipPin: true});
+  }
+  // Allergies présentes avant et absentes après (alerte visible, même si c'est un admin).
+  function lostAllergies(before, after) {
+    const out = [];
+    const am = new Map((Array.isArray(after?.members) ? after.members : []).map(m => [String(m.id), m]));
+    for (const m of (Array.isArray(before?.members) ? before.members : [])) {
+      const a = am.get(String(m.id));
+      const gone = !a ? (m.allergies || []) : (m.allergies || []).filter(x => !(a.allergies || []).some(y => same(x, y)));
+      for (const g of gone) out.push({member: m.name || String(m.id), allergy: g});
+    }
+    const ga = after?.preferences?.globalAllergies || [];
+    for (const g of (before?.preferences?.globalAllergies || [])) if (!ga.some(y => same(g, y))) out.push({member: null, allergy: g});
+    return out;
+  }
+
   return {newHid, newKey, seal, open, inviteString, parseInvite, recoveryCode, parseRecoveryCode, toB64url, fromB64url,
     joinSecret, joinVerifier, deviceIdOf, signingString, wrapKey, unwrapKey, mergeHousehold, keepLinkOnImport, same, stable,
-    hashPin, checkPin, guardSecurity, newRecoveryPhrase, parseRecoveryPhrase, phraseFromEntropy, recoveryKeys, wrapRecovery, unwrapRecovery,
+    hashPin, checkPin, guardSecurity, secProjection, signSecurity, verifySecurity, newerStamp, sameProjection, enforceSecurity, lostAllergies, newRecoveryPhrase, parseRecoveryPhrase, phraseFromEntropy, recoveryKeys, wrapRecovery, unwrapRecovery,
     RECOVERY_WORDS};
 })();
 // @@household-crypto:end
@@ -18131,6 +18208,35 @@ const homeSyncStatus = (() => {
   };
 })();
 let homeSyncKick = () => {};
+// D6.6 — Alerte visible partout (pas seulement dans la carte Foyer partagé) quand
+// une allergie disparaît après une synchro, ou qu'un changement de sécurité est bloqué.
+const homeSyncAlert = (() => {
+  let value = null;
+  const subs = new Set();
+  return {get: () => value, set(v) { value = v; subs.forEach(f => f(value)); }, subscribe(f) { subs.add(f); return () => subs.delete(f); }};
+})();
+function SyncSecurityAlert() {
+  const [a, setA] = useState(homeSyncAlert.get());
+  useEffect(() => homeSyncAlert.subscribe(setA), []);
+  if (!a) return null;
+  const label = x => (typeof x === "string" ? dataRef.allergenLabel(x) : (x?.label || x?.name || JSON.stringify(x)));
+  return (
+    <div role="alert" className="no-print bg-red-50 dark:bg-red-950 border-b-2 border-red-500 text-red-900 dark:text-red-100 px-4 py-3 text-sm">
+      <div className="max-w-5xl mx-auto flex flex-wrap items-start gap-3">
+        <div className="flex-1 min-w-0 space-y-1">
+          {a.lost.length > 0 && (
+            <p>⚠ <strong>Allergie retirée par la synchro</strong> (décision d'un appareil administrateur) :{" "}
+              {a.lost.map(l => `${l.member ? l.member + " — " : "Foyer — "}${label(l.allergy)}`).join(", ")}. Vérifie dans Mon foyer que c'est voulu.</p>
+          )}
+          {a.blocked > 0 && (
+            <p>🔒 <strong>{a.blocked} changement(s) de sécurité bloqué(s)</strong> : un appareil sans droits administrateur a tenté de retirer une allergie ou de modifier un profil santé, un rôle ou un membre. Rien n'a été appliqué.</p>
+          )}
+        </div>
+        <button onClick={() => homeSyncAlert.set(null)} className="bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 rounded text-xs font-semibold">J'ai vu</button>
+      </div>
+    </div>
+  );
+}
 const householdHash = house => (house ? householdCrypto.stable(house) : "");
 
 function homeSyncContext(st) {
@@ -18145,6 +18251,20 @@ const patchServer = (update, uid, patch) => update(s => {
   const u = s._users[uid] || {};
   return {_users: {...s._users, [uid]: {...u, device: {...(u.device || {}), server: {...(u.device?.server || {}), ...patch}}}}};
 });
+
+// D6.6 — Appareils administrateurs du foyer selon le serveur (pour vérifier les
+// sceaux de sécurité). Rafraîchi toutes les 5 min, ou plus tôt (≥ 30 s) si un
+// sceau vient d'un appareil inconnu de la liste.
+const adminDevicesCache = {hid: null, at: 0, ids: new Set()};
+async function adminDeviceIds(hid, wanted = []) {
+  const c = adminDevicesCache, age = Date.now() - c.at;
+  const missing = wanted.some(id => id && !c.ids.has(id));
+  if (c.hid === hid && age < 300e3 && (!missing || age < 30e3)) return c.ids;
+  const r = await homeTransport.listDevices(hid);
+  c.hid = hid; c.at = Date.now();
+  c.ids = new Set((r.devices || []).filter(d => d.isAdmin && d.approved).map(d => d.deviceId));
+  return c.ids;
+}
 
 async function homeSyncCycle(getState, update) {
   const st0 = getState();
@@ -18175,12 +18295,30 @@ async function homeSyncCycle(getState, update) {
     if (r.envelope) { remote = await householdCrypto.open(r.envelope, key); remoteVersion = r.version; remoteEnv = r.envelope; }
     else { remote = null; remoteVersion = 0; remoteEnv = null; }
   }
+  // D6.6 — INV-3 à la réception : le foyer reçu est ramené au niveau du dernier
+  // sceau de sécurité signé par un appareil administrateur (cf. householdCrypto).
+  const localStamp = local?.secStamp || null, remoteStamp = remote?.secStamp || null;
+  let stamp = null, blocked = 0;
+  if (localStamp || remoteStamp) {
+    const ids = await adminDeviceIds(hid, [remoteStamp?.deviceId, localStamp?.deviceId]);
+    const okR = !!remoteStamp && await householdCrypto.verifySecurity(remoteStamp, ids);
+    const okL = !!localStamp && await householdCrypto.verifySecurity(localStamp, ids);
+    stamp = householdCrypto.newerStamp(okR ? remoteStamp : null, okL ? localStamp : null);
+  }
+  if (stamp && remote && !r.unchanged) ({house: remote, refused: blocked} = householdCrypto.enforceSecurity(stamp, remote, base || local));
   let {merged, conflicts} = householdCrypto.mergeHousehold(base, local, remote);
   // S6 — INV-3 : sans droits admin, aucune baisse de sécurité ne part vers le foyer.
   const actor = actorContext(st0);
   let refused = 0;
   if (!actor.canAdmin && remote) ({house: merged, refused} = householdCrypto.guardSecurity(remote, merged, actor.actorId));
   merged.syncMeta = {...(merged.syncMeta || {}), hid};
+  // Le sceau suit le foyer ; un appareil admin (selon le serveur) re-signe dès que
+  // la sécurité du foyer a changé ou qu'aucun sceau valide n'existe.
+  // (copie : `merged` peut être l'objet `local` lui-même, qui ne doit pas bouger)
+  merged = {...merged};
+  if (stamp) merged.secStamp = stamp; else delete merged.secStamp;
+  if (srv.isAdmin && !householdCrypto.sameProjection(merged, stamp)) merged.secStamp = await householdCrypto.signSecurity(merged, dev, stamp);
+  const lost = householdCrypto.lostAllergies(local, merged);
 
   // L'utilisateur a modifié pendant le cycle → on n'écrase rien, on recommence.
   if (!householdCrypto.same(applyRuntimeToV2(getState()).households[ah], local)) return {retry: true};
@@ -18192,14 +18330,15 @@ async function homeSyncCycle(getState, update) {
     update(() => projectRuntime(v2));
   }
   let version = remoteVersion, env = remoteEnv, pushed = false;
-  if (!remote || !householdCrypto.same(merged, remote)) {
+  // blocked > 0 : le serveur garde encore la version refusée → on renvoie la version corrigée.
+  if (!remote || blocked || !householdCrypto.same(merged, remote)) {
     env = await householdCrypto.seal(merged, hid, key, epoch);
     try { version = (await homeTransport.push(hid, remoteVersion, env)).version; pushed = true; }
     catch (e) { if (e.code === "CONFLICT" || e.code === "KEY_ROTATED") return {retry: true}; throw e; }
   }
   if (env) syncBaseStore.set(hid, env);
   patchServer(update, uid, {version, epoch});
-  return {ok: true, pulled, pushed, conflicts: conflicts.length, refused, hash: householdHash(merged)};
+  return {ok: true, pulled, pushed, conflicts: conflicts.length, refused, blocked, lost: pulled ? lost : [], hash: householdHash(merged)};
 }
 
 function useHomeSync(state, update) {
@@ -18219,8 +18358,10 @@ function useHomeSync(state, update) {
         lastHash.current = res.hash;
         homeSyncStatus.set({state: "ok", at: Date.now(), error: null,
           info: [res.conflicts ? `${res.conflicts} modification(s) simultanée(s) : la plus récente a été gardée.` : "",
-            res.refused ? `🔒 ${res.refused} modification(s) réservée(s) à l'admin non envoyée(s) (allergie retirée, profil santé, membres…).` : ""]
+            res.refused ? `🔒 ${res.refused} modification(s) réservée(s) à l'admin non envoyée(s) (allergie retirée, profil santé, membres…).` : "",
+            res.blocked ? `🔒 ${res.blocked} modification(s) de sécurité reçue(s) sans l'accord d'un appareil administrateur : bloquée(s).` : ""]
             .filter(Boolean).join(" ") || null});
+        if (res.blocked || res.lost?.length) homeSyncAlert.set({at: Date.now(), blocked: res.blocked || 0, lost: res.lost || []});
       } else if (res.retry) homeSyncStatus.set({state: "pending", error: null});
     } catch (e) {
       homeSyncStatus.set({state: e.code === "OFFLINE" || e.code === "HTTP_502" ? "offline" : "error", error: syncErrorText(e)});
@@ -19909,6 +20050,7 @@ function App({initialState}) {
         {(location.hostname === "rhomark.github.io" || location.hash === "#apercu-demenagement") && (
           <MovingBanner onTransfer={() => { window.__OPEN_TRANSFER = "send"; setView(backupView); }} />
         )}
+        <SyncSecurityAlert />
         {view === "foyer" && window.__V3_UI && (
           <SettingsView state={state} update={update} updateProfile={updateProfile} section="foyer" />
         )}

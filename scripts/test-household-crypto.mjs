@@ -317,5 +317,69 @@ await check("secours : clés dérivées stables et indépendantes ; emballage li
   await assert.rejects(() => hc.unwrapRecovery(a.kek, w, hc.newHid(), 2));
 });
 
+// ── D6.6 — Sceau de sécurité signé par un appareil admin (INV-3 à la réception) ──
+async function newDev() {
+  const kp = await crypto.subtle.generateKey({name: "ECDSA", namedCurve: "P-256"}, false, ["sign", "verify"]);
+  const raw = new Uint8Array(await crypto.subtle.exportKey("raw", kp.publicKey));
+  return {kp, pub: hc.toB64url(raw), id: await hc.deviceIdOf(raw)};
+}
+const H = () => JSON.parse(JSON.stringify({
+  members: [{id: 1, name: "Papa", allergies: [], role: "admin"}, {id: 2, name: "Fils", allergies: ["peanuts", "fish"], healthProfile: "t1d", pin: {v: 1, hash: "x"}}],
+  preferences: {globalAllergies: ["sesame"]}, syncMeta: {hid: "hh_t", founderMemberId: 1}, menus: {w: {mon: "d1"}},
+}));
+const ADMIN = await newDev(), MEMBER = await newDev();
+const admins = new Set([ADMIN.id]);
+
+await check("sceau : signé par un admin → valide ; par un non-admin ou modifié → invalide", async () => {
+  const s = await hc.signSecurity(H(), ADMIN);
+  assert.equal(await hc.verifySecurity(s, admins), true);
+  assert.equal(await hc.verifySecurity(await hc.signSecurity(H(), MEMBER), admins), false);
+  const forged = {...s, proj: {...s.proj, members: s.proj.members.map(m => ({...m, allergies: []}))}};
+  assert.equal(await hc.verifySecurity(forged, admins), false);
+  const swapped = {...(await hc.signSecurity(H(), MEMBER)), deviceId: ADMIN.id};
+  assert.equal(await hc.verifySecurity(swapped, admins), false); // clé publique ≠ appareil admin
+});
+await check("réception : allergie retirée sans sceau admin → remise ; ajout d'allergie → gardé ; menus intacts", async () => {
+  const stamp = await hc.signSecurity(H(), ADMIN);
+  const evil = H();
+  evil.members[1].allergies = ["fish", "milk"]; // retire peanuts, ajoute milk
+  evil.preferences.globalAllergies = [];
+  evil.members[1].healthProfile = "healthy";
+  evil.menus.w.mon = "d2";
+  const {house, refused} = hc.enforceSecurity(stamp, evil, H());
+  assert.ok(refused >= 3);
+  assert.deepEqual([...house.members[1].allergies].sort(), ["fish", "milk", "peanuts"]);
+  assert.deepEqual(house.preferences.globalAllergies, ["sesame"]);
+  assert.equal(house.members[1].healthProfile, "t1d");
+  assert.equal(house.menus.w.mon, "d2");
+  assert.deepEqual(house.members[1].pin, {v: 1, hash: "x"}); // PIN non couvert
+});
+await check("réception : membre retiré → remis complet ; membre ajouté sans sceau → écarté ; rôle/fondateur remis", async () => {
+  const stamp = await hc.signSecurity(H(), ADMIN);
+  const evil = H();
+  evil.members = [{...evil.members[0], role: "member"}, {id: 3, name: "Intrus", allergies: []}];
+  evil.syncMeta.founderMemberId = 3;
+  const {house} = hc.enforceSecurity(stamp, evil, H());
+  assert.deepEqual(house.members.map(m => m.id), [1, 2]);
+  assert.equal(house.members[1].name, "Fils");
+  assert.equal(house.members[0].role, "admin");
+  assert.equal(house.syncMeta.founderMemberId, 1);
+});
+await check("réception : retrait d'allergie signé par l'admin → accepté, et signalé par lostAllergies", async () => {
+  const after = H(); after.members[1].allergies = ["fish"];
+  const stamp = await hc.signSecurity(after, ADMIN, await hc.signSecurity(H(), ADMIN));
+  assert.equal(stamp.n, 2);
+  const {house, refused} = hc.enforceSecurity(stamp, after, H());
+  assert.equal(refused, 0);
+  assert.deepEqual(house.members[1].allergies, ["fish"]);
+  assert.deepEqual(hc.lostAllergies(H(), house), [{member: "Fils", allergy: "peanuts"}]);
+  assert.equal(hc.sameProjection(after, stamp), true);
+  assert.equal(hc.sameProjection(H(), stamp), false);
+});
+await check("sceau le plus récent : n puis date", async () => {
+  const a = {n: 2, at: 1}, b = {n: 1, at: 9};
+  assert.equal(hc.newerStamp(a, b), a); assert.equal(hc.newerStamp(null, b), b); assert.equal(hc.newerStamp(null, null), null);
+});
+
 if (process.exitCode) { console.error("❌ householdCrypto : échec"); process.exit(1); }
 console.log(`✅ householdCrypto : ${ok} vérifications OK`);
