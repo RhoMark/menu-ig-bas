@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>La Mijoterie — V2.169.2</title>
+<title>La Mijoterie — V2.169.3</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- PWA : permet l'installation sur l'écran d'accueil iOS / Android -->
 <link rel="manifest" href="manifest.json">
@@ -83,7 +83,7 @@ if ("serviceWorker" in navigator) {
      dépendance CDN runtime. Le fichier tailwind.css est compilé depuis
      tailwind-input.css via la CLI tailwindcss (voir CLAUDE.md pour
      procédure rebuild après changement de classes dans index.html). -->
-<link rel="stylesheet" href="tailwind.css?v=2.169.2">
+<link rel="stylesheet" href="tailwind.css?v=2.169.3">
 <script>
   // V2.16.0 — Mode sombre/clair via classe `dark` sur <html>
   // Configuration Tailwind : mode `class` (toggle manuel) configuré dans
@@ -12033,7 +12033,7 @@ if ("serviceWorker" in navigator) {
      disponible au démarrage. Lecture/écriture : scripts/recipes_store.py. -->
 <!-- V2.140.2 — ?v= (bumpé par scripts/bump-version.sh) : une page à jour ne doit JAMAIS lire un
      catalogue périmé resté dans le cache de l'ancienne version (SW). -->
-<script src="data/recipes.js?v=2.169.2"></script>
+<script src="data/recipes.js?v=2.169.3"></script>
 <script type="text/babel" data-presets="env,react">
 // ============================================================================
 // MENU IG BAS — V1
@@ -17640,6 +17640,12 @@ function QrScanner({onResult, onCancel}) {
     const canvas = document.createElement("canvas");
     (async () => {
       try {
+        // V2.169.3 — Caméra absente du navigateur (mode Isolement / Lockdown Mode, contexte
+        // non sécurisé) : message clair au lieu de « undefined is not an object ».
+        if (!navigator.mediaDevices?.getUserMedia) {
+          setErr("La caméra n'est pas accessible dans ce navigateur (le mode Isolement d'Apple la bloque, par exemple). Touche « Annuler » et saisis à la main le code affiché sous le QR code sur l'autre appareil.");
+          return;
+        }
         stream = await navigator.mediaDevices.getUserMedia({video: {facingMode: "environment"}, audio: false});
         if (stopped) return;
         const v = videoRef.current;
@@ -17673,8 +17679,8 @@ function QrScanner({onResult, onCancel}) {
         tick();
       } catch (e) {
         setErr(e?.name === "NotAllowedError"
-          ? "Accès à la caméra refusé. Autorise-le dans les réglages du navigateur, ou saisis le code de secours."
-          : "Caméra indisponible (" + (e?.message || e) + "). Saisis le code de secours.");
+          ? "Accès à la caméra refusé. Autorise-le dans les réglages du navigateur, ou saisis à la main le code affiché sous le QR code."
+          : "Caméra indisponible (" + (e?.message || e) + "). Saisis à la main le code affiché sous le QR code.");
       }
     })();
     return () => { stopped = true; cancelAnimationFrame(raf); stream?.getTracks().forEach(t => t.stop()); };
@@ -18270,7 +18276,24 @@ async function rotateHouseholdKey(getState, update) {
 // l'utilisateur : d'où l'avertissement « un seul appareil admin »).
 const requestPersistentStorage = () => { try { navigator.storage?.persist?.().catch(() => {}); } catch (e) { /* non supporté */ } };
 
-function FoyerLabCard({state, update}) {
+// V2.169.3 — Sans IndexedDB (Safari en mode Isolement / Lockdown Mode : l'API est
+// retirée), la clé du foyer et la clé d'appareil (non extractibles) ne peuvent pas
+// être rangées : on l'explique au lieu d'échouer sur « Can't find variable: indexedDB ».
+function FoyerLabCard(props) {
+  if (typeof indexedDB !== "undefined") return <FoyerLabCardInner {...props} />;
+  return (
+    <div className="bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-slate-200 dark:border-slate-700 p-5">
+      <h3 className="font-bold text-slate-800 dark:text-slate-100 mb-2">🏠 Foyer partagé (labo)</h3>
+      <div className="border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950 rounded p-3 text-sm text-amber-900 dark:text-amber-100 space-y-2">
+        <p>⚠ Ce navigateur bloque le coffre de stockage dont la synchro a besoin pour garder la clé du foyer en sécurité.</p>
+        <p>C'est le cas sur iPhone, iPad et Mac quand le <strong>mode Isolement</strong> (Lockdown Mode) est activé. Pour cette app seulement : ouvre app.lamijoterie.eu dans Safari → menu de la page (<strong>aA</strong>) → Réglages du site web → désactiver le mode Isolement, puis recharger. Tes autres sites restent protégés. Si l'app est installée sur l'écran d'accueil et que le message reste, supprime l'icône puis réinstalle-la depuis Safari après ce réglage.</p>
+        <p>Tes données restent utilisables sur cet appareil ; seule la synchro est indisponible.</p>
+      </div>
+    </div>
+  );
+}
+
+function FoyerLabCardInner({state, update}) {
   const ah = state._session?.activeHouseholdId;
   const rawHouse = state._households?.[ah] || {};
   const meta = rawHouse.syncMeta || null;
