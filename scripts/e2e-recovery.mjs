@@ -102,10 +102,10 @@ try {
   await boot(A, ["Zoé", "Basile"]);
   await waitFor(A, `!!$btn("Créer le foyer partagé")`, "creer");
   await A.ev(`$click("Créer le foyer partagé")`);
-  await waitFor(A, `!!$btn("Activer le serveur maison")`, "activer");
+  await waitFor(A, `!!$btn("Activer la synchro")`, "activer");
   await sleep(1500);
-  await waitFor(A, `!!$btn("Activer le serveur maison")`, "activer2");
-  await A.ev(`$click("Activer le serveur maison")`);
+  await waitFor(A, `!!$btn("Activer la synchro")`, "activer2");
+  await A.ev(`$click("Activer la synchro")`);
   await waitFor(A, `document.body.innerText.includes("Serveur maison activé") || !!$btn("Créer le kit de secours")`, "server-on");
   await waitFor(A, `!!$btn("Créer le kit de secours")`, "kit-btn");
   await A.ev(`$click("Créer le kit de secours")`);

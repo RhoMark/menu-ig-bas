@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>La Mijoterie — V2.169.0</title>
+<title>La Mijoterie — V2.169.1</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- PWA : permet l'installation sur l'écran d'accueil iOS / Android -->
 <link rel="manifest" href="manifest.json">
@@ -83,7 +83,7 @@ if ("serviceWorker" in navigator) {
      dépendance CDN runtime. Le fichier tailwind.css est compilé depuis
      tailwind-input.css via la CLI tailwindcss (voir CLAUDE.md pour
      procédure rebuild après changement de classes dans index.html). -->
-<link rel="stylesheet" href="tailwind.css?v=2.169.0">
+<link rel="stylesheet" href="tailwind.css?v=2.169.1">
 <script>
   // V2.16.0 — Mode sombre/clair via classe `dark` sur <html>
   // Configuration Tailwind : mode `class` (toggle manuel) configuré dans
@@ -138,7 +138,8 @@ if ("serviceWorker" in navigator) {
       var s = (new URLSearchParams(window.location.search).get('sync') || '').replace(/[^a-z]/gi, '').toLowerCase();
       if (s === 'lab') localStorage.setItem(KEY, 'on');
       else if (s === 'off') localStorage.removeItem(KEY);
-      window.__SYNC_LAB = localStorage.getItem(KEY) === 'on';
+      // Pas de synchro sur l'ancienne adresse github.io (aucun serveur derrière, déménagement D5).
+      window.__SYNC_LAB = localStorage.getItem(KEY) === 'on' && location.hostname !== 'rhomark.github.io';
     } catch (e) { window.__SYNC_LAB = false; }
   })();
 </script>
@@ -12032,7 +12033,7 @@ if ("serviceWorker" in navigator) {
      disponible au démarrage. Lecture/écriture : scripts/recipes_store.py. -->
 <!-- V2.140.2 — ?v= (bumpé par scripts/bump-version.sh) : une page à jour ne doit JAMAIS lire un
      catalogue périmé resté dans le cache de l'ancienne version (SW). -->
-<script src="data/recipes.js?v=2.169.0"></script>
+<script src="data/recipes.js?v=2.169.1"></script>
 <script type="text/babel" data-presets="env,react">
 // ============================================================================
 // MENU IG BAS — V1
@@ -18034,16 +18035,34 @@ function createLocalHomeTransport(base = "/api/v1") {
   };
 }
 const homeTransport = createLocalHomeTransport();
+// Phase 2·C (C3) — mêmes écrans pour le serveur maison (mijoterie.local, banc
+// d'essai) et le serveur en ligne (app/beta.lamijoterie.eu → /api, VPS en
+// Allemagne) : seuls les mots changent.
+const SYNC_AT_HOME = /(^|\.)local$|^localhost$|^127\./.test(location.hostname);
+const SYNC_WORDS = SYNC_AT_HOME ? {
+  server: "serveur maison",
+  title: "☁ Serveur maison (mini-PC)",
+  keeps: "Le serveur de la maison",
+  offline: "📴 Hors du WiFi de la maison : tes modifications sont gardées et partiront au retour.",
+} : {
+  server: "serveur de synchro",
+  title: "☁ Synchro entre tes appareils",
+  keeps: "Le serveur de La Mijoterie (hébergé en Allemagne)",
+  offline: "📴 Pas de réseau : tes modifications sont gardées sur cet appareil et partiront au retour.",
+};
 const SYNC_ERRORS = {
-  OFFLINE: "Serveur maison injoignable : es-tu bien sur le WiFi de la maison ?",
-  HTTP_502: "Le serveur de synchro du mini-PC ne répond pas (service arrêté ?).",
-  HTTP_404: "Serveur de synchro absent à cette adresse (ouvre l'app via https://mijoterie.local).",
+  OFFLINE: SYNC_AT_HOME ? "Serveur maison injoignable : es-tu bien sur le WiFi de la maison ?"
+    : "Pas de connexion Internet : tes modifications restent sur cet appareil et partiront au retour du réseau.",
+  HTTP_502: SYNC_AT_HOME ? "Le serveur de synchro du mini-PC ne répond pas (service arrêté ?)."
+    : "Le serveur de synchro ne répond pas pour le moment. Tes données restent sur cet appareil : réessaie dans quelques minutes.",
+  HTTP_404: SYNC_AT_HOME ? "Serveur de synchro absent à cette adresse (ouvre l'app via https://mijoterie.local)."
+    : "Serveur de synchro introuvable à cette adresse : ouvre l'app depuis https://app.lamijoterie.eu.",
   DEVICE_LIMIT: "Ce foyer a déjà 8 appareils : retires-en un avant d'en ajouter.",
   NOT_APPROVED: "Cet appareil attend encore l'approbation de l'administrateur.",
-  UNKNOWN_DEVICE: "Cet appareil n'est pas (ou plus) inscrit sur le serveur maison.",
+  UNKNOWN_DEVICE: `Cet appareil n'est pas (ou plus) inscrit sur le ${SYNC_WORDS.server}.`,
   ADMIN_ONLY: "Seul l'appareil administrateur peut faire ça.",
-  JOIN_DENIED: "Ce QR / code ne correspond à aucun foyer inscrit sur le serveur maison.",
-  CONFLICT: "Le serveur a une version plus récente : fais d'abord « Recevoir » (la fusion automatique arrive à l'étape suivante).",
+  JOIN_DENIED: `Ce QR / code ne correspond à aucun foyer inscrit sur le ${SYNC_WORDS.server}.`,
+  CONFLICT: "Un autre appareil vient d'envoyer une modification : réessaie dans un instant (la synchro fusionne toute seule).",
   CLOCK_SKEW: "L'heure de cet appareil est décalée de plus de 2 minutes : corrige-la puis réessaie.",
   KEY_ROTATED: "La clé du foyer vient de changer : nouvelle synchro en cours.",
   NO_WRAP: "La clé du foyer a changé et cet appareil n'a pas reçu la nouvelle : rescanne le QR du foyer.",
@@ -18059,7 +18078,7 @@ const SYNC_ERRORS = {
   RECOVERY_STALE: "Ce kit de secours n'est plus à jour : la clé du foyer a changé depuis. Il faut un appareil du foyer pour créer un nouveau kit.",
 };
 const syncErrorText = e => SYNC_ERRORS[e?.code]
-  || (/^(PHRASE_|RECOVERY_UNWRAP)/.test(e?.code || "") ? e.message : `Erreur serveur maison : ${e?.code || e?.message || e}`);
+  || (/^(PHRASE_|RECOVERY_UNWRAP)/.test(e?.code || "") ? e.message : `Erreur du ${SYNC_WORDS.server} : ${e?.code || e?.message || e}`);
 function guessDeviceLabel() {
   const ua = navigator.userAgent;
   if (/iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return "iPad";
@@ -18435,7 +18454,7 @@ function FoyerLabCard({state, update}) {
       const p = await homeTransport.push(meta.hid, 0, env);
       syncBaseStore.set(meta.hid, env);
       setServer({version: p.version});
-      say("ok", `Serveur maison activé : foyer envoyé (version ${p.version}). Le serveur ne peut pas le lire. La synchro est maintenant automatique.`);
+      say("ok", `Synchro activée : foyer envoyé (version ${p.version}). Le serveur ne peut pas le lire. La synchro est maintenant automatique.`);
     }
   });
   // Lien de foyer perdu (ex. import d'une sauvegarde par une version antérieure) :
@@ -18705,16 +18724,16 @@ function FoyerLabCard({state, update}) {
           )}
 
           <div className="border-t border-slate-200 dark:border-slate-700 pt-3 space-y-2">
-            <p className="text-sm font-medium text-slate-700 dark:text-slate-200">☁ Serveur maison (mini-PC)</p>
+            <p className="text-sm font-medium text-slate-700 dark:text-slate-200">{SYNC_WORDS.title}</p>
             {!srv && (
               <>
                 <p className="text-sm text-slate-600 dark:text-slate-300">
-                  Le serveur de la maison garde le foyer <strong>chiffré</strong> (il ne peut pas le lire) pour que les autres appareils le récupèrent sans fichier.
+                  {SYNC_WORDS.keeps} garde le foyer <strong>chiffré</strong> (il ne peut pas le lire) pour que les autres appareils le récupèrent sans fichier.
                 </p>
                 <div className="flex flex-wrap gap-2 items-center">
                   <input value={labelInput} onChange={e => setLabelInput(e.target.value)} placeholder="Nom de cet appareil"
                     className="border border-slate-300 dark:border-slate-600 dark:bg-slate-900 rounded px-2 py-1.5 text-sm flex-1" />
-                  <button onClick={activateServer} disabled={busy} className={btnMain}>☁ Activer le serveur maison</button>
+                  <button onClick={activateServer} disabled={busy} className={btnMain}>☁ Activer la synchro</button>
                 </div>
               </>
             )}
@@ -18729,7 +18748,7 @@ function FoyerLabCard({state, update}) {
                 <p className="text-sm text-slate-700 dark:text-slate-200" aria-live="polite">
                   {sync.state === "syncing" ? "🔄 Synchronisation…"
                     : sync.state === "pending" ? "⏳ Modifications en attente d'envoi…"
-                    : sync.state === "offline" ? "📴 Hors du WiFi de la maison : tes modifications sont gardées et partiront au retour."
+                    : sync.state === "offline" ? SYNC_WORDS.offline
                     : sync.state === "error" ? `⚠ ${sync.error}`
                     : sync.state === "ok" ? `☁ Synchronisé ${sync.at ? `il y a ${Math.max(0, Math.round((Date.now() - sync.at) / 1000))} s` : ""}`
                     : "☁ Synchro automatique activée"}
@@ -18896,7 +18915,7 @@ function FoyerLabCard({state, update}) {
             <div className="flex flex-wrap gap-2 items-center">
               <input value={labelInput} onChange={e => setLabelInput(e.target.value)} placeholder="Nom de cet appareil"
                 className="border border-slate-300 dark:border-slate-600 dark:bg-slate-900 rounded px-2 py-1.5 text-sm flex-1" />
-              <button onClick={requestServerJoin} disabled={busy} className={btnMain}>☁ Demander l'accès au serveur maison</button>
+              <button onClick={requestServerJoin} disabled={busy} className={btnMain}>☁ Demander à rejoindre le foyer</button>
             </div>
             <p className="text-xs text-slate-500 dark:text-slate-400">ou, en secours, avec le fichier foyer chiffré (foyer-mijoterie-….json) :</p>
             <label className={`${btnAlt} cursor-pointer inline-flex items-center`}>
