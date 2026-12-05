@@ -12,7 +12,7 @@
 set -euo pipefail
 SRC="${1:?racine source}"; OUT="${2:?dossier de sortie}"
 # Photos utilisées par site/index.html (garder les deux listes alignées).
-PHOTOS=(d120 l12 l45 d110 d75 des15)
+PHOTOS=(des220 l12 l45 d110 d75 des15)
 
 mkdir -p "$OUT/fonts" "$OUT/img"
 cp "$SRC"/site/*.html "$SRC"/site/style.css "$OUT/"
