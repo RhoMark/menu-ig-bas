@@ -20,6 +20,8 @@ cp "$SRC/icon-source.svg" "$OUT/logo.svg"
 cp "$SRC/icon-192.png" "$SRC/apple-touch-icon.png" "$OUT/"
 cp "$SRC/vendor/fonts/nunito-latin-wght-normal.woff2" "$SRC/vendor/fonts/fraunces-latin-soft-normal.woff2" "$OUT/fonts/"
 for p in "${PHOTOS[@]}"; do cp "$SRC/assets/recipes/$p.webp" "$OUT/img/"; done
+# Captures de l'app (section « L'app en images »), prises avec une famille fictive.
+cp -r "$SRC/site/img/app" "$OUT/img/"
 
 # Contrôle : chaque ressource locale citée par les pages existe.
 missing=0

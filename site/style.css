@@ -159,3 +159,53 @@ footer a { color: var(--muted); }
 .doc li { margin-bottom: .35rem; }
 .doc p, .doc li { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 .doc .updated { color: var(--muted); font-size: .95rem; }
+
+/* L'app en images : captures dans des cadres d'appareils (CSS pur, aucune image de cadre) */
+.tour { overflow: hidden; }
+.device { --bezel: #1F1D1B; position: relative; }
+.device .screen { overflow: hidden; background: var(--surface); }
+.device img { width: 100%; height: auto; }
+.device.laptop .screen { border: 10px solid var(--bezel); border-bottom-width: 14px; border-radius: 14px 14px 4px 4px; }
+.device.laptop::after { content: ""; display: block; height: 14px; margin: 0 -7%; border-radius: 0 0 14px 14px;
+  background: linear-gradient(#D9D4CC, #A9A39A); box-shadow: 0 14px 24px -10px rgb(43 39 34 / .35); }
+.device.tablet .screen { border: 12px solid var(--bezel); border-radius: 26px; box-shadow: 0 18px 40px -14px rgb(43 39 34 / .4); }
+/* Téléphone : barre d'état (fond de l'app) au-dessus de la capture, avec l'îlot ; % de marge = % de la largeur */
+.device.phone .screen { position: relative; border: 9px solid var(--bezel); border-radius: 38px; padding-top: 11%;
+  background: #F6F1E8; box-shadow: 0 18px 40px -14px rgb(43 39 34 / .45); }
+.device.phone .screen::before { content: ""; position: absolute; top: 0; left: 35%; width: 30%; margin-top: 3%; padding-top: 7%;
+  background: var(--bezel); border-radius: 999px; }
+@media (prefers-color-scheme: dark) {
+  .device { --bezel: #0B0A09; }
+  .device .screen { outline: 1px solid #4A443D; }
+  .device.laptop::after { background: linear-gradient(#5A554E, #3A3631); }
+}
+
+/* Composition d'ouverture : ordinateur au centre, tablette à gauche, téléphone à droite */
+.showcase { position: relative; max-width: 960px; margin: 2.5rem auto 1rem; padding: 0 6% 4%; }
+.showcase .laptop { width: 100%; }
+.showcase .tablet { position: absolute; left: -2%; bottom: 0; width: 38%; }
+.showcase .phone { position: absolute; right: 0; bottom: 0; width: 17%; }
+
+/* Une fonctionnalité par rangée, texte et appareil en alternance */
+.feature { display: grid; grid-template-columns: 1fr 1.35fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: center;
+  margin-top: clamp(3rem, 8vw, 6rem); }
+.feature:nth-of-type(even) .txt { order: 2; }
+.feature h3 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 1rem; }
+.feature .tag { display: inline-flex; align-items: center; gap: .45rem; font-weight: 800; font-size: .8rem; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--brand); background: var(--brand-soft); padding: .35rem .8rem .35rem .6rem;
+  border-radius: 999px; margin-bottom: .9rem; }
+.feature .tag svg { width: 18px; height: 18px; }
+.shot { display: flex; justify-content: center; }
+.shot .laptop { width: 100%; }
+.shot .tablet { width: min(78%, 420px); }
+.shot .tablet.land { width: 100%; }
+.shot .phone { width: min(52%, 270px); }
+.shot.duo { position: relative; padding-right: 12%; padding-bottom: 8%; }
+.shot.duo .tablet.land { width: 100%; }
+.shot.duo .phone { position: absolute; right: 0; bottom: 0; width: 28%; }
+.small-note { margin-top: 3rem; font-size: .9rem; }
+@media (max-width: 880px) {
+  .feature { grid-template-columns: 1fr; }
+  .feature:nth-of-type(even) .txt { order: 0; }
+  .showcase .tablet { width: 36%; }
+}
