@@ -131,8 +131,45 @@ figure { margin: 0; }
   border-radius: .6rem; padding: 1rem 1.2rem; font-size: .95rem; color: var(--muted); }
 
 /* Tarifs */
-.price { max-width: 34rem; margin: 2rem auto 0; text-align: center; }
-.price .big { font-family: "Fraunces", Georgia, serif; font-size: 2.6rem; font-weight: 600; color: var(--brand); margin: .2rem 0; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.launch { max-width: 46rem; margin: 2rem auto 0; padding: 1rem 1.2rem; border-radius: .8rem; text-align: center;
+  background: var(--terracotta-soft); color: var(--ink); border: 1px solid color-mix(in srgb, var(--terracotta) 35%, transparent); }
+.launch strong { color: var(--terracotta); }
+.pricing { max-width: 52rem; margin: 1.5rem auto 0; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.pricing table { width: 100%; border-collapse: collapse; }
+.pricing th, .pricing td { padding: .8rem 1.1rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.pricing tbody th { text-align: left; font-weight: 600; }
+.pricing td { text-align: center; width: 24%; }
+.pricing thead th { font-family: "Fraunces", Georgia, serif; font-size: 1.25rem; font-weight: 600; padding-top: 1.2rem; background: var(--surface-2); }
+.pricing thead th.plus { color: var(--terracotta); }
+.pricing small { display: block; font-family: "Nunito", system-ui, sans-serif; font-size: .82rem; font-weight: 400; color: var(--muted); }
+.pricing tfoot th { text-align: left; }
+.pricing tfoot strong { font-size: 1.15rem; color: var(--brand); }
+.pricing tr.pick td { border-bottom: 0; padding: 1rem .5rem 1.3rem; }
+.pricing .btn { padding-left: 1rem; padding-right: 1rem; white-space: nowrap; }
+.pricing .yes, .pricing .no, .pricing .soon { display: inline-block; font-size: 0; line-height: 0; }
+.pricing .yes::before { content: ""; display: inline-block; width: 1.4rem; height: 1.4rem; border-radius: 50%;
+  background: var(--brand-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232E5B4E' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center / 70% no-repeat; }
+.pricing .no::before { content: "–"; font-size: 1.1rem; line-height: 1; color: var(--muted); }
+.pricing .soon::before { content: "Prévu"; font-size: .78rem; line-height: 1; font-weight: 700; padding: .25rem .55rem; border-radius: 999px;
+  background: var(--terracotta-soft); color: var(--terracotta); }
+.promises { list-style: none; padding: 0; max-width: 52rem; margin: 1.5rem auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: .8rem 1.5rem;
+  font-size: .95rem; color: var(--muted); }
+.promises strong { color: var(--ink); }
+@media (max-width: 640px) {
+  .pricing th, .pricing td { padding: .7rem .5rem; }
+  .pricing tbody th { font-size: .92rem; }
+  .pricing thead th { font-size: 1.05rem; }
+  .pricing td { width: 26%; }
+  .pricing .btn { font-size: .8rem; padding: .5rem .6rem; }
+  .pricing tr.pick td { padding-left: .2rem; padding-right: .2rem; }
+  .promises { grid-template-columns: 1fr; }
+}
+
+@media (prefers-color-scheme: dark) {
+  .pricing .yes::before, .checks li::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237BB8A2' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E"); }
+}
 
 /* FAQ */
 .faq { max-width: 46rem; margin: 2rem auto 0; }
