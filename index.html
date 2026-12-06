@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>La Mijoterie — V2.171.1</title>
+<title>La Mijoterie — V2.171.2</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- PWA : permet l'installation sur l'écran d'accueil iOS / Android -->
 <link rel="manifest" href="manifest.json">
@@ -83,7 +83,7 @@ if ("serviceWorker" in navigator) {
      dépendance CDN runtime. Le fichier tailwind.css est compilé depuis
      tailwind-input.css via la CLI tailwindcss (voir CLAUDE.md pour
      procédure rebuild après changement de classes dans index.html). -->
-<link rel="stylesheet" href="tailwind.css?v=2.171.1">
+<link rel="stylesheet" href="tailwind.css?v=2.171.2">
 <script>
   // V2.16.0 — Mode sombre/clair via classe `dark` sur <html>
   // Configuration Tailwind : mode `class` (toggle manuel) configuré dans
@@ -732,6 +732,10 @@ if ("serviceWorker" in navigator) {
         {
           "q": "Avec la synchro, quelqu'un peut-il retirer une allergie depuis un autre appareil ?",
           "a": "Non, seul un appareil administrateur peut le faire. Chaque appareil administrateur signe la partie sécurité du foyer (allergies, profils santé, rôles, membres) avec sa clé personnelle. Chaque appareil qui reçoit le foyer vérifie cette signature : une allergie retirée sans l'accord d'un appareil administrateur est remise automatiquement, et un bandeau rouge te prévient. Ajouter une allergie reste possible depuis n'importe quel appareil (c'est plus sûr). Quand un administrateur retire vraiment une allergie, un bandeau rouge l'annonce aussi sur les autres appareils, pour que personne ne soit surpris. Pour donner les droits à un autre appareil d'adulte : Mon foyer → Foyer partagé → « 📱 Appareils » → « Rendre admin »."
+        },
+        {
+          "q": "Mes données ont disparu après la fermeture de Firefox (ou un plantage)",
+          "a": "Firefox est sans doute réglé pour effacer les données des sites à sa fermeture (Paramètres → Vie privée et sécurité → Historique). Pour récupérer ton foyer : Mon foyer → Foyer partagé → « 🛟 Tous tes appareils sont perdus ? Récupérer avec la phrase de secours » (si tu as créé le kit de secours), ou un code de transfert depuis un autre appareil. Pour que ça ne se reproduise pas, ajoute une exception pour La Mijoterie : Paramètres → Vie privée et sécurité → Historique → « Gérer les exceptions » → saisis https://app.lamijoterie.eu → Autoriser → Enregistrer. Sans foyer partagé ni kit de secours, rien ne peut être récupéré : l'app ne garde rien ailleurs que dans ton navigateur. C'est pourquoi le kit de secours (ou un export régulier, Technique → Sauvegarde / restauration) est vivement conseillé."
         },
         {
           "q": "Comment arrêter la synchro et effacer mon foyer du serveur ?",
@@ -12050,7 +12054,7 @@ if ("serviceWorker" in navigator) {
      disponible au démarrage. Lecture/écriture : scripts/recipes_store.py. -->
 <!-- V2.140.2 — ?v= (bumpé par scripts/bump-version.sh) : une page à jour ne doit JAMAIS lire un
      catalogue périmé resté dans le cache de l'ancienne version (SW). -->
-<script src="data/recipes.js?v=2.171.1"></script>
+<script src="data/recipes.js?v=2.171.2"></script>
 <script type="text/babel" data-presets="env,react">
 // ============================================================================
 // MENU IG BAS — V1
@@ -18726,7 +18730,14 @@ function FoyerLabCardInner({state, update}) {
       syncMeta: {...(s._households[ah].syncMeta || {}), recovery: {kek: householdCrypto.toB64url(keys.kek), setAt: new Date().toISOString()}}}}}));
     setKit(null);
     await loadRecovery();
-    say("ok", "Kit de secours activé ✅ Si tu perds un jour tous tes appareils, ces 12 mots suffiront pour tout retrouver.");
+    // Demande au navigateur de ne pas effacer les données de l'app quand il manque de place
+    // (Chrome, Edge, Safari). Sans attendre : Firefox affiche une question à l'utilisateur et
+    // la promesse reste en suspens tant qu'il n'a pas répondu. Ne protège pas du réglage
+    // Firefox « effacer les données à la fermeture », d'où le conseil ci-dessous.
+    try { navigator.storage?.persist?.().catch(() => {}); } catch (e) { /* non supporté */ }
+    const ff = /Firefox\//.test(navigator.userAgent) && !/Mobile|Android/.test(navigator.userAgent);
+    say("ok", "Kit de secours activé ✅ Si tu perds un jour tous tes appareils, ces 12 mots suffiront pour tout retrouver."
+      + (ff ? " Firefox efface les données des sites à sa fermeture ? Ajoute une exception pour La Mijoterie : Paramètres → Vie privée et sécurité → Historique → « Gérer les exceptions » → l'adresse de l'app → Autoriser." : ""));
   });
   const disableKit = () => {
     if (!window.confirm("Désactiver le kit de secours ?\n\nLa phrase actuelle ne marchera plus. Sans kit, perdre tous tes appareils = perdre le foyer.")) return;
