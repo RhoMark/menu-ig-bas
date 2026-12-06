@@ -36,3 +36,6 @@ node_modules/
 
 # --- Python ---
 __pycache__/
+
+# --- Essais de visuels du site (captures, maquettes) — privés, jamais déployés ---
+site/visuels/
