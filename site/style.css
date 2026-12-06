@@ -157,4 +157,5 @@ footer a { color: var(--muted); }
 .doc h2 { font-size: 1.45rem; margin-top: 2.2rem; }
 .doc ul { padding-left: 1.2rem; }
 .doc li { margin-bottom: .35rem; }
+.doc p, .doc li { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 .doc .updated { color: var(--muted); font-size: .95rem; }
