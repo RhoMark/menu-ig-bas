@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>La Mijoterie — V2.171.0</title>
+<title>La Mijoterie — V2.171.1</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- PWA : permet l'installation sur l'écran d'accueil iOS / Android -->
 <link rel="manifest" href="manifest.json">
@@ -83,7 +83,7 @@ if ("serviceWorker" in navigator) {
      dépendance CDN runtime. Le fichier tailwind.css est compilé depuis
      tailwind-input.css via la CLI tailwindcss (voir CLAUDE.md pour
      procédure rebuild après changement de classes dans index.html). -->
-<link rel="stylesheet" href="tailwind.css?v=2.171.0">
+<link rel="stylesheet" href="tailwind.css?v=2.171.1">
 <script>
   // V2.16.0 — Mode sombre/clair via classe `dark` sur <html>
   // Configuration Tailwind : mode `class` (toggle manuel) configuré dans
@@ -12050,7 +12050,7 @@ if ("serviceWorker" in navigator) {
      disponible au démarrage. Lecture/écriture : scripts/recipes_store.py. -->
 <!-- V2.140.2 — ?v= (bumpé par scripts/bump-version.sh) : une page à jour ne doit JAMAIS lire un
      catalogue périmé resté dans le cache de l'ancienne version (SW). -->
-<script src="data/recipes.js?v=2.171.0"></script>
+<script src="data/recipes.js?v=2.171.1"></script>
 <script type="text/babel" data-presets="env,react">
 // ============================================================================
 // MENU IG BAS — V1
@@ -15090,8 +15090,13 @@ function actorContext(state) {
   // avec « Rendre admin ». Avant l'inscription au serveur (foyer tout juste créé),
   // la règle d'origine s'applique.
   const onServer = dev.server?.hid === house.syncMeta.hid;
-  const canAdmin = deviceAdmin || ((role === "admin" || role === "coadmin")
-    && (deviceMode === "personal" ? !onServer : !!actor?.pin));
+  // V2.171.1 — Appareil perso PAS inscrit au serveur pour ce foyer (foyer tout juste
+  // créé, ou données importées d'un foyer dont il n'a pas la clé) : rien ne part de
+  // cet appareil vers le foyer partagé, il garde donc tous les droits sur SES données.
+  // S'il rejoint plus tard sans être admin, le garde-fou avant envoi (guardSecurity)
+  // et le sceau vérifié à la réception (D6.6) bloquent toute baisse de sécurité.
+  const canAdmin = deviceAdmin || (deviceMode === "personal" ? !onServer
+    : (role === "admin" || role === "coadmin") && !!actor?.pin);
   return {shared: true, deviceMode, actorId, actor, role, canAdmin, canPromote: deviceAdmin || (canAdmin && role === "admin")};
 }
 function useActorContext(state) {
@@ -24976,7 +24981,17 @@ const ALLERGEN_ICON = {
   molluscs: "🐚", soy: "🫛", sesame: "🫓", mustard: "🌭", celery: "🥒", lupin: "🪻", sulphites: "🍷",
 };
 function AllergenTiles({selected = [], onToggle, isLocked}) {
+  // V2.171.1 — Sur iPhone/iPad, l'infobulle (title) d'un bouton désactivé ne
+  // s'affiche jamais : on écrit en clair pourquoi une allergie ne se retire pas.
+  const anyLocked = !!isLocked && dataRef.allergens().some(({id}) => isLocked(selected.includes(id)));
   return (
+    <div>
+    {anyLocked && (
+      <p className="text-xs text-sky-900 dark:text-sky-100 bg-sky-50 dark:bg-sky-950 border border-sky-300 dark:border-sky-700 rounded p-2 mb-2">
+        🔒 Certaines allergies sont verrouillées : les modifier est réservé à un appareil administrateur du foyer
+        (pour en ajouter un : sur l'appareil admin, Mon foyer → Foyer partagé → « 📱 Appareils » → « Rendre admin »).
+      </p>
+    )}
     <div className="flex flex-wrap gap-x-1 gap-y-2">
       {dataRef.allergens().map(({id: k, label: v}) => {
         const active = selected.includes(k);
@@ -24999,6 +25014,7 @@ function AllergenTiles({selected = [], onToggle, isLocked}) {
           </button>
         );
       })}
+    </div>
     </div>
   );
 }
@@ -26133,6 +26149,7 @@ function SettingsView({state, update, updateProfile, section = "all", journal: j
           🔒 Foyer partagé : {actor.actor ? <>tu es <strong>{actor.actor.name}</strong></> : "personne n'est sélectionné sur cet appareil"}.
           Retirer une allergie, changer un profil santé, ajouter ou retirer un membre et régler les menus sont réservés à l'admin et aux co-admins.
           {actor.actor ? " Tu peux ajouter une allergie à ton profil et modifier tes goûts." : ""}
+          {actor.deviceMode !== "shared" ? " Pour donner les droits à cet appareil : sur l'appareil admin, Mon foyer → Foyer partagé → « 📱 Appareils » → « Rendre admin »." : ""}
           {actor.deviceMode === "shared" ? " Choisis qui utilise la tablette dans Mon foyer → Foyer partagé." : ""}
         </p>
       )}
