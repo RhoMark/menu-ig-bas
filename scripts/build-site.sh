@@ -15,7 +15,7 @@ SRC="${1:?racine source}"; OUT="${2:?dossier de sortie}"
 PHOTOS=(des220 l12 l45 d110 d75 des15)
 
 mkdir -p "$OUT/fonts" "$OUT/img"
-cp "$SRC"/site/*.html "$SRC"/site/style.css "$OUT/"
+cp "$SRC"/site/*.html "$SRC"/site/style.css "$SRC"/site/robots.txt "$SRC"/site/sitemap.xml "$OUT/"
 cp "$SRC/icon-source.svg" "$OUT/logo.svg"
 cp "$SRC/icon-192.png" "$SRC/apple-touch-icon.png" "$OUT/"
 cp "$SRC/vendor/fonts/nunito-latin-wght-normal.woff2" "$SRC/vendor/fonts/fraunces-latin-soft-normal.woff2" "$OUT/fonts/"
