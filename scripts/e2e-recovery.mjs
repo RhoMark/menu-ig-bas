@@ -167,7 +167,6 @@ try {
   await waitFor(B, `document.body.innerText.includes("Kit de secours actif et à jour")`, "kit-after-rotation");
   log("après rotation (clé n° 1), kit toujours à jour ✓");
   await B.shot("e2e-B-final.png");
-  await B.close();
 
   // ── Appareil C : la même phrase marche encore après la rotation
   const C = await browser();
@@ -178,6 +177,18 @@ try {
   await C.ev(`$click("Récupérer le foyer")`);
   await waitFor(C, `document.body.innerText.includes("Foyer retrouvé")`, "recovered-c");
   log("C récupère encore le foyer avec la même phrase après la rotation ✓");
+  // C retire B → B doit comprendre qu'il est sorti du foyer (plus de « Inscrit »,
+  // la récupération par phrase redevient visible).
+  await C.ev(`$click("Zoé")`);
+  await waitFor(C, `document.body.innerText.includes("Foyer rejoint")`, "joined-c");
+  await C.ev(`$click("📱 Appareils")`);
+  await waitFor(C, `[...document.querySelectorAll("button")].filter(b => b.textContent.trim() === "Retirer").length >= 1`, "devices-c");
+  await C.ev(`[...document.querySelectorAll("button")].find(b => b.textContent.trim() === "Retirer").click(); true`);
+  await waitFor(C, `document.body.innerText.includes("Clé du foyer changée")`, "rotated-c");
+  await B.ev(`$click("Synchroniser maintenant"); true`);
+  await waitFor(B, `document.body.innerText.includes("a été retiré de ce foyer partagé") && !!$btn("Récupérer avec la phrase de secours") && !document.body.innerText.includes("Inscrit sur le serveur")`, "B-removed");
+  log("B retiré par C : message clair, synchro arrêtée, récupération proposée ✓");
+  await B.close();
   await C.close();
 } catch (e) { console.error("❌", e.message); fails++; }
 for (const ff of opened) { try { ff.kill(); } catch {} }

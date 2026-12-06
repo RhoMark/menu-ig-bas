@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>La Mijoterie — V2.171.2</title>
+<title>La Mijoterie — V2.171.3</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- PWA : permet l'installation sur l'écran d'accueil iOS / Android -->
 <link rel="manifest" href="manifest.json">
@@ -83,7 +83,7 @@ if ("serviceWorker" in navigator) {
      dépendance CDN runtime. Le fichier tailwind.css est compilé depuis
      tailwind-input.css via la CLI tailwindcss (voir CLAUDE.md pour
      procédure rebuild après changement de classes dans index.html). -->
-<link rel="stylesheet" href="tailwind.css?v=2.171.2">
+<link rel="stylesheet" href="tailwind.css?v=2.171.3">
 <script>
   // V2.16.0 — Mode sombre/clair via classe `dark` sur <html>
   // Configuration Tailwind : mode `class` (toggle manuel) configuré dans
@@ -12054,7 +12054,7 @@ if ("serviceWorker" in navigator) {
      disponible au démarrage. Lecture/écriture : scripts/recipes_store.py. -->
 <!-- V2.140.2 — ?v= (bumpé par scripts/bump-version.sh) : une page à jour ne doit JAMAIS lire un
      catalogue périmé resté dans le cache de l'ancienne version (SW). -->
-<script src="data/recipes.js?v=2.171.2"></script>
+<script src="data/recipes.js?v=2.171.3"></script>
 <script type="text/babel" data-presets="env,react">
 // ============================================================================
 // MENU IG BAS — V1
@@ -18374,6 +18374,9 @@ function useHomeSync(state, update) {
       } else if (res.retry) homeSyncStatus.set({state: "pending", error: null});
     } catch (e) {
       homeSyncStatus.set({state: e.code === "OFFLINE" || e.code === "HTTP_502" ? "offline" : "error", error: syncErrorText(e)});
+      // Appareil retiré du foyer (ou inscription effacée) : on cesse de se croire inscrit,
+      // ce qui arrête la synchro et rouvre « Rejoindre » / « Récupérer avec la phrase de secours ».
+      if (e.code === "UNKNOWN_DEVICE") patchServer(update, homeSyncContext(ref.current).uid, {approved: false, isAdmin: false, removed: true});
     } finally {
       running.current = false;
       if (again.current) { again.current = false; setTimeout(run, 300); }
@@ -18937,7 +18940,10 @@ function FoyerLabCardInner({state, update}) {
                 </div>
               </>
             )}
-            {srv && !srv.approved && (
+            {srv?.removed && (
+              <p className="text-sm text-amber-800 dark:text-amber-200">⚠ Cet appareil a été retiré de ce foyer partagé (ou n'y est plus inscrit) : il ne se synchronise plus. Tes données restent sur l'appareil. Pour revenir dans un foyer : rejoins-le avec une invitation, ou récupère-le avec la phrase de secours (plus bas).</p>
+            )}
+            {srv && !srv.approved && !srv.removed && (
               <div className="flex flex-wrap gap-2 items-center">
                 <p className="text-sm text-amber-800 dark:text-amber-200">⏳ En attente d'approbation par l'appareil administrateur.</p>
                 <button onClick={checkApproval} disabled={busy} className={btnAlt}>Vérifier</button>
