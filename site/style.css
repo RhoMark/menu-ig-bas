@@ -114,6 +114,56 @@ figure { margin: 0; }
 .steps li::before { content: counter(s); display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%;
   background: var(--brand); color: var(--on-brand); font-weight: 800; margin-bottom: .8rem; }
 
+/* Cartes en verre : bandeau d'arguments, étapes, fonctionnalités.
+ * Fond translucide flouté posé sur deux halos de section, contour en dégradé
+ * de la couleur de la carte (--acc). Les règles ci-dessus restent la version
+ * de repli (carte opaque à bordure simple) si le navigateur ne sait pas faire. */
+:root {
+  --glass: linear-gradient(160deg, rgb(255 255 255 / .55), rgb(255 255 255 / .2));
+  --glass-shadow: inset 0 1px 0 rgb(255 255 255 / .9), 0 10px 30px rgb(43 39 34 / .08);
+  --glass-edge: rgb(255 255 255 / .7); --glass-mid: rgb(255 255 255 / .5);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --glass: linear-gradient(160deg, rgb(255 255 255 / .08), rgb(255 255 255 / .02));
+    --glass-shadow: inset 0 1px 0 rgb(255 255 255 / .1), 0 12px 32px rgb(0 0 0 / .35);
+    --glass-edge: rgb(255 255 255 / .16); --glass-mid: transparent;
+  }
+}
+.hero { background:
+  radial-gradient(34rem 20rem at 8% 85%, color-mix(in srgb, var(--brand) 28%, transparent), transparent 70%),
+  radial-gradient(30rem 18rem at 92% 95%, color-mix(in srgb, var(--terracotta) 24%, transparent), transparent 70%),
+  var(--canvas); }
+#comment { background:
+  radial-gradient(36rem 22rem at 15% 80%, color-mix(in srgb, var(--brand) 28%, transparent), transparent 70%),
+  radial-gradient(32rem 20rem at 85% 20%, color-mix(in srgb, var(--terracotta) 24%, transparent), transparent 70%),
+  var(--canvas); }
+#fonctions { background:
+  radial-gradient(38rem 24rem at 12% 30%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%),
+  radial-gradient(34rem 22rem at 88% 75%, color-mix(in srgb, var(--terracotta) 26%, transparent), transparent 70%),
+  var(--surface-2); }
+.trust li, .steps li, .card { --acc: var(--brand); }
+.trust li:has(.ico.warm), .card:has(.ico.warm) { --acc: var(--terracotta); }
+.card:has(.ico.alert) { --acc: var(--danger); }
+.trust .ico, .card .ico { background: color-mix(in srgb, var(--acc) 12%, transparent); color: var(--acc);
+  border: 1.5px solid var(--acc); box-shadow: 0 0 22px color-mix(in srgb, var(--acc) 40%, transparent); }
+.steps li::before { background: color-mix(in srgb, var(--acc) 14%, transparent); color: var(--acc);
+  border: 1.5px solid var(--acc); box-shadow: 0 0 22px color-mix(in srgb, var(--acc) 45%, transparent);
+  font-family: "Fraunces", Georgia, serif; font-size: 1.15rem; }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) and ((mask-composite: exclude) or (-webkit-mask-composite: xor)) {
+  .trust li, .steps li, .card { position: relative; border: 0; background: var(--glass); box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%); }
+  .trust li::after, .steps li::after, .card::after { content: ""; position: absolute; inset: 0; border-radius: inherit;
+    padding: 1.5px; pointer-events: none;
+    background: linear-gradient(150deg, var(--acc), color-mix(in srgb, var(--acc) 18%, var(--glass-mid)) 45%, var(--glass-edge));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude; }
+}
+/* Réglage système « réduire la transparence » : cartes opaques. */
+@media (prefers-reduced-transparency: reduce) {
+  .trust li, .steps li, .card { background: var(--surface); backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+
 /* Bande de photos */
 .strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: .8rem; margin-top: 2rem; }
 @media (max-width: 880px) { .strip { grid-template-columns: repeat(2, 1fr); } .strip figure:nth-child(n+5) { display: none; } }
