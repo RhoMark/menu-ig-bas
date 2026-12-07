@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>La Mijoterie — V2.171.4</title>
+<title>La Mijoterie — V2.172.0</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- PWA : permet l'installation sur l'écran d'accueil iOS / Android -->
 <link rel="manifest" href="manifest.json">
@@ -83,7 +83,7 @@ if ("serviceWorker" in navigator) {
      dépendance CDN runtime. Le fichier tailwind.css est compilé depuis
      tailwind-input.css via la CLI tailwindcss (voir CLAUDE.md pour
      procédure rebuild après changement de classes dans index.html). -->
-<link rel="stylesheet" href="tailwind.css?v=2.171.4">
+<link rel="stylesheet" href="tailwind.css?v=2.172.0">
 <script>
   // V2.16.0 — Mode sombre/clair via classe `dark` sur <html>
   // Configuration Tailwind : mode `class` (toggle manuel) configuré dans
@@ -544,6 +544,10 @@ if ("serviceWorker" in navigator) {
         {
           "q": "Comment exporter le menu ou la liste de courses en PDF ?",
           "a": "Deux modes : (1) bouton 🖨 « Imprimer » → ouvre le dialogue d'impression du navigateur ; tu peux y choisir « Enregistrer au format PDF » comme imprimante (option disponible sur tous les navigateurs et OS). (2) bouton 📄 « PDF » → téléchargement direct sans dialogue, fichier daté automatiquement (ex : menu-2026-05-15.pdf, liste-courses-2026-05-15.pdf). La 1re utilisation télécharge la bibliothèque html2pdf (~900 Ko, bundle local, pas de CDN) ; ensuite c'est instantané grâce au cache hors-ligne. Tout reste 100 % local : aucune donnée n'est envoyée nulle part. Sur iPhone / iPad : une fois le dialogue d'impression fermé, la page A4 reste affichée — touche l'écran pour revenir à l'app (iOS rend la main avant d'avoir fini de préparer l'impression, l'app attend donc ton retour)."
+        },
+        {
+          "q": "Pourquoi « Préparé avec La Mijoterie » apparaît en bas de ce que je partage ou imprime ?",
+          "a": "Une recette, une liste de courses ou un menu partagé ou imprimé se termine par une ligne discrète « Préparé avec La Mijoterie · lamijoterie.eu ». Elle permet à la personne qui le reçoit de savoir d'où ça vient, si l'app l'intéresse. Le lien est en clair, sans aucun code de suivi : personne ne sait que tu l'as partagé ni qui l'ouvre. Tu peux effacer la ligne avant d'envoyer le texte si tu préfères."
         },
         {
           "q": "Comment imprimer une recette ou l'enregistrer en PDF ?",
@@ -12054,7 +12058,7 @@ if ("serviceWorker" in navigator) {
      disponible au démarrage. Lecture/écriture : scripts/recipes_store.py. -->
 <!-- V2.140.2 — ?v= (bumpé par scripts/bump-version.sh) : une page à jour ne doit JAMAIS lire un
      catalogue périmé resté dans le cache de l'ancienne version (SW). -->
-<script src="data/recipes.js?v=2.171.4"></script>
+<script src="data/recipes.js?v=2.172.0"></script>
 <script type="text/babel" data-presets="env,react">
 // ============================================================================
 // MENU IG BAS — V1
@@ -22285,6 +22289,10 @@ function ShareIcon() {
   );
 }
 
+// V2.172.0 (#105) — Mention discrète en fin de partage et d'impression, pour le
+// bouche-à-oreille. Lien en clair, sans paramètre de suivi.
+const MADE_WITH = "Préparé avec La Mijoterie · lamijoterie.eu";
+
 // V2.133.0 — Liste de courses en texte : rayon par rayon, articles NON cochés
 // seulement (cochés = déjà à la maison ou dans le panier), puis « Mes ajouts ».
 function shoppingShareText(week, entries, checks, manualItems) {
@@ -22300,6 +22308,7 @@ function shoppingShareText(week, entries, checks, manualItems) {
   }
   const extra = (manualItems || "").split("\n").map(l => l.trim()).filter(l => l && !checks[`ajout|${l}`]);
   if (extra.length) { lines.push("", "AUTRES"); extra.forEach(l => lines.push(`• ${l}`)); }
+  lines.push("", MADE_WITH);
   return lines.join("\n");
 }
 
@@ -22308,7 +22317,7 @@ function shoppingShareText(week, entries, checks, manualItems) {
 function recipeShareText(recipe, mult = null, qtyLabel = "") {
   const ing = (recipe.ing || []).map(([n, q, u, c]) => `• ${n} : ${mult ? formatQty(scaleQty(q, mult, n, c), u, n) : `${+q} ${u}`}`).join("\n");
   const steps = (recipe.steps || []).map((s, k) => `${k + 1}. ${s}`).join("\n");
-  return `${recipe.name}\n\nIngrédients ${mult ? qtyLabel : "(pour 1 personne)"} :\n${ing}\n\nÉtapes :\n${steps}`;
+  return `${recipe.name}\n\nIngrédients ${mult ? qtyLabel : "(pour 1 personne)"} :\n${ing}\n\nÉtapes :\n${steps}\n\n${MADE_WITH}`;
 }
 
 // Partage la fiche PDF (ou, à défaut / file = null, le texte). AbortError =
@@ -22385,7 +22394,7 @@ function RecipePrintSheet({recipe, mult, qtyLabel}) {
         ))}
       </ol>
       <p style={{marginTop: "6mm", paddingTop: "2mm", borderTop: "1px solid #e2e8f0", fontSize: "8pt", color: "#94a3b8"}}>
-        🌿 {document.title} · imprimé le {new Date().toLocaleDateString("fr-FR")} · CG : référence Harvard School of Public Health / GIF Sydney
+        🌿 {MADE_WITH} · {(/V\d+\.\d+\.\d+/.exec(document.title)?.[0]) || ""} · imprimé le {new Date().toLocaleDateString("fr-FR")} · CG : référence Harvard School of Public Health / GIF Sydney
       </p>
     </div>
   );
@@ -26936,7 +26945,7 @@ function PrintMenuPage({weekStart, menu, profile}) {
       </table>
         );
       })()}
-      <p className="text-[8pt] text-slate-500 dark:text-slate-400 mt-3 text-center">La Mijoterie {(/V\d+\.\d+\.\d+/.exec(document.title)?.[0]) || ""} · prototype</p>
+      <p className="text-[8pt] text-slate-500 dark:text-slate-400 mt-3 text-center">{MADE_WITH} · {(/V\d+\.\d+\.\d+/.exec(document.title)?.[0]) || ""}</p>
     </div>
   );
 }
@@ -27022,6 +27031,7 @@ function PrintShoppingPage({weekStart, menu, profile, pantryChecks, manualItems}
           </ul>
         </div>
       )}
+      <p className="text-[8pt] text-slate-500 mt-3 text-center">{MADE_WITH}</p>
     </div>
   );
 }
