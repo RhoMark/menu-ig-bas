@@ -216,8 +216,13 @@ figure { margin: 0; }
 @media (max-width: 880px) { .split { grid-template-columns: 1fr; } }
 .checks { list-style: none; padding: 0; margin: 0; display: grid; gap: .7rem; }
 .checks li { padding-left: 2rem; position: relative; }
-.checks li::before { content: ""; position: absolute; left: 0; top: .2rem; width: 1.3rem; height: 1.3rem; border-radius: 50%;
-  background: var(--brand-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232E5B4E' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center / 70% no-repeat; }
+/* Coches « filet » : coche nue (masque, couleur sauge) reliée à la suivante par un fil fin.
+ * Pas de pastille ni de relief : ce n'est pas cliquable. */
+.checks li::before { content: ""; position: absolute; left: .17rem; top: .35rem; width: .95rem; height: .95rem; background: var(--brand);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center / contain no-repeat; }
+.checks li:not(:last-child)::after { content: ""; position: absolute; left: .64rem; top: 1.55rem; bottom: -.6rem; width: 1px;
+  background: linear-gradient(color-mix(in srgb, var(--brand) 70%, transparent), color-mix(in srgb, var(--brand) 25%, transparent)); }
 .note { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--terracotta);
   border-radius: .6rem; padding: 1rem 1.2rem; font-size: .95rem; color: var(--muted); }
 
@@ -259,7 +264,7 @@ figure { margin: 0; }
 }
 
 @media (prefers-color-scheme: dark) {
-  .pricing .yes::before, .checks li::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237BB8A2' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E"); }
+  .pricing .yes::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237BB8A2' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E"); }
 }
 
 /* FAQ */
@@ -319,9 +324,11 @@ footer a { color: var(--muted); }
   margin-top: clamp(3rem, 8vw, 6rem); }
 .feature:nth-of-type(even) .txt { order: 2; }
 .feature h3 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 1rem; }
-.feature .tag { display: inline-flex; align-items: center; gap: .45rem; font-weight: 800; font-size: .8rem; letter-spacing: .08em;
-  text-transform: uppercase; color: var(--brand); background: var(--brand-soft); padding: .35rem .8rem .35rem .6rem;
-  border-radius: 999px; margin-bottom: .9rem; }
+/* Étiquette « filet » : pas de boîte, le texte se prolonge par un trait sauge → terracotta. */
+.feature .tag { display: flex; align-items: center; gap: .55rem; font-weight: 800; font-size: .8rem; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--brand); margin-bottom: .9rem; }
+.feature .tag::after { content: ""; flex: 1; height: 1.5px; margin-left: .3rem;
+  background: linear-gradient(90deg, var(--brand), color-mix(in srgb, var(--terracotta) 50%, transparent) 60%, transparent); }
 .feature .tag svg { width: 18px; height: 18px; }
 .shot { display: flex; justify-content: center; }
 .shot .laptop { width: 100%; }
