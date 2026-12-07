@@ -583,7 +583,7 @@ def check_rest_advance(recipes, report):
 # 2026-12-07 : mhalbi « au frais au moins 2h » sans rest → recette impossible à
 # servir à l'heure). L'app n'affiche « ❄ Repos » et « ⏰ à l'avance » que si les
 # champs sont remplis : le texte seul ne prévient pas l'utilisateur.
-_WAIT_RE = re.compile(r"(frais|frigo|réfrigérateur|congélateur|repos|reposer|repose|mariner|macérer|macère|tremper|trempage|"
+_WAIT_RE = re.compile(r"(frais|frigo|réfrigérateur|congélateur|repos|reposer|repose|mariner|macérer|macère|tremper|trempage|trempé|"
                       r"lever|pousser|refroidir|figer|prendre|infuser|égoutter|gonfler|durcir|raffermi|dégorger|réserve|tiédir|saumure)")
 # Attente facultative, conditionnelle, ou simple conseil de conservation : pas une contrainte.
 _SOFT_OPT_RE = re.compile(r"(idéal|encore mieux|meilleur)")  # annulé par « minimum » / « au moins »
@@ -598,7 +598,10 @@ _NIGHT_RE = re.compile(r"(une nuit|toute la nuit|la veille|nuit entière)")
 def required_wait_minutes(recipe):
     """Plus longue attente OBLIGATOIRE (≥ 30 min) écrite dans les étapes, et la phrase qui la porte."""
     best, where = 0, ""
-    for step in recipe.get("steps", []):
+    # L'attente peut aussi être écrite dans le nom d'un ingrédient
+    # (« Pois chiches secs trempés 12 h ») : on le lit comme une étape (V2.172.1).
+    ing_names = [i[0] for i in recipe.get("ing", []) if isinstance(i, list) and i and isinstance(i[0], str)]
+    for step in list(recipe.get("steps", [])) + ing_names:
         for sent in re.split(r"(?<=[.!;])\s+", step):
             sl = sent.lower()
             # « La veille (ou 15 min avant) » : on retient la variante la plus courte,

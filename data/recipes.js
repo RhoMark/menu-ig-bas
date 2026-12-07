@@ -51077,7 +51077,9 @@ window.__DATA_RECIPES = {
         "Astuce batch : la pâte de falafel se garde 24 h crue au frigo. Tu peux aussi cuire tous les falafels d'un coup, conserver 3 jours au frigo, et les réchauffer 5 min au four à 180 °C (ils retrouvent leur croustillant).",
         "Falafel = la définition du \"complet en protéines végétales bon marché\" : les pois chiches secs comptent parmi les protéines les moins chères du rayon."
       ],
-      "photo": "assets/recipes/l165.webp"
+      "photo": "assets/recipes/l165.webp",
+      "rest": 720,
+      "advance": "veille"
     },
     {
       "id": "l166",
@@ -71524,7 +71526,9 @@ window.__DATA_RECIPES = {
         "Enfourne 12 min, retourne délicatement, badigeonne l'autre face, cuis 10-13 min de plus. Les falafels doivent être bien dorés croustillants.",
         "Sers avec une sauce yaourt-tahini-citron, des crudités, du pain pita. Recette d'origine égypto-levantine adoptée dans tout le Maghreb. Riche en protéines végétales, fibres, antioxydants."
       ],
-      "photo": "assets/recipes/s94.webp"
+      "photo": "assets/recipes/s94.webp",
+      "rest": 720,
+      "advance": "veille"
     },
     {
       "id": "b110",
@@ -77174,7 +77178,9 @@ window.__DATA_RECIPES = {
         "Enfourne 12 min, retourne, badigeonne, cuis 10 min de plus.",
         "Sers chaud avec quartiers de citron, sauce yaourt-tahini-citron, salade. Variante maghrébine du falafel avec ajout d'épinards (signature Tunis-Sfax)."
       ],
-      "photo": "assets/recipes/s114.webp"
+      "photo": "assets/recipes/s114.webp",
+      "rest": 720,
+      "advance": "veille"
     },
     {
       "id": "des113",
