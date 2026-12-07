@@ -343,7 +343,7 @@ git commit && git push  # pre-commit hook verrouille
 8. CG par recette calculée par le vrai code de l'app (`scripts/recipe-cg.mjs`, quantités PAR PORTION) : warning si modérée pour son repas, bloquant si élevée (V2.127.0 — avant : estimation ÷4 qui laissait passer des recettes 4× trop chargées)
 9. Couverture data-glycemic ≥ 80%
 10. Macros minimales pour boost protéique sportif
-11. rest/advance cohérents
+11. rest/advance cohérents + attente écrite dans les étapes (« au frais au moins 2h », « tremper la veille ») = `rest` renseigné, et `advance` si ≥ 2 h (V2.171.4, aussi vérifié sur tout le catalogue au pre-commit)
 12. Doublons (Jaccard ingrédients vs catalogue, alerte >70%)
 13. Saisonnalité (info si saison à venir absente)
 

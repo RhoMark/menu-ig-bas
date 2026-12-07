@@ -17050,7 +17050,8 @@ window.__DATA_RECIPES = {
         "Égoutte les pâtes et verse-les dans la poêle avec les palourdes. Mélange 1 min sur le feu pour que les pâtes prennent le jus.",
         "Termine par le persil ciselé et un tour de poivre. Pas de fromage sur ce plat (tradition italienne)."
       ],
-      "photo": "assets/recipes/d60.webp"
+      "photo": "assets/recipes/d60.webp",
+      "rest": 30
     },
     {
       "id": "d61",
@@ -20905,7 +20906,8 @@ window.__DATA_RECIPES = {
         "Verse dans un grand bol, couvre et mets au frigo au moins 2 h (le froid réveille les saveurs — c'est une étape clé).",
         "Sers très froid dans des bols ou des verres. Verse un filet d'huile d'olive dessus et un tour de moulin à poivre. Tu peux aussi ajouter quelques dés de concombre ou de poivron pour le croquant."
       ],
-      "photo": "assets/recipes/l83.webp"
+      "photo": "assets/recipes/l83.webp",
+      "advance": "2h"
     },
     {
       "id": "l84",
@@ -33973,7 +33975,9 @@ window.__DATA_RECIPES = {
         "Préchauffe le grill à feu moyen-fort. Cuis les brochettes 2-3 min de chaque côté — l'ananas doit avoir des marques de grill bien dorées (le sucre caramélise).",
         "Au moment de servir, gratte le granité à la fourchette pour bien le casser. Dispose les brochettes dans une assiette, ajoute une boule de granité coco à côté, parsème de menthe ciselée. Mange immédiatement (le granité fond vite)."
       ],
-      "photo": "assets/recipes/des45.webp"
+      "photo": "assets/recipes/des45.webp",
+      "rest": 120,
+      "advance": "2h"
     },
     {
       "id": "l125",
@@ -36533,7 +36537,8 @@ window.__DATA_RECIPES = {
         "Monte les verrines (4 petites verrines de 60 ml) : guacamole au fond, dés de tomate au milieu, saumon mariné égoutté au dessus.",
         "Termine par une goutte d'huile d'olive et un brin d'aneth. Sers frais immédiatement."
       ],
-      "photo": "assets/recipes/s35.webp"
+      "photo": "assets/recipes/s35.webp",
+      "rest": 30
     },
     {
       "id": "d135",
@@ -36635,7 +36640,8 @@ window.__DATA_RECIPES = {
         "Au centre ou en bordure de la planche, ajoute une poignée de mâche pour la fraîcheur visuelle et gustative.",
         "Sers avec un couteau par fromage si possible (évite le mélange des saveurs au couteau). Pour un dîner complet, accompagne d'une salade verte simple à part."
       ],
-      "photo": "assets/recipes/d135.webp"
+      "photo": "assets/recipes/d135.webp",
+      "rest": 30
     },
     {
       "id": "l137",
@@ -37889,7 +37895,8 @@ window.__DATA_RECIPES = {
         "Sale et poivre les flageolets. Coupe la viande en tranches fines à contre-fil (perpendiculaire aux fibres).",
         "Sers les tranches sur un lit de flageolets. Parsème de persil ciselé. Arrose des jus de cuisson restés dans le plat."
       ],
-      "photo": "assets/recipes/d140.webp"
+      "photo": "assets/recipes/d140.webp",
+      "rest": 30
     },
     {
       "id": "l141",
@@ -38947,7 +38954,8 @@ window.__DATA_RECIPES = {
         "Dans 4 verrines de 60 ml, dépose à la cuillère ou à la poche à douille la mousse d'avocat (1/3 de la verrine). Ajoute le saumon mariné par-dessus. Termine par un brin d'aneth.",
         "Réserve au frais 15 min minimum avant de servir (les saveurs se mélangent)."
       ],
-      "photo": "assets/recipes/s41.webp"
+      "photo": "assets/recipes/s41.webp",
+      "rest": 30
     },
     {
       "id": "s42",
@@ -39182,7 +39190,8 @@ window.__DATA_RECIPES = {
         "Sauce : retire l'excédent de graisse de la poêle (garde 1 c.à.s). Émince l'échalote, fais-la revenir dans la graisse 2 min. Déglace au vinaigre balsamique (laisse réduire 30 sec), ajoute miel, bouillon, romarin. Laisse réduire 4-5 min jusqu'à consistance sirupeuse.",
         "Tranche le magret en biais (à contre-fil), tranches d'1 cm. Dispose sur l'assiette, nappe de sauce. Sers avec les haricots verts à côté."
       ],
-      "photo": "assets/recipes/d143.webp"
+      "photo": "assets/recipes/d143.webp",
+      "rest": 30
     },
     {
       "id": "d144",
@@ -40373,7 +40382,8 @@ window.__DATA_RECIPES = {
         "Sors le filet du four. ⚠ ÉTAPE CRUCIALE : couvre de papier alu et laisse reposer 8-10 min. Pendant ce repos, les jus se répartissent dans la viande (sinon ils s'écoulent à la coupe et la viande sèche).",
         "Tranche le filet en biais, en tranches d'1,5 cm. Dispose sur l'assiette avec les haricots verts. Le bœuf s'effiloche presque tellement il est tendre."
       ],
-      "photo": "assets/recipes/d148.webp"
+      "photo": "assets/recipes/d148.webp",
+      "rest": 30
     },
     {
       "id": "l146",
@@ -41644,7 +41654,8 @@ window.__DATA_RECIPES = {
         "Dispose les brochettes sur une assiette. Saupoudre de graines de sésame noir (effet visuel contrastant avec le rose du saumon et le vert de l'avocat).",
         "Sers frais immédiatement (le saumon mariné continue de \"cuire\" sous l'effet du citron, ne pas attendre)."
       ],
-      "photo": "assets/recipes/s49.webp"
+      "photo": "assets/recipes/s49.webp",
+      "rest": 30
     },
     {
       "id": "s50",
@@ -41751,7 +41762,8 @@ window.__DATA_RECIPES = {
         "Saupoudre de graines de sésame. Décore d'un brin d'aneth ou de ciboulette par cuillère.",
         "Pose les cuillères sur un plateau de service. Sers immédiatement (le tartare se tient 30 min max, après le saumon \"cuit\" trop sous le citron)."
       ],
-      "photo": "assets/recipes/s50.webp"
+      "photo": "assets/recipes/s50.webp",
+      "rest": 30
     },
     {
       "id": "s51",
@@ -42509,7 +42521,8 @@ window.__DATA_RECIPES = {
         "Coupe le carré en côtelettes individuelles (entre les os).",
         "Dresse : un beau dôme de purée de petits pois sur l'assiette, 2 côtelettes par personne posées dessus, quelques feuilles de menthe. Verse sur le tout les jus de cuisson restés dans le plat."
       ],
-      "photo": "assets/recipes/d150.webp"
+      "photo": "assets/recipes/d150.webp",
+      "rest": 30
     },
     {
       "id": "d151",
@@ -44080,7 +44093,8 @@ window.__DATA_RECIPES = {
         "Couvre et laisse macérer 30 min minimum au frais (les saveurs se mélangent).",
         "Au moment de servir, parsème de menthe ciselée et de pistaches concassées. Décore de feuilles de menthe entières. Sers très frais."
       ],
-      "photo": "assets/recipes/des53.webp"
+      "photo": "assets/recipes/des53.webp",
+      "rest": 30
     },
     {
       "id": "b55",
@@ -52802,7 +52816,8 @@ window.__DATA_RECIPES = {
         "Au moment de servir : verse la granola dans un bol, recouvre de skyr + myrtilles fraîches.",
         "Astuce batch : multiplie les quantités pour remplir une plaque entière et garde la granola en bocal. Bien moins chère que les bonnes versions sans sucre raffiné du commerce."
       ],
-      "photo": "assets/recipes/b64.webp"
+      "photo": "assets/recipes/b64.webp",
+      "rest": 30
     },
     {
       "id": "b65",
@@ -54131,7 +54146,8 @@ window.__DATA_RECIPES = {
         "Mange immédiatement : ajoute une poignée de pousses de soja (qui restent croquantes), des herbes, presse du lime, pioche tout dans le bouillon. C'est le pho authentique : tu construis chaque bouchée à ton goût.",
         "À 4 €/portion, c'est 1/3 du prix d'un pho restaurant."
       ],
-      "photo": "assets/recipes/l177.webp"
+      "photo": "assets/recipes/l177.webp",
+      "rest": 30
     },
     {
       "id": "d183",
@@ -58703,7 +58719,8 @@ window.__DATA_RECIPES = {
         "Conservation : dans un bocal hermétique, 3 semaines.",
         "Au moment du petit-déjeuner : dans un bol, dépose le skyr, parsème 4-5 c.à.s de granola, ajoute les fruits rouges sur le dessus. C'est l'équivalent italien du petit-déjeuner « yogurt e cereali » qu'on retrouve dans les cafés de Milan."
       ],
-      "photo": "assets/recipes/b82.webp"
+      "photo": "assets/recipes/b82.webp",
+      "rest": 30
     },
     {
       "id": "b83",
@@ -71292,7 +71309,8 @@ window.__DATA_RECIPES = {
         "Verse l'agua fresca par-dessus. Décore avec 1-2 feuilles de basilic entières + 1 feuille de menthe + un zeste de citron vert + une mini pincée de piment d'Espelette saupoudrée sur le dessus (technique : le piment doux mexicain en surface = le petit chic typique 'salt and chile' qui réveille les papilles).",
         "Plante une paille dans chaque verre. Sers immédiatement glacé. Les aguas frescas (eaux fraîches) sont les boissons-desserts iconiques de la rue mexicaine — vendues dans tous les marchés (Mercado de la Merced, Mexico) dans des grandes jarras (carafes en verre). Sandía (pastèque) est avec hibiscus (Jamaica) et chia la plus populaire. Festif été pour BBQ, fiesta, apéritif sans alcool (technique pour transformer en cocktail : 30 ml de tequila ou mezcal = 'sandía margarita'). Ultra hydratant (pastèque = 91 % eau), 70 kcal seulement, CG basse. Riche en lycopène (antioxydant, plus que la tomate cuite !), citrulline (récupération musculaire), vitamine C, antioxydants (basilic, menthe, piment)."
       ],
-      "photo": "assets/recipes/des97.webp"
+      "photo": "assets/recipes/des97.webp",
+      "rest": 30
     },
     {
       "id": "s93",
@@ -77038,7 +77056,8 @@ window.__DATA_RECIPES = {
         "Dans un saladier, mélange délicatement : saumon + avocat + oignons nouveaux émincés + 2/3 de la coriandre ciselée + sauce. Goûte, ajuste sel/citron.",
         "Dressage en cuillères chinoises (8-12 cuillères) ou petites verrines : dépose 1-2 c.à.s de tartare par cuillère. Parsème de sésame noir et blanc + coriandre entière. Sers immédiatement très frais. Snack-apéro asiatique-fusion festif, signature des restos modernes."
       ],
-      "photo": "assets/recipes/s113.webp"
+      "photo": "assets/recipes/s113.webp",
+      "rest": 30
     },
     {
       "id": "s114",
@@ -81289,7 +81308,9 @@ window.__DATA_RECIPES = {
         "Enfourne 20-25 minutes en retournant à mi-cuisson : doré croustillant à l'extérieur, fondant dedans.",
         "Sers tiède avec des quartiers de citron à presser et une sauce yaourt-tahini en option."
       ],
-      "photo": "assets/recipes/s128.webp"
+      "photo": "assets/recipes/s128.webp",
+      "rest": 240,
+      "advance": "4h"
     },
     {
       "id": "des128",
@@ -101616,7 +101637,9 @@ window.__DATA_RECIPES = {
         "Enfourne 30 à 35 min : le flan est pris quand il est juste tremblotant au centre.",
         "Laisse refroidir puis place au frais au moins 1h avant de servir."
       ],
-      "photo": "assets/recipes/des177.webp"
+      "photo": "assets/recipes/des177.webp",
+      "rest": 60,
+      "advance": "1h"
     },
     {
       "id": "l246",
@@ -110061,7 +110084,9 @@ window.__DATA_RECIPES = {
         "Reverse la fécule délayée, remets sur feu doux et fouette 2-3 min : le budino épaissit comme une crème.",
         "Répartis dans des ramequins et laisse prendre au frais au moins 2h."
       ],
-      "photo": "assets/recipes/des179.webp"
+      "photo": "assets/recipes/des179.webp",
+      "rest": 120,
+      "advance": "2h"
     },
     {
       "id": "des180",
@@ -110745,7 +110770,9 @@ window.__DATA_RECIPES = {
         "Hors du feu, parfume avec l'eau de fleur d'oranger.",
         "Répartis dans des coupes, saupoudre d'un voile de cannelle et place au frais au moins 2h. Sers froid."
       ],
-      "photo": "assets/recipes/des189.webp"
+      "photo": "assets/recipes/des189.webp",
+      "rest": 120,
+      "advance": "2h"
     },
     {
       "id": "s161",
@@ -110853,7 +110880,8 @@ window.__DATA_RECIPES = {
         "Place 30 min au frais pour qu'elles raffermissent.",
         "Se conservent 1 semaine dans une boîte au frigo (parfait pour un coup de barre l'après-midi)."
       ],
-      "photo": "assets/recipes/s162.webp"
+      "photo": "assets/recipes/s162.webp",
+      "rest": 30
     },
     {
       "id": "s163",
@@ -124021,7 +124049,9 @@ window.__DATA_RECIPES = {
         "Goûte : la soupe doit rester peu sucrée, ajuste avec un filet de sirop d'érable si besoin.",
         "Sers tiède ou bien frais dans de petits bols, selon tes goûts."
       ],
-      "photo": "assets/recipes/des206.webp"
+      "photo": "assets/recipes/des206.webp",
+      "rest": 480,
+      "advance": "veille"
     },
     {
       "id": "des207",
@@ -126573,7 +126603,9 @@ window.__DATA_RECIPES = {
         "Lisse le dessus avec le dos d'une cuillère.",
         "Place au réfrigérateur au moins 1 heure avant de servir, pour qu'elle se raffermisse légèrement."
       ],
-      "photo": "assets/recipes/des211.webp"
+      "photo": "assets/recipes/des211.webp",
+      "rest": 60,
+      "advance": "1h"
     },
     {
       "id": "l357",
@@ -126665,7 +126697,8 @@ window.__DATA_RECIPES = {
         "Pendant la cuisson, mélange la roquette avec le jus de citron, un filet d'huile d'olive, du sel et du poivre.",
         "Découpe la farinata en parts, dispose les copeaux de parmesan dessus et accompagne de la salade de roquette."
       ],
-      "photo": "assets/recipes/l357.webp"
+      "photo": "assets/recipes/l357.webp",
+      "rest": 30
     },
     {
       "id": "l358",
@@ -131655,7 +131688,8 @@ window.__DATA_RECIPES = {
         "Termine par des copeaux de parmesan : passe un économe ou un couteau à fromage sur le bloc de parmesan pour obtenir de fines lamelles.",
         "Sers immédiatement, bien frais."
       ],
-      "photo": "assets/recipes/l378.webp"
+      "photo": "assets/recipes/l378.webp",
+      "rest": 30
     },
     {
       "id": "l379",
@@ -135869,7 +135903,9 @@ window.__DATA_RECIPES = {
         "Mets au réfrigérateur au moins 1 heure pour que la mousse prenne et refroidisse bien.",
         "Juste avant de servir, parsème quelques grains de fleur de sel sur le dessus : c'est ce qui fait le côté « fête » du dessert."
       ],
-      "photo": "assets/recipes/des229.webp"
+      "photo": "assets/recipes/des229.webp",
+      "rest": 60,
+      "advance": "1h"
     },
     {
       "id": "des230",
@@ -138814,7 +138850,8 @@ window.__DATA_RECIPES = {
         "Verse le gaspacho dans un bol ou un verre, et place au réfrigérateur 30 minutes minimum pour qu'il soit bien frais.",
         "Au moment de servir, émiette la feta sur le dessus et parsème de feuilles de menthe fraîche ciselées."
       ],
-      "photo": "assets/recipes/l403.webp"
+      "photo": "assets/recipes/l403.webp",
+      "rest": 30
     },
     {
       "id": "d386",
@@ -141919,7 +141956,8 @@ window.__DATA_RECIPES = {
         "Verse la soupe froide dans des bols. Coupe l'œuf dur en petits dés et répartis-les dessus.",
         "Parseme de dés de jambon de volaille et d'un dernier filet d'huile d'olive avant de servir."
       ],
-      "photo": "assets/recipes/l415.webp"
+      "photo": "assets/recipes/l415.webp",
+      "rest": 30
     },
     {
       "id": "l416",

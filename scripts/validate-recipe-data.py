@@ -251,6 +251,8 @@ def main():
         def info(self, *a): pass
     rep = _Rep()
     lint.check_allergens_consistency(recipes, rep)
+    # V2.171.4 — attente obligatoire écrite dans les étapes mais absente de `rest`.
+    lint.check_steps_rest(recipes, rep)
     for rid, msg in rep.errs:
         all_results.append({"id": rid, "name": next((r.get("name", "?")[:50] for r in recipes if r.get("id") == rid), "?"),
                             "errors": [msg], "warnings": []})

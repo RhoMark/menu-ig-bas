@@ -16,7 +16,8 @@ Usage :
  7. CG estimée par recette (bloque si > seuil mealType)
  8. Couverture data-glycemic (ingrédients hors base signalés)
  9. Macros minimales (≥80% ingrédients calculables)
-10. rest/advance cohérents
+10. rest/advance cohérents, et toute attente obligatoire écrite dans les étapes
+    (frigo, repos, trempage, congélateur…) reportée dans `rest` / `advance`
 11. Doublons (Jaccard sur ingrédients vs catalogue existant)
 12. Saisonnalité (avertit si la saison à venir n'est pas couverte)
 
@@ -578,6 +579,52 @@ def check_rest_advance(recipes, report):
         if rest is not None and rest >= 120 and not r.get("advance"):
             report.err(rid, f"rest={rest} min ≥120 mais champ `advance` manquant")
 
+# Attente obligatoire écrite dans les étapes mais absente de `rest` (retour HedgeX
+# 2026-12-07 : mhalbi « au frais au moins 2h » sans rest → recette impossible à
+# servir à l'heure). L'app n'affiche « ❄ Repos » et « ⏰ à l'avance » que si les
+# champs sont remplis : le texte seul ne prévient pas l'utilisateur.
+_WAIT_RE = re.compile(r"(frais|frigo|réfrigérateur|congélateur|repos|reposer|repose|mariner|macérer|macère|tremper|trempage|"
+                      r"lever|pousser|refroidir|figer|prendre|infuser|égoutter|gonfler|durcir|raffermi|dégorger|réserve|tiédir|saumure)")
+# Attente facultative, conditionnelle, ou simple conseil de conservation : pas une contrainte.
+_SOFT_OPT_RE = re.compile(r"(idéal|encore mieux|meilleur)")  # annulé par « minimum » / « au moins »
+_OPT_RE = re.compile(r"(si tu|si ta|si ton|si possible|immédiatement,? ou|se garde|se conserve|conserve|"
+                     r"astuce|peut être|peuvent être|peut se|jusqu'à|facultati|pour gagner du temps|restes?\b|lunchbox|batch|"
+                     r"ou laisse|ou garde|ou frais|surgelé|congelé|immédiatement|si ce n|dans les \d|maximum)")
+_COOK_RE = re.compile(r"(cuire|cuisson|au four|mijote|bouillir|à feu|poêle|enfourne)")
+_COLD_RE = re.compile(r"(frais|frigo|réfrigér|congél|repos|mariner|tremper|lever|pousser)")
+_DUR_RE = re.compile(r"(\d+(?:[,.]\d+)?)(?:\s*(?:-|à)\s*\d+(?:[,.]\d+)?)?\s*(h\b|heures?|min\b|minutes?)")
+_NIGHT_RE = re.compile(r"(une nuit|toute la nuit|la veille|nuit entière)")
+
+def required_wait_minutes(recipe):
+    """Plus longue attente OBLIGATOIRE (≥ 30 min) écrite dans les étapes, et la phrase qui la porte."""
+    best, where = 0, ""
+    for step in recipe.get("steps", []):
+        for sent in re.split(r"(?<=[.!;])\s+", step):
+            sl = sent.lower()
+            # « La veille (ou 15 min avant) » : on retient la variante la plus courte,
+            # donc la nuit ne compte que si elle n'a pas d'alternative entre parenthèses.
+            no_alt = re.sub(r"\(\s*ou [^)]*\)", "", sl)
+            # « minimum » / « au moins » rend l'attente obligatoire même si un « idéalement » suit.
+            if not _WAIT_RE.search(sl) or _OPT_RE.search(sl) or (_SOFT_OPT_RE.search(sl) and not re.search(r"(minimum|au moins)", sl)):
+                continue
+            if _COOK_RE.search(sl) and not _COLD_RE.search(sl):
+                continue
+            # Une durée de cuisson (« laisse cuire 30 min ») n'est pas une attente.
+            durs = [float(m.group(1).replace(",", ".")) * (60 if m.group(2).startswith("h") else 1)
+                    for m in _DUR_RE.finditer(sl) if not _COOK_RE.search(sl[max(0, m.start() - 25):m.start()])]
+            v = min(durs) if durs else (480 if _NIGHT_RE.search(no_alt) else 0)
+            if v >= 30 and v > best:
+                best, where = v, sent.strip()
+    return int(best), where
+
+def check_steps_rest(recipes, report):
+    for r in recipes:
+        need, where = required_wait_minutes(r)
+        rest = r.get("rest") or 0
+        if need and rest < need * 0.8:
+            report.err(r.get("id", "?"), f"les étapes imposent ~{need} min d'attente (« {where[:90]} ») "
+                                         f"mais rest={rest} : renseigner `rest` (et `advance` si ≥ 120 min)")
+
 # V2.99.x — Unités d'ingrédients pièges (retour HedgeX 2026-06-03).
 # Certains ingrédients ont un `weightPerPiece` = pièce vendue (tête, botte) alors
 # que la recette en utilise une sous-unité. Ex : "Ail" en "u" = 1 tête (100 g) →
@@ -718,6 +765,7 @@ def main():
     check_cg_threshold(lot, glyc_map, report)
     check_glycemic_coverage(lot, glyc_map, report, all_missing)
     check_rest_advance(lot, report)
+    check_steps_rest(lot, report)
     check_ingredient_units(lot, report)
     check_doublons(lot, existing_recipes, report)
     check_seasonality(lot, report)
