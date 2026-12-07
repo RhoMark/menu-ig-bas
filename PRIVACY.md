@@ -1,6 +1,6 @@
 # Politique de confidentialité — La Mijoterie
 
-**Dernière mise à jour : 5 décembre 2026 (V2.170.0)**
+**Dernière mise à jour : 7 décembre 2026 (V2.172.1)**
 
 Cette page décrit comment l'application **La Mijoterie** gère tes données. Le principe directeur est simple : **tes données restent sur ton appareil**, et rien n'en sort sans que tu le décides. Quand tu le décides (code de transfert, synchro entre appareils), elles partent **chiffrées sur ton appareil** : le serveur ne peut pas les lire.
 
@@ -148,7 +148,7 @@ L'application peut être utilisée pour planifier des repas pour des enfants (me
 
 ## 📞 Contact
 
-Pour toute question sur cette politique : **contact@lamijoterie.eu**.
+Pour toute question sur cette politique ou sur tes données : **confidentialite@lamijoterie.eu**.
 
 Tu peux aussi adresser une réclamation à la CNIL (www.cnil.fr).
 
