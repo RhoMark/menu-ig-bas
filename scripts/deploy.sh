@@ -80,7 +80,7 @@ fi
 
 # ---------- Préparation ----------
 if [ "$TARGET" = "site" ]; then
-  PATHS=(site scripts/build-site.sh icon-source.svg icon-192.png apple-touch-icon.png vendor/fonts assets/recipes)
+  PATHS=(site scripts/build-site.sh icon-source.svg icon-192.png icon-1024.png apple-touch-icon.png vendor/fonts assets/recipes)
 else
   PATHS=("${APP_FILES[@]}")
 fi
