@@ -39,3 +39,6 @@ __pycache__/
 
 # --- Essais de visuels du site (captures, maquettes) — privés, jamais déployés ---
 site/visuels/
+
+# --- Vidéos d'exemple d'autres apps (inspiration, droits tiers) — jamais commitées ---
+Exemple vidéo Tuto/
