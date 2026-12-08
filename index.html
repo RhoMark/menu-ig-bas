@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>La Mijoterie — V2.174.1</title>
+<title>La Mijoterie — V2.175.0</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- PWA : permet l'installation sur l'écran d'accueil iOS / Android -->
 <link rel="manifest" href="manifest.json">
@@ -83,7 +83,7 @@ if ("serviceWorker" in navigator) {
      dépendance CDN runtime. Le fichier tailwind.css est compilé depuis
      tailwind-input.css via la CLI tailwindcss (voir CLAUDE.md pour
      procédure rebuild après changement de classes dans index.html). -->
-<link rel="stylesheet" href="tailwind.css?v=2.174.1">
+<link rel="stylesheet" href="tailwind.css?v=2.175.0">
 <script>
   // V2.16.0 — Mode sombre/clair via classe `dark` sur <html>
   // Configuration Tailwind : mode `class` (toggle manuel) configuré dans
@@ -766,7 +766,7 @@ if ("serviceWorker" in navigator) {
       "qa": [
         {
           "q": "Comment installer l'app sur mon téléphone ?",
-          "a": "iOS (Safari) : ouvre menu-ig-bas dans Safari → bouton Partager → « Sur l'écran d'accueil ». Android (Chrome/Brave) : menu ⋮ → « Installer l'application » ou « Ajouter à l'écran d'accueil ». Desktop (Chrome/Edge/Brave) : icône d'installation 💻 dans la barre d'adresse, ou menu → « Installer La Mijoterie ». Une fois installée, l'app apparaît comme une vraie app native."
+          "a": "iPhone / iPad : ouvre app.lamijoterie.eu dans Safari → bouton Partager (selon la version d'iOS, il est dans le menu « ⋯ ») → « Sur l'écran d'accueil ». Android : ouvre app.lamijoterie.eu dans Chrome → menu ⋮ → « Ajouter à l'écran d'accueil » → « Installer » (un tuto vidéo le montre pas à pas : Plus → Aide → Tutos vidéo). Ordinateur (Chrome/Edge/Brave) : icône d'installation dans la barre d'adresse, ou menu → « Installer La Mijoterie ». Une fois installée, l'app s'ouvre en plein écran depuis son icône, comme une app classique."
         },
         {
           "q": "Pourquoi l'app fonctionne hors connexion ?",
@@ -789,7 +789,7 @@ if ("serviceWorker" in navigator) {
       "qa": [
         {
           "q": "Y a-t-il des tutos vidéo ?",
-          "a": "Oui : menu « Plus » → Aide → Tutos vidéo. Huit vidéos de moins d'une minute, filmées dans l'app avec une famille fictive et lisibles en plein écran sur téléphone : découvrir l'app, créer ton foyer, le menu de la semaine, la liste de courses, cuisiner une recette, ajouter un 2e appareil, le kit de secours et recevoir (invités, apéro, fête). Elles sont hébergées par La Mijoterie (aucun service tiers, aucun pistage) et ne se téléchargent que si tu en ouvres une : il faut donc une connexion pour les regarder."
+          "a": "Oui : menu « Plus » → Aide → Tutos vidéo. Neuf vidéos de moins d'une minute, lisibles en plein écran sur téléphone : installer l'app sur Android (filmé sur un vrai téléphone Android), puis, filmées dans l'app avec une famille fictive : découvrir l'app, créer ton foyer, le menu de la semaine, la liste de courses, cuisiner une recette, ajouter un 2e appareil, le kit de secours et recevoir (invités, apéro, fête). Elles sont hébergées par La Mijoterie (aucun service tiers, aucun pistage) et ne se téléchargent que si tu en ouvres une : il faut donc une connexion pour les regarder."
         },
         {
           "q": "✨ Nouvelle interface : qu'est-ce qui change, et comment revenir à l'ancienne ?",
@@ -12066,7 +12066,7 @@ if ("serviceWorker" in navigator) {
      disponible au démarrage. Lecture/écriture : scripts/recipes_store.py. -->
 <!-- V2.140.2 — ?v= (bumpé par scripts/bump-version.sh) : une page à jour ne doit JAMAIS lire un
      catalogue périmé resté dans le cache de l'ancienne version (SW). -->
-<script src="data/recipes.js?v=2.174.1"></script>
+<script src="data/recipes.js?v=2.175.0"></script>
 <script type="text/babel" data-presets="env,react">
 // ============================================================================
 // MENU IG BAS — V1
@@ -20442,6 +20442,7 @@ function TopBar({view, setView}) {
 // lecteur plein écran. Rien n'est téléchargé avant d'ouvrir une vidéo (hors
 // affiches). Non mis en cache hors-ligne (sw.js).
 const TUTO_VIDEOS = [
+  {id: "09-installer-android", title: "Installer l'app sur Android", desc: "Chrome → menu ⋮ → « Ajouter à l'écran d'accueil ».", sec: 23},
   {id: "01-decouvrir", title: "Découvrir La Mijoterie", desc: "Menu, recettes, courses, allergies, synchro : le tour de l'app.", sec: 42},
   {id: "02-foyer",     title: "Créer ton foyer", desc: "Ajouter un membre, son profil santé et ses allergies.", sec: 33},
   {id: "03-menu",      title: "Ton menu de la semaine", desc: "Générer, remplacer un plat, verrouiller, régénérer.", sec: 24},
@@ -20472,7 +20473,7 @@ function TutoVideosView() {
       <div className="bg-surface rounded-card shadow-card border border-line p-5">
         <h2 className="font-title text-3xl font-semibold text-ink mb-2">Tutos vidéo</h2>
         <p className="text-sm text-muted">
-          Chaque fonction en moins d'une minute, filmée dans l'app avec une famille fictive. Touche une
+          Chaque fonction en moins d'une minute, filmée dans l'app avec une famille fictive (et l'installation, sur un vrai téléphone). Touche une
           vidéo pour la regarder en plein écran. Elles sont muettes et hébergées par La Mijoterie : rien
           ne se charge avant que tu en ouvres une, et aucun service tiers n'est contacté. Une connexion
           est nécessaire pour les regarder.
