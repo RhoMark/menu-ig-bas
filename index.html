@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>La Mijoterie — V2.173.0</title>
+<title>La Mijoterie — V2.174.0</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- PWA : permet l'installation sur l'écran d'accueil iOS / Android -->
 <link rel="manifest" href="manifest.json">
@@ -83,7 +83,7 @@ if ("serviceWorker" in navigator) {
      dépendance CDN runtime. Le fichier tailwind.css est compilé depuis
      tailwind-input.css via la CLI tailwindcss (voir CLAUDE.md pour
      procédure rebuild après changement de classes dans index.html). -->
-<link rel="stylesheet" href="tailwind.css?v=2.173.0">
+<link rel="stylesheet" href="tailwind.css?v=2.174.0">
 <script>
   // V2.16.0 — Mode sombre/clair via classe `dark` sur <html>
   // Configuration Tailwind : mode `class` (toggle manuel) configuré dans
@@ -789,7 +789,7 @@ if ("serviceWorker" in navigator) {
       "qa": [
         {
           "q": "Y a-t-il des tutos vidéo ?",
-          "a": "Oui : menu « Plus » → Aide → Tutos vidéo. Huit vidéos de 20 à 45 secondes, filmées dans l'app avec une famille fictive : découvrir l'app, créer ton foyer, le menu de la semaine, la liste de courses, cuisiner une recette, ajouter un 2e appareil, le kit de secours et recevoir (invités, apéro, fête). Elles sont hébergées par La Mijoterie (aucun service tiers, aucun pistage) et ne se téléchargent que si tu appuies sur lecture : il faut donc une connexion pour les regarder."
+          "a": "Oui : menu « Plus » → Aide → Tutos vidéo. Huit vidéos de moins d'une minute, filmées dans l'app avec une famille fictive et lisibles en plein écran sur téléphone : découvrir l'app, créer ton foyer, le menu de la semaine, la liste de courses, cuisiner une recette, ajouter un 2e appareil, le kit de secours et recevoir (invités, apéro, fête). Elles sont hébergées par La Mijoterie (aucun service tiers, aucun pistage) et ne se téléchargent que si tu en ouvres une : il faut donc une connexion pour les regarder."
         },
         {
           "q": "✨ Nouvelle interface : qu'est-ce qui change, et comment revenir à l'ancienne ?",
@@ -12066,7 +12066,7 @@ if ("serviceWorker" in navigator) {
      disponible au démarrage. Lecture/écriture : scripts/recipes_store.py. -->
 <!-- V2.140.2 — ?v= (bumpé par scripts/bump-version.sh) : une page à jour ne doit JAMAIS lire un
      catalogue périmé resté dans le cache de l'ancienne version (SW). -->
-<script src="data/recipes.js?v=2.173.0"></script>
+<script src="data/recipes.js?v=2.174.0"></script>
 <script type="text/babel" data-presets="env,react">
 // ============================================================================
 // MENU IG BAS — V1
@@ -20438,59 +20438,79 @@ function TopBar({view, setView}) {
 
 // V2.173.0 — Tutos vidéo (Aide → Tutos vidéo). Fichiers auto-hébergés dans
 // assets/tutos/ (même origine : aucun service tiers, aucun pistage), générés
-// par le skill video-tuto. preload="none" : rien n'est téléchargé avant
-// d'appuyer sur lecture. Non mis en cache hors-ligne (sw.js).
+// par le skill video-tuto, en écran plein vertical (V2.174.0) : vignettes puis
+// lecteur plein écran. Rien n'est téléchargé avant d'ouvrir une vidéo (hors
+// affiches). Non mis en cache hors-ligne (sw.js).
 const TUTO_VIDEOS = [
-  {id: "01-decouvrir", title: "Découvrir La Mijoterie", desc: "Menu, recettes, courses, allergies, synchro : le tour de l'app.", sec: 39},
+  {id: "01-decouvrir", title: "Découvrir La Mijoterie", desc: "Menu, recettes, courses, allergies, synchro : le tour de l'app.", sec: 42},
   {id: "02-foyer",     title: "Créer ton foyer", desc: "Ajouter un membre, son profil santé et ses allergies.", sec: 33},
   {id: "03-menu",      title: "Ton menu de la semaine", desc: "Générer, remplacer un plat, verrouiller, régénérer.", sec: 24},
   {id: "04-courses",   title: "La liste de courses", desc: "Cocher ce que tu as, les rayons, envoyer la liste.", sec: 21},
-  {id: "05-recette",   title: "Cuisiner une recette", desc: "Quantités, étapes, « Cuisiné » et notes.", sec: 21},
-  {id: "06-appareil",  title: "Ajouter un 2e appareil", desc: "Partager ton foyer chiffré avec un autre téléphone.", sec: 39},
-  {id: "07-secours",   title: "Le kit de secours", desc: "Tout retrouver si tu perds tes appareils.", sec: 33},
-  {id: "08-reception", title: "Recevoir : invités, apéro, fête", desc: "Invités ponctuels, apéro dînatoire, mode fête.", sec: 46},
+  {id: "05-recette",   title: "Cuisiner une recette", desc: "Quantités, étapes, « Cuisiné » et notes.", sec: 22},
+  {id: "06-appareil",  title: "Ajouter un 2e appareil", desc: "Partager ton foyer chiffré avec un autre téléphone.", sec: 40},
+  {id: "07-secours",   title: "Le kit de secours", desc: "Tout retrouver si tu perds tes appareils.", sec: 34},
+  {id: "08-reception", title: "Recevoir : invités, apéro, fête", desc: "Invités ponctuels, apéro dînatoire, mode fête.", sec: 47},
 ];
 
 function TutoVideosView() {
-  const [failed, setFailed] = useState(() => new Set());
-  const ref = useRef({});
-  // Une seule vidéo joue à la fois.
-  const onPlay = id => Object.entries(ref.current).forEach(([k, v]) => { if (k !== id && v && !v.paused) v.pause(); });
+  const [open, setOpen] = useState(null);     // tuto en cours de lecture (lecteur plein écran)
+  const [failed, setFailed] = useState(false);
+  const close = () => { setOpen(null); setFailed(false); };
+  useEffect(() => {
+    if (!open) return;
+    const onKey = e => { if (e.key === "Escape") close(); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
   return (
     <div className="space-y-4">
       <div className="bg-surface rounded-card shadow-card border border-line p-5">
         <h2 className="font-title text-3xl font-semibold text-ink mb-2">Tutos vidéo</h2>
         <p className="text-sm text-muted">
-          Chaque fonction en moins d'une minute, filmée dans l'app avec une famille fictive. Les vidéos
-          sont muettes et hébergées par La Mijoterie : rien ne se charge avant que tu appuies sur lecture,
-          et aucun service tiers n'est contacté. Une connexion est nécessaire pour les regarder.
+          Chaque fonction en moins d'une minute, filmée dans l'app avec une famille fictive. Touche une
+          vidéo pour la regarder en plein écran. Elles sont muettes et hébergées par La Mijoterie : rien
+          ne se charge avant que tu en ouvres une, et aucun service tiers n'est contacté. Une connexion
+          est nécessaire pour les regarder.
         </p>
       </div>
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         {TUTO_VIDEOS.map(v => (
-          <div key={v.id} className="bg-surface rounded-card shadow-card border border-line overflow-hidden">
-            {failed.has(v.id) ? (
-              <div className="aspect-video flex items-center justify-center p-4 text-center text-sm text-muted bg-surface-2">
-                Vidéo indisponible hors connexion. Réessaie une fois en ligne.
-              </div>
-            ) : (
-              <video ref={e => { ref.current[v.id] = e; }} className="w-full aspect-video bg-black block"
-                src={`assets/tutos/${v.id}.mp4`} poster={`assets/tutos/${v.id}.webp`}
-                controls preload="none" playsInline muted disablePictureInPicture
-                aria-label={`Tuto vidéo : ${v.title}`}
-                onPlay={() => onPlay(v.id)}
-                onError={() => setFailed(s => new Set(s).add(v.id))} />
-            )}
-            <div className="p-3">
-              <div className="flex items-baseline justify-between gap-2">
-                <h3 className="font-semibold text-ink">{v.title}</h3>
-                <span className="text-xs text-muted flex-shrink-0">{v.sec} s</span>
-              </div>
-              <p className="text-sm text-muted mt-0.5">{v.desc}</p>
+          <button key={v.id} onClick={() => setOpen(v)} aria-label={`Regarder le tuto : ${v.title}`}
+            className="text-left bg-surface rounded-card shadow-card border border-line overflow-hidden hover:shadow-lg transition">
+            <div className="relative aspect-[9/16] bg-surface-2">
+              <img src={`assets/tutos/${v.id}.webp`} alt="" loading="lazy" className="w-full h-full object-cover" />
+              <span className="absolute inset-0 flex items-center justify-center">
+                <span className="w-14 h-14 rounded-full bg-black/55 text-white flex items-center justify-center">
+                  <svg viewBox="0 0 24 24" className="w-7 h-7 ml-1" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" /></svg>
+                </span>
+              </span>
+              <span className="absolute bottom-2 right-2 text-xs font-semibold text-white bg-black/60 rounded px-1.5 py-0.5">{v.sec} s</span>
             </div>
-          </div>
+            <div className="p-2.5">
+              <h3 className="font-semibold text-ink text-sm leading-snug">{v.title}</h3>
+              <p className="text-xs text-muted mt-0.5">{v.desc}</p>
+            </div>
+          </button>
         ))}
       </div>
+      {/* Portail vers <body> : un ancêtre animé (transform) décalerait le « fixed ». */}
+      {open && ReactDOM.createPortal(
+        <div className="fixed inset-0 z-[70] bg-black/95 flex items-center justify-center" onClick={close}
+          role="dialog" aria-modal="true" aria-label={`Tuto vidéo : ${open.title}`}>
+          {failed ? (
+            <p className="text-white text-center px-6">Vidéo indisponible hors connexion. Réessaie une fois en ligne.</p>
+          ) : (
+            <video key={open.id} className="max-h-full max-w-full h-full w-auto object-contain"
+              src={`assets/tutos/${open.id}.mp4`} poster={`assets/tutos/${open.id}.webp`}
+              autoPlay controls playsInline muted disablePictureInPicture
+              onClick={e => e.stopPropagation()} onError={() => setFailed(true)} />
+          )}
+          <button onClick={close} aria-label="Fermer la vidéo"
+            className="absolute top-3 right-3 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white text-2xl leading-none flex items-center justify-center"
+            style={{marginTop: "env(safe-area-inset-top)"}}>✕</button>
+        </div>,
+        document.body
+      )}
     </div>
   );
 }
@@ -21679,7 +21699,7 @@ function AttendanceDialog({day, meal, profile, current, onSave, onClose}) {
   const allMeals = ALL_MEALS.find(m => m.key === meal) || {label:meal, icon:""};
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" onClick={onClose}>
-      <div className="bg-white dark:bg-slate-800 rounded-lg shadow-xl border border-slate-200 dark:border-slate-700 p-5 max-w-md w-full" onClick={e=>e.stopPropagation()}>
+      <div className="bg-white dark:bg-slate-800 rounded-lg shadow-xl border border-slate-200 dark:border-slate-700 p-5 max-w-md w-full max-h-[90vh] overflow-y-auto" onClick={e=>e.stopPropagation()}>
         <div className="flex justify-between items-center mb-3">
           <h3 className="text-lg font-bold">Qui mange ? — {allMeals.icon} {allMeals.label} de {day}</h3>
           <button onClick={onClose} className="text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:text-slate-300">✕</button>
@@ -21735,7 +21755,7 @@ function GuestEditorDialog({day, meal, profile, currentGuests, currentNote, onSa
   };
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" onClick={onClose}>
-      <div className="bg-white dark:bg-slate-800 rounded-lg shadow-xl border border-slate-200 dark:border-slate-700 p-5 max-w-md w-full" onClick={e => e.stopPropagation()}>
+      <div className="bg-white dark:bg-slate-800 rounded-lg shadow-xl border border-slate-200 dark:border-slate-700 p-5 max-w-md w-full max-h-[90vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
         <div className="flex justify-between items-center mb-3">
           <h3 className="text-lg font-bold">🎉 Invités — {allMeals.icon} {allMeals.label} de {day}</h3>
           <button onClick={onClose} className="text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300">✕</button>
@@ -21830,7 +21850,7 @@ function AperoEditorDialog({day, meal, profile, currentApero, onSave, onClose}) 
   const mealLabel = selectedMeal === "lunch" ? "déjeuner" : "dîner";
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" onClick={onClose}>
-      <div className="bg-white dark:bg-slate-800 rounded-lg shadow-xl border border-slate-200 dark:border-slate-700 p-5 max-w-md w-full" onClick={e => e.stopPropagation()}>
+      <div className="bg-white dark:bg-slate-800 rounded-lg shadow-xl border border-slate-200 dark:border-slate-700 p-5 max-w-md w-full max-h-[90vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
         <div className="flex justify-between items-center mb-3">
           <h3 className="text-lg font-bold">🥂 Apéro — {day}</h3>
           <button onClick={onClose} className="text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300">✕</button>
