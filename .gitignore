@@ -42,3 +42,6 @@ site/visuels/
 
 # --- Vidéos d'exemple d'autres apps (inspiration, droits tiers) — jamais commitées ---
 Exemple vidéo Tuto/
+
+# --- Skills Claude du projet (outillage interne, contexte privé) ---
+.claude/skills/
