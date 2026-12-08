@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>La Mijoterie — V2.172.1</title>
+<title>La Mijoterie — V2.173.0</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- PWA : permet l'installation sur l'écran d'accueil iOS / Android -->
 <link rel="manifest" href="manifest.json">
@@ -83,7 +83,7 @@ if ("serviceWorker" in navigator) {
      dépendance CDN runtime. Le fichier tailwind.css est compilé depuis
      tailwind-input.css via la CLI tailwindcss (voir CLAUDE.md pour
      procédure rebuild après changement de classes dans index.html). -->
-<link rel="stylesheet" href="tailwind.css?v=2.172.1">
+<link rel="stylesheet" href="tailwind.css?v=2.173.0">
 <script>
   // V2.16.0 — Mode sombre/clair via classe `dark` sur <html>
   // Configuration Tailwind : mode `class` (toggle manuel) configuré dans
@@ -577,6 +577,10 @@ if ("serviceWorker" in navigator) {
           "a": "Trois fonctionnalités pour gérer les repas où tu reçois : (1) Invités ponctuels 🎉 — ajoute des convives sur un repas, les portions/budget sont ajustés automatiquement. (2) Apéro 🥂 — sec (3-5 amuses-bouches en plus du repas) ou dînatoire/déjeunatoire (8-10 bouchées-apéritives qui remplacent le repas). (3) Mode fête 🍾 — repas festif avec compensation glycémique automatique sur les jours adjacents (J-1 et J+1)."
         },
         {
+          "q": "Une vidéo pour voir le Module Réception en action ?",
+          "a": "Oui : Aide → Tutos vidéo → « Recevoir : invités, apéro, fête » montre en 45 secondes comment ajouter des invités sur un repas, créer un apéro dînatoire et activer le mode fête."
+        },
+        {
           "q": "Je cuisine une recette du catalogue pour plus ou moins de monde que le foyer : comment adapter les quantités ?",
           "a": "Ouvre la recette depuis la Bibliothèque : au-dessus des ingrédients, « 🏠 Qui mange ? » liste les membres du foyer (touche un prénom pour le retirer, par exemple pour cuisiner juste pour 2 ce soir), et « 👥 Ajouter des convives » propose les 4 catégories (adulte, adolescent, enfant, petit enfant). Chaque convive ajouté recalcule les quantités (aromates et épices augmentent moins vite, comme pour les invités du planning). L'impression, le PDF et le partage reprennent ces quantités. C'est ponctuel : rien n'est enregistré, et la liste de courses et le budget de la semaine ne changent pas. Pour un repas du planning, utilise plutôt le bouton 🎉 de la case."
         },
@@ -783,6 +787,10 @@ if ("serviceWorker" in navigator) {
       "label": "À propos",
       "icon": "ℹ",
       "qa": [
+        {
+          "q": "Y a-t-il des tutos vidéo ?",
+          "a": "Oui : menu « Plus » → Aide → Tutos vidéo. Huit vidéos de 20 à 45 secondes, filmées dans l'app avec une famille fictive : découvrir l'app, créer ton foyer, le menu de la semaine, la liste de courses, cuisiner une recette, ajouter un 2e appareil, le kit de secours et recevoir (invités, apéro, fête). Elles sont hébergées par La Mijoterie (aucun service tiers, aucun pistage) et ne se téléchargent que si tu appuies sur lecture : il faut donc une connexion pour les regarder."
+        },
         {
           "q": "✨ Nouvelle interface : qu'est-ce qui change, et comment revenir à l'ancienne ?",
           "a": "La nouvelle interface est maintenant celle par défaut : plus lisible, avec les photos des recettes, le planning jour par jour sur téléphone et l'onglet Suivi. Tes données ne changent pas : menus, notes, liste de courses et cases cochées sont les mêmes. Pour revenir à l'ancienne : menu Technique → « ✨ Interface » → « Revenir à l'interface classique ». Ce choix est retenu sur l'appareil, et tu peux revenir à la nouvelle interface au même endroit. Le choix est propre à chaque appareil : si tu avais déjà choisi l'interface classique, elle reste affichée."
@@ -12058,7 +12066,7 @@ if ("serviceWorker" in navigator) {
      disponible au démarrage. Lecture/écriture : scripts/recipes_store.py. -->
 <!-- V2.140.2 — ?v= (bumpé par scripts/bump-version.sh) : une page à jour ne doit JAMAIS lire un
      catalogue périmé resté dans le cache de l'ancienne version (SW). -->
-<script src="data/recipes.js?v=2.172.1"></script>
+<script src="data/recipes.js?v=2.173.0"></script>
 <script type="text/babel" data-presets="env,react">
 // ============================================================================
 // MENU IG BAS — V1
@@ -20168,6 +20176,9 @@ function App({initialState}) {
         {view === "faq" && (
           <FaqView />
         )}
+        {view === "videos" && (
+          <TutoVideosView />
+        )}
         {view === "settings" && (
           <SettingsView state={state} update={update} updateProfile={updateProfile} section={window.__V3_UI ? "settings" : "all"} />
         )}
@@ -20425,6 +20436,65 @@ function TopBar({view, setView}) {
   );
 }
 
+// V2.173.0 — Tutos vidéo (Aide → Tutos vidéo). Fichiers auto-hébergés dans
+// assets/tutos/ (même origine : aucun service tiers, aucun pistage), générés
+// par le skill video-tuto. preload="none" : rien n'est téléchargé avant
+// d'appuyer sur lecture. Non mis en cache hors-ligne (sw.js).
+const TUTO_VIDEOS = [
+  {id: "01-decouvrir", title: "Découvrir La Mijoterie", desc: "Menu, recettes, courses, allergies, synchro : le tour de l'app.", sec: 39},
+  {id: "02-foyer",     title: "Créer ton foyer", desc: "Ajouter un membre, son profil santé et ses allergies.", sec: 33},
+  {id: "03-menu",      title: "Ton menu de la semaine", desc: "Générer, remplacer un plat, verrouiller, régénérer.", sec: 24},
+  {id: "04-courses",   title: "La liste de courses", desc: "Cocher ce que tu as, les rayons, envoyer la liste.", sec: 21},
+  {id: "05-recette",   title: "Cuisiner une recette", desc: "Quantités, étapes, « Cuisiné » et notes.", sec: 21},
+  {id: "06-appareil",  title: "Ajouter un 2e appareil", desc: "Partager ton foyer chiffré avec un autre téléphone.", sec: 39},
+  {id: "07-secours",   title: "Le kit de secours", desc: "Tout retrouver si tu perds tes appareils.", sec: 33},
+  {id: "08-reception", title: "Recevoir : invités, apéro, fête", desc: "Invités ponctuels, apéro dînatoire, mode fête.", sec: 46},
+];
+
+function TutoVideosView() {
+  const [failed, setFailed] = useState(() => new Set());
+  const ref = useRef({});
+  // Une seule vidéo joue à la fois.
+  const onPlay = id => Object.entries(ref.current).forEach(([k, v]) => { if (k !== id && v && !v.paused) v.pause(); });
+  return (
+    <div className="space-y-4">
+      <div className="bg-surface rounded-card shadow-card border border-line p-5">
+        <h2 className="font-title text-3xl font-semibold text-ink mb-2">Tutos vidéo</h2>
+        <p className="text-sm text-muted">
+          Chaque fonction en moins d'une minute, filmée dans l'app avec une famille fictive. Les vidéos
+          sont muettes et hébergées par La Mijoterie : rien ne se charge avant que tu appuies sur lecture,
+          et aucun service tiers n'est contacté. Une connexion est nécessaire pour les regarder.
+        </p>
+      </div>
+      <div className="grid gap-4 md:grid-cols-2">
+        {TUTO_VIDEOS.map(v => (
+          <div key={v.id} className="bg-surface rounded-card shadow-card border border-line overflow-hidden">
+            {failed.has(v.id) ? (
+              <div className="aspect-video flex items-center justify-center p-4 text-center text-sm text-muted bg-surface-2">
+                Vidéo indisponible hors connexion. Réessaie une fois en ligne.
+              </div>
+            ) : (
+              <video ref={e => { ref.current[v.id] = e; }} className="w-full aspect-video bg-black block"
+                src={`assets/tutos/${v.id}.mp4`} poster={`assets/tutos/${v.id}.webp`}
+                controls preload="none" playsInline muted disablePictureInPicture
+                aria-label={`Tuto vidéo : ${v.title}`}
+                onPlay={() => onPlay(v.id)}
+                onError={() => setFailed(s => new Set(s).add(v.id))} />
+            )}
+            <div className="p-3">
+              <div className="flex items-baseline justify-between gap-2">
+                <h3 className="font-semibold text-ink">{v.title}</h3>
+                <span className="text-xs text-muted flex-shrink-0">{v.sec} s</span>
+              </div>
+              <p className="text-sm text-muted mt-0.5">{v.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 // ----- V3 — Navigation (refonte 1B) ----------------------------------------
 // Nouvelle interface seulement (window.__V3_UI) : barre d'onglets en bas sur
 // téléphone (4 onglets + « Plus »), barre latérale sur ordinateur (≥ md).
@@ -20441,6 +20511,7 @@ const V3_ICON_PATHS = {
   foyer: "M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M16 11a2.5 2.5 0 1 0 0-5M17.5 20H21a4.5 4.5 0 0 0-4.5-4.5",
   more: "M6 12h.01M12 12h.01M18 12h.01",
   tutorial: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM10 8.5v7l6-3.5z",
+  videos: "M3 6h13v12H3zM16 10l5-3v10l-5-3",
   journal: "M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6zM6 3v18M10 8h5M10 12h5",
   technique: "M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z",
 };
@@ -20458,12 +20529,13 @@ const V3_TABS = [
   {key: "month",    label: "Vue mensuelle"},
   {key: "journal",  label: "Mon journal bien-être"},
   {key: "faq",      label: "FAQ"},
+  {key: "videos",   label: "Tutos vidéo"},
   {key: "foyer",    label: "Mon foyer"},
   {key: "settings", label: "Paramètres"},
   {key: "technique", label: "Technique"},
 ];
 const V3_FOOT_KEYS = ["foyer", "settings", "technique"]; // barre latérale : en bas, à côté du profil
-const V3_HELP_KEYS = ["faq"];               // groupe « Aide » : FAQ + Tutoriel (action)
+const V3_HELP_KEYS = ["faq", "videos"];     // groupe « Aide » : FAQ + Tutos vidéo + Tutoriel (action)
 
 // Pastille d'un membre (initiale sur fond doux) — mêmes couleurs partout.
 const memberAvatarClass = m => ["bg-brand-soft text-brand", "bg-terracotta-soft text-terracotta", "bg-sage-soft text-ink"][((m?.id || 1) - 1) % 3];
@@ -20588,13 +20660,15 @@ function V3Nav({view, setView, state, onTutorial}) {
   const go = key => { setView(key); setMoreOpen(false); };
   const more = V3_TABS.filter(t => !V3_BOTTOM_KEYS.includes(t.key) && !V3_HELP_KEYS.includes(t.key));
   const tutorial = () => { setMoreOpen(false); onTutorial(); };
-  const moreActive = more.some(t => t.key === view) || view === "faq";
+  const moreActive = more.some(t => t.key === view) || V3_HELP_KEYS.includes(view);
   // Groupe « Aide » : titre + FAQ (vue) + Tutoriel (relance le tour guidé).
   const helpGroup = (itemCls) => (
     <div className="pt-2">
       <p className="px-3 pb-1 text-[11px] font-bold uppercase tracking-wide text-muted">Aide</p>
       <button onClick={() => go("faq")} aria-current={view === "faq" ? "page" : undefined}
         className={`${itemCls} ${view === "faq" ? "bg-brand-soft text-brand" : ""}`}><V3Icon name="faq" />FAQ</button>
+      <button onClick={() => go("videos")} aria-current={view === "videos" ? "page" : undefined}
+        className={`${itemCls} ${view === "videos" ? "bg-brand-soft text-brand" : ""}`}><V3Icon name="videos" />Tutos vidéo</button>
       <button onClick={tutorial} className={itemCls}><V3Icon name="tutorial" />Tutoriel</button>
     </div>
   );
