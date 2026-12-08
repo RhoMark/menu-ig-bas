@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>La Mijoterie — V2.174.0</title>
+<title>La Mijoterie — V2.174.1</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- PWA : permet l'installation sur l'écran d'accueil iOS / Android -->
 <link rel="manifest" href="manifest.json">
@@ -83,7 +83,7 @@ if ("serviceWorker" in navigator) {
      dépendance CDN runtime. Le fichier tailwind.css est compilé depuis
      tailwind-input.css via la CLI tailwindcss (voir CLAUDE.md pour
      procédure rebuild après changement de classes dans index.html). -->
-<link rel="stylesheet" href="tailwind.css?v=2.174.0">
+<link rel="stylesheet" href="tailwind.css?v=2.174.1">
 <script>
   // V2.16.0 — Mode sombre/clair via classe `dark` sur <html>
   // Configuration Tailwind : mode `class` (toggle manuel) configuré dans
@@ -12066,7 +12066,7 @@ if ("serviceWorker" in navigator) {
      disponible au démarrage. Lecture/écriture : scripts/recipes_store.py. -->
 <!-- V2.140.2 — ?v= (bumpé par scripts/bump-version.sh) : une page à jour ne doit JAMAIS lire un
      catalogue périmé resté dans le cache de l'ancienne version (SW). -->
-<script src="data/recipes.js?v=2.174.0"></script>
+<script src="data/recipes.js?v=2.174.1"></script>
 <script type="text/babel" data-presets="env,react">
 // ============================================================================
 // MENU IG BAS — V1
@@ -20452,6 +20452,11 @@ const TUTO_VIDEOS = [
   {id: "08-reception", title: "Recevoir : invités, apéro, fête", desc: "Invités ponctuels, apéro dînatoire, mode fête.", sec: 47},
 ];
 
+// V2.174.1 — Adresse versionnée : le serveur met /assets/* en cache 7 jours, donc une
+// vidéo refaite sous le même nom restait l'ancienne (vignettes 16:9 coupées sur iPhone).
+// La version de l'app dans l'URL force le rechargement à chaque mise à jour.
+const tutoUrl = (id, ext) => `assets/tutos/${id}.${ext}?v=${(document.title.match(/V(\d+\.\d+\.\d+)/) || [])[1] || "0"}`;
+
 function TutoVideosView() {
   const [open, setOpen] = useState(null);     // tuto en cours de lecture (lecteur plein écran)
   const [failed, setFailed] = useState(false);
@@ -20476,9 +20481,9 @@ function TutoVideosView() {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         {TUTO_VIDEOS.map(v => (
           <button key={v.id} onClick={() => setOpen(v)} aria-label={`Regarder le tuto : ${v.title}`}
-            className="text-left bg-surface rounded-card shadow-card border border-line overflow-hidden hover:shadow-lg transition">
+            className="flex flex-col justify-start text-left bg-surface rounded-card shadow-card border border-line overflow-hidden hover:shadow-lg transition">
             <div className="relative aspect-[9/16] bg-surface-2">
-              <img src={`assets/tutos/${v.id}.webp`} alt="" loading="lazy" className="w-full h-full object-cover" />
+              <img src={tutoUrl(v.id, "webp")} alt="" loading="lazy" className="w-full h-full object-cover" />
               <span className="absolute inset-0 flex items-center justify-center">
                 <span className="w-14 h-14 rounded-full bg-black/55 text-white flex items-center justify-center">
                   <svg viewBox="0 0 24 24" className="w-7 h-7 ml-1" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" /></svg>
@@ -20501,7 +20506,7 @@ function TutoVideosView() {
             <p className="text-white text-center px-6">Vidéo indisponible hors connexion. Réessaie une fois en ligne.</p>
           ) : (
             <video key={open.id} className="max-h-full max-w-full h-full w-auto object-contain"
-              src={`assets/tutos/${open.id}.mp4`} poster={`assets/tutos/${open.id}.webp`}
+              src={tutoUrl(open.id, "mp4")} poster={tutoUrl(open.id, "webp")}
               autoPlay controls playsInline muted disablePictureInPicture
               onClick={e => e.stopPropagation()} onError={() => setFailed(true)} />
           )}
