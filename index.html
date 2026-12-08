@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>La Mijoterie — V2.177.0</title>
+<title>La Mijoterie — V2.177.1</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- PWA : permet l'installation sur l'écran d'accueil iOS / Android -->
 <link rel="manifest" href="manifest.json">
@@ -83,7 +83,7 @@ if ("serviceWorker" in navigator) {
      dépendance CDN runtime. Le fichier tailwind.css est compilé depuis
      tailwind-input.css via la CLI tailwindcss (voir CLAUDE.md pour
      procédure rebuild après changement de classes dans index.html). -->
-<link rel="stylesheet" href="tailwind.css?v=2.177.0">
+<link rel="stylesheet" href="tailwind.css?v=2.177.1">
 <script>
   // V2.16.0 — Mode sombre/clair via classe `dark` sur <html>
   // Configuration Tailwind : mode `class` (toggle manuel) configuré dans
@@ -606,7 +606,7 @@ if ("serviceWorker" in navigator) {
         },
         {
           "q": "Compensation glycémique J-1/J+1 ↘ — c'est quoi ?",
-          "a": "Quand un jour est marqué festif 🍾, l'app applique automatiquement deux ajustements : (1) Le seuil CG du jour festif est relâché à +25 % (le repas festif consomme cette marge). (2) Les jours J-1 et J+1 voient leur seuil CG réduit de 15 % (badge ↘ sur le header du jour). Référence : ADA 2023 Standards of Care, tolérance des écarts ponctuels. Pas de mémoire cross-semaine en V1 (un festif le dimanche ne compense pas le lundi suivant)."
+          "a": "Quand un jour est marqué festif 🍾, l'app applique automatiquement deux ajustements : (1) Le seuil CG du jour festif est relâché à +25 % (le repas festif consomme cette marge). (2) Les jours J-1 et J+1 voient leur seuil CG réduit de 15 % (badge ↘ sur le header du jour). Référence : ADA 2023 Standards of Care, tolérance des écarts ponctuels. Ça marche aussi d'une semaine sur l'autre : une fête le premier jour de ta semaine allège le dernier jour de la semaine d'avant, et inversement."
         },
         {
           "q": "Maximum 2 jours festifs par semaine ?",
@@ -653,7 +653,7 @@ if ("serviceWorker" in navigator) {
         },
         {
           "q": "Mode compétition 🏆 — comment ça marche ?",
-          "a": "Sur le header d'un jour, clic 🏆 ouvre l'éditeur de compétition : choix du type (endurance / intermittent / force / combat), durée prévue en minutes, note libre (ex « Marathon Paris »). L'app marque automatiquement les jours adjacents avec leur phase nutritionnelle : ↗ carb-load J-3 à J-1 (uniquement endurance ≥ 90 min), 📋 veille de compé, 🏆 jour J, 🔋 récupération J+1 et J+2."
+          "a": "Sur le header d'un jour, clic 🏆 ouvre l'éditeur de compétition : choix du type (endurance / intermittent / force / combat), durée prévue en minutes, note libre (ex « Marathon Paris »). L'app marque automatiquement les jours adjacents avec leur phase nutritionnelle : ↗ carb-load J-3 à J-1 (uniquement endurance ≥ 90 min), 📋 veille de compé, 🏆 jour J, 🔋 récupération J+1 et J+2. Les jours sont comptés sur le calendrier : si la compé tombe le premier jour de ta semaine, la veille est le dernier jour de la semaine d'avant (touche l'icône de la veille pour retrouver la compé). La veille et le jour J, la génération du menu choisit des plats faciles à digérer."
         },
         {
           "q": "Carb-load J-3 à J-1 — à quoi ça sert ?",
@@ -661,7 +661,7 @@ if ("serviceWorker" in navigator) {
         },
         {
           "q": "Repas pré-compé 🏆 — pourquoi peu fibres / lipides ?",
-          "a": "Le jour J et la veille au soir, l'app filtre automatiquement le pool de recettes pour ne piocher que des plats `pre-competition-friendly` : CG ≤ 12 par portion, lipides ≤ 12 g, sans légumineuses entières ni crucifères en gros volume. Raison : ces ingrédients fermentent dans l'intestin pendant l'effort (ballonnements, crampes, perte de performance). Le repas doit être pris 3-4 h avant l'épreuve pour digestion complète. Source : Burke LM, IOC 2018."
+          "a": "La veille et le jour J, l'app ne pioche que des plats faciles à digérer pour le déjeuner et le dîner (à la génération de la semaine comme au remplacement d'un plat), même si la veille tombe dans la semaine d'avant : CG ≤ 12 par portion, lipides ≤ 12 g, sans légumineuses entières ni crucifères en gros volume. Raison : ces ingrédients fermentent dans l'intestin pendant l'effort (ballonnements, crampes, perte de performance). Le repas doit être pris 3-4 h avant l'épreuve pour digestion complète. Source : Burke LM, IOC 2018."
         },
         {
           "q": "Récupération J+1 / J+2 🔋 — quelle adaptation ?",
@@ -12066,7 +12066,7 @@ if ("serviceWorker" in navigator) {
      disponible au démarrage. Lecture/écriture : scripts/recipes_store.py. -->
 <!-- V2.140.2 — ?v= (bumpé par scripts/bump-version.sh) : une page à jour ne doit JAMAIS lire un
      catalogue périmé resté dans le cache de l'ancienne version (SW). -->
-<script src="data/recipes.js?v=2.177.0"></script>
+<script src="data/recipes.js?v=2.177.1"></script>
 <script type="text/babel" data-presets="env,react">
 // ============================================================================
 // MENU IG BAS — V1
@@ -13195,41 +13195,60 @@ function dayHasCompetition(weekMenu, day) {
   const slot = weekMenu?.[day] || {};
   return slotCompetition(slot) !== null;
 }
-// Récupère le jour de compé le plus proche dans la fenêtre [J-3, J+2].
-// Renvoie {event, eventDay, dayOffset, phase} ou null si rien.
+// V2.177.1 — Jours voisins calculés sur les VRAIES DATES, à travers les semaines.
+// Avant : voisins cherchés par index dans DAYS (lundi→dimanche) à l'intérieur
+// d'une seule semaine stockée. Or la semaine du planning commence le lendemain
+// du jour de courses (mardi→lundi par défaut) : une compé le mardi avait sa
+// « veille » sur le lundi de FIN de semaine, une compé le lundi sa récup sur le
+// mardi 6 jours AVANT, et rien ne débordait sur la semaine voisine. Même bug
+// pour la compensation du mode fête.
+// Accès : slotAt(date) → slot du jour (n'importe quelle semaine).
+function dayNameOf(date) {
+  return DAYS[(date.getDay() + 6) % 7];
+}
+// Date réelle d'un jour (nom DAYS) dans la semaine de planning qui commence à weekStart.
+function dateOfPlanningDay(weekStart, day, shoppingDay = 1) {
+  return addDays(weekStart, (DAYS.indexOf(day) - (shoppingDay % 7) + 7) % 7);
+}
+// override = {wk, menu} : remplace la semaine `wk` (semaine en cours d'affichage
+// ou de génération) par `menu`.
+function makeSlotAt(menus, shoppingDay = 1, override = null) {
+  return (date) => {
+    const k = weekKey(date, shoppingDay);
+    const m = (override && override.wk === k) ? override.menu : menus?.[k];
+    return m?.[dayNameOf(date)] || {};
+  };
+}
+// Phase compé d'un jour (fenêtre [J-3, J+2] autour d'un événement).
+// Renvoie {event, eventDate, eventDay, dayOffset, phase} ou null.
 // Phase :
-//   "carb-load"          si dayOffset ∈ [-3,-1] ET event.type=endurance ET durationMin≥90
-//   "pre-compe-eve"      si dayOffset ∈ [-3,-1] ET hors endurance long (recos textuelles légères)
-//   "compe"              si dayOffset == 0
-//   "recovery-immediate" si dayOffset == 1
-//   "recovery-late"      si dayOffset == 2
-function competitionPhaseForDay(weekMenu, day) {
-  if (!weekMenu) return null;
-  const idx = DAYS.indexOf(day);
-  if (idx === -1) return null;
-  // Cherche un événement compé dans [J-2, J+3] de notre jour (= notre jour est
-  // dans la fenêtre [event-3, event+2] de cet event)
-  for (let off = -3; off <= 2; off++) {
-    // pour notre jour à indice idx, on regarde si un event existe à l'offset (-off)
-    const eventIdx = idx + (-off);
-    const eventDay = DAYS[eventIdx];
-    if (!eventDay) continue;
-    const eventSlot = weekMenu[eventDay] || {};
-    const event = slotCompetition(eventSlot);
+//   "carb-load"          J-3 à J-1, endurance ≥ 90 min
+//   "pre-compe-eve"      J-1 hors endurance longue
+//   "compe"              J0
+//   "recovery-immediate" J+1
+//   "recovery-late"      J+2
+// Priorité à l'événement le plus proche (J0 d'abord), si plusieurs compés se chevauchent.
+function competitionPhaseAt(slotAt, date) {
+  if (!slotAt || !date) return null;
+  for (const off of [0, -1, 1, -2, 2, -3]) {
+    const eventDate = addDays(date, -off);
+    const event = slotCompetition(slotAt(eventDate));
     if (!event) continue;
-    // Notre jour est à offset `off` par rapport à l'event (off ∈ [-3, +2])
-    let phase;
+    const longEndurance = event.type === "endurance" && (event.durationMin || 0) >= 90;
+    let phase = null;
     if (off === 0) phase = "compe";
     else if (off === 1) phase = "recovery-immediate";
     else if (off === 2) phase = "recovery-late";
-    else if (off <= -1 && off >= -3) {
-      // Carb-load uniquement endurance long
-      if (event.type === "endurance" && (event.durationMin || 0) >= 90) phase = "carb-load";
-      else phase = "pre-compe-eve";
-    }
-    return {event, eventDay, dayOffset: off, phase};
+    else if (longEndurance) phase = "carb-load";
+    else if (off === -1) phase = "pre-compe-eve";
+    if (!phase) continue;
+    return {event, eventDate, eventDay: dayNameOf(eventDate), dayOffset: off, phase};
   }
   return null;
+}
+// Veille et jour J : on ne pioche que des plats faciles à digérer (FAQ « Repas pré-compé »).
+function competitionNeedsLightMeals(compP) {
+  return !!compP && (compP.dayOffset === -1 || compP.dayOffset === 0);
 }
 // Label localisé d'une phase pour l'UI
 function competitionPhaseLabel(phase) {
@@ -13595,16 +13614,10 @@ function slotFeastIsLegacyV1(slot) { return slotFeastObj(slot)?.services === 1; 
 function dayHasFeast(weekMenu, day) {
   return slotIsFeast(weekMenu?.[day]);
 }
-function isCompensationDay(weekMenu, day) {
-  if (!weekMenu) return false;
-  const idx = DAYS.indexOf(day);
-  if (idx === -1) return false;
-  // Vérifier voisins J-1 et J+1 dans la même semaine (pas de mémoire cross-semaine V1)
-  for (const off of [-1, 1]) {
-    const adj = DAYS[idx + off];
-    if (adj && dayHasFeast(weekMenu, adj)) return true;
-  }
-  return false;
+// V2.177.1 — Voisins J-1 / J+1 sur les vraies dates, à travers les semaines (cf. makeSlotAt).
+function isCompensationAt(slotAt, date) {
+  if (!slotAt || !date) return false;
+  return [-1, 1].some(off => slotIsFeast(slotAt(addDays(date, off))));
 }
 function compensatedCgTarget(target) {
   if (!target) return target;
@@ -13616,16 +13629,16 @@ function compensatedCgTarget(target) {
 // Sur un jour festif, on relaxe la cible CG (le repas festif consomme la marge).
 // Sur un jour de compensation (J-1/J+1), on serre la cible.
 // Sinon : cible normale du foyer.
-function dayCgTargetWithFeast(weekMenu, day, baseTarget) {
+function dayCgTargetWithFeastAt(slotAt, date, baseTarget) {
   if (!baseTarget) return baseTarget;
-  if (dayHasFeast(weekMenu, day)) {
+  if (slotIsFeast(slotAt(date))) {
     // Seuil festif = +25 % temporaire (tolère le repas festif)
     return {
       low: Math.round(baseTarget.low * 1.25),
       medium: Math.round(baseTarget.medium * 1.25),
     };
   }
-  if (isCompensationDay(weekMenu, day)) {
+  if (isCompensationAt(slotAt, date)) {
     return compensatedCgTarget(baseTarget);
   }
   return baseTarget;
@@ -16030,9 +16043,27 @@ function generateWeek({profile, ratings, menus, weekStart, keepLocked, favorites
   const cgBudgetDay = cgTarget?.medium ?? null;  // null pour endurance_athlete
   const CG_MAX_DAY_ATTEMPTS = 2;
 
+  // V2.177.1 — Jours voisins (fête, compétition) sur les vraies dates, à travers
+  // les semaines. La semaine générée est lue dans `existing` (fêtes et compés y
+  // sont déjà posées), pas dans `days` en construction (sinon un jour AVANT une
+  // fête était généré sans connaître la fête).
+  const slotAtGen = makeSlotAt(menus, sd, {wk: weekKey(weekStart, sd), menu: existing});
+  const lightSlots = new Set(); // "jour|repas" protégés des optimisations budget / nutrition
   DAYS.forEach((day, i) => {
     const prev = existing[day] || {};
     const locked = prev.locked || {};
+    const dayDate = dateOfPlanningDay(weekStart, day, sd);
+    // Veille et jour J d'une compétition : déjeuner et dîner faciles à digérer
+    // (isPreCompetitionFriendly), best-effort si le pool filtré est vide.
+    const lightMeals = competitionNeedsLightMeals(competitionPhaseAt(slotAtGen, dayDate));
+    const lightOf = (pool) => {
+      if (!lightMeals) return pool;
+      const f = pool.filter(isPreCompetitionFriendly);
+      return f.length > 0 ? f : pool;
+    };
+    if (lightMeals) { lightSlots.add(day + "|lunch"); lightSlots.add(day + "|dinner"); }
+    const lunchesD = lightOf(lunches), lunchesBatchD = lightOf(lunchesBatch);
+    const dinnersD = lightOf(dinners), dinnersBatchD = lightOf(dinnersBatch);
 
     let slot = null;
     let attempt = 0;
@@ -16049,11 +16080,11 @@ function generateWeek({profile, ratings, menus, weekStart, keepLocked, favorites
       // ajusté selon mode fête/compensation J-1/J+1.
       // V2.99.32 fix : avant, cgBudgetDay était calculé UNE FOIS hors boucle,
       // ignorant la compensation glycémique fête (+25%) et J-1/J+1 (-15%).
-      // Désormais on appelle dayCgTargetWithFeast(days, day, cgTarget) qui
+      // Désormais on appelle dayCgTargetWithFeastAt(slotAtGen, dayDate, cgTarget) qui
       // retourne le seuil ajusté pour ce jour précis.
       // V2.99.31 : 2e attempt durci (× 0.85) pour exclure plus de high-CG.
       let cgConsumedThisDay = 0;
-      const adjustedCgTarget = cgTarget ? dayCgTargetWithFeast(days, day, cgTarget) : null;
+      const adjustedCgTarget = cgTarget ? dayCgTargetWithFeastAt(slotAtGen, dayDate, cgTarget) : null;
       const cgBudgetDayAdjusted = adjustedCgTarget?.medium ?? null;
       const cgRelaxFactor = attempt === 1 ? 1.0 : 0.85;
       const cgBudgetThisDay = cgBudgetDayAdjusted != null ? cgBudgetDayAdjusted * cgRelaxFactor : null;
@@ -16217,15 +16248,15 @@ function generateWeek({profile, ratings, menus, weekStart, keepLocked, favorites
         let picked = null;
         // V2.50.1 — Priorité 1 : sous-pool usesLeftovers matchant les
         // produces des jours précédents (chaînage cohérent).
-        const lunchUsesPool = matchUsesPool(lunches);
+        const lunchUsesPool = matchUsesPool(lunchesD);
         if (lunchUsesPool.length > 0) {
           picked = pickFromPool(lunchUsesPool, {hardAvoid: usedThisWeek, softAvoid: recentlyUsed, lastUsedMap, ratings, profile, favorites, costBias, nutritionFilter: lunchNutFilter, mealType: "lunch", day, cgMax: lunchCgMax, avoidSimilarTo: placedToday(), familySaturated: weekFamilyGuard(), strict: true});
         }
-        if (!picked && useBatchPool && lunchesBatch.length > 0) {
-          picked = pickFromPool(lunchesBatch, {hardAvoid: usedThisWeek, softAvoid: recentlyUsed, lastUsedMap, ratings, profile, favorites, costBias, nutritionFilter: lunchNutFilter, mealType: "lunch", day, cgMax: lunchCgMax, avoidSimilarTo: placedToday(), familySaturated: weekFamilyGuard(), strict: true});
+        if (!picked && useBatchPool && lunchesBatchD.length > 0) {
+          picked = pickFromPool(lunchesBatchD, {hardAvoid: usedThisWeek, softAvoid: recentlyUsed, lastUsedMap, ratings, profile, favorites, costBias, nutritionFilter: lunchNutFilter, mealType: "lunch", day, cgMax: lunchCgMax, avoidSimilarTo: placedToday(), familySaturated: weekFamilyGuard(), strict: true});
         }
         if (!picked) {
-          picked = pickFromPool(lunches, {hardAvoid: usedThisWeek, softAvoid: recentlyUsed, lastUsedMap, ratings, profile, favorites, costBias, nutritionFilter: lunchNutFilter, mealType: "lunch", day, cgMax: lunchCgMax, avoidSimilarTo: placedToday(), familySaturated: weekFamilyGuard()});
+          picked = pickFromPool(lunchesD, {hardAvoid: usedThisWeek, softAvoid: recentlyUsed, lastUsedMap, ratings, profile, favorites, costBias, nutritionFilter: lunchNutFilter, mealType: "lunch", day, cgMax: lunchCgMax, avoidSimilarTo: placedToday(), familySaturated: weekFamilyGuard()});
         }
         if (picked) {
           slot.lunch = picked.id;
@@ -16249,8 +16280,8 @@ function generateWeek({profile, ratings, menus, weekStart, keepLocked, favorites
         slot.dinner = prev.dinner;
         usedThisWeek.add(prev.dinner);
       } else {
-        let dinnerPool = dinners;
-        let dinnerBatchPool = dinnersBatch;
+        let dinnerPool = dinnersD;
+        let dinnerBatchPool = dinnersBatchD;
         const lunchRecipe = slot.lunch ? RECIPES.find(r => r.id === slot.lunch) : null;
         if (lunchRecipe) {
           const lunchStaples = recipeStaples(lunchRecipe);
@@ -16260,10 +16291,10 @@ function generateWeek({profile, ratings, menus, weekStart, keepLocked, favorites
               for (const s of lunchStaples) if (ds.has(s)) return false;
               return true;
             };
-            const filtered = dinners.filter(stapleFilter);
+            const filtered = dinnersD.filter(stapleFilter);
             // Filtre conservé seulement si ≥ 3 candidats — sinon mieux vaut un doublon staple qu'un slot dégradé.
             if (filtered.length >= 3) dinnerPool = filtered;
-            const filteredBatch = dinnersBatch.filter(stapleFilter);
+            const filteredBatch = dinnersBatchD.filter(stapleFilter);
             if (filteredBatch.length >= 3) dinnerBatchPool = filteredBatch;
           }
         }
@@ -16362,11 +16393,11 @@ function generateWeek({profile, ratings, menus, weekStart, keepLocked, favorites
   // moins chères respectant toutes les contraintes (saison, allergies,
   // équipement, skill, anti-récurrence). Pure post-traitement, ne change rien
   // si pas de budget configuré.
-  let result = optimizeForBudget({days, profile, season, ratings, recentlyUsed, nearlyUsed});
+  let result = optimizeForBudget({days, profile, season, ratings, recentlyUsed, nearlyUsed, frozen: lightSlots});
   // V2.71.0 (#75 niveau 2) — post-traitement : swap pour atteindre les MIN
   // (poisson 2/sem, gras 1/sem, légumineuses 2/sem). Pas de garantie, juste
   // best-effort en restant sous les MAX et hors slots verrouillés.
-  result = optimizeForNutritionMins({days: result, profile, season, ratings, recentlyUsed});
+  result = optimizeForNutritionMins({days: result, profile, season, ratings, recentlyUsed, frozen: lightSlots});
   return result;
 }
 
@@ -16374,7 +16405,8 @@ function generateWeek({profile, ratings, menus, weekStart, keepLocked, favorites
 // Critère d'arrêt : coût total ≤ budgetWeekly × (1 + budgetTolerance/100),
 // OU plus aucune substitution possible, OU MAX_ITER atteint.
 // À chaque itération, on cherche le swap qui produit la plus grosse économie.
-function optimizeForBudget({days, profile, season, ratings, recentlyUsed, nearlyUsed = new Set()}) {
+// frozen : Set de "jour|repas" à ne pas remplacer (V2.177.1 : veille et jour J d'une compé).
+function optimizeForBudget({days, profile, season, ratings, recentlyUsed, nearlyUsed = new Set(), frozen = new Set()}) {
   const target = profile.budgetWeekly;
   if (!target || target <= 0) return days;
   const tolerance = (profile.budgetTolerance ?? 10) / 100;
@@ -16438,7 +16470,7 @@ function optimizeForBudget({days, profile, season, ratings, recentlyUsed, nearly
       const locked = slot.locked || {};
       const attendance = slot.attendance || {};
       for (const mealKey of ALL_KEYS) {
-        if (locked[mealKey]) continue;
+        if (locked[mealKey] || frozen.has(day + "|" + mealKey)) continue;
         const oldId = slot[mealKey];
         if (!oldId) continue;
         const oldRecipe = RECIPES.find(r => r.id === oldId);
@@ -16500,7 +16532,7 @@ function optimizeForBudget({days, profile, season, ratings, recentlyUsed, nearly
 // AUCUNE des 3 propriétés (poisson, légumineuse) pour ne pas perdre une
 // portion existante en gagnant une autre (ex : éviter de remplacer une
 // recette légumineuse par du poisson si on a besoin d'une légumineuse).
-function optimizeForNutritionMins({days, profile, season, ratings, recentlyUsed}) {
+function optimizeForNutritionMins({days, profile, season, ratings, recentlyUsed, frozen = new Set()}) {
   if (!profile || !profile.members?.length) return days;
   const allergies  = effectiveAllergies(profile, null);
   const exclusions = effectiveExclusions(profile, null);
@@ -16574,7 +16606,7 @@ function optimizeForNutritionMins({days, profile, season, ratings, recentlyUsed}
       const locked = slot.locked || {};
       const att = slot.attendance || {};
       for (const mealKey of ALL_KEYS) {
-        if (locked[mealKey]) continue;
+        if (locked[mealKey] || frozen.has(day + "|" + mealKey)) continue;
         const oldId = slot[mealKey];
         if (!oldId) continue;
         const oldRecipe = RECIPES.find(r => r.id === oldId);
@@ -19431,9 +19463,9 @@ function App({initialState}) {
     // V2.85.0 (#76 L3) — Filtre pré-compé : si ce jour est J-1 ou J0 d'une compé,
     // restreindre au pool isPreCompetitionFriendly (digestion rapide).
     // Best-effort : si le pool filtré est vide, on retombe sur le pool d'origine.
-    const wkMenu = state.menus[wk] || {};
-    const compP = competitionPhaseForDay(wkMenu, day);
-    if (compP && (compP.phase === "pre-compe-eve" || compP.phase === "compe")) {
+    // V2.177.1 — Sur les vraies dates (la veille peut être dans la semaine d'avant).
+    const compP = competitionPhaseAt(makeSlotAt(state.menus, sd), dateOfPlanningDay(currentWeek, day, sd));
+    if (competitionNeedsLightMeals(compP)) {
       const filtered = pool.filter(isPreCompetitionFriendly);
       if (filtered.length > 0) pool = filtered;
     }
@@ -19910,7 +19942,7 @@ function App({initialState}) {
 
   // V2.85.0 (#76 L3) — Module compétition.
   // Stocke un événement compé sur un jour. Phases (J-3 à J+2) calculées
-  // à la lecture via competitionPhaseForDay() — pas de pré-calcul stocké.
+  // à la lecture via competitionPhaseAt() — pas de pré-calcul stocké.
   const setCompetitionEvent = (day, type, durationMin, note) => {
     if (!isCompetitionType(type)) return;
     update(s => {
@@ -21256,11 +21288,16 @@ function MenuView({state, currentWeek, setCurrentWeek, currentMenu, isShoppingDa
               const attendance = slot.attendance || {};
               const dayCg = computeDayCg(currentMenu, day, state.profile);
               // V2.77.0 (#81) — Seuil ajusté si jour festif (+25%) ou compensation J-1/J+1 (-15%)
-              const adjustedCgTarget = dayCgTargetWithFeast(currentMenu, day, cgTarget);
+              // V2.177.1 — voisins sur les vraies dates, semaines voisines comprises.
+              const sdUi = state.profile.shoppingDay ?? 1;
+              const wkUi = weekKey(currentWeek, sdUi);
+              const slotAtUi = makeSlotAt(state.menus, sdUi, {wk: wkUi, menu: currentMenu});
+              const adjustedCgTarget = dayCgTargetWithFeastAt(slotAtUi, date, cgTarget);
               const isFeastDay = dayHasFeast(currentMenu, day);
-              const isCompDay = !isFeastDay && isCompensationDay(currentMenu, day);
+              const isCompDay = !isFeastDay && isCompensationAt(slotAtUi, date);
               // V2.85.0 (#76 L3) — Phase compétition du jour (si dans fenêtre J-3..J+2)
-              const compPhase = competitionPhaseForDay(currentMenu, day);
+              const compPhase = competitionPhaseAt(slotAtUi, date);
+              const compOtherWeek = compPhase && weekKey(compPhase.eventDate, sdUi) !== wkUi;
               const tier = dayCgTier(dayCg.covered > 0 ? dayCg.cg : null, adjustedCgTarget);
               const tierClass = tier === "low" ? "bg-emerald-600" : tier === "medium" ? "bg-amber-500" : tier === "high" ? "bg-red-600" : "bg-slate-500";
               const tierLabel = tier === "low" ? "OK" : tier === "medium" ? "Modéré" : tier === "high" ? "Élevé" : "?";
@@ -21292,8 +21329,12 @@ function MenuView({state, currentWeek, setCurrentWeek, currentMenu, isShoppingDa
                       {isFeastDay && <span title="Repas festif aujourd'hui (cible CG relâchée temporairement, +25%)" className="w-7 h-7 rounded-lg flex items-center justify-center text-sm bg-black/5 dark:bg-white/10 transition">🍾</span>}
                       {isCompDay && <span title={`Compensation glycémique (J±1 d'un repas festif). Cible CG réduite à ${adjustedCgTarget.low}/j (vs ${cgTarget.low}/j normal). Référence : ADA 2023.`} className="w-7 h-7 rounded-lg flex items-center justify-center text-sm bg-black/5 dark:bg-white/10 transition">↘</span>}
                       {compPhase && (
-                        <button onClick={() => setCompetitionPanel({day: compPhase.eventDay})}
-                          title={`${competitionPhaseLabel(compPhase.phase)} — ${compPhase.event.note || COMPETITION_TYPES.find(t => t.key === compPhase.event.type)?.label || ""} (clic pour éditer)`}
+                        <button onClick={() => {
+                            // Compé dans la semaine voisine : on y va, puis on ouvre l'éditeur.
+                            if (compOtherWeek) setCurrentWeek(weekStartOf(compPhase.eventDate, sdUi));
+                            setCompetitionPanel({day: compPhase.eventDay});
+                          }}
+                          title={`${competitionPhaseLabel(compPhase.phase)} — ${compPhase.event.note || COMPETITION_TYPES.find(t => t.key === compPhase.event.type)?.label || ""}${compOtherWeek ? ` (${formatDateFR(compPhase.eventDate)})` : ""} (clic pour éditer)`}
                           className="w-7 h-7 rounded-lg flex items-center justify-center text-sm bg-black/5 dark:bg-white/10 transition hover:opacity-70">
                           {competitionPhaseIcon(compPhase.phase)}
                         </button>
@@ -22064,8 +22105,9 @@ function CompetitionEditorDialog({day, currentEvent, onSave, onClear, onClose}) 
           <button onClick={onClose} className="text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300">✕</button>
         </div>
         <p className="text-xs text-slate-500 dark:text-slate-400 mb-3">
-          Marque ce jour comme jour de compétition. Les jours J-3 à J+2 seront automatiquement
-          adaptés (carb-load, repas pré-compé, récupération) selon le type et la durée. Sources : ACSM/AND/DC 2016, IOC Consensus 2018.
+          Marque ce jour comme jour de compétition. La veille et le jour J, l'app choisit des plats
+          faciles à digérer ; de J-3 à J+2, un repère s'affiche sur chaque jour, même s'il tombe dans
+          la semaine d'avant ou d'après. Sources : ACSM/AND/DC 2016, IOC Consensus 2018.
         </p>
         <p className="text-xs text-slate-500 dark:text-slate-400 mb-2 font-semibold">Type de compétition</p>
         <div className="space-y-2 mb-3">
@@ -22100,10 +22142,10 @@ function CompetitionEditorDialog({day, currentEvent, onSave, onClear, onClose}) 
         <div className="p-2 rounded bg-amber-50 dark:bg-amber-950 border border-amber-200 dark:border-amber-800 text-xs">
           <strong>Modulation auto J-3 à J+2 :</strong>
           <ul className="mt-1 ml-3 list-disc">
-            {willCarbLoad && <li>J-3 à J-1 : carb-load (↗ glucides 8-12 g/kg/j)</li>}
-            <li>Veille (J-1) : repas léger, peu fibres / lipides</li>
-            <li>Jour J : repas pré-compé 3-4 h avant, filtré low-fibres</li>
-            <li>J+1 à J+2 : récupération (🔋 ratio glucides:protéines 3:1)</li>
+            {willCarbLoad && <li>J-3 à J-1 : repère carb-load (↗ glucides 8-12 g/kg/j)</li>}
+            <li>Veille (J-1) et jour J : déjeuner et dîner faciles à digérer (peu de fibres et de graisses), choisis à la génération</li>
+            <li>Jour J : manger 3-4 h avant l'épreuve</li>
+            <li>J+1 à J+2 : repère récupération (🔋 ratio glucides:protéines 3:1)</li>
             {type === "combat" && <li>Post-pesée : 1-1.2 L eau + 1 g/kg glucides + sodium</li>}
           </ul>
         </div>
