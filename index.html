@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>La Mijoterie — V2.175.0</title>
+<title>La Mijoterie — V2.176.0</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- PWA : permet l'installation sur l'écran d'accueil iOS / Android -->
 <link rel="manifest" href="manifest.json">
@@ -83,7 +83,7 @@ if ("serviceWorker" in navigator) {
      dépendance CDN runtime. Le fichier tailwind.css est compilé depuis
      tailwind-input.css via la CLI tailwindcss (voir CLAUDE.md pour
      procédure rebuild après changement de classes dans index.html). -->
-<link rel="stylesheet" href="tailwind.css?v=2.175.0">
+<link rel="stylesheet" href="tailwind.css?v=2.176.0">
 <script>
   // V2.16.0 — Mode sombre/clair via classe `dark` sur <html>
   // Configuration Tailwind : mode `class` (toggle manuel) configuré dans
@@ -789,7 +789,7 @@ if ("serviceWorker" in navigator) {
       "qa": [
         {
           "q": "Y a-t-il des tutos vidéo ?",
-          "a": "Oui : menu « Plus » → Aide → Tutos vidéo. Neuf vidéos de moins d'une minute, lisibles en plein écran sur téléphone : installer l'app sur Android (filmé sur un vrai téléphone Android), puis, filmées dans l'app avec une famille fictive : découvrir l'app, créer ton foyer, le menu de la semaine, la liste de courses, cuisiner une recette, ajouter un 2e appareil, le kit de secours et recevoir (invités, apéro, fête). Elles sont hébergées par La Mijoterie (aucun service tiers, aucun pistage) et ne se téléchargent que si tu en ouvres une : il faut donc une connexion pour les regarder."
+          "a": "Oui : menu « Plus » → Aide → Tutos vidéo. Dix vidéos de moins d'une minute, lisibles en plein écran sur téléphone : installer l'app sur Android (filmé sur un vrai téléphone Android), puis, filmées dans l'app avec une famille fictive : découvrir l'app, créer ton foyer, le menu de la semaine, qui mange à quel repas (absents, repas pris à l'extérieur), la liste de courses, cuisiner une recette, ajouter un 2e appareil, le kit de secours et recevoir (invités, apéro, fête). Elles sont hébergées par La Mijoterie (aucun service tiers, aucun pistage) et ne se téléchargent que si tu en ouvres une : il faut donc une connexion pour les regarder."
         },
         {
           "q": "✨ Nouvelle interface : qu'est-ce qui change, et comment revenir à l'ancienne ?",
@@ -12066,7 +12066,7 @@ if ("serviceWorker" in navigator) {
      disponible au démarrage. Lecture/écriture : scripts/recipes_store.py. -->
 <!-- V2.140.2 — ?v= (bumpé par scripts/bump-version.sh) : une page à jour ne doit JAMAIS lire un
      catalogue périmé resté dans le cache de l'ancienne version (SW). -->
-<script src="data/recipes.js?v=2.175.0"></script>
+<script src="data/recipes.js?v=2.176.0"></script>
 <script type="text/babel" data-presets="env,react">
 // ============================================================================
 // MENU IG BAS — V1
@@ -20446,6 +20446,7 @@ const TUTO_VIDEOS = [
   {id: "01-decouvrir", title: "Découvrir La Mijoterie", desc: "Menu, recettes, courses, allergies, synchro : le tour de l'app.", sec: 42},
   {id: "02-foyer",     title: "Créer ton foyer", desc: "Ajouter un membre, son profil santé et ses allergies.", sec: 33},
   {id: "03-menu",      title: "Ton menu de la semaine", desc: "Générer, remplacer un plat, verrouiller, régénérer.", sec: 24},
+  {id: "10-presence",  title: "Qui mange à quel repas ?", desc: "Absents, repas pris à l'extérieur, journée dehors.", sec: 34},
   {id: "04-courses",   title: "La liste de courses", desc: "Cocher ce que tu as, les rayons, envoyer la liste.", sec: 21},
   {id: "05-recette",   title: "Cuisiner une recette", desc: "Quantités, étapes, « Cuisiné » et notes.", sec: 22},
   {id: "06-appareil",  title: "Ajouter un 2e appareil", desc: "Partager ton foyer chiffré avec un autre téléphone.", sec: 40},
@@ -21710,7 +21711,7 @@ function AttendanceDialog({day, meal, profile, current, onSave, onClose}) {
           <h3 className="text-lg font-bold">Qui mange ? — {allMeals.icon} {allMeals.label} de {day}</h3>
           <button onClick={onClose} className="text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:text-slate-300">✕</button>
         </div>
-        <p className="text-xs text-slate-500 dark:text-slate-400 mb-3">Décochez les personnes absentes pour ce repas. Les quantités de la liste de courses seront ajustées automatiquement.</p>
+        <p className="text-xs text-slate-500 dark:text-slate-400 mb-3">Décoche les personnes absentes pour ce repas. Les quantités de la liste de courses seront ajustées automatiquement.</p>
         <div className="space-y-2">
           {all.map(m => (
             <label key={m.id} className={`flex items-center gap-2 px-3 py-2 rounded border cursor-pointer ${
