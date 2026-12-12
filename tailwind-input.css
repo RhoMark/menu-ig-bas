@@ -261,3 +261,32 @@ html.ui-v3 .v3-filters > input { flex: 1 1 16rem; min-width: 0; }
 .v3-seg { display: inline-flex; gap: .25rem; padding: .25rem; border-radius: 999px; background: rgb(var(--surface-2)); border: 1px solid rgb(var(--line)); }
 .v3-seg button { padding: .45rem 1.1rem; border-radius: 999px; font-weight: 700; font-size: .9rem; color: rgb(var(--muted)); }
 .v3-seg button[aria-selected="true"] { background: rgb(var(--surface)); color: rgb(var(--brand)); box-shadow: var(--shadow-card); }
+
+/* V2.181.2 — Boutons uniformes dans la nouvelle interface (même style que les
+ * écrans refaits) : 3 familles seulement, quelle que soit la couleur d'origine.
+ *   principal  : vert de la marque, pilule (ex-émeraude, ambre, bleu ciel, fuchsia…)
+ *   secondaire : fond carte + liseré, texte vert, pilule (ex-gris, teintes pâles)
+ *   danger     : rouge (jamais adouci), pilule
+ * Ne vise que les <button>/<label> « boutons » (avec un padding horizontal px-…),
+ * pour ne pas toucher aux tuiles, pastilles et cases du planning. */
+html.ui-v3 :is(button, label)[class*="px-"]:is(.bg-emerald-500, .bg-emerald-600, .bg-emerald-700, .bg-green-600, .bg-teal-600, .bg-teal-700,
+  .bg-sky-600, .bg-sky-700, .bg-blue-600, .bg-amber-500, .bg-amber-600, .bg-orange-500, .bg-orange-600, .bg-fuchsia-600, .bg-indigo-600, .bg-violet-600) {
+  background-color: rgb(var(--brand)); color: rgb(var(--on-brand));
+  border: 1px solid transparent; border-radius: 9999px; font-weight: 700;
+  box-shadow: 0 4px 12px rgb(46 91 78 / .18);
+}
+html.ui-v3 :is(button, label)[class*="px-"]:is(.bg-slate-100, .bg-slate-200, .bg-slate-300, .bg-slate-600, .bg-slate-700,
+  .bg-emerald-100, .bg-teal-100, .bg-amber-100, .bg-sky-100) {
+  background-color: rgb(var(--surface)); color: rgb(var(--brand));
+  border: 1px solid rgb(var(--line)); border-radius: 9999px; font-weight: 700;
+}
+html.ui-v3 :is(button, label)[class*="px-"]:is(.bg-red-600, .bg-red-700, .bg-rose-600, .bg-rose-700) {
+  background-color: rgb(var(--danger)); color: #fff;
+  border: 1px solid transparent; border-radius: 9999px; font-weight: 700;
+}
+html.ui-v3.dark :is(button, label)[class*="px-"]:is(.bg-red-600, .bg-red-700, .bg-rose-600, .bg-rose-700) { color: #1B1916; }
+html.ui-v3 :is(button, label)[class*="px-"]:is(.bg-emerald-500, .bg-emerald-600, .bg-emerald-700, .bg-green-600, .bg-teal-600, .bg-teal-700,
+  .bg-sky-600, .bg-sky-700, .bg-blue-600, .bg-amber-500, .bg-amber-600, .bg-orange-500, .bg-orange-600, .bg-fuchsia-600, .bg-indigo-600, .bg-violet-600,
+  .bg-red-600, .bg-red-700, .bg-rose-600, .bg-rose-700):hover:not(:disabled) { filter: brightness(1.1); }
+html.ui-v3 :is(button, label)[class*="px-"]:is(.bg-slate-100, .bg-slate-200, .bg-slate-300, .bg-slate-600, .bg-slate-700,
+  .bg-emerald-100, .bg-teal-100, .bg-amber-100, .bg-sky-100):hover:not(:disabled) { border-color: rgb(var(--brand)); }
