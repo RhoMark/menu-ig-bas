@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>La Mijoterie — V2.184.2</title>
+<title>La Mijoterie — V2.184.3</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- PWA : permet l'installation sur l'écran d'accueil iOS / Android -->
 <link rel="manifest" href="manifest.json">
@@ -83,7 +83,7 @@ if ("serviceWorker" in navigator) {
      dépendance CDN runtime. Le fichier tailwind.css est compilé depuis
      tailwind-input.css via la CLI tailwindcss (voir CLAUDE.md pour
      procédure rebuild après changement de classes dans index.html). -->
-<link rel="stylesheet" href="tailwind.css?v=2.184.2">
+<link rel="stylesheet" href="tailwind.css?v=2.184.3">
 <script>
   // V2.16.0 — Mode sombre/clair via classe `dark` sur <html>
   // Configuration Tailwind : mode `class` (toggle manuel) configuré dans
@@ -551,7 +551,7 @@ if ("serviceWorker" in navigator) {
         },
         {
           "q": "Comment imprimer une recette ou l'enregistrer en PDF ?",
-          "a": "Depuis V2.108.0, ouvre la fiche d'une recette : deux boutons apparaissent en haut à droite, à côté de ✕. 🖨 ouvre la fenêtre d'impression de ton appareil avec une fiche A4 propre (sur iPhone/iPad et Mac, cette fenêtre propose aussi « Enregistrer en PDF » ou « Partager »). 📄 télécharge directement un fichier PDF nommé d'après la recette. La fiche contient : temps, difficulté, kcal, CG, les allergènes présents, les ingrédients avec des cases à cocher, et les étapes numérotées. Les quantités sont celles affichées dans la fiche au moment de l'export : si tu l'ouvres depuis ton menu, elles tiennent compte des présents et des invités de ce repas ; depuis la bibliothèque, elles sont calculées pour toute la famille. Confidentialité : le PDF liste les allergènes de la recette mais jamais les prénoms des membres concernés, pour que tu puisses le partager sans exposer de données de santé. Le fichier est généré entièrement sur ton appareil, rien n'est envoyé sur Internet."
+          "a": "Depuis V2.108.0, ouvre la fiche d'une recette : deux boutons apparaissent en haut à droite, à côté de ✕. 🖨 ouvre la fenêtre d'impression de ton appareil avec une fiche A4 propre (sur iPhone/iPad et Mac, cette fenêtre propose aussi « Enregistrer en PDF » ou « Partager »). Sur iPhone et iPad, quand l'app est installée sur l'écran d'accueil, iOS ne laisse pas une app web ouvrir sa fenêtre d'impression : l'app prépare alors un PDF et ouvre la feuille de partage, où tu choisis « Imprimer » (pareil pour le menu de la semaine et la liste de courses ; si un bandeau « La page à imprimer est prête » s'affiche, touche « Imprimer… »). 📄 télécharge directement un fichier PDF nommé d'après la recette. La fiche contient : temps, difficulté, kcal, CG, les allergènes présents, les ingrédients avec des cases à cocher, et les étapes numérotées. Les quantités sont celles affichées dans la fiche au moment de l'export : si tu l'ouvres depuis ton menu, elles tiennent compte des présents et des invités de ce repas ; depuis la bibliothèque, elles sont calculées pour toute la famille. Confidentialité : le PDF liste les allergènes de la recette mais jamais les prénoms des membres concernés, pour que tu puisses le partager sans exposer de données de santé. Le fichier est généré entièrement sur ton appareil, rien n'est envoyé sur Internet."
         },
         {
           "q": "L'écran de mon téléphone se met en veille pendant que je cuisine : comment l'en empêcher ?",
@@ -12066,7 +12066,7 @@ if ("serviceWorker" in navigator) {
      disponible au démarrage. Lecture/écriture : scripts/recipes_store.py. -->
 <!-- V2.140.2 — ?v= (bumpé par scripts/bump-version.sh) : une page à jour ne doit JAMAIS lire un
      catalogue périmé resté dans le cache de l'ancienne version (SW). -->
-<script src="data/recipes.js?v=2.184.2"></script>
+<script src="data/recipes.js?v=2.184.3"></script>
 <script type="text/babel" data-presets="env,react">
 // ============================================================================
 // MENU IG BAS — V1
@@ -20035,6 +20035,13 @@ function App({initialState}) {
   // Fichier daté : menu-2026-05-15.pdf / liste-courses-2026-05-15.pdf.
   const [pdfMode, setPdfMode] = useState(null); // null | "menu" | "shopping"
   const [pdfBusy, setPdfBusy] = useState(false);
+  // V2.184.3 — "print" : le PDF sert à imprimer via la feuille de partage (iOS installé).
+  const [pdfIntent, setPdfIntent] = useState("save");
+  const [printReady, setPrintReady] = useState(null); // File prêt, en attente d'un toucher
+  const startPrint = (mode) => {
+    if (printViaShare()) { setPrintReady(null); setPdfIntent("print"); setPdfMode(mode); }
+    else printFromClick(() => setPrintMode(mode));
+  };
   useEffect(() => {
     if (!pdfMode) return;
     let cancelled = false;
@@ -20055,20 +20062,29 @@ function App({initialState}) {
         const root = document.querySelector(".print-page");
         if (!root) throw new Error("print-page introuvable");
         const wkDate = currentWeek instanceof Date ? currentWeek : new Date(currentWeek);
-        const wkYmd = wkDate.toISOString().slice(0, 10);
+        // Date locale (toISOString passait en UTC → la veille en France).
+        const wkYmd = `${wkDate.getFullYear()}-${String(wkDate.getMonth() + 1).padStart(2, "0")}-${String(wkDate.getDate()).padStart(2, "0")}`;
         const filename = pdfMode === "menu"
           ? `menu-${wkYmd}.pdf`
           : `liste-courses-${wkYmd}.pdf`;
         // Orientation A4 selon le contenu (menu = paysage, liste = portrait).
         const orientation = pdfMode === "menu" ? "landscape" : "portrait";
-        await window.html2pdf().set({
+        const worker = window.html2pdf().set({
           filename,
           margin: [10, 10, 10, 10],
           image: {type: "jpeg", quality: 0.92},
           html2canvas: pdfCanvasOptions(root),
           jsPDF: {unit: "mm", format: "a4", orientation},
           pagebreak: {mode: ["css", "legacy"]},
-        }).from(root).save();
+        }).from(root);
+        if (pdfIntent === "print") {
+          const blob = await worker.outputPdf("blob");
+          if (cancelled) return;
+          const file = new File([blob], filename, {type: "application/pdf"});
+          if (!(await sharePdfForPrint(file))) setPrintReady(file);
+        } else {
+          await worker.save();
+        }
       } catch (e) {
         console.error("[pdf] export failed", e);
         alert("Échec de l'export PDF : " + (e.message || "erreur inconnue") + "\nL'impression standard reste disponible.");
@@ -20078,6 +20094,7 @@ function App({initialState}) {
         if (!cancelled) {
           setPdfBusy(false);
           setPdfMode(null);
+          setPdfIntent("save");
         }
       }
     };
@@ -20116,13 +20133,13 @@ function App({initialState}) {
   if (pdfMode === "menu") return (
     <>
       <PrintMenuPage weekStart={currentWeek} menu={currentMenu} profile={state.profile} />
-      <PdfGeneratingOverlay />
+      <PdfGeneratingOverlay label={pdfIntent === "print" ? "Préparation de la page à imprimer…" : undefined} />
     </>
   );
   if (pdfMode === "shopping") return (
     <>
       <PrintShoppingPage weekStart={currentWeek} menu={currentMenu} profile={state.profile} pantryChecks={state.pantryChecks[wk]||{}} manualItems={state.manualItems[wk]||""} />
-      <PdfGeneratingOverlay />
+      <PdfGeneratingOverlay label={pdfIntent === "print" ? "Préparation de la page à imprimer…" : undefined} />
     </>
   );
 
@@ -20137,6 +20154,15 @@ function App({initialState}) {
           <MovingBanner onTransfer={() => { window.__OPEN_TRANSFER = "send"; setView(backupView); }} />
         )}
         <SyncSecurityAlert />
+        {printReady && (
+          <div role="status" className="fixed bottom-24 md:bottom-4 z-[70] no-print bg-slate-800 text-white pl-4 pr-2 py-2 rounded-lg shadow-lg text-sm flex items-center gap-2"
+               style={{position: "fixed", left: "50%", transform: "translateX(-50%)", maxWidth: "calc(100vw - 32px)"}}>
+            <span>La page à imprimer est prête.</span>
+            <button onClick={() => { const f = printReady; setPrintReady(null); sharePdfForPrint(f); }}
+              className="px-3 py-1.5 rounded-full bg-white text-slate-900 font-semibold whitespace-nowrap">Imprimer…</button>
+            <button onClick={() => setPrintReady(null)} aria-label="Annuler l'impression" className="w-8 h-8 text-white/70">✕</button>
+          </div>
+        )}
         {view === "foyer" && window.__V3_UI && (
           <SettingsView state={state} update={update} updateProfile={updateProfile} section="foyer" />
         )}
@@ -20182,7 +20208,7 @@ function App({initialState}) {
             toggleBatchActiveForWeek={toggleBatchActiveForWeek}
             setJournalField={setJournalField}
             onSelectRecipe={(id, opts) => setSelectedRecipe({id, day: opts?.day, meal: opts?.meal})}
-            onPrint={() => printFromClick(() => setPrintMode("menu"))}
+            onPrint={() => startPrint("menu")}
             onPdf={() => setPdfMode("menu")}
             pdfBusy={pdfBusy}
             onShopping={() => setView("shopping")}
@@ -20200,7 +20226,7 @@ function App({initialState}) {
             onTogglePantry={togglePantry}
             manualItems={state.manualItems[wk]||""}
             onManualChange={setManualItems}
-            onPrint={() => printFromClick(() => setPrintMode("shopping"))}
+            onPrint={() => startPrint("shopping")}
             onPdf={() => setPdfMode("shopping")}
             pdfBusy={pdfBusy}
           />
@@ -22746,6 +22772,24 @@ function returnAfterPrint(onReturn) {
 // Enregistrer dans Fichiers. Absente de certains navigateurs (Firefox sur
 // ordinateur notamment) → bouton masqué, 🖨 et 📄 restent.
 const CAN_SHARE = typeof navigator !== "undefined" && typeof navigator.share === "function";
+// V2.184.3 — iPhone / iPad, app installée sur l'écran d'accueil : window.print()
+// ne fait RIEN (pas de fenêtre d'impression, aucun message), même appelé dans
+// le toucher (vérifié par HedgeX sur iPhone 17 en V2.184.2). On passe alors par
+// un PDF + la feuille de partage d'iOS, qui propose « Imprimer ».
+// `navigator.standalone` n'existe que sur iOS/iPadOS (true = app installée).
+// Fonction (et non constante) : lue au moment du toucher.
+const printViaShare = () => typeof navigator !== "undefined" && navigator.standalone === true && typeof navigator.share === "function";
+
+// Ouvre la feuille de partage avec le PDF. Renvoie false si iOS refuse faute de
+// geste récent (NotAllowedError) : il faut alors un 2e toucher.
+async function sharePdfForPrint(file) {
+  try { await navigator.share({files: [file], title: file.name}); return true; }
+  catch (e) {
+    if (e?.name === "NotAllowedError") return false;
+    if (e?.name !== "AbortError") console.error("[print] partage", e);
+    return true;
+  }
+}
 
 // V2.136.0 — Écran allumé pendant qu'une recette est ouverte (mains sales en
 // cuisine : plus besoin de déverrouiller pour lire l'étape suivante).
@@ -23322,7 +23366,7 @@ function RecipeModal({recipe, profile, season = null, attendees, guests = null, 
               className="w-10 h-10 rounded-full hover:bg-surface-2 text-lg disabled:opacity-40"><ShareIcon /></button>
           ) : (
             <>
-              <button onClick={() => printFromClick(() => { document.body.classList.add("printing-recipe"); setExportMode("print"); })} disabled={!!exportMode} aria-label="Imprimer la recette"
+              <button onClick={() => printViaShare() ? setExportMode("share") : printFromClick(() => { document.body.classList.add("printing-recipe"); setExportMode("print"); })} disabled={!!exportMode} aria-label="Imprimer la recette"
                 title="Imprimer la recette (ou « Enregistrer en PDF » depuis la fenêtre d'impression)"
                 className="w-10 h-10 rounded-full hover:bg-surface-2 text-lg disabled:opacity-40">🖨</button>
               <button onClick={() => setExportMode("pdf")} disabled={!!exportMode} aria-label="Télécharger la recette en PDF"
@@ -23383,7 +23427,7 @@ function RecipeModal({recipe, profile, season = null, attendees, guests = null, 
                   className="text-2xl transition hover:scale-110 opacity-80 hover:opacity-100 disabled:opacity-40"><ShareIcon /></button>
               ) : (
                 <>
-                  <button onClick={() => printFromClick(() => { document.body.classList.add("printing-recipe"); setExportMode("print"); })} disabled={!!exportMode}
+                  <button onClick={() => printViaShare() ? setExportMode("share") : printFromClick(() => { document.body.classList.add("printing-recipe"); setExportMode("print"); })} disabled={!!exportMode}
                     title="Imprimer la recette (ou « Enregistrer en PDF » depuis la fenêtre d'impression)"
                     aria-label="Imprimer la recette"
                     className="text-2xl transition hover:scale-110 opacity-80 hover:opacity-100 disabled:opacity-40">🖨</button>
