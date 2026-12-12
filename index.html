@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>La Mijoterie — V2.183.0</title>
+<title>La Mijoterie — V2.184.0</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- PWA : permet l'installation sur l'écran d'accueil iOS / Android -->
 <link rel="manifest" href="manifest.json">
@@ -83,7 +83,7 @@ if ("serviceWorker" in navigator) {
      dépendance CDN runtime. Le fichier tailwind.css est compilé depuis
      tailwind-input.css via la CLI tailwindcss (voir CLAUDE.md pour
      procédure rebuild après changement de classes dans index.html). -->
-<link rel="stylesheet" href="tailwind.css?v=2.183.0">
+<link rel="stylesheet" href="tailwind.css?v=2.184.0">
 <script>
   // V2.16.0 — Mode sombre/clair via classe `dark` sur <html>
   // Configuration Tailwind : mode `class` (toggle manuel) configuré dans
@@ -12066,7 +12066,7 @@ if ("serviceWorker" in navigator) {
      disponible au démarrage. Lecture/écriture : scripts/recipes_store.py. -->
 <!-- V2.140.2 — ?v= (bumpé par scripts/bump-version.sh) : une page à jour ne doit JAMAIS lire un
      catalogue périmé resté dans le cache de l'ancienne version (SW). -->
-<script src="data/recipes.js?v=2.183.0"></script>
+<script src="data/recipes.js?v=2.184.0"></script>
 <script type="text/babel" data-presets="env,react">
 // ============================================================================
 // MENU IG BAS — V1
@@ -21382,8 +21382,27 @@ function MenuView({state, currentWeek, setCurrentWeek, currentMenu, isShoppingDa
 
   // V2.164.0 — Largeur max = 7 jours × 240 px + 6 espaces de 12 px = 1752 px,
   // centrée dans la zone à droite du menu latéral.
-  return (
-    <div className="space-y-4 max-w-[1752px] mx-auto">
+  // V2.184.0 — Refonte étape C bis : sections nommées pour composer deux mises en
+  // page (classique inchangée ; V3 = « Ma semaine », jour tout de suite, colonne à droite).
+  const toolsJsx = (<>
+            {(() => {
+              const wkActive = currentMenu.batchCookingActive;
+              const isActive = typeof wkActive === "boolean" ? wkActive : !!state.profile.batchCookingEnabled;
+              const target = state.profile.batchCookingTarget ?? 5;
+              const dayLbl = SHOPPING_DAY_LABELS[state.profile.batchCookingDay ?? 2];
+              return (
+                <ToolIcon icon="🍱" label={isActive ? `Batch ${target}/7` : "Batch"} onClick={toggleBatchActiveForWeek}
+                  pressed={isActive} colors={isActive ? ["#fef3c7", "#fcd34d"] : null}
+                  title={isActive
+                    ? `Mode batch activé cette semaine : au moins ${target} jours sur 7 avec des plats à préparer à l'avance, session prévue ${dayLbl}. Touche pour le désactiver cette semaine.`
+                    : "Mode batch désactivé cette semaine. Touche pour l'activer : le menu privilégiera les plats à préparer à l'avance."} />
+              );
+            })()}
+            <ToolIcon icon="🖨" label="Imprimer" onClick={onPrint} title="Imprimer le menu de la semaine" />
+            <ToolIcon icon={pdfBusy ? "⏳" : "📄"} label="PDF" onClick={onPdf} disabled={pdfBusy}
+              title="Télécharger le menu de la semaine en PDF (.pdf)" />
+  </>);
+  const secFallback = <>
       {/* V2.80.2 (#65) — Bandeau d'avertissement si menu chargé via fallback rétrocompat shoppingDay */}
       {isShoppingDayFallback && (
         <div className="bg-amber-50 dark:bg-amber-950 border border-amber-300 dark:border-amber-700 rounded-md p-3 flex items-start gap-2">
@@ -21401,14 +21420,19 @@ function MenuView({state, currentWeek, setCurrentWeek, currentMenu, isShoppingDa
           </button>
         </div>
       )}
-      <NewUiAnnouncement />
+  </>;
+  const secPool = <>
       <PoolDiagnostic profile={state.profile} currentWeek={currentWeek} />
+  </>;
+  const secJournal = <>
       {journalEnabled && !window.__V3_UI && (
         <JournalEntry state={state} currentWeekKey={journalWeekKey} setJournalField={setJournalField} />
       )}
       {journalEnabled && !window.__V3_UI && (
         <JournalHistory state={state} currentWeek={currentWeek} profile={state.profile} />
       )}
+  </>;
+  const secLeftovers = <>
       {!batchActiveThisWeek && (
         <LeftoverSuggestions
           state={state}
@@ -21426,6 +21450,8 @@ function MenuView({state, currentWeek, setCurrentWeek, currentMenu, isShoppingDa
           currentWeek={currentWeek}
           onSelectRecipe={onSelectRecipe} />
       )}
+  </>;
+  const secWeekBar = <>
       {/* V2.142.0 — Barre de la semaine épurée : navigation + budget (bulle au tap),
           actions principales en boutons, outils secondaires en icônes. */}
       {/* V2.142.1 — Téléphone : semaine + actions sur la 1re ligne, budget dessous,
@@ -21458,31 +21484,18 @@ function MenuView({state, currentWeek, setCurrentWeek, currentMenu, isShoppingDa
               budgetAdjust={budgetAdjust} profile={state.profile} currentMenu={currentMenu} />
           </div>
           <div className="col-span-2 row-start-3 sm:col-span-1 sm:col-start-2 sm:row-start-2 flex items-end justify-center sm:justify-end gap-2">
-            {(() => {
-              const wkActive = currentMenu.batchCookingActive;
-              const isActive = typeof wkActive === "boolean" ? wkActive : !!state.profile.batchCookingEnabled;
-              const target = state.profile.batchCookingTarget ?? 5;
-              const dayLbl = SHOPPING_DAY_LABELS[state.profile.batchCookingDay ?? 2];
-              return (
-                <ToolIcon icon="🍱" label={isActive ? `Batch ${target}/7` : "Batch"} onClick={toggleBatchActiveForWeek}
-                  pressed={isActive} colors={isActive ? ["#fef3c7", "#fcd34d"] : null}
-                  title={isActive
-                    ? `Mode batch activé cette semaine : au moins ${target} jours sur 7 avec des plats à préparer à l'avance, session prévue ${dayLbl}. Touche pour le désactiver cette semaine.`
-                    : "Mode batch désactivé cette semaine. Touche pour l'activer : le menu privilégiera les plats à préparer à l'avance."} />
-              );
-            })()}
-            <ToolIcon icon="🖨" label="Imprimer" onClick={onPrint} title="Imprimer le menu de la semaine" />
-            <ToolIcon icon={pdfBusy ? "⏳" : "📄"} label="PDF" onClick={onPdf} disabled={pdfBusy}
-              title="Télécharger le menu de la semaine en PDF (.pdf)" />
+            {toolsJsx}
           </div>
       </div>
-
+  </>;
+  const secBanners = <>
       {/* V2.69.0 (issue #75) — Bandeau recos nutritionnelles OMS/WCRF/PNNS */}
       {hasAny && <NutritionBanner currentMenu={currentMenu} profile={state.profile} />}
 
       {/* V2.92.0 (issue #10) — Bannière fallback exclusions */}
       {hasAny && <ExclusionFallbackBanner currentMenu={currentMenu} profile={state.profile} />}
-
+  </>;
+  const secEmpty = <>
       {!hasAny && (
         <div className="bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-slate-200 dark:border-slate-700 p-12 text-center">
           <p className="text-slate-600 dark:text-slate-300 mb-4">Aucun menu pour cette semaine.</p>
@@ -21492,7 +21505,8 @@ function MenuView({state, currentWeek, setCurrentWeek, currentMenu, isShoppingDa
           </button>
         </div>
       )}
-
+  </>;
+  const secDays = <>
       {hasAny && (() => {
         const cgTarget = householdCgTarget(state.profile);
         const cgLimitMember = householdCgLimitingMember(state.profile);
@@ -21970,6 +21984,50 @@ function MenuView({state, currentWeek, setCurrentWeek, currentMenu, isShoppingDa
         </>
         );
       })()}
+  </>;
+  return (
+    <div className="space-y-4 max-w-[1752px] mx-auto">
+      {secFallback}
+      <NewUiAnnouncement />
+      {window.__V3_UI ? (<>
+        <PageHead title="Ma semaine"
+          sub={`${currentWeek.getMonth() === endOfWeek.getMonth() ? currentWeek.getDate() : formatShort(currentWeek)} – ${formatShort(endOfWeek)} · ${SEASON_FR[season]} · ${state.profile.members.length} personne${state.profile.members.length > 1 ? "s" : ""}`}
+          action={
+            <div className="flex flex-wrap items-center gap-2">
+              <button onClick={() => setCurrentWeek(addDays(currentWeek, -7))} aria-label="Semaine précédente"
+                className="w-10 h-10 rounded-full border border-line bg-surface text-xl leading-none text-ink hover:border-brand">‹</button>
+              <button onClick={() => setCurrentWeek(addDays(currentWeek, 7))} aria-label="Semaine suivante"
+                className="w-10 h-10 rounded-full border border-line bg-surface text-xl leading-none text-ink hover:border-brand">›</button>
+              <button onClick={() => regenerate({keepLocked: true})} title="Nouveau menu (les repas gardés 🔒 ne bougent pas)"
+                className="bg-emerald-600 text-white px-4 py-2 rounded-full text-sm font-semibold"><RefreshIcon /> Régénérer</button>
+              <button onClick={onShopping} aria-label="Liste de courses"
+                className="bg-slate-200 px-4 py-2 rounded-full text-sm font-semibold">🛒 <span className="sm:hidden">Courses</span><span className="hidden sm:inline">Liste de courses</span></button>
+            </div>
+          } />
+        {secEmpty}
+        <div className={`grid grid-cols-1 gap-5 items-start ${hasAny ? "xl:grid-cols-[minmax(0,1fr)_360px]" : ""}`}>
+          {hasAny && <div className="min-w-0">{secDays}</div>}
+          <div className={hasAny ? "space-y-4 min-w-0" : "space-y-4"}>
+            {hasAny && <div className="bg-surface rounded-card shadow-card border border-line p-4">
+              <p className="font-title text-lg font-semibold mb-2">Budget de la semaine</p>
+              <BudgetChip cost={cost} adjustedBudget={adjustedBudget} budgetTier={budgetTier}
+                budgetAdjust={budgetAdjust} profile={state.profile} currentMenu={currentMenu} />
+            </div>}
+            {secLeftovers}
+            {secBanners}
+            {secPool}
+            {hasAny && <div className="bg-surface rounded-card shadow-card border border-line p-3 flex justify-center gap-3">{toolsJsx}</div>}
+          </div>
+        </div>
+      </>) : (<>
+        {secPool}
+        {secJournal}
+        {secLeftovers}
+        {secWeekBar}
+        {secBanners}
+        {secEmpty}
+        {secDays}
+      </>)}
 
       {replacePanel && (
         <ReplaceDialog
