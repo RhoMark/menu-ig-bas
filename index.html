@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>La Mijoterie — V2.181.2</title>
+<title>La Mijoterie — V2.182.0</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- PWA : permet l'installation sur l'écran d'accueil iOS / Android -->
 <link rel="manifest" href="manifest.json">
@@ -83,7 +83,7 @@ if ("serviceWorker" in navigator) {
      dépendance CDN runtime. Le fichier tailwind.css est compilé depuis
      tailwind-input.css via la CLI tailwindcss (voir CLAUDE.md pour
      procédure rebuild après changement de classes dans index.html). -->
-<link rel="stylesheet" href="tailwind.css?v=2.181.2">
+<link rel="stylesheet" href="tailwind.css?v=2.182.0">
 <script>
   // V2.16.0 — Mode sombre/clair via classe `dark` sur <html>
   // Configuration Tailwind : mode `class` (toggle manuel) configuré dans
@@ -12066,7 +12066,7 @@ if ("serviceWorker" in navigator) {
      disponible au démarrage. Lecture/écriture : scripts/recipes_store.py. -->
 <!-- V2.140.2 — ?v= (bumpé par scripts/bump-version.sh) : une page à jour ne doit JAMAIS lire un
      catalogue périmé resté dans le cache de l'ancienne version (SW). -->
-<script src="data/recipes.js?v=2.181.2"></script>
+<script src="data/recipes.js?v=2.182.0"></script>
 <script type="text/babel" data-presets="env,react">
 // ============================================================================
 // MENU IG BAS — V1
@@ -22770,6 +22770,35 @@ function RecipeModal({recipe, profile, season = null, attendees, guests = null, 
               </div>
             );
           })();
+  // V2.182.0 — Nouvelle interface : allergènes sur une ligne (bandeau rouge). Allergène
+  // d'un membre ou de la famille = pastille rouge pleine + prénom (alerte visuelle rouge).
+  const allergensLine = recipe.allergens?.length > 0 && (() => {
+    const concerned = membersAllergicTo(profile, recipe.allergens);
+    const familyHits = (profile.globalAllergies || []).filter(a => recipe.allergens.includes(a));
+    const isCritical = concerned.length > 0 || familyHits.length > 0;
+    return (
+      <div className={`rounded-2xl border px-3 py-2 text-sm ${isCritical ? "bg-red-50 dark:bg-red-950/60 border-red-500" : "bg-danger-soft border-red-200 dark:border-red-900"}`}>
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="font-bold text-red-700 dark:text-red-300 mr-1">⚠ Contient</span>
+          {recipe.allergens.map(a => {
+            const memberHits = concerned.filter(m => (m.allergies || []).includes(a));
+            const isHit = familyHits.includes(a) || memberHits.length > 0;
+            const who = memberHits.length > 0 ? memberHits.map(m => m.name).join(", ") : familyHits.includes(a) ? "famille" : null;
+            const label = dataRef.allergenLabel(a).replace(/\s*\(.*\)/, "");
+            return (
+              <span key={a} title={who ? `${label} — allergie : ${who}` : label}
+                className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold ${isHit ? "bg-red-600 text-white" : "bg-surface text-red-700 dark:text-red-300 border border-red-200 dark:border-red-800"}`}>
+                <span aria-hidden="true">{ALLERGEN_ICON[a] || "⚠"}</span>{label}{who ? ` · ${who}` : ""}
+              </span>
+            );
+          })}
+        </div>
+        {isCritical && (
+          <p className="font-bold mt-2 text-red-800 dark:text-red-200">⚠ Allergène incompatible avec votre foyer : cette recette ne devrait pas être proposée par la génération.</p>
+        )}
+      </div>
+    );
+  })();
   const allergensBlock = recipe.allergens?.length > 0 && (() => {
             const concerned = membersAllergicTo(profile, recipe.allergens);
             const familyHits = (profile.globalAllergies || []).filter(a => recipe.allergens.includes(a));
@@ -23004,10 +23033,10 @@ function RecipeModal({recipe, profile, season = null, attendees, guests = null, 
             </p>
             <h2 className="font-title text-2xl md:text-3xl font-semibold leading-tight">{recipe.name}</h2>
             {/* V2.146.0 — Repères de la recette en icônes (détail dans une bulle au tap). */}
-            <RecipeStatTiles recipe={recipe} season={season} recentUsageCount={recentUsageCount} />
+            <RecipeStatTiles recipe={recipe} season={season} recentUsageCount={recentUsageCount} squares />
           </div>
           {likedBlock}
-          {allergensBlock}
+          {allergensLine}
           {externalBlock}
           <div className="md:grid md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-8 space-y-6 md:space-y-0">
             <div className="md:sticky md:top-16 self-start bg-surface-2/60 rounded-card p-4">{ingredientsBlock}</div>
@@ -25146,7 +25175,7 @@ const RECIPE_TAG_TILES = {
   "no-cook": {icon: "❄", name: "Sans cuisson", c: ["#0369a1", "#7dd3fc"], detail: "Aucune cuisson nécessaire."},
   "kid-friendly": {icon: "🧒", name: "Enfants", c: ["#be185d", "#f9a8d4"], detail: "Plat qui plaît généralement aux enfants."},
 };
-function RecipeStatTiles({recipe, season, recentUsageCount}) {
+function RecipeStatTiles({recipe, season, recentUsageCount, squares = false}) {
   const {openKey, pos, boxRef, toggle} = useAnchoredBubble();
   const gly = computeRecipeGlycemic(recipe);
   const tier = gly ? glycemicTier(gly.cg) : null;
@@ -25174,14 +25203,58 @@ function RecipeStatTiles({recipe, season, recentUsageCount}) {
     {key: "cost", icon: "💰", value: `${recipeEffectiveCost(recipe).toFixed(2)} €`, name: "par pers.", c: ["#15803d", "#86efac"],
       detail: "Coût estimé par personne, sur les prix médians français (Open Prices, Carrefour Drive, INSEE)."},
     {key: "diff", icon: "📊", value: <>{"●".repeat(recipe.diff)}<span className="opacity-30">{"●".repeat(Math.max(0, 3 - recipe.diff))}</span></>,
-      name: "Difficulté", c: ["#475569", "#cbd5e1"], detail: `Niveau ${recipe.diff} sur 3 : ${["facile", "facile", "intermédiaire", "confirmé"][recipe.diff] || ""}.`},
+      name: "Difficulté", c: ["#475569", "#cbd5e1"], detail: `Niveau ${recipe.diff} sur 3 : ${["facile", "facile", "intermédiaire", "confirmé"][recipe.diff] || ""}.`,
+      minor: true, chip: `Difficulté : ${["facile", "facile", "intermédiaire", "confirmé"][recipe.diff] || recipe.diff}`},
     recentUsageCount > 0 && {key: "recent", icon: "🔁", value: `${recentUsageCount}×`, name: "en 15 jours", c: ["#c2410c", "#fdba74"], level: "warning",
       detail: `Servie ${recentUsageCount} fois ces 15 derniers jours.`},
     season && recipeIsOutOfSeason(recipe, season) && {key: "season", icon: "⚠", value: null, name: "Hors saison", c: ["#b91c1c", "#fca5a5"], level: "warning",
       detail: "Cette recette n'est pas de saison (le filtre saisonnier est désactivé dans les réglages)."},
-    ...(recipe.tags || []).map(t => RECIPE_TAG_TILES[t] && {key: `tag-${t}`, value: null, ...RECIPE_TAG_TILES[t]}),
+    ...(recipe.tags || []).map(t => RECIPE_TAG_TILES[t] && {key: `tag-${t}`, value: null, minor: true, ...RECIPE_TAG_TILES[t],
+      chip: t === "kid-friendly" ? "Plaît aux enfants" : RECIPE_TAG_TILES[t].name}),
   ].filter(Boolean);
   const open = tiles.find(t => t.key === openKey);
+  const bubble = open && (
+    <AnchoredBubble pos={pos} label={open.name}>
+      <BubbleHeader icon={open.icon} title={open.key === "ig" ? "Index et charge glycémiques" : open.key === "kcal" ? "Calories" : open.key === "cost" ? "Coût" : open.name}
+        value={open.value} level={open.level === "ok" || open.key === "ig" ? open.level : null} levelText={open.levelText} />
+      <p className="mt-2 leading-relaxed">{open.detail}</p>
+    </AnchoredBubble>
+  );
+  // V2.182.0 — Nouvelle interface : repères principaux en carrés (inspiré de la maquette
+  // d'Anyl) ; difficulté et étiquettes (végétarien, rapide, enfants…) en ligne discrète.
+  if (squares) {
+    const main = tiles.filter(t => !t.minor), minor = tiles.filter(t => t.minor);
+    return (
+      <div ref={boxRef} className="relative space-y-2.5">
+        <div className="grid grid-cols-4 md:grid-cols-7 gap-1.5 sm:gap-2">
+          {main.map(t => {
+            const tint = {"--ic": t.c[0], "--ic-dark": t.c[1]};
+            const active = openKey === t.key;
+            return (
+              <button key={t.key} type="button" onClick={e => toggle(t.key, e.currentTarget)} aria-expanded={active}
+                aria-label={`${t.name}${t.value && typeof t.value === "string" ? ` : ${t.value}` : ""}`}
+                className={`relative min-h-[86px] rounded-2xl border bg-surface p-1.5 sm:p-2 flex flex-col items-center justify-center gap-0.5 transition hover:border-brand ${active ? "border-brand ring-2 ring-brand/20" : "border-line"}`}>
+                <span className="relative text-[20px] leading-none ic-tint" style={tint}>{t.icon}<AlertBadge level={t.level} /></span>
+                {t.value !== null && <span className="font-title text-lg font-semibold leading-tight ic-tint whitespace-nowrap" style={tint}>{t.value}</span>}
+                <span className="text-[11px] leading-tight text-muted text-center">{t.name}</span>
+              </button>
+            );
+          })}
+        </div>
+        {minor.length > 0 && (
+          <div className="flex flex-wrap items-center gap-1.5">
+            {minor.map(t => (
+              <button key={t.key} type="button" onClick={e => toggle(t.key, e.currentTarget)} aria-expanded={openKey === t.key}
+                className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border border-line text-xs font-semibold text-muted hover:text-ink hover:border-brand">
+                <span aria-hidden="true">{t.icon}</span>{t.chip}
+              </button>
+            ))}
+          </div>
+        )}
+        {bubble}
+      </div>
+    );
+  }
   return (
     <div ref={boxRef} className="relative flex flex-wrap gap-x-1 gap-y-3">
       {tiles.map(t => {
@@ -25200,13 +25273,7 @@ function RecipeStatTiles({recipe, season, recentUsageCount}) {
           </button>
         );
       })}
-      {open && (
-        <AnchoredBubble pos={pos} label={open.name}>
-          <BubbleHeader icon={open.icon} title={open.key === "ig" ? "Index et charge glycémiques" : open.key === "kcal" ? "Calories" : open.key === "cost" ? "Coût" : open.name}
-            value={open.value} level={open.level === "ok" || open.key === "ig" ? open.level : null} levelText={open.levelText} />
-          <p className="mt-2 leading-relaxed">{open.detail}</p>
-        </AnchoredBubble>
-      )}
+      {bubble}
     </div>
   );
 }
