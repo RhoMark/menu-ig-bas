@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>La Mijoterie — V2.184.1</title>
+<title>La Mijoterie — V2.184.2</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- PWA : permet l'installation sur l'écran d'accueil iOS / Android -->
 <link rel="manifest" href="manifest.json">
@@ -83,7 +83,7 @@ if ("serviceWorker" in navigator) {
      dépendance CDN runtime. Le fichier tailwind.css est compilé depuis
      tailwind-input.css via la CLI tailwindcss (voir CLAUDE.md pour
      procédure rebuild après changement de classes dans index.html). -->
-<link rel="stylesheet" href="tailwind.css?v=2.184.1">
+<link rel="stylesheet" href="tailwind.css?v=2.184.2">
 <script>
   // V2.16.0 — Mode sombre/clair via classe `dark` sur <html>
   // Configuration Tailwind : mode `class` (toggle manuel) configuré dans
@@ -12066,7 +12066,7 @@ if ("serviceWorker" in navigator) {
      disponible au démarrage. Lecture/écriture : scripts/recipes_store.py. -->
 <!-- V2.140.2 — ?v= (bumpé par scripts/bump-version.sh) : une page à jour ne doit JAMAIS lire un
      catalogue périmé resté dans le cache de l'ancienne version (SW). -->
-<script src="data/recipes.js?v=2.184.1"></script>
+<script src="data/recipes.js?v=2.184.2"></script>
 <script type="text/babel" data-presets="env,react">
 // ============================================================================
 // MENU IG BAS — V1
@@ -20022,12 +20022,10 @@ function App({initialState}) {
 
   // Print trigger
   // V2.110.2 — La page imprimable reste affichée jusqu'au retour de
-  // l'utilisateur (cf. printThenOnReturn : iOS rend la main avant d'imprimer).
+  // l'utilisateur (cf. returnAfterPrint : iOS rend la main avant d'imprimer).
   useEffect(() => {
     if (!printMode) return;
-    let stop = null;
-    const timer = setTimeout(() => { stop = printThenOnReturn(() => setPrintMode(null)); }, 300);
-    return () => { clearTimeout(timer); stop?.(); };
+    return returnAfterPrint(() => setPrintMode(null));
   }, [printMode]);
 
   // V2.91.0 (issue #22) — Export PDF dédié via html2pdf.js bundlé localement
@@ -20184,7 +20182,7 @@ function App({initialState}) {
             toggleBatchActiveForWeek={toggleBatchActiveForWeek}
             setJournalField={setJournalField}
             onSelectRecipe={(id, opts) => setSelectedRecipe({id, day: opts?.day, meal: opts?.meal})}
-            onPrint={() => setPrintMode("menu")}
+            onPrint={() => printFromClick(() => setPrintMode("menu"))}
             onPdf={() => setPdfMode("menu")}
             pdfBusy={pdfBusy}
             onShopping={() => setView("shopping")}
@@ -20202,7 +20200,7 @@ function App({initialState}) {
             onTogglePantry={togglePantry}
             manualItems={state.manualItems[wk]||""}
             onManualChange={setManualItems}
-            onPrint={() => setPrintMode("shopping")}
+            onPrint={() => printFromClick(() => setPrintMode("shopping"))}
             onPdf={() => setPdfMode("shopping")}
             pdfBusy={pdfBusy}
           />
@@ -22718,8 +22716,18 @@ function pdfCanvasOptions(el) {
 // reste donc montée jusqu'à la prochaine interaction avec la page (le
 // dialogue système bloque les touches tant qu'il est ouvert). Renvoie une
 // fonction d'annulation.
-function printThenOnReturn(onReturn) {
+//
+// V2.184.2 — iPhone : la fenêtre d'impression ne s'ouvrait plus du tout.
+// window.print() était appelé dans un setTimeout après le rendu de la page
+// A4 : hors du geste de l'utilisateur, iOS (app installée surtout) l'ignore
+// sans rien dire. printFromClick() monte la page A4 tout de suite
+// (flushSync) puis appelle window.print() DANS le toucher. Le retour à
+// l'app reste géré par returnAfterPrint (prochaine touche).
+function printFromClick(mount) {
+  ReactDOM.flushSync(mount);
   window.print();
+}
+function returnAfterPrint(onReturn) {
   const handler = () => { cleanup(); onReturn(); };
   const cleanup = () => {
     clearTimeout(armTimer);
@@ -23009,9 +23017,8 @@ function RecipeModal({recipe, profile, season = null, attendees, guests = null, 
       // V2.110.2 — Plus d'`afterprint` : sur iOS il part avant l'impression
       // et démontait la fiche (→ planning ou pages blanches imprimés).
       body.classList.add("printing-recipe");
-      let stop = null;
-      const t = setTimeout(() => { stop = printThenOnReturn(() => { if (!cancelled) setExportMode(null); }); }, 150);
-      return () => { cancelled = true; clearTimeout(t); stop?.(); body.classList.remove("printing-recipe"); };
+      const stop = returnAfterPrint(() => { if (!cancelled) setExportMode(null); });
+      return () => { cancelled = true; stop(); body.classList.remove("printing-recipe"); };
     }
     const watchdog = setTimeout(() => {
       if (cancelled) return;
@@ -23315,7 +23322,7 @@ function RecipeModal({recipe, profile, season = null, attendees, guests = null, 
               className="w-10 h-10 rounded-full hover:bg-surface-2 text-lg disabled:opacity-40"><ShareIcon /></button>
           ) : (
             <>
-              <button onClick={() => setExportMode("print")} disabled={!!exportMode} aria-label="Imprimer la recette"
+              <button onClick={() => printFromClick(() => { document.body.classList.add("printing-recipe"); setExportMode("print"); })} disabled={!!exportMode} aria-label="Imprimer la recette"
                 title="Imprimer la recette (ou « Enregistrer en PDF » depuis la fenêtre d'impression)"
                 className="w-10 h-10 rounded-full hover:bg-surface-2 text-lg disabled:opacity-40">🖨</button>
               <button onClick={() => setExportMode("pdf")} disabled={!!exportMode} aria-label="Télécharger la recette en PDF"
@@ -23376,7 +23383,7 @@ function RecipeModal({recipe, profile, season = null, attendees, guests = null, 
                   className="text-2xl transition hover:scale-110 opacity-80 hover:opacity-100 disabled:opacity-40"><ShareIcon /></button>
               ) : (
                 <>
-                  <button onClick={() => setExportMode("print")} disabled={!!exportMode}
+                  <button onClick={() => printFromClick(() => { document.body.classList.add("printing-recipe"); setExportMode("print"); })} disabled={!!exportMode}
                     title="Imprimer la recette (ou « Enregistrer en PDF » depuis la fenêtre d'impression)"
                     aria-label="Imprimer la recette"
                     className="text-2xl transition hover:scale-110 opacity-80 hover:opacity-100 disabled:opacity-40">🖨</button>
@@ -27528,7 +27535,7 @@ function PdfGeneratingOverlay({label = "Génération du PDF en cours…"}) {
 }
 
 // V2.110.2 — Après le dialogue d'impression (iOS surtout), la page A4 reste
-// affichée : on indique comment revenir (cf. printThenOnReturn).
+// affichée : on indique comment revenir (cf. returnAfterPrint).
 function PrintReturnHint() {
   return (
     <div className="fixed bottom-4 z-50 bg-slate-800 text-white px-4 py-3 rounded-lg shadow-lg text-sm no-print"
