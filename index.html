@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>La Mijoterie — V2.185.0</title>
+<title>La Mijoterie — V2.186.0</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- PWA : permet l'installation sur l'écran d'accueil iOS / Android -->
 <link rel="manifest" href="manifest.json">
@@ -83,7 +83,7 @@ if ("serviceWorker" in navigator) {
      dépendance CDN runtime. Le fichier tailwind.css est compilé depuis
      tailwind-input.css via la CLI tailwindcss (voir CLAUDE.md pour
      procédure rebuild après changement de classes dans index.html). -->
-<link rel="stylesheet" href="tailwind.css?v=2.185.0">
+<link rel="stylesheet" href="tailwind.css?v=2.186.0">
 <script>
   // V2.16.0 — Mode sombre/clair via classe `dark` sur <html>
   // Configuration Tailwind : mode `class` (toggle manuel) configuré dans
@@ -793,7 +793,7 @@ if ("serviceWorker" in navigator) {
         },
         {
           "q": "✨ Nouvelle interface : qu'est-ce qui change, et comment revenir à l'ancienne ?",
-          "a": "La nouvelle interface est maintenant celle par défaut : plus lisible, avec les photos des recettes, le planning jour par jour et l'onglet Suivi. Dans le Planning, touche un jour dans le bandeau des 7 jours ; chaque repas a ses boutons écrits en toutes lettres : « Changer » (une autre recette au hasard), « Garder » (le repas ne bouge plus quand tu régénères), « Présents » (qui mange), « Invités », et « Plus » (choisir dans la liste, apéro, mode fête). « Journée à l'extérieur » et « Compétition » sont à côté de la date. La liste de courses est rangée par rayon, un bloc coloré par rayon avec le nombre d'articles restants ; l'interrupteur « Masquer ce qui est pris » cache ce que tu as coché, et « Mes ajouts » se remplit avec le champ « Ajouter » (✕ pour retirer un article). Sur ordinateur, la barre de gauche rappelle les membres du foyer (touche-la pour ouvrir Mon foyer) ; les réglages sont regroupés dans Paramètres, en deux onglets : « Menus » et « Technique » (sauvegarde, transfert, données). Tes données ne changent pas : menus, notes, liste de courses et cases cochées sont les mêmes. Pour revenir à l'ancienne : Paramètres → onglet Technique → « ✨ Interface » → « Revenir à l'interface classique ». Ce choix est retenu sur l'appareil, et tu peux revenir à la nouvelle interface au même endroit. Le choix est propre à chaque appareil : si tu avais déjà choisi l'interface classique, elle reste affichée."
+          "a": "La nouvelle interface est maintenant celle par défaut : plus lisible, avec les photos des recettes, le planning jour par jour et l'onglet Suivi. Dans le Planning, touche un jour dans le bandeau des 7 jours ; chaque repas a ses boutons écrits en toutes lettres : « Changer » (une autre recette au hasard), « Garder » (le repas ne bouge plus quand tu régénères), « Présents » (qui mange), « Invités », et « Plus » (choisir dans la liste, apéro, mode fête). « Journée à l'extérieur » et « Compétition » sont à côté de la date. Dans Recettes, une grande recherche, les repas et les saisons en pastilles, le curseur « Note » et une étoile sur chaque carte pour la mettre en favori. La liste de courses est rangée par rayon, un bloc coloré par rayon avec le nombre d'articles restants ; l'interrupteur « Masquer ce qui est pris » cache ce que tu as coché, et « Mes ajouts » se remplit avec le champ « Ajouter » (✕ pour retirer un article). Sur ordinateur, la barre de gauche rappelle les membres du foyer (touche-la pour ouvrir Mon foyer) ; les réglages sont regroupés dans Paramètres, en deux onglets : « Menus » et « Technique » (sauvegarde, transfert, données). Tes données ne changent pas : menus, notes, liste de courses et cases cochées sont les mêmes. Pour revenir à l'ancienne : Paramètres → onglet Technique → « ✨ Interface » → « Revenir à l'interface classique ». Ce choix est retenu sur l'appareil, et tu peux revenir à la nouvelle interface au même endroit. Le choix est propre à chaque appareil : si tu avais déjà choisi l'interface classique, elle reste affichée."
         },
         {
           "q": "Que montre le tableau de bord (Suivi) ?",
@@ -12066,7 +12066,7 @@ if ("serviceWorker" in navigator) {
      disponible au démarrage. Lecture/écriture : scripts/recipes_store.py. -->
 <!-- V2.140.2 — ?v= (bumpé par scripts/bump-version.sh) : une page à jour ne doit JAMAIS lire un
      catalogue périmé resté dans le cache de l'ancienne version (SW). -->
-<script src="data/recipes.js?v=2.185.0"></script>
+<script src="data/recipes.js?v=2.186.0"></script>
 <script type="text/babel" data-presets="env,react">
 // ============================================================================
 // MENU IG BAS — V1
@@ -20215,7 +20215,7 @@ function App({initialState}) {
           />
         )}
         {view === "library" && (
-          <LibraryView state={state} onSelectRecipe={(id) => setSelectedRecipe({id})} rateRecipe={rateRecipe} />
+          <LibraryView state={state} onSelectRecipe={(id) => setSelectedRecipe({id})} rateRecipe={rateRecipe} onToggleFavorite={toggleFavorite} />
         )}
         {view === "shopping" && (
           <ShoppingView
@@ -23533,7 +23533,7 @@ function RecipeModal({recipe, profile, season = null, attendees, guests = null, 
 // Vignette (photo + mention IA, ou repli illustré), cuisine · repas, titre
 // Fraunces, temps / kcal / coût, pastilles IG-CG, hors saison et allergies
 // du foyer (rouge, jamais adoucie), note du foyer.
-function LibraryCardV3({r, isFav, currentSeason, ratings, profile, onOpen}) {
+function LibraryCardV3({r, isFav, currentSeason, ratings, profile, onOpen, onToggleFav}) {
   const gly = computeRecipeGlycemic(r);
   const tier = gly ? glycemicTier(gly.cg) : null;
   const hits = (r.allergens || []).filter(a => (profile.globalAllergies || []).includes(a) || membersAllergicTo(profile, [a]).length > 0);
@@ -23541,15 +23541,16 @@ function LibraryCardV3({r, isFav, currentSeason, ratings, profile, onOpen}) {
   const isRated = ratings[r.id] != null;
   const typeLabel = ALL_MEALS.find(m => m.key === r.type)?.label || r.type;
   return (
+    <div className="relative flex">
     <button type="button" onClick={onOpen}
-      className="text-left bg-surface rounded-card shadow-card border border-line overflow-hidden hover:-translate-y-0.5 hover:shadow-lg transition flex flex-col">
+      className="flex-1 text-left bg-surface rounded-card shadow-card border border-line overflow-hidden hover:-translate-y-0.5 hover:shadow-lg transition flex flex-col">
       <div className="relative w-full">
         {r.photo
           ? <img src={r.photo} alt="" loading="lazy" className="w-full aspect-[16/9] object-cover bg-surface-2" />
           : <div className="w-full aspect-[16/9] bg-gradient-to-br from-sage-soft via-surface-2 to-terracotta-soft flex items-center justify-center text-4xl" aria-hidden="true">
               {((dataRef.cuisines() || []).find(c => c.id === r.cuisine && c.id !== "universel") || {}).emoji || "🍽"}
             </div>}
-        {isFav && <span className="absolute left-2 top-2 bg-surface/90 rounded-full w-8 h-8 flex items-center justify-center text-base" title="Recette favorite">⭐</span>}
+        {!onToggleFav && isFav && <span className="absolute left-2 top-2 bg-surface/90 rounded-full w-8 h-8 flex items-center justify-center text-base" title="Recette favorite">⭐</span>}
         {r.photo && <span className="absolute right-2 bottom-2 text-[10px] bg-black/55 text-white px-1.5 py-0.5 rounded-full">Image générée par IA</span>}
       </div>
       <div className="p-3.5 flex-1 flex flex-col gap-1.5">
@@ -23570,11 +23571,19 @@ function LibraryCardV3({r, isFav, currentSeason, ratings, profile, onOpen}) {
         </div>
       </div>
     </button>
+    {onToggleFav && (
+      <button type="button" onClick={onToggleFav} aria-pressed={isFav}
+        aria-label={isFav ? `Retirer « ${r.name} » des favoris` : `Ajouter « ${r.name} » aux favoris`}
+        title={isFav ? "Favori : touche pour retirer" : "Ajouter aux favoris (proposée plus souvent)"}
+        className={`absolute right-2 top-2 w-10 h-10 rounded-full flex items-center justify-center text-lg shadow-card transition ${
+          isFav ? "bg-gold text-white" : "bg-surface/90 text-muted hover:text-ink"}`}>{isFav ? "★" : "☆"}</button>
+    )}
+    </div>
   );
 }
 
 // ----- Library View --------------------------------------------------------
-function LibraryView({state, onSelectRecipe, rateRecipe}) {
+function LibraryView({state, onSelectRecipe, rateRecipe, onToggleFavorite}) {
   const [filter, setFilter] = useState("all");
   const [query, setQuery] = useState("");
   const [favOnly, setFavOnly] = useState(false);
@@ -23621,6 +23630,87 @@ function LibraryView({state, onSelectRecipe, rateRecipe}) {
     }
     return true;
   });
+  // V2.186.0 — Refonte, étape E (inspirée de la maquette d'Anyl) : en-tête de
+  // page, grande recherche, repas et saisons en pastilles, curseur de note
+  // gardé (demande HedgeX), étoile favori sur chaque carte.
+  if (window.__V3_UI) {
+    const chip = on => `inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full text-sm font-bold whitespace-nowrap border transition flex-shrink-0 ${
+      on ? "bg-brand text-brand-on border-brand" : "bg-surface text-ink border-line hover:border-brand"}`;
+    const MEALS = [{id: "all", label: "Toutes", icon: "🍽"}, {id: "breakfast", label: "Petit-déj", icon: "☕"}, {id: "lunch", label: "Déjeuner", icon: "🥗"},
+      {id: "dinner", label: "Dîner", icon: "🌙"}, {id: "dessert", label: "Dessert", icon: "🍰"}, {id: "snack", label: "Goûter", icon: "🍪"}];
+    const SEASONS = [{id: "now", label: `De saison (${SEASON_FR[currentSeason].toLowerCase()})`, icon: "🌿"}, {id: "spring", label: "Printemps", icon: "🌱"},
+      {id: "summer", label: "Été", icon: "☀"}, {id: "autumn", label: "Automne", icon: "🌰"}, {id: "winter", label: "Hiver", icon: "❄"}];
+    const anyFilter = filter !== "all" || query || favOnly || likedOnly || seasonF !== "all" || ratingActive;
+    return (
+      <div className="space-y-4">
+        <PageHead title="Recettes"
+          sub={`${RECIPES.length.toLocaleString("fr-FR")} recettes au catalogue`}
+          action={
+            <InfoTip title="Rechercher et filtrer">
+              <p><strong>Recherche</strong> : nom, ingrédient ou étiquette. Cumule des ingrédients avec « + » : <em>noix + poire</em> ne montre que les recettes contenant les deux.</p>
+              <p className="mt-2"><strong>Pastilles</strong> : un repas et une saison à la fois ; « De saison » suit la date du jour (les recettes toute saison sont incluses). <strong>Favoris</strong> : touche l'étoile d'une carte pour l'ajouter ; elle sera proposée plus souvent dans tes menus.</p>
+              <p className="mt-2"><strong>Note</strong> : fais glisser les deux poignées. « Pas noté » à gauche inclut les recettes jamais notées ; 4 à 5 = les mieux notées.{members.length > 1 && " Par défaut c'est la note du foyer ; tu peux choisir celle d'un membre."}</p>
+            </InfoTip>
+          } />
+        <div className="relative">
+          <span aria-hidden="true" className="absolute left-4 top-1/2 -translate-y-1/2 text-muted">🔍</span>
+          <input value={query} onChange={e => setQuery(e.target.value)} type="search"
+            placeholder="Rechercher : lentilles, wrap, curry, noix + poire…" aria-label="Rechercher une recette"
+            className="w-full h-12 rounded-full border border-line bg-surface text-ink text-[15px] pl-11 pr-4 shadow-card focus:outline-none focus:ring-2 focus:ring-brand" />
+        </div>
+        <div className="v3-chips flex gap-2 overflow-x-auto pb-1 -mx-1 px-1" role="group" aria-label="Type de repas">
+          {MEALS.map(m => (
+            <button key={m.id} onClick={() => setFilter(m.id)} aria-pressed={filter === m.id} className={chip(filter === m.id)}>
+              <span aria-hidden="true">{m.icon}</span>{m.label}
+            </button>
+          ))}
+        </div>
+        <div className="v3-chips flex gap-2 overflow-x-auto pb-1 -mx-1 px-1" role="group" aria-label="Saison et favoris">
+          {SEASONS.map(s => (
+            <button key={s.id} onClick={() => setSeasonF(v => v === s.id ? "all" : s.id)} aria-pressed={seasonF === s.id} className={chip(seasonF === s.id)}>
+              <span aria-hidden="true">{s.icon}</span>{s.label}
+            </button>
+          ))}
+          <button onClick={() => setFavOnly(f => !f)} aria-pressed={favOnly} className={chip(favOnly)}>
+            <span aria-hidden="true">⭐</span>Favoris{favSet.size ? ` (${favSet.size})` : ""}
+          </button>
+          {hasLikes && (
+            <button onClick={() => setLikedOnly(f => !f)} aria-pressed={likedOnly} className={chip(likedOnly)}>
+              <span aria-hidden="true">❤</span>Avec ce qu'on aime
+            </button>
+          )}
+        </div>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+          <RatingRangeSlider value={ratingRange} onChange={setRatingRange} />
+          {ratingActive && members.length > 1 && (
+            <select value={ratingWho} onChange={e => setRatingWho(e.target.value)} aria-label="Note de qui"
+              className="h-9 rounded-full border border-line bg-surface text-ink px-3">
+              <option value="foyer">Note du foyer</option>
+              {members.map(m => <option key={m.id} value={String(m.id)}>Note de {m.name}</option>)}
+            </select>
+          )}
+        </div>
+        <div className="flex items-center gap-3 px-1">
+          <p className="text-sm font-semibold text-muted" aria-live="polite">{filtered.length.toLocaleString("fr-FR")} recette{filtered.length > 1 ? "s" : ""} affichée{filtered.length > 1 ? "s" : ""}</p>
+          {anyFilter && (
+            <button onClick={() => { setFilter("all"); setQuery(""); setFavOnly(false); setLikedOnly(false); setSeasonF("all"); setRatingRange([0, 5]); }}
+              className="text-sm font-bold text-brand underline">Tout effacer</button>
+          )}
+        </div>
+        {filtered.length === 0 ? (
+          <div className="bg-surface rounded-card border border-line p-8 text-center text-muted">Aucune recette ne correspond. Essaie d'enlever un filtre.</div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-4">
+            {filtered.map(r => (
+              <LibraryCardV3 key={r.id} r={r} isFav={favSet.has(r.id)} currentSeason={currentSeason}
+                ratings={state.ratings} profile={state.profile} onOpen={() => onSelectRecipe(r.id)}
+                onToggleFav={onToggleFavorite ? () => onToggleFavorite(r.id) : null} />
+            ))}
+          </div>
+        )}
+      </div>
+    );
+  }
   return (
     <div className="space-y-4">
       {/* V2.157.0 — En-tête épuré : titre + recherche sur une ligne, filtres en icônes

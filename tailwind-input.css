@@ -290,3 +290,7 @@ html.ui-v3 :is(button, label)[class*="px-"]:is(.bg-emerald-500, .bg-emerald-600,
   .bg-red-600, .bg-red-700, .bg-rose-600, .bg-rose-700):hover:not(:disabled) { filter: brightness(1.1); }
 html.ui-v3 :is(button, label)[class*="px-"]:is(.bg-slate-100, .bg-slate-200, .bg-slate-300, .bg-slate-600, .bg-slate-700,
   .bg-emerald-100, .bg-teal-100, .bg-amber-100, .bg-sky-100):hover:not(:disabled) { border-color: rgb(var(--brand)); }
+
+/* V2.186.0 — Rangées de pastilles qui défilent sur le côté (Recettes) : sans barre de défilement visible. */
+.v3-chips { scrollbar-width: none; }
+.v3-chips::-webkit-scrollbar { display: none; }
