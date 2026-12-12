@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>La Mijoterie — V2.184.0</title>
+<title>La Mijoterie — V2.184.1</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- PWA : permet l'installation sur l'écran d'accueil iOS / Android -->
 <link rel="manifest" href="manifest.json">
@@ -83,7 +83,7 @@ if ("serviceWorker" in navigator) {
      dépendance CDN runtime. Le fichier tailwind.css est compilé depuis
      tailwind-input.css via la CLI tailwindcss (voir CLAUDE.md pour
      procédure rebuild après changement de classes dans index.html). -->
-<link rel="stylesheet" href="tailwind.css?v=2.184.0">
+<link rel="stylesheet" href="tailwind.css?v=2.184.1">
 <script>
   // V2.16.0 — Mode sombre/clair via classe `dark` sur <html>
   // Configuration Tailwind : mode `class` (toggle manuel) configuré dans
@@ -12066,7 +12066,7 @@ if ("serviceWorker" in navigator) {
      disponible au démarrage. Lecture/écriture : scripts/recipes_store.py. -->
 <!-- V2.140.2 — ?v= (bumpé par scripts/bump-version.sh) : une page à jour ne doit JAMAIS lire un
      catalogue périmé resté dans le cache de l'ancienne version (SW). -->
-<script src="data/recipes.js?v=2.184.0"></script>
+<script src="data/recipes.js?v=2.184.1"></script>
 <script type="text/babel" data-presets="env,react">
 // ============================================================================
 // MENU IG BAS — V1
@@ -20498,16 +20498,16 @@ function TopBar({view, setView}) {
 const TUTO_VIDEOS = [
   {id: "11-installer-iphone", title: "Installer l'app sur iPhone", desc: "Safari → Partager → « Sur l'écran d'accueil ».", sec: 30},
   {id: "09-installer-android", title: "Installer l'app sur Android", desc: "Chrome → menu ⋮ → « Ajouter à l'écran d'accueil ».", sec: 23},
-  {id: "01-decouvrir", title: "Découvrir La Mijoterie", desc: "Menu, recettes, courses, allergies, synchro : le tour de l'app.", sec: 42},
+  {id: "01-decouvrir", title: "Découvrir La Mijoterie", desc: "Menu, recettes, courses, allergies, synchro : le tour de l'app.", sec: 43},
   {id: "02-foyer",     title: "Créer ton foyer", desc: "Ajouter un membre, son profil santé et ses allergies.", sec: 34},
-  {id: "03-menu",      title: "Ton menu de la semaine", desc: "Générer, remplacer un plat, verrouiller, régénérer.", sec: 24},
+  {id: "03-menu",      title: "Ton menu de la semaine", desc: "Générer, changer un plat, garder ceux qu'on aime, régénérer.", sec: 24},
   {id: "10-presence",  title: "Qui mange à quel repas ?", desc: "Absents, repas pris à l'extérieur, journée dehors.", sec: 34},
-  {id: "12-competition", title: "Préparer une compétition", desc: "Jour J, recharge en glucides avant, récupération après.", sec: 39},
+  {id: "12-competition", title: "Préparer une compétition", desc: "Jour J, recharge en glucides avant, récupération après.", sec: 38},
   {id: "04-courses",   title: "La liste de courses", desc: "Cocher ce que tu as, les rayons, envoyer la liste.", sec: 21},
   {id: "05-recette",   title: "Cuisiner une recette", desc: "Quantités, étapes, « Cuisiné » et notes.", sec: 22},
   {id: "06-appareil",  title: "Ajouter un 2e appareil", desc: "Partager ton foyer chiffré avec un autre téléphone.", sec: 40},
-  {id: "07-secours",   title: "Le kit de secours", desc: "Tout retrouver si tu perds tes appareils.", sec: 34},
-  {id: "08-reception", title: "Recevoir : invités, apéro, fête", desc: "Invités ponctuels, apéro dînatoire, mode fête.", sec: 47},
+  {id: "07-secours",   title: "Le kit de secours", desc: "Tout retrouver si tu perds tes appareils.", sec: 35},
+  {id: "08-reception", title: "Recevoir : invités, apéro, fête", desc: "Invités ponctuels, apéro dînatoire, mode fête.", sec: 49},
 ];
 
 // V2.174.1 — Adresse versionnée : le serveur met /assets/* en cache 7 jours, donc une
