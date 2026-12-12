@@ -26,6 +26,7 @@ module.exports = {
         sage: { DEFAULT: token("sage"), soft: token("sage-soft") },
         terracotta: { DEFAULT: token("terracotta"), soft: token("terracotta-soft") },
         danger: { DEFAULT: token("danger"), soft: token("danger-soft") },
+        gold: token("gold"),
       },
       fontFamily: {
         ui: "var(--font-ui)",

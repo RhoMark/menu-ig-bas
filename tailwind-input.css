@@ -59,6 +59,7 @@
   --danger: 180 35 24;          /* allergies : rouge, jamais adouci */
   --danger-soft: 253 231 228;
   --on-brand: 255 255 255;
+  --gold: 217 178 106;          /* or des visuels (ornements, traits) */
   --font-ui: "App Icons", "Nunito Variable", ui-sans-serif, system-ui, sans-serif;
   --font-title: "App Icons", "Fraunces Variable", Georgia, ui-serif, serif;
   --radius-card: 1rem;
@@ -185,7 +186,7 @@ html.ui-v3 .v3-filters > input { flex: 1 1 16rem; min-width: 0; }
     radial-gradient(55% 40% at 88% 96%, rgba(201,150,82,.22) 0%, rgba(201,150,82,0) 100%),
     linear-gradient(180deg, #17332B 0%, #102620 55%, #0B1B17 100%);
 }
-.wel-hero::before {
+.wel-hero::before, .v3-forest::before {
   content: ""; position: absolute; inset: 0; opacity: .07; pointer-events: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23E9DCC3' stroke-width='1.4'%3E%3Cpath d='M60 34c-9 8-9 22 0 30 9-8 9-22 0-30z'/%3E%3Cpath d='M60 64v12'/%3E%3C/g%3E%3C/svg%3E");
   background-size: 60px 60px;
@@ -227,3 +228,36 @@ html.ui-v3 .v3-filters > input { flex: 1 1 16rem; min-width: 0; }
   .wel-hero .wel-mid { margin: auto 0; }
   .wel-main { padding: 3rem 3rem; align-items: center; }
 }
+
+/* V2.180.0 — Refonte, étape A : barre latérale vert profond (charte des visuels
+ * Instagram), en-tête de page commun (titre Fraunces + trait or), onglets. */
+.v3-forest {
+  color: #FFF8EC; /* toujours posé sur un élément positionné (fixed) */
+  background:
+    radial-gradient(90% 35% at 30% 8%, rgba(78,140,115,.45) 0%, rgba(78,140,115,0) 100%),
+    radial-gradient(80% 30% at 90% 100%, rgba(201,150,82,.20) 0%, rgba(201,150,82,0) 100%),
+    linear-gradient(180deg, #17332B 0%, #102620 60%, #0B1B17 100%);
+}
+.v3-forest > * { position: relative; }
+.v3-side-item {
+  width: 100%; display: flex; align-items: center; gap: .75rem; padding: .55rem .75rem;
+  border-radius: .8rem; font-size: 15px; font-weight: 650; color: rgba(255,248,236,.78);
+  transition: background-color .15s, color .15s; text-align: left;
+}
+.v3-side-item:hover { background: rgba(255,248,236,.08); color: #FFF8EC; }
+.v3-side-item[aria-current="page"] { background: #FFF8EC; color: #17332B; box-shadow: inset 3px 0 0 #D9B26A; }
+.v3-side-item:focus-visible, .v3-foyer-card:focus-visible { outline: 2px solid #D9B26A; outline-offset: 2px; }
+.v3-side-label { padding: .9rem .75rem .3rem; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #D9B26A; }
+.v3-foyer-card {
+  width: 100%; display: flex; align-items: center; gap: .7rem; padding: .6rem .7rem; text-align: left;
+  border-radius: 1rem; background: rgba(255,248,236,.07); border: 1px solid rgba(217,178,106,.35);
+}
+.v3-foyer-card:hover { background: rgba(255,248,236,.12); }
+.v3-foyer-card[aria-current="page"] { border-color: #D9B26A; background: rgba(255,248,236,.14); }
+.v3-avatars { display: flex; flex-shrink: 0; }
+.v3-avatars > * { box-shadow: 0 0 0 2px #17332B; }
+.v3-avatars > * + * { margin-left: -.55rem; }
+.v3-goldbar { width: 3.5rem; height: 3px; border-radius: 2px; background: rgb(var(--gold)); margin: .55rem 0 .5rem; }
+.v3-seg { display: inline-flex; gap: .25rem; padding: .25rem; border-radius: 999px; background: rgb(var(--surface-2)); border: 1px solid rgb(var(--line)); }
+.v3-seg button { padding: .45rem 1.1rem; border-radius: 999px; font-weight: 700; font-size: .9rem; color: rgb(var(--muted)); }
+.v3-seg button[aria-selected="true"] { background: rgb(var(--surface)); color: rgb(var(--brand)); box-shadow: var(--shadow-card); }

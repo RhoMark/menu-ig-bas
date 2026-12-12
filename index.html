@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>La Mijoterie — V2.179.0</title>
+<title>La Mijoterie — V2.180.0</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- PWA : permet l'installation sur l'écran d'accueil iOS / Android -->
 <link rel="manifest" href="manifest.json">
@@ -83,7 +83,7 @@ if ("serviceWorker" in navigator) {
      dépendance CDN runtime. Le fichier tailwind.css est compilé depuis
      tailwind-input.css via la CLI tailwindcss (voir CLAUDE.md pour
      procédure rebuild après changement de classes dans index.html). -->
-<link rel="stylesheet" href="tailwind.css?v=2.179.0">
+<link rel="stylesheet" href="tailwind.css?v=2.180.0">
 <script>
   // V2.16.0 — Mode sombre/clair via classe `dark` sur <html>
   // Configuration Tailwind : mode `class` (toggle manuel) configuré dans
@@ -727,7 +727,7 @@ if ("serviceWorker" in navigator) {
         },
         {
           "q": "Comment passer mes données sur un autre appareil sans fichier ?",
-          "a": "« Technique » (ou « Paramètres » dans l'interface classique) → « 💾 Sauvegarde / restauration » → « 🔑 Code de transfert ». Sur l'appareil qui a tes données : « Envoyer mes données » affiche un code de 20 caractères et un QR code. Sur l'autre appareil : « J'ai un code de transfert », puis scanne le QR ou tape le code ; l'app te demande confirmation avant de remplacer quoi que ce soit. Tes données sont chiffrées sur ton appareil avec une clé tirée du code, que le serveur ne reçoit jamais : il ne stocke que du contenu illisible, l'efface dès la première lecture et au plus tard après 24 h. Elle n'utilise Internet que quand tu la lances. Garde le code pour toi : il ouvre toutes tes données (foyer, allergies, menus)."
+          "a": "Paramètres → onglet « Technique » (interface classique : Paramètres) → « 💾 Sauvegarde / restauration » → « 🔑 Code de transfert ». Sur l'appareil qui a tes données : « Envoyer mes données » affiche un code de 20 caractères et un QR code. Sur l'autre appareil : « J'ai un code de transfert », puis scanne le QR ou tape le code ; l'app te demande confirmation avant de remplacer quoi que ce soit. Tes données sont chiffrées sur ton appareil avec une clé tirée du code, que le serveur ne reçoit jamais : il ne stocke que du contenu illisible, l'efface dès la première lecture et au plus tard après 24 h. Elle n'utilise Internet que quand tu la lances. Garde le code pour toi : il ouvre toutes tes données (foyer, allergies, menus)."
         },
         {
           "q": "Comment synchroniser mes appareils (téléphone, tablette, ordinateur) ?",
@@ -743,7 +743,7 @@ if ("serviceWorker" in navigator) {
         },
         {
           "q": "Mes données ont disparu après la fermeture de Firefox (ou un plantage)",
-          "a": "Firefox est sans doute réglé pour effacer les données des sites à sa fermeture (Paramètres → Vie privée et sécurité → Historique). Pour récupérer ton foyer : Mon foyer → Foyer partagé → « 🛟 Tous tes appareils sont perdus ? Récupérer avec la phrase de secours » (si tu as créé le kit de secours), ou un code de transfert depuis un autre appareil. Pour que ça ne se reproduise pas, ajoute une exception pour La Mijoterie : Paramètres → Vie privée et sécurité → Historique → « Gérer les exceptions » → saisis https://app.lamijoterie.eu → Autoriser → Enregistrer. Sans foyer partagé ni kit de secours, rien ne peut être récupéré : l'app ne garde rien ailleurs que dans ton navigateur. C'est pourquoi le kit de secours (ou un export régulier, Technique → Sauvegarde / restauration) est vivement conseillé."
+          "a": "Firefox est sans doute réglé pour effacer les données des sites à sa fermeture (Paramètres → Vie privée et sécurité → Historique). Pour récupérer ton foyer : Mon foyer → Foyer partagé → « 🛟 Tous tes appareils sont perdus ? Récupérer avec la phrase de secours » (si tu as créé le kit de secours), ou un code de transfert depuis un autre appareil. Pour que ça ne se reproduise pas, ajoute une exception pour La Mijoterie : Paramètres → Vie privée et sécurité → Historique → « Gérer les exceptions » → saisis https://app.lamijoterie.eu → Autoriser → Enregistrer. Sans foyer partagé ni kit de secours, rien ne peut être récupéré : l'app ne garde rien ailleurs que dans ton navigateur. C'est pourquoi le kit de secours (ou un export régulier, Paramètres → Technique → Sauvegarde / restauration) est vivement conseillé."
         },
         {
           "q": "Comment arrêter la synchro et effacer mon foyer du serveur ?",
@@ -793,7 +793,7 @@ if ("serviceWorker" in navigator) {
         },
         {
           "q": "✨ Nouvelle interface : qu'est-ce qui change, et comment revenir à l'ancienne ?",
-          "a": "La nouvelle interface est maintenant celle par défaut : plus lisible, avec les photos des recettes, le planning jour par jour sur téléphone et l'onglet Suivi. Tes données ne changent pas : menus, notes, liste de courses et cases cochées sont les mêmes. Pour revenir à l'ancienne : menu Technique → « ✨ Interface » → « Revenir à l'interface classique ». Ce choix est retenu sur l'appareil, et tu peux revenir à la nouvelle interface au même endroit. Le choix est propre à chaque appareil : si tu avais déjà choisi l'interface classique, elle reste affichée."
+          "a": "La nouvelle interface est maintenant celle par défaut : plus lisible, avec les photos des recettes, le planning jour par jour sur téléphone et l'onglet Suivi. Sur ordinateur, la barre de gauche rappelle les membres du foyer (touche-la pour ouvrir Mon foyer) ; les réglages sont regroupés dans Paramètres, en deux onglets : « Menus » et « Technique » (sauvegarde, transfert, données). Tes données ne changent pas : menus, notes, liste de courses et cases cochées sont les mêmes. Pour revenir à l'ancienne : Paramètres → onglet Technique → « ✨ Interface » → « Revenir à l'interface classique ». Ce choix est retenu sur l'appareil, et tu peux revenir à la nouvelle interface au même endroit. Le choix est propre à chaque appareil : si tu avais déjà choisi l'interface classique, elle reste affichée."
         },
         {
           "q": "Que montre le tableau de bord (Suivi) ?",
@@ -12066,7 +12066,7 @@ if ("serviceWorker" in navigator) {
      disponible au démarrage. Lecture/écriture : scripts/recipes_store.py. -->
 <!-- V2.140.2 — ?v= (bumpé par scripts/bump-version.sh) : une page à jour ne doit JAMAIS lire un
      catalogue périmé resté dans le cache de l'ancienne version (SW). -->
-<script src="data/recipes.js?v=2.179.0"></script>
+<script src="data/recipes.js?v=2.180.0"></script>
 <script type="text/babel" data-presets="env,react">
 // ============================================================================
 // MENU IG BAS — V1
@@ -18045,7 +18045,7 @@ function TransferCard({getExportText, onReceived}) {
       {mode === "send" && sent && (
         <div className="mt-3 space-y-2">
           <p className="text-sm text-slate-700 dark:text-slate-200">
-            Sur l'autre appareil : <strong>« Technique » (ou « Paramètres ») → 💾 Sauvegarde → « J'ai un code de transfert »</strong>,
+            Sur l'autre appareil : <strong>Paramètres → Technique → 💾 Sauvegarde → « J'ai un code de transfert »</strong>,
             puis scanne ce QR code ou tape le code.
           </p>
           <QrCodeSvg text={transferCrypto.link(sent.code)} size={200} />
@@ -20147,7 +20147,7 @@ function App({initialState}) {
             journal={{weekKey: wk, currentWeek, setJournalField}} />
         )}
         {view === "technique" && window.__V3_UI && (
-          <SettingsView state={state} update={update} updateProfile={updateProfile} section="technique" />
+          <SettingsView state={state} update={update} updateProfile={updateProfile} section="technique" setView={setView} />
         )}
         {view === "setup" && (
           <SetupView state={state} update={update} updateProfile={updateProfile}
@@ -20234,7 +20234,7 @@ function App({initialState}) {
           <TutoVideosView />
         )}
         {view === "settings" && (
-          <SettingsView state={state} update={update} updateProfile={updateProfile} section={window.__V3_UI ? "settings" : "all"} />
+          <SettingsView state={state} update={update} updateProfile={updateProfile} section={window.__V3_UI ? "settings" : "all"} setView={setView} />
         )}
       </main>
       {selectedRecipe && (
@@ -20358,7 +20358,7 @@ function FaqView() {
   return (
     <div className="space-y-4">
       <div className="bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-slate-200 dark:border-slate-700 p-5">
-        <h2 className={window.__V3_UI ? "font-title text-3xl font-semibold text-ink mb-2" : "text-2xl font-bold text-slate-800 dark:text-slate-100 mb-2"}>{window.__V3_UI ? "Aide & FAQ" : "❓ Aide & FAQ"}</h2>
+        {window.__V3_UI ? <PageHead title="Aide & FAQ" className="mb-2" /> : <h2 className="text-2xl font-bold text-slate-800 dark:text-slate-100 mb-2">❓ Aide & FAQ</h2>}
         <p className="text-sm text-slate-500 dark:text-slate-400 mb-4">
           Réponses aux questions fréquentes sur l'app, les concepts nutritionnels, la privacy. Tout est consultable hors-ligne (aucune connexion réseau).
         </p>
@@ -20528,7 +20528,7 @@ function TutoVideosView() {
   return (
     <div className="space-y-4">
       <div className="bg-surface rounded-card shadow-card border border-line p-5">
-        <h2 className="font-title text-3xl font-semibold text-ink mb-2">Tutos vidéo</h2>
+        <PageHead title="Tutos vidéo" className="mb-2" />
         <p className="text-sm text-muted">
           Chaque fonction en moins d'une minute, filmée dans l'app avec une famille fictive (et l'installation, sur un vrai téléphone). Touche une
           vidéo pour la regarder en plein écran. Elles sont muettes et hébergées par La Mijoterie : rien
@@ -20703,7 +20703,7 @@ function MemberAvatarPicker({m, canEdit, onChange}) {
 // Badge « qui est connecté sur cet appareil » (foyer partagé : membre de
 // l'appareil perso ou membre choisi sur la tablette ; sinon le foyer entier).
 // Appareil partagé : le badge ouvre « C'est qui ? » ; sinon il mène à Mon foyer.
-function V3ProfileBadge({state, compact = false, onOpenFoyer}) {
+function V3ProfileBadge({state, compact = false, side = false, active = false, onOpenFoyer}) {
   const actor = useActorContext(state);
   const [pick, setPick] = useState(false);
   const members = state.profile?.members || [];
@@ -20713,15 +20713,29 @@ function V3ProfileBadge({state, compact = false, onOpenFoyer}) {
   else if (actor.actor) { who = actor.actor; initial = actor.actor.name.trim().charAt(0).toUpperCase(); title = actor.actor.name; sub = roleTxt(actor.role) + (actor.deviceMode === "shared" ? " · tablette" : ""); cls = memberAvatarClass(actor.actor); }
   else { initial = "?"; title = actor.deviceMode === "shared" ? "Qui utilise ?" : "Profil non choisi"; sub = actor.deviceMode === "shared" ? "Appareil partagé" : "Appareil perso"; cls = "bg-surface-2 text-muted"; }
   const onClick = () => actor.deviceMode === "shared" ? setPick(o => !o) : onOpenFoyer();
+  // V2.180.0 — Barre latérale : rappel des membres du foyer (pastilles empilées).
+  const sideCard = side && (
+    <button onClick={onClick} aria-current={active ? "page" : undefined} aria-label={`Mon foyer : ${title}, ${sub}`}
+      title={actor.shared ? `Profil connecté sur cet appareil : ${title}` : "Ouvrir Mon foyer"} className="v3-foyer-card">
+      <span className="v3-avatars">
+        {members.slice(0, 4).map(m => <MemberAvatar key={m.id} m={m} className="w-8 h-8" textClass="text-sm font-bold" />)}
+        {members.length > 4 && <span className="w-8 h-8 rounded-full bg-surface-2 text-ink text-xs font-bold flex items-center justify-center flex-shrink-0">+{members.length - 4}</span>}
+      </span>
+      <span className="min-w-0">
+        <span className="block font-semibold truncate">{title}</span>
+        <span className="block text-xs truncate text-[#C9DCD1]">{sub}</span>
+      </span>
+    </button>
+  );
   return (
     <div className="relative">
-      <button onClick={onClick} aria-label={`Profil connecté : ${title}`} title={`Profil connecté sur cet appareil : ${title}`}
+      {side ? sideCard : <button onClick={onClick} aria-label={`Profil connecté : ${title}`} title={`Profil connecté sur cet appareil : ${title}`}
         className={compact ? "flex items-center" : "w-full flex items-center gap-3 px-2 py-2 rounded-xl hover:bg-surface-2 text-left"}>
         {who ? <MemberAvatar m={who} /> : <span className={`w-9 h-9 rounded-full flex items-center justify-center font-bold flex-shrink-0 ${cls}`}>{initial}</span>}
         {!compact && <span className="min-w-0"><span className="block font-semibold text-ink truncate">{title}</span><span className="block text-xs text-muted truncate">{sub}</span></span>}
-      </button>
+      </button>}
       {pick && (
-        <div className={`absolute z-50 w-56 bg-surface border border-line rounded-2xl shadow-card p-2 ${compact ? "right-0 top-11" : "left-0 bottom-14"}`}>
+        <div className={`absolute z-50 w-56 bg-surface text-ink border border-line rounded-2xl shadow-card p-2 ${compact ? "right-0 top-11" : "left-0 bottom-16"}`}>
           <p className="px-2 py-1 text-xs font-bold text-muted">C'est qui ?</p>
           {members.map(m => (
             <button key={m.id} onClick={async () => { if (await activateMember(m)) setPick(false); }}
@@ -20737,61 +20751,88 @@ function V3ProfileBadge({state, compact = false, onOpenFoyer}) {
   );
 }
 const V3_BOTTOM_KEYS = ["menu", "shopping", "library", "history"];
+const V3_MORE_KEYS = ["month", "foyer", "journal"]; // groupe « Plus » (barre latérale et feuille du téléphone)
+
+// V2.180.0 — En-tête de page commun (charte des visuels) : titre Fraunces,
+// trait or, sous-titre ; action éventuelle à droite.
+function PageHead({title, sub, action, level = 1, className = ""}) {
+  const H = level === 1 ? "h2" : "h3";
+  return (
+    <div className={`flex flex-wrap items-end justify-between gap-3 ${className}`}>
+      <div className="min-w-0">
+        <H className={`font-title font-semibold text-ink leading-tight ${level === 1 ? "text-3xl" : "text-2xl"}`}>{title}</H>
+        <div className="v3-goldbar" aria-hidden="true"></div>
+        {sub && <p className="text-sm text-muted">{sub}</p>}
+      </div>
+      {action}
+    </div>
+  );
+}
+// Paramètres = deux onglets : « Menus » (vue settings) et « Technique » (vue technique).
+function SettingsTabs({view, setView}) {
+  return (
+    <div className="v3-seg" role="tablist" aria-label="Paramètres">
+      <button role="tab" aria-selected={view === "settings"} onClick={() => setView("settings")}>Menus</button>
+      <button role="tab" aria-selected={view === "technique"} onClick={() => setView("technique")}>Technique</button>
+    </div>
+  );
+}
 
 function V3Nav({view, setView, state, onTutorial}) {
   const [moreOpen, setMoreOpen] = useState(false);
   const go = key => { setView(key); setMoreOpen(false); };
-  const more = V3_TABS.filter(t => !V3_BOTTOM_KEYS.includes(t.key) && !V3_HELP_KEYS.includes(t.key));
+  const tab = key => V3_TABS.find(t => t.key === key);
+  const isSettings = view === "settings" || view === "technique";
+  const more = V3_MORE_KEYS.map(tab);
   const tutorial = () => { setMoreOpen(false); onTutorial(); };
-  const moreActive = more.some(t => t.key === view) || V3_HELP_KEYS.includes(view);
-  // Groupe « Aide » : titre + FAQ (vue) + Tutoriel (relance le tour guidé).
-  const helpGroup = (itemCls) => (
-    <div className="pt-2">
-      <p className="px-3 pb-1 text-[11px] font-bold uppercase tracking-wide text-muted">Aide</p>
+  const moreActive = V3_MORE_KEYS.includes(view) || V3_HELP_KEYS.includes(view) || isSettings;
+  // Groupe « Aide » : titre + FAQ (vue) + Tutos vidéo + Tutoriel (relance le tour guidé).
+  const helpGroup = (itemCls, labelCls) => (
+    <div>
+      <p className={labelCls}>Aide</p>
       <button onClick={() => go("faq")} aria-current={view === "faq" ? "page" : undefined}
-        className={`${itemCls} ${view === "faq" ? "bg-brand-soft text-brand" : ""}`}><V3Icon name="faq" />FAQ</button>
+        className={itemCls(view === "faq")}><V3Icon name="faq" />FAQ</button>
       <button onClick={() => go("videos")} aria-current={view === "videos" ? "page" : undefined}
-        className={`${itemCls} ${view === "videos" ? "bg-brand-soft text-brand" : ""}`}><V3Icon name="videos" />Tutos vidéo</button>
-      <button onClick={tutorial} className={itemCls}><V3Icon name="tutorial" />Tutoriel</button>
+        className={itemCls(view === "videos")}><V3Icon name="videos" />Tutos vidéo</button>
+      <button onClick={tutorial} className={itemCls(false)}><V3Icon name="tutorial" />Tutoriel</button>
     </div>
   );
-  const wordmark = (
+  const sideBtn = t => (
+    <button key={t.key} onClick={() => go(t.key)} aria-current={view === t.key ? "page" : undefined} className="v3-side-item">
+      <V3Icon name={t.key} />{t.label}
+    </button>
+  );
+  const wordmark = (cream) => (
     <span className="flex items-center gap-2.5">
       <img src="icon-source.svg" alt="" className="w-8 h-8 flex-shrink-0" />
-      <span className="font-title text-2xl font-semibold text-ink tracking-tight">La Mijoterie</span>
+      <span className={`font-title text-2xl font-semibold tracking-tight ${cream ? "" : "text-ink"}`}>La Mijoterie</span>
     </span>
   );
+  const sheetItem = active => `w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[15px] font-semibold ${active ? "bg-brand-soft text-brand" : "text-ink hover:bg-surface-2"}`;
+  const sheetLabel = "px-3 pt-2 pb-1 text-[11px] font-bold uppercase tracking-wide text-muted";
   return (
     <>
-      {/* Ordinateur : barre latérale */}
-      <aside className="no-print hidden md:flex fixed inset-y-0 left-0 w-60 flex-col bg-surface border-r border-line z-30">
-        <div className="px-5 pt-6 pb-4">{wordmark}</div>
-        <nav className="flex-1 px-3 space-y-1" aria-label="Navigation principale">
-          {V3_TABS.filter(t => !V3_FOOT_KEYS.includes(t.key) && !V3_HELP_KEYS.includes(t.key)).map(t => (
-            <button key={t.key} onClick={() => go(t.key)} aria-current={view === t.key ? "page" : undefined}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[15px] font-semibold transition ${
-                view === t.key ? "bg-brand-soft text-brand" : "text-muted hover:bg-surface-2 hover:text-ink"}`}>
-              <V3Icon name={t.key} />{t.label}
-            </button>
-          ))}
-          {helpGroup("w-full flex items-center gap-3 pl-5 pr-3 py-2 rounded-xl text-[15px] font-semibold text-muted hover:bg-surface-2 hover:text-ink transition")}
+      {/* Ordinateur : barre latérale vert profond (charte des visuels), rappel du foyer en bas */}
+      <aside className="v3-forest no-print hidden md:flex fixed inset-y-0 left-0 w-60 flex-col z-30">
+        <div className="px-5 pt-6 pb-3">{wordmark(true)}</div>
+        <nav className="flex-1 overflow-y-auto px-3 space-y-0.5" aria-label="Navigation principale">
+          {V3_BOTTOM_KEYS.map(k => sideBtn(tab(k)))}
+          <p className="v3-side-label">Plus</p>
+          {more.map(sideBtn)}
+          {helpGroup(() => "v3-side-item", "v3-side-label")}
         </nav>
-        <div className="px-3 pb-5 pt-3 space-y-1 border-t border-line">
-          <V3ProfileBadge state={state} onOpenFoyer={() => go("foyer")} />
-          {V3_TABS.filter(t => V3_FOOT_KEYS.includes(t.key)).map(t => (
-            <button key={t.key} onClick={() => go(t.key)} aria-current={view === t.key ? "page" : undefined}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[15px] font-semibold transition ${
-                view === t.key ? "bg-brand-soft text-brand" : "text-muted hover:bg-surface-2 hover:text-ink"}`}>
-              <V3Icon name={t.key} />{t.label}
-            </button>
-          ))}
-          <ThemeToggle className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[15px] font-semibold text-muted hover:bg-surface-2 hover:text-ink transition" />
+        <div className="px-3 pb-5 pt-3 space-y-1 border-t border-white/10">
+          <V3ProfileBadge state={state} side active={view === "foyer"} onOpenFoyer={() => go("foyer")} />
+          <button onClick={() => go("settings")} aria-current={isSettings ? "page" : undefined} className="v3-side-item">
+            <V3Icon name="settings" />Paramètres
+          </button>
+          <ThemeToggle className="v3-side-item" />
         </div>
       </aside>
 
       {/* Téléphone : en-tête léger + barre d'onglets en bas */}
       <header className="no-print md:hidden sticky top-0 z-30 bg-canvas/95 backdrop-blur border-b border-line px-4 py-3 flex items-center justify-between">
-        {wordmark}
+        {wordmark(false)}
         <div className="flex items-center gap-1">
           <ThemeToggle className="flex items-center gap-1.5 px-3 py-2 rounded-full text-sm font-semibold text-muted hover:bg-surface-2" />
           <V3ProfileBadge state={state} compact onOpenFoyer={() => go("foyer")} />
@@ -20803,12 +20844,16 @@ function V3Nav({view, setView, state, onTutorial}) {
             onClick={e => e.stopPropagation()}>
             {more.map(t => (
               <button key={t.key} onClick={() => go(t.key)} aria-current={view === t.key ? "page" : undefined}
-                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[15px] font-semibold ${
-                  view === t.key ? "bg-brand-soft text-brand" : "text-ink hover:bg-surface-2"}`}>
+                className={sheetItem(view === t.key)}>
                 <V3Icon name={t.key} />{t.label}
               </button>
             ))}
-            {helpGroup("w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[15px] font-semibold text-ink hover:bg-surface-2")}
+            {helpGroup(sheetItem, sheetLabel)}
+            <div className="border-t border-line mt-1 pt-1">
+              <button onClick={() => go("settings")} aria-current={isSettings ? "page" : undefined} className={sheetItem(isSettings)}>
+                <V3Icon name="settings" />Paramètres
+              </button>
+            </div>
           </div>
         </div>
       )}
@@ -21055,7 +21100,7 @@ function DefaultUiNotice() {
       <span className="text-2xl" aria-hidden="true">✨</span>
       <p className="flex-1 min-w-[220px] text-sm">
         <strong>Bienvenue dans la nouvelle interface.</strong> Tes menus, notes, listes et réglages sont les mêmes.
-        Tu peux revenir à l'ancienne à tout moment (menu Technique).
+        Tu peux revenir à l'ancienne à tout moment (Paramètres → Technique).
       </p>
       <button onClick={ok} className="bg-brand text-brand-on px-4 py-2 rounded-full text-sm font-semibold">J'ai compris</button>
       <button onClick={back} className="text-sm underline text-muted">Revenir à l'ancienne</button>
@@ -26000,7 +26045,7 @@ function PinPromptHost() {
   );
 }
 
-function SettingsView({state, update, updateProfile, section = "all", journal: journal_ = null}) {
+function SettingsView({state, update, updateProfile, section = "all", journal: journal_ = null, setView = null}) {
   const p = state.profile;
   // S6 — Foyer partagé : droits de l'acteur (INV-3). Foyer non partagé → full = true.
   const actor = useActorContext(state);
@@ -26336,7 +26381,13 @@ function SettingsView({state, update, updateProfile, section = "all", journal: j
   </>);
   return (
     <div className="space-y-4 max-w-3xl">
-      <h2 className={window.__V3_UI ? "font-title text-3xl font-semibold" : "text-xl font-bold"}>{section === "foyer" ? "Mon foyer" : section === "journal" ? "Mon journal bien-être" : section === "technique" ? "Technique" : window.__V3_UI ? "Paramètres" : "⚙ Paramètres"}</h2>
+      {window.__V3_UI ? (
+        <PageHead title={section === "foyer" ? "Mon foyer" : section === "journal" ? "Mon journal bien-être" : "Paramètres"}
+          sub={section === "settings" ? "Ce que l'app prend en compte pour composer tes menus."
+            : section === "technique" ? "Sauvegarde, transfert vers un autre appareil, données et confidentialité." : null}
+          action={(section === "settings" || section === "technique") && setView
+            ? <SettingsTabs view={section} setView={setView} /> : null} />
+      ) : <h2 className="text-xl font-bold">⚙ Paramètres</h2>}
       {actor.shared && !full && (
         <p className="text-sm border border-sky-300 dark:border-sky-700 bg-sky-50 dark:bg-sky-950 text-sky-900 dark:text-sky-100 rounded p-3">
           🔒 Foyer partagé : {actor.actor ? <>tu es <strong>{actor.actor.name}</strong></> : "personne n'est sélectionné sur cet appareil"}.
