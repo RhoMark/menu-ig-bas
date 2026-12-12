@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>La Mijoterie — V2.180.0</title>
+<title>La Mijoterie — V2.181.0</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- PWA : permet l'installation sur l'écran d'accueil iOS / Android -->
 <link rel="manifest" href="manifest.json">
@@ -83,7 +83,7 @@ if ("serviceWorker" in navigator) {
      dépendance CDN runtime. Le fichier tailwind.css est compilé depuis
      tailwind-input.css via la CLI tailwindcss (voir CLAUDE.md pour
      procédure rebuild après changement de classes dans index.html). -->
-<link rel="stylesheet" href="tailwind.css?v=2.180.0">
+<link rel="stylesheet" href="tailwind.css?v=2.181.0">
 <script>
   // V2.16.0 — Mode sombre/clair via classe `dark` sur <html>
   // Configuration Tailwind : mode `class` (toggle manuel) configuré dans
@@ -12066,7 +12066,7 @@ if ("serviceWorker" in navigator) {
      disponible au démarrage. Lecture/écriture : scripts/recipes_store.py. -->
 <!-- V2.140.2 — ?v= (bumpé par scripts/bump-version.sh) : une page à jour ne doit JAMAIS lire un
      catalogue périmé resté dans le cache de l'ancienne version (SW). -->
-<script src="data/recipes.js?v=2.180.0"></script>
+<script src="data/recipes.js?v=2.181.0"></script>
 <script type="text/babel" data-presets="env,react">
 // ============================================================================
 // MENU IG BAS — V1
@@ -20499,7 +20499,7 @@ const TUTO_VIDEOS = [
   {id: "11-installer-iphone", title: "Installer l'app sur iPhone", desc: "Safari → Partager → « Sur l'écran d'accueil ».", sec: 30},
   {id: "09-installer-android", title: "Installer l'app sur Android", desc: "Chrome → menu ⋮ → « Ajouter à l'écran d'accueil ».", sec: 23},
   {id: "01-decouvrir", title: "Découvrir La Mijoterie", desc: "Menu, recettes, courses, allergies, synchro : le tour de l'app.", sec: 42},
-  {id: "02-foyer",     title: "Créer ton foyer", desc: "Ajouter un membre, son profil santé et ses allergies.", sec: 33},
+  {id: "02-foyer",     title: "Créer ton foyer", desc: "Ajouter un membre, son profil santé et ses allergies.", sec: 34},
   {id: "03-menu",      title: "Ton menu de la semaine", desc: "Générer, remplacer un plat, verrouiller, régénérer.", sec: 24},
   {id: "10-presence",  title: "Qui mange à quel repas ?", desc: "Absents, repas pris à l'extérieur, journée dehors.", sec: 34},
   {id: "12-competition", title: "Préparer une compétition", desc: "Jour J, recharge en glucides avant, récupération après.", sec: 39},
@@ -20718,8 +20718,8 @@ function V3ProfileBadge({state, compact = false, side = false, active = false, o
     <button onClick={onClick} aria-current={active ? "page" : undefined} aria-label={`Mon foyer : ${title}, ${sub}`}
       title={actor.shared ? `Profil connecté sur cet appareil : ${title}` : "Ouvrir Mon foyer"} className="v3-foyer-card">
       <span className="v3-avatars">
-        {members.slice(0, 4).map(m => <MemberAvatar key={m.id} m={m} className="w-8 h-8" textClass="text-sm font-bold" />)}
-        {members.length > 4 && <span className="w-8 h-8 rounded-full bg-surface-2 text-ink text-xs font-bold flex items-center justify-center flex-shrink-0">+{members.length - 4}</span>}
+        {members.slice(0, members.length > 4 ? 3 : 4).map(m => <MemberAvatar key={m.id} m={m} className="w-8 h-8" textClass="text-sm font-bold" />)}
+        {members.length > 4 && <span className="w-8 h-8 rounded-full bg-surface-2 text-ink text-xs font-bold flex items-center justify-center flex-shrink-0">+{members.length - 3}</span>}
       </span>
       <span className="min-w-0">
         <span className="block font-semibold truncate">{title}</span>
@@ -26045,6 +26045,17 @@ function PinPromptHost() {
   );
 }
 
+// V2.181.0 — Suit une media query (ex. téléphone) et se met à jour au redimensionnement.
+function useMediaQuery(q) {
+  const [ok, setOk] = useState(() => !!window.matchMedia && window.matchMedia(q).matches);
+  useEffect(() => {
+    if (!window.matchMedia) return;
+    const mq = window.matchMedia(q), h = e => setOk(e.matches);
+    setOk(mq.matches); mq.addEventListener("change", h);
+    return () => mq.removeEventListener("change", h);
+  }, [q]);
+  return ok;
+}
 function SettingsView({state, update, updateProfile, section = "all", journal: journal_ = null, setView = null}) {
   const p = state.profile;
   // S6 — Foyer partagé : droits de l'acteur (INV-3). Foyer non partagé → full = true.
@@ -26074,6 +26085,7 @@ function SettingsView({state, update, updateProfile, section = "all", journal: j
   // par erreur des recettes potentiellement bonnes.
   // Forme : null ou {scope:"global"|"member", allergenId, memberId?, memberName?}.
   const [pendingAllergy, setPendingAllergy] = useState(null);
+  const [openMemberId, setOpenMemberId] = useState(null); // V2.181.0 : fiche ouverte (Mon foyer en cartes)
   const addMember = () => {
     const newId = (p.members.at(-1)?.id || 0) + 1;
     updateProfile({members: [...p.members, {id:newId, name:`Membre ${p.members.length+1}`, birthYear: new Date().getFullYear() - 30, sex:"F", allergies:[]}]});
@@ -26379,11 +26391,209 @@ function SettingsView({state, update, updateProfile, section = "all", journal: j
           onToggle={(id, active) => { const cur = p.preferredCuisines || []; updateProfile({preferredCuisines: active ? cur.filter(x => x !== id) : [...cur, id]}); }} />
       </div>
   </>);
+  // V2.181.0 — Fiche complète d'un membre (partagée : liste classique et « Modifier » de la
+  // nouvelle interface). head = en-tête pastille/prénom (inutile sous une carte qui l'affiche).
+  const renderMemberFiche = (m, head = true) => {
+        const memberAllergies = m.allergies || [];
+        const own = actor.actorId === m.id;
+        const mRole = memberRole(state._households?.[state._session?.activeHouseholdId], m);
+        return (
+          <div key={m.id} className={window.__V3_UI ? "bg-surface-2 dark:bg-surface-2 p-4 rounded-2xl mb-3 space-y-3 border border-line" : "bg-slate-50 dark:bg-slate-800 p-3 rounded mb-2 space-y-2"}>
+            {/* Refonte 1H — en-tête de la fiche membre : pastille, prénom, âge, profil santé, allergies (rouge) */}
+            {window.__V3_UI && head && (
+              <div className="flex items-center gap-3">
+                <MemberAvatarPicker m={m} canEdit={canTaste(m.id)} onChange={patch => updateMember(m.id, patch)} />
+                <div className="flex-1 min-w-0">
+                  <p className="font-title text-lg font-semibold leading-tight truncate">{m.name || "Sans nom"}</p>
+                  <p className="text-sm text-muted">{memberAge(m)} ans · {HEALTH_PROFILE_LABELS[m.healthProfile || "healthy"]}{actor.shared ? ` · ${mRole === "admin" ? "Admin" : mRole === "coadmin" ? "Co-admin" : "Membre"}` : ""}</p>
+                </div>
+                {memberAllergies.length > 0 && (
+                  <span className="px-2.5 py-1 rounded-full bg-danger text-white text-xs font-bold" title={memberAllergies.map(a => dataRef.allergenLabel(a)).join(", ")}>
+                    🚫 {memberAllergies.length} allergie{memberAllergies.length > 1 ? "s" : ""}
+                  </span>
+                )}
+              </div>
+            )}
+            {/* V2.154.0 — Préférences du membre en 3 icônes (Allergies / Évite / Aime) :
+                le tap ouvre l'éditeur dessous ; explications dans la bulle « i ». */}
+            <MemberPrefsTiles name={m.name || "ce membre"}
+              startOpen={!m.name ? "profile" : null}
+              profile={<div className="space-y-2">
+            <div className="flex flex-wrap gap-2 items-end">
+              <input value={m.name} disabled={!full} title={lockTitle} onChange={e=>updateMember(m.id,{name:e.target.value})} className="border rounded px-2 py-1 flex-1 min-w-[140px]" />
+              <div className="flex items-center gap-1">
+                <input type="number" min="1900" max={new Date().getFullYear()} value={m.birthYear || ""}
+                  placeholder="Année"
+                  title="Année de naissance"
+                  onChange={e=>updateMember(m.id,{birthYear:parseInt(e.target.value)||0})}
+                  disabled={!full}
+                  className="border rounded px-2 py-1 w-24" />
+                <span className="text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">{memberAge(m)} ans</span>
+              </div>
+              <select value={m.sex} disabled={!full} onChange={e=>updateMember(m.id,{sex:e.target.value})} className="border rounded px-2 py-1">
+                <option value="F">F</option><option value="M">M</option><option value="X">Autre</option>
+              </select>
+              <select value={m.healthProfile || "healthy"} disabled={!full} onChange={e=>updateMember(m.id,{healthProfile:e.target.value})} className="border rounded px-2 py-1 min-w-[180px]" title="Profil santé : détermine le seuil de charge glycémique journalière. Pour le foyer, le profil le plus contraignant gagne.">
+                {Object.entries(HEALTH_PROFILE_LABELS).map(([key, label]) => (
+                  <option key={key} value={key}>{label}</option>
+                ))}
+              </select>
+              {full && p.members.length > 1 && <button onClick={()=>removeMember(m.id)} className="text-red-500 text-sm">Retirer</button>}
+            </div>
+            {/* S6 — Foyer partagé : rôle (promotion co-admin, adultes seulement) + PIN optionnel */}
+            {actor.shared && (
+              <div className="flex flex-wrap gap-2 items-center text-xs text-slate-600 dark:text-slate-300">
+                <span>{mRole === "admin" ? "👑 Admin" : mRole === "coadmin" ? "🛡 Co-admin" : "👤 Membre"}</span>
+                {actor.canPromote && mRole !== "admin" && (memberAge(m) >= 18
+                  ? <button onClick={() => updateMember(m.id, {role: mRole === "coadmin" ? "member" : "coadmin"})}
+                      className="underline text-emerald-700 dark:text-emerald-300">{mRole === "coadmin" ? "Rétrograder en membre" : "Promouvoir co-admin"}</button>
+                  : <span className="text-slate-400 dark:text-slate-500">(co-admin réservé aux adultes)</span>)}
+                <span>· {m.pin ? "🔢 PIN défini" : "pas de PIN"}</span>
+                {(full || own) && (
+                  <button onClick={() => promptNewPin(update, m)} className="underline text-emerald-700 dark:text-emerald-300">{m.pin ? "Changer le PIN" : "Définir un PIN"}</button>
+                )}
+                {m.pin && (full || own) && (
+                  <button onClick={() => { const {pin, ...rest} = m; updateProfile({members: p.members.map(x => x.id === m.id ? rest : x)}); }}
+                    className="underline text-red-600 dark:text-red-400">Supprimer le PIN</button>
+                )}
+              </div>
+            )}
+            {/* V2.84.0 (#76 L1) — Champs sportifs (poids + heures hebdo) si profil athlète */}
+            {(m.healthProfile === "strength_athlete" || m.healthProfile === "endurance_athlete" || m.healthProfile === "intermittent_athlete") && (
+              <fieldset disabled={!full} className="flex flex-wrap gap-2 items-center text-sm pl-2 border-l-2 border-emerald-300 dark:border-emerald-700">
+                <span className="text-xs text-slate-500 dark:text-slate-400">🏃 Profil sportif :</span>
+                <div className="flex items-center gap-1">
+                  <input type="number" min="20" max="200" step="1" value={m.weight_kg || ""}
+                    placeholder="Poids"
+                    title="Poids en kg — sert au calcul des cibles protéines (g/kg/j) et hydratation (ml/kg/j)"
+                    onChange={e=>updateMember(m.id, {weight_kg: parseFloat(e.target.value) || null})}
+                    className="border rounded px-2 py-1 w-20" />
+                  <span className="text-xs text-slate-500 dark:text-slate-400">kg</span>
+                </div>
+                <div className="flex items-center gap-1">
+                  <input type="number" min="0" max="40" step="0.5" value={m.weekly_sport_hours || ""}
+                    placeholder="Sport/sem"
+                    title="Heures de sport par semaine — ajuste les cibles glucides (g/kg/j) selon l'intensité d'entraînement"
+                    onChange={e=>updateMember(m.id, {weekly_sport_hours: parseFloat(e.target.value) || null})}
+                    className="border rounded px-2 py-1 w-20" />
+                  <span className="text-xs text-slate-500 dark:text-slate-400">h sport/sem</span>
+                </div>
+              </fieldset>
+            )}
+              </div>}
+              counts={{allergies: memberAllergies.length, excl: (m.exclusions || []).length, likes: (m.likes || []).length}}
+              allergies={<AllergenTiles selected={memberAllergies}
+                  isLocked={active => active ? !full : !canTaste(m.id)}
+                  onToggle={(k, active) => active ? removeMemberAllergy(m.id, k) : tryAddMemberAllergy(m.id, k)} />}
+              excl={<fieldset disabled={!canTaste(m.id)} className="min-w-0">
+                  <ExclusionsEditor listKey={m.id} value={m.exclusions || []} onChange={(arr) => updateMember(m.id, {exclusions: arr})} />
+                </fieldset>}
+              likes={<fieldset disabled={!canTaste(m.id)} className="min-w-0">
+                  <LikesEditor memberId={m.id} value={m.likes || []} onChange={(arr) => updateMember(m.id, {likes: arr})} />
+                </fieldset>} />
+          </div>
+        );
+  };
+  // V2.181.0 — Refonte, étape B : « Mon foyer » en cartes (inspiré de la maquette d'Anyl).
+  // Cartes des membres → « Modifier » ouvre la fiche complète (sous la carte sur téléphone,
+  // sous la grille sinon) ; allergies de toute la famille affichées directement.
+  const isPhone = useMediaQuery("(max-width: 639px)");
+  const openMember = p.members.find(m => m.id === openMemberId) || null;
+  const household = state._households?.[state._session?.activeHouseholdId];
+  const memberFichePanel = openMember && (
+    <section key="fiche" className="sm:col-span-full bg-surface border-2 border-brand/40 rounded-card shadow-card p-4 sm:p-5" aria-label={`Fiche de ${openMember.name || "ce membre"}`}>
+      <div className="flex items-center justify-between gap-3 mb-3">
+        <h3 className="font-title text-2xl font-semibold text-ink truncate">Fiche de {openMember.name || "ce membre"}</h3>
+        <button onClick={() => setOpenMemberId(null)} className="px-4 py-1.5 rounded-full border border-line bg-surface-2 text-sm font-bold text-muted hover:text-ink">Fermer</button>
+      </div>
+      {renderMemberFiche(openMember, false)}
+    </section>
+  );
+  const memberCard = m => {
+    const al = m.allergies || [];
+    const mRole = memberRole(household, m);
+    const open = openMemberId === m.id;
+    return (
+      <React.Fragment key={m.id}>
+        <div className={`bg-surface rounded-card shadow-card p-4 flex flex-col gap-3 border ${open ? "border-brand ring-2 ring-brand/25" : "border-line"}`}>
+          <MemberAvatarPicker m={m} canEdit={canTaste(m.id)} onChange={patch => updateMember(m.id, patch)} />
+          <div className="min-w-0">
+            <p className="font-title text-xl font-semibold leading-tight text-ink truncate">{m.name || "Sans nom"}</p>
+            <p className="text-sm text-muted">{memberAge(m)} ans{actor.shared ? ` · ${mRole === "admin" ? "Admin" : mRole === "coadmin" ? "Co-admin" : "Membre"}` : ""}</p>
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            <span className="px-2.5 py-0.5 rounded-full bg-brand-soft text-brand text-xs font-bold">{HEALTH_PROFILE_LABELS[m.healthProfile || "healthy"]}</span>
+            {al.length > 0
+              ? <span className="px-2.5 py-0.5 rounded-full bg-danger text-white dark:text-[#1B1916] text-xs font-bold">🚫 Allergie : {al.map(a => dataRef.allergenLabel(a)).join(", ")}</span>
+              : <span className="px-2.5 py-0.5 rounded-full bg-sage-soft text-ink text-xs font-bold">Aucune allergie</span>}
+          </div>
+          <button onClick={() => setOpenMemberId(open ? null : m.id)} aria-expanded={open}
+            aria-label={`${open ? "Fermer la fiche de" : "Modifier"} ${m.name || "ce membre"}`}
+            className={`mt-auto self-start px-4 py-1.5 rounded-full text-sm font-bold border ${open ? "bg-brand text-brand-on border-brand" : "bg-surface-2 text-brand border-line hover:border-brand"}`}>
+            {open ? "Fermer" : "Modifier"}
+          </button>
+        </div>
+        {open && isPhone && memberFichePanel}
+      </React.Fragment>
+    );
+  };
+  const membersWithAllergies = p.members.filter(m => (m.allergies || []).length > 0);
+  const foyerV3 = (
+    <>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        {p.members.map(memberCard)}
+        {full && (
+          <button onClick={() => { const newId = (p.members.at(-1)?.id || 0) + 1; addMember(); setOpenMemberId(newId); }}
+            aria-label="+ Ajouter un membre"
+            className="min-h-[10rem] rounded-card border-2 border-dashed border-line text-muted hover:text-brand hover:border-brand flex flex-col items-center justify-center gap-1 font-bold">
+            <span className="text-3xl leading-none" aria-hidden="true">+</span>Ajouter un membre
+          </button>
+        )}
+      </div>
+      {!isPhone && memberFichePanel}
+
+      <section className="bg-surface border border-line rounded-card shadow-card p-4 sm:p-5 space-y-3">
+        <PageHead level={2} title="Allergies et intolérances"
+          sub="Sécurité d'abord : une allergie cochée ici exclut, pour tout le monde, les recettes qui contiennent l'allergène ou ses traces." />
+        <fieldset disabled={!full} title={lockTitle} className={`min-w-0 ${full ? "" : "opacity-70"}`}>
+          <AllergenTiles selected={p.globalAllergies}
+            onToggle={(k, active) => active ? removeGlobalAllergy(k) : tryAddGlobalAllergy(k)} />
+        </fieldset>
+        {membersWithAllergies.length > 0 && (
+          <div className="flex flex-wrap items-center gap-2 pt-1">
+            <span className="text-sm text-muted">Allergies propres à un membre :</span>
+            {membersWithAllergies.map(m => (
+              <button key={m.id} onClick={() => setOpenMemberId(m.id)} title={`Ouvrir la fiche de ${m.name}`}
+                className="px-2.5 py-1 rounded-full bg-danger text-white dark:text-[#1B1916] text-xs font-bold hover:opacity-90">
+                🚫 {m.name} : {m.allergies.map(a => dataRef.allergenLabel(a)).join(", ")}
+              </button>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <fieldset disabled={!full} title={lockTitle} className={`min-w-0 grid gap-4 lg:grid-cols-2 ${full ? "" : "opacity-70"}`}>
+        <section className="bg-surface border border-line rounded-card shadow-card p-4 sm:p-5 space-y-3">
+          <PageHead level={2} title="Ce qu'on évite par goût"
+            sub="Moins prioritaire que les allergies. Tape un ingrédient évité par toute la famille ; pour un seul membre, passe par sa fiche." />
+          <ExclusionsEditor listKey="global" value={p.globalExclusions} onChange={(arr) => updateProfile({globalExclusions: arr})} />
+        </section>
+        <section className="bg-surface border border-line rounded-card shadow-card p-4 sm:p-5 space-y-3">
+          <PageHead level={2} title="Où vit le foyer" sub="Ta ville, pour adapter les ingrédients aux produits de ta région." />
+          <input value={p.location} onChange={e => updateProfile({location: e.target.value})}
+            placeholder="Ex. Lyon, France" className="border rounded px-3 py-2 w-full" />
+        </section>
+      </fieldset>
+
+      {window.__SYNC_ENABLED && <FoyerLabCard state={state} update={update} />}
+    </>
+  );
   return (
-    <div className="space-y-4 max-w-3xl">
+    <div className={`space-y-4 ${section === "foyer" && window.__V3_UI ? "max-w-6xl" : "max-w-3xl"}`}>
       {window.__V3_UI ? (
         <PageHead title={section === "foyer" ? "Mon foyer" : section === "journal" ? "Mon journal bien-être" : "Paramètres"}
-          sub={section === "settings" ? "Ce que l'app prend en compte pour composer tes menus."
+          sub={section === "foyer" ? `${p.members.length} membre${p.members.length > 1 ? "s" : ""}${p.location ? ` · ${p.location}` : " · ajoute ta ville pour adapter les produits à ta région"}`
+            : section === "settings" ? "Ce que l'app prend en compte pour composer tes menus."
             : section === "technique" ? "Sauvegarde, transfert vers un autre appareil, données et confidentialité." : null}
           action={(section === "settings" || section === "technique") && setView
             ? <SettingsTabs view={section} setView={setView} /> : null} />
@@ -26399,110 +26609,11 @@ function SettingsView({state, update, updateProfile, section = "all", journal: j
       )}
 
       {/* Nouvelle interface : « Mon foyer » (membres + allergies communes) est sa propre section. */}
-      {(section === "all" || section === "foyer") && (<>
+      {section === "foyer" && window.__V3_UI && foyerV3}
+      {(section === "all" || (section === "foyer" && !window.__V3_UI)) && (<>
       <div className="bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-slate-200 dark:border-slate-700 p-5">
         <h3 className={window.__V3_UI ? "font-title text-2xl font-semibold mb-3" : "font-bold text-slate-800 dark:text-slate-100 mb-3"}>{section === "foyer" ? "Membres" : window.__V3_UI ? "Mon foyer" : "Famille"}</h3>
-        {p.members.map(m => {
-          const memberAllergies = m.allergies || [];
-          const own = actor.actorId === m.id;
-          const mRole = memberRole(state._households?.[state._session?.activeHouseholdId], m);
-          return (
-            <div key={m.id} className={window.__V3_UI ? "bg-surface-2 dark:bg-surface-2 p-4 rounded-2xl mb-3 space-y-3 border border-line" : "bg-slate-50 dark:bg-slate-800 p-3 rounded mb-2 space-y-2"}>
-              {/* Refonte 1H — en-tête de la fiche membre : pastille, prénom, âge, profil santé, allergies (rouge) */}
-              {window.__V3_UI && (
-                <div className="flex items-center gap-3">
-                  <MemberAvatarPicker m={m} canEdit={canTaste(m.id)} onChange={patch => updateMember(m.id, patch)} />
-                  <div className="flex-1 min-w-0">
-                    <p className="font-title text-lg font-semibold leading-tight truncate">{m.name || "Sans nom"}</p>
-                    <p className="text-sm text-muted">{memberAge(m)} ans · {HEALTH_PROFILE_LABELS[m.healthProfile || "healthy"]}{actor.shared ? ` · ${mRole === "admin" ? "Admin" : mRole === "coadmin" ? "Co-admin" : "Membre"}` : ""}</p>
-                  </div>
-                  {memberAllergies.length > 0 && (
-                    <span className="px-2.5 py-1 rounded-full bg-danger text-white text-xs font-bold" title={memberAllergies.map(a => dataRef.allergenLabel(a)).join(", ")}>
-                      🚫 {memberAllergies.length} allergie{memberAllergies.length > 1 ? "s" : ""}
-                    </span>
-                  )}
-                </div>
-              )}
-              {/* V2.154.0 — Préférences du membre en 3 icônes (Allergies / Évite / Aime) :
-                  le tap ouvre l'éditeur dessous ; explications dans la bulle « i ». */}
-              <MemberPrefsTiles name={m.name || "ce membre"}
-                startOpen={!m.name ? "profile" : null}
-                profile={<div className="space-y-2">
-              <div className="flex flex-wrap gap-2 items-end">
-                <input value={m.name} disabled={!full} title={lockTitle} onChange={e=>updateMember(m.id,{name:e.target.value})} className="border rounded px-2 py-1 flex-1 min-w-[140px]" />
-                <div className="flex items-center gap-1">
-                  <input type="number" min="1900" max={new Date().getFullYear()} value={m.birthYear || ""}
-                    placeholder="Année"
-                    title="Année de naissance"
-                    onChange={e=>updateMember(m.id,{birthYear:parseInt(e.target.value)||0})}
-                    disabled={!full}
-                    className="border rounded px-2 py-1 w-24" />
-                  <span className="text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">{memberAge(m)} ans</span>
-                </div>
-                <select value={m.sex} disabled={!full} onChange={e=>updateMember(m.id,{sex:e.target.value})} className="border rounded px-2 py-1">
-                  <option value="F">F</option><option value="M">M</option><option value="X">Autre</option>
-                </select>
-                <select value={m.healthProfile || "healthy"} disabled={!full} onChange={e=>updateMember(m.id,{healthProfile:e.target.value})} className="border rounded px-2 py-1 min-w-[180px]" title="Profil santé : détermine le seuil de charge glycémique journalière. Pour le foyer, le profil le plus contraignant gagne.">
-                  {Object.entries(HEALTH_PROFILE_LABELS).map(([key, label]) => (
-                    <option key={key} value={key}>{label}</option>
-                  ))}
-                </select>
-                {full && p.members.length > 1 && <button onClick={()=>removeMember(m.id)} className="text-red-500 text-sm">Retirer</button>}
-              </div>
-              {/* S6 — Foyer partagé : rôle (promotion co-admin, adultes seulement) + PIN optionnel */}
-              {actor.shared && (
-                <div className="flex flex-wrap gap-2 items-center text-xs text-slate-600 dark:text-slate-300">
-                  <span>{mRole === "admin" ? "👑 Admin" : mRole === "coadmin" ? "🛡 Co-admin" : "👤 Membre"}</span>
-                  {actor.canPromote && mRole !== "admin" && (memberAge(m) >= 18
-                    ? <button onClick={() => updateMember(m.id, {role: mRole === "coadmin" ? "member" : "coadmin"})}
-                        className="underline text-emerald-700 dark:text-emerald-300">{mRole === "coadmin" ? "Rétrograder en membre" : "Promouvoir co-admin"}</button>
-                    : <span className="text-slate-400 dark:text-slate-500">(co-admin réservé aux adultes)</span>)}
-                  <span>· {m.pin ? "🔢 PIN défini" : "pas de PIN"}</span>
-                  {(full || own) && (
-                    <button onClick={() => promptNewPin(update, m)} className="underline text-emerald-700 dark:text-emerald-300">{m.pin ? "Changer le PIN" : "Définir un PIN"}</button>
-                  )}
-                  {m.pin && (full || own) && (
-                    <button onClick={() => { const {pin, ...rest} = m; updateProfile({members: p.members.map(x => x.id === m.id ? rest : x)}); }}
-                      className="underline text-red-600 dark:text-red-400">Supprimer le PIN</button>
-                  )}
-                </div>
-              )}
-              {/* V2.84.0 (#76 L1) — Champs sportifs (poids + heures hebdo) si profil athlète */}
-              {(m.healthProfile === "strength_athlete" || m.healthProfile === "endurance_athlete" || m.healthProfile === "intermittent_athlete") && (
-                <fieldset disabled={!full} className="flex flex-wrap gap-2 items-center text-sm pl-2 border-l-2 border-emerald-300 dark:border-emerald-700">
-                  <span className="text-xs text-slate-500 dark:text-slate-400">🏃 Profil sportif :</span>
-                  <div className="flex items-center gap-1">
-                    <input type="number" min="20" max="200" step="1" value={m.weight_kg || ""}
-                      placeholder="Poids"
-                      title="Poids en kg — sert au calcul des cibles protéines (g/kg/j) et hydratation (ml/kg/j)"
-                      onChange={e=>updateMember(m.id, {weight_kg: parseFloat(e.target.value) || null})}
-                      className="border rounded px-2 py-1 w-20" />
-                    <span className="text-xs text-slate-500 dark:text-slate-400">kg</span>
-                  </div>
-                  <div className="flex items-center gap-1">
-                    <input type="number" min="0" max="40" step="0.5" value={m.weekly_sport_hours || ""}
-                      placeholder="Sport/sem"
-                      title="Heures de sport par semaine — ajuste les cibles glucides (g/kg/j) selon l'intensité d'entraînement"
-                      onChange={e=>updateMember(m.id, {weekly_sport_hours: parseFloat(e.target.value) || null})}
-                      className="border rounded px-2 py-1 w-20" />
-                    <span className="text-xs text-slate-500 dark:text-slate-400">h sport/sem</span>
-                  </div>
-                </fieldset>
-              )}
-                </div>}
-                counts={{allergies: memberAllergies.length, excl: (m.exclusions || []).length, likes: (m.likes || []).length}}
-                allergies={<AllergenTiles selected={memberAllergies}
-                    isLocked={active => active ? !full : !canTaste(m.id)}
-                    onToggle={(k, active) => active ? removeMemberAllergy(m.id, k) : tryAddMemberAllergy(m.id, k)} />}
-                excl={<fieldset disabled={!canTaste(m.id)} className="min-w-0">
-                    <ExclusionsEditor listKey={m.id} value={m.exclusions || []} onChange={(arr) => updateMember(m.id, {exclusions: arr})} />
-                  </fieldset>}
-                likes={<fieldset disabled={!canTaste(m.id)} className="min-w-0">
-                    <LikesEditor memberId={m.id} value={m.likes || []} onChange={(arr) => updateMember(m.id, {likes: arr})} />
-                  </fieldset>} />
-            </div>
-          );
-        })}
+        {p.members.map(m => renderMemberFiche(m))}
         {full && <button onClick={addMember} className="text-emerald-700 dark:text-emerald-300 text-sm font-medium">+ Ajouter un membre</button>}
       </div>
 
@@ -26894,7 +27005,7 @@ function SettingsView({state, update, updateProfile, section = "all", journal: j
                 : <> aux allergies de <strong>toute la famille</strong>.</>}
             </p>
             <div className="bg-amber-50 dark:bg-amber-950 border border-amber-300 dark:border-amber-700 rounded p-3 text-sm text-amber-900 dark:text-amber-100 mb-4">
-              Confirmez qu'il s'agit bien d'une <strong>allergie ou intolérance médicale</strong>, pas d'une simple préférence (goût, éthique, religion). Pour une simple préférence, utilisez plutôt la rubrique <strong>« Exclusions préférentielles »</strong> ci-dessous : ces ingrédients seront évités, mais pourront être proposés en dernier recours si la base devient trop restreinte.
+              Confirmez qu'il s'agit bien d'une <strong>allergie ou intolérance médicale</strong>, pas d'une simple préférence (goût, éthique, religion). Pour une simple préférence, utilisez plutôt la rubrique <strong>{window.__V3_UI ? "« Ce qu'on évite par goût » (ou « Évite » dans la fiche du membre)" : "« Exclusions préférentielles » ci-dessous"}</strong> : ces ingrédients seront évités, mais pourront être proposés en dernier recours si la base devient trop restreinte.
             </div>
             <div className="flex gap-2 justify-end">
               <button onClick={cancelPendingAllergy} className="px-4 py-2 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-600 rounded">Annuler</button>
