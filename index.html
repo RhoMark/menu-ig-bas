@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>La Mijoterie — V2.178.1</title>
+<title>La Mijoterie — V2.179.0</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- PWA : permet l'installation sur l'écran d'accueil iOS / Android -->
 <link rel="manifest" href="manifest.json">
@@ -83,7 +83,7 @@ if ("serviceWorker" in navigator) {
      dépendance CDN runtime. Le fichier tailwind.css est compilé depuis
      tailwind-input.css via la CLI tailwindcss (voir CLAUDE.md pour
      procédure rebuild après changement de classes dans index.html). -->
-<link rel="stylesheet" href="tailwind.css?v=2.178.1">
+<link rel="stylesheet" href="tailwind.css?v=2.179.0">
 <script>
   // V2.16.0 — Mode sombre/clair via classe `dark` sur <html>
   // Configuration Tailwind : mode `class` (toggle manuel) configuré dans
@@ -12066,7 +12066,7 @@ if ("serviceWorker" in navigator) {
      disponible au démarrage. Lecture/écriture : scripts/recipes_store.py. -->
 <!-- V2.140.2 — ?v= (bumpé par scripts/bump-version.sh) : une page à jour ne doit JAMAIS lire un
      catalogue périmé resté dans le cache de l'ancienne version (SW). -->
-<script src="data/recipes.js?v=2.178.1"></script>
+<script src="data/recipes.js?v=2.179.0"></script>
 <script type="text/babel" data-presets="env,react">
 // ============================================================================
 // MENU IG BAS — V1
@@ -17613,59 +17613,81 @@ function OnboardingTour({onComplete, onSkip}) {
   );
 }
 
+// V2.179.0 — Écran de bienvenue refait (proposition de maquette d'Anyl, aux
+// couleurs des visuels Instagram) : promesse à gauche sur le vert profond de
+// la marque, trois points courts à droite, le détail replié. Le contenu RGPD
+// reste complet dans « Lire le détail ». Styles : .wel-* (tailwind-input.css).
 function ConsentModal({onConsent, onRestore}) {
   return (
-    <div className="fixed inset-0 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center z-50 p-4 overflow-auto">
-      <div className="bg-white dark:bg-slate-800 rounded-lg shadow-xl border border-slate-200 dark:border-slate-700 max-w-2xl w-full p-6 my-8">
-        <h2 className="text-2xl font-bold text-emerald-700 dark:text-emerald-300 mb-2">Bienvenue sur La Mijoterie</h2>
-        <p className="text-sm text-slate-600 dark:text-slate-300 mb-5">
-          Avant de commencer, voici comment cette app fonctionne. Trois choses simples à savoir.
-        </p>
+    <div className="wel" role="dialog" aria-modal="true" aria-labelledby="wel-title">
+      <section className="wel-hero">
+        <div className="wel-brand"><img src="icon-source.svg" alt="" />La Mijoterie</div>
+        <div className="wel-mid">
+          <span className="wel-chip">Bienvenue</span>
+          <h1 id="wel-title" className="wel-title">Un seul menu pour toute la tablée.</h1>
+          <div className="wel-orn" aria-hidden="true"><i></i><svg viewBox="0 0 30 30"><path d="M15 3c-7 6-7 18 0 24 7-6 7-18 0-24z" fill="#D9B26A"/><path d="M15 9v18" stroke="#102620" strokeWidth="1.6"/></svg><i></i></div>
+          <p className="wel-sub">Allergies, diabète, ado affamé : la semaine se compose pour tout le foyer.</p>
+        </div>
+        <div className="wel-tag">Sans compte · sans pub · sans pistage</div>
+      </section>
 
-        <div className="space-y-4 text-sm">
-          <div className="bg-emerald-50 dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-800 rounded p-3">
-            <div className="font-semibold text-emerald-900 dark:text-emerald-100 mb-1">🔒 Tes données restent chez toi.</div>
-            <ul className="list-disc list-inside text-slate-700 dark:text-slate-200 space-y-0.5">
-              <li>Tout est stocké <strong>sur cet appareil</strong>, chiffré, dans la mémoire de ton navigateur.</li>
-              <li><strong>Aucun compte</strong> à créer, et l'app fonctionne même sans connexion.</li>
-              <li>Aucun analytics, aucun tracker, aucun cookie tiers, aucun pixel publicitaire.</li>
-            </ul>
+      <main className="wel-main">
+        <div className="wel-col">
+          <h2 className="wel-h2">Avant de commencer</h2>
+          <div className="wel-bar" aria-hidden="true"></div>
+          <p className="wel-muted text-sm">Trois choses simples à savoir.</p>
+
+          <div className="wel-cards">
+            <div className="wel-card">
+              <span className="wel-ic" aria-hidden="true">🛡</span>
+              <div><b>Tes données restent chez toi</b>
+                <p>Stockées et chiffrées sur cet appareil. Aucun compte, aucun traceur, et ça marche sans connexion.</p></div>
+            </div>
+            <div className="wel-card">
+              <span className="wel-ic" aria-hidden="true">📥</span>
+              <div><b>Pense à sauvegarder</b>
+                <p>Si tu effaces les données du navigateur, elles disparaissent. Exporte une sauvegarde, ou active la synchro.</p></div>
+            </div>
+            <div className="wel-card">
+              <span className="wel-ic" aria-hidden="true">📜</span>
+              <div><b>Tes droits RGPD</b>
+                <p>Tout est visible et modifiable. Un bouton efface tout, un autre exporte tout dans un fichier lisible.</p></div>
+            </div>
           </div>
 
-          <div className="bg-amber-50 dark:bg-amber-950 border border-amber-200 dark:border-amber-800 rounded p-3">
-            <div className="font-semibold text-amber-900 dark:text-amber-100 mb-1">⚠ Ce que ça implique</div>
-            <ul className="list-disc list-inside text-slate-700 dark:text-slate-200 space-y-0.5">
+          <details className="wel-more">
+            <summary>⚠ Lire le détail : ce que ça implique</summary>
+            <h3>Tes données</h3>
+            <ul>
+              <li>Tout est stocké <strong>sur cet appareil</strong>, chiffré, dans la mémoire de ton navigateur.</li>
+              <li><strong>Aucun compte</strong> à créer, et l'app fonctionne même sans connexion.</li>
+              <li>Aucun outil de mesure d'audience, aucun traceur, aucun cookie tiers, aucun pixel publicitaire.</li>
+            </ul>
+            <h3>Synchro et sauvegardes</h3>
+            <ul>
               <li>La <strong>synchro entre tes appareils</strong> est une option, <strong>désactivée par défaut</strong> (Mon foyer → Foyer partagé). Si tu l'actives, ton foyer est chiffré sur ton appareil avant d'aller sur notre serveur en Allemagne, qui ne peut pas le lire.</li>
               <li>Sans synchro, si tu effaces les données de ton navigateur, <strong>tes données disparaissent</strong>.</li>
               <li><strong>Fais des sauvegardes</strong> régulièrement (Sauvegarde → Exporter) ou active la synchro pour ne rien perdre.</li>
             </ul>
-          </div>
-
-          <div className="bg-sky-50 dark:bg-sky-950 border border-sky-200 dark:border-sky-800 rounded p-3">
-            <div className="font-semibold text-sky-900 dark:text-sky-100 mb-1">📜 Tes droits RGPD sont respectés</div>
-            <ul className="list-disc list-inside text-slate-700 dark:text-slate-200 space-y-0.5">
+            <h3>Tes droits RGPD</h3>
+            <ul>
               <li><strong>Accès</strong> et <strong>rectification</strong> : tu vois et modifies tout dans l'app.</li>
               <li><strong>Effacement</strong> : un bouton dans Paramètres efface tout en un clic.</li>
               <li><strong>Portabilité</strong> : un bouton dans Paramètres exporte tout au format JSON lisible.</li>
             </ul>
-          </div>
+          </details>
+
+          <button onClick={onConsent} className="wel-btn">J'ai compris, commencer ›</button>
+          {onRestore && (
+            <button onClick={onRestore} className="wel-btn2">
+              📥 J'ai compris — j'avais déjà La Mijoterie, récupérer mes données
+            </button>
+          )}
+          <p className="wel-legal">
+            En continuant, tu confirmes avoir compris ces principes. Tu peux relire ces informations à tout moment dans Paramètres → Données et confidentialité.
+          </p>
         </div>
-
-        <p className="text-xs text-slate-500 dark:text-slate-400 mt-4">
-          En cliquant ci-dessous, tu confirmes avoir compris ces principes. Tu peux relire ces informations à tout moment dans Paramètres → Données et confidentialité.
-        </p>
-
-        <button onClick={onConsent}
-          className="mt-4 w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-md">
-          J'ai compris, commencer
-        </button>
-        {onRestore && (
-          <button onClick={onRestore}
-            className="mt-2 w-full bg-sky-600 hover:bg-sky-700 text-white font-semibold py-3 rounded-md">
-            📥 J'ai compris — j'avais déjà La Mijoterie, récupérer mes données
-          </button>
-        )}
-      </div>
+      </main>
     </div>
   );
 }
