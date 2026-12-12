@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>La Mijoterie — V2.182.0</title>
+<title>La Mijoterie — V2.183.0</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- PWA : permet l'installation sur l'écran d'accueil iOS / Android -->
 <link rel="manifest" href="manifest.json">
@@ -83,7 +83,7 @@ if ("serviceWorker" in navigator) {
      dépendance CDN runtime. Le fichier tailwind.css est compilé depuis
      tailwind-input.css via la CLI tailwindcss (voir CLAUDE.md pour
      procédure rebuild après changement de classes dans index.html). -->
-<link rel="stylesheet" href="tailwind.css?v=2.182.0">
+<link rel="stylesheet" href="tailwind.css?v=2.183.0">
 <script>
   // V2.16.0 — Mode sombre/clair via classe `dark` sur <html>
   // Configuration Tailwind : mode `class` (toggle manuel) configuré dans
@@ -793,7 +793,7 @@ if ("serviceWorker" in navigator) {
         },
         {
           "q": "✨ Nouvelle interface : qu'est-ce qui change, et comment revenir à l'ancienne ?",
-          "a": "La nouvelle interface est maintenant celle par défaut : plus lisible, avec les photos des recettes, le planning jour par jour sur téléphone et l'onglet Suivi. Sur ordinateur, la barre de gauche rappelle les membres du foyer (touche-la pour ouvrir Mon foyer) ; les réglages sont regroupés dans Paramètres, en deux onglets : « Menus » et « Technique » (sauvegarde, transfert, données). Tes données ne changent pas : menus, notes, liste de courses et cases cochées sont les mêmes. Pour revenir à l'ancienne : Paramètres → onglet Technique → « ✨ Interface » → « Revenir à l'interface classique ». Ce choix est retenu sur l'appareil, et tu peux revenir à la nouvelle interface au même endroit. Le choix est propre à chaque appareil : si tu avais déjà choisi l'interface classique, elle reste affichée."
+          "a": "La nouvelle interface est maintenant celle par défaut : plus lisible, avec les photos des recettes, le planning jour par jour et l'onglet Suivi. Dans le Planning, touche un jour dans le bandeau des 7 jours ; chaque repas a ses boutons écrits en toutes lettres : « Changer » (une autre recette au hasard), « Garder » (le repas ne bouge plus quand tu régénères), « Présents » (qui mange), « Invités », et « Plus » (choisir dans la liste, apéro, mode fête). « Journée à l'extérieur » et « Compétition » sont à côté de la date. Sur ordinateur, la barre de gauche rappelle les membres du foyer (touche-la pour ouvrir Mon foyer) ; les réglages sont regroupés dans Paramètres, en deux onglets : « Menus » et « Technique » (sauvegarde, transfert, données). Tes données ne changent pas : menus, notes, liste de courses et cases cochées sont les mêmes. Pour revenir à l'ancienne : Paramètres → onglet Technique → « ✨ Interface » → « Revenir à l'interface classique ». Ce choix est retenu sur l'appareil, et tu peux revenir à la nouvelle interface au même endroit. Le choix est propre à chaque appareil : si tu avais déjà choisi l'interface classique, elle reste affichée."
         },
         {
           "q": "Que montre le tableau de bord (Suivi) ?",
@@ -12066,7 +12066,7 @@ if ("serviceWorker" in navigator) {
      disponible au démarrage. Lecture/écriture : scripts/recipes_store.py. -->
 <!-- V2.140.2 — ?v= (bumpé par scripts/bump-version.sh) : une page à jour ne doit JAMAIS lire un
      catalogue périmé resté dans le cache de l'ancienne version (SW). -->
-<script src="data/recipes.js?v=2.182.0"></script>
+<script src="data/recipes.js?v=2.183.0"></script>
 <script type="text/babel" data-presets="env,react">
 // ============================================================================
 // MENU IG BAS — V1
@@ -21127,6 +21127,200 @@ function NewUiAnnouncement() {
   );
 }
 
+// V2.183.0 — Refonte étape C (inspirée de la maquette d'Anyl, charte conservée) :
+// un jour à la fois, chaque repas en carte avec ses actions écrites en toutes
+// lettres (Changer, Garder, Présents, Invités, ⋯). Rien n'est perdu : « Choisir
+// dans la liste », apéro et mode fête sont dans « ⋯ » ; journée à l'extérieur et
+// compétition restent sur la date. Interface classique : rendu historique inchangé.
+function V3PlanningDay({day, date, slot, attendance, profile, profileMeals, dessertTime, season, dayCg, tier, adjustedCgTarget, targetLabel,
+  isFeastDay, isCompDay, cgTarget, compPhase, compOtherWeek, isAllExternal, more, setMore, onToggleExternal, onCompetition, onRecipe,
+  onChange, onPick, onLock, onPresence, onGuests, onApero, onFeast, onRegenApero, onClearApero, onFeastPick, onFeastRegen, onFeastOff}) {
+  const nAll = profile.members.length;
+  const tierPill = tier === "low" ? "bg-emerald-600" : tier === "medium" ? "bg-amber-500" : tier === "high" ? "bg-red-600" : "bg-slate-500";
+  const title = date.toLocaleDateString("fr-FR", {weekday: "long", day: "numeric", month: "long"});
+  const chip = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-bold transition";
+  const act = "flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[11px] font-bold leading-tight transition disabled:opacity-35 disabled:cursor-not-allowed";
+  const actOff = "bg-surface-2 text-ink hover:bg-brand-soft";
+  const actOn = "bg-brand text-brand-on";
+  const photo = (rec, icon) => (
+    <span className="relative block w-28 sm:w-full shrink-0 self-stretch sm:aspect-[2/1] bg-surface-2 overflow-hidden">
+      {rec?.photo
+        ? <><img src={rec.photo} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+            <span className="absolute right-1 bottom-1 text-[9px] leading-none bg-black/55 text-white px-1 py-0.5 rounded" title="Image générée par IA">IA</span></>
+        : <span className="absolute inset-0 flex items-center justify-center text-4xl opacity-60" aria-hidden="true">{icon}</span>}
+    </span>
+  );
+  const mealTag = (icon, label, cls = "bg-surface/95 text-ink") => (
+    <span className={`absolute left-2 top-2 z-10 px-2.5 py-0.5 rounded-full text-[11px] font-bold shadow-sm ${cls}`}>{icon} {label}</span>
+  );
+  // Une carte de repas (ou de dessert)
+  const mealCard = (mk, icon, label, recipe) => {
+    const locked = !!slot.locked?.[mk];
+    const att = attendance[mk];
+    const nPresent = att == null ? nAll : att.length;
+    const partial = att != null && nPresent < nAll;
+    const isExternal = att != null && nPresent === 0;
+    const guestN = totalGuestCount(slot.guests?.[mk]);
+    const guestNote = slot.guestNote?.[mk];
+    const isMain = mk === "lunch" || mk === "dinner";
+    const feastHere = isMain && slotIsFeastOnMeal(slot, mk);
+    const otherFeast = slotFeastMeal(slot);
+    const feastBlocked = !!otherFeast && otherFeast !== mk;
+    const adv = recipe ? recipeAdvanceInfo(recipe) : null;
+    const conflicts = recipe && isMain ? recipeExclusionConflicts(recipe, effectiveExclusions(profile, null)) : [];
+    const moreKey = `${day}:${mk}`;
+    const moreOpen = more === moreKey;
+    return (
+      <div key={mk} className={`relative bg-surface rounded-card shadow-card border overflow-visible flex flex-col ${locked ? "border-gold ring-1 ring-gold" : "border-line"} ${isExternal ? "opacity-70" : ""}`}>
+        <div className="relative flex sm:flex-col rounded-t-card overflow-hidden">
+          {mealTag(icon, label)}
+          {photo(recipe, icon)}
+          <div className="flex-1 min-w-0 p-3 sm:px-4 pt-9 sm:pt-3">
+            {recipe ? (
+              <button type="button" onClick={() => onRecipe(recipe.id, mk)} className="text-left w-full group">
+                <span className="block font-title text-[17px] sm:text-lg font-semibold leading-snug text-ink group-hover:text-brand">
+                  {cookedEntry(slot, mk, recipe.id) && <span title="Cuisiné" className="mr-1">✅</span>}{recipe.name}
+                </span>
+                <span className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs text-muted">
+                  <span>⏱ {recipeTimeLabel(recipe)}</span><span>🔥 {recipe.kcal} kcal</span>
+                  {(recipe.tags || []).includes("batch-friendly") && <span title="Se prépare à l'avance, se garde 3-4 jours au frigo">🍱 Batch</span>}
+                </span>
+              </button>
+            ) : <p className="text-muted italic text-sm">— rien de prévu</p>}
+            <div className="mt-1.5 flex flex-wrap gap-1">
+              {isExternal && <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-100">🌃 Repas extérieur</span>}
+              {partial && !isExternal && <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 dark:bg-amber-900 dark:text-amber-100">👥 {nPresent}/{nAll} présents</span>}
+              {guestN > 0 && <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-fuchsia-100 text-fuchsia-900 dark:bg-fuchsia-900 dark:text-fuchsia-100">🎉 +{guestN} invité{guestN > 1 ? "s" : ""}{guestNote ? ` · ${guestNote}` : ""}</span>}
+              {feastHere && <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-900 dark:bg-rose-900 dark:text-rose-100">🍾 Repas festif</span>}
+              {adv && <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 dark:bg-amber-900 dark:text-amber-100" title={`À préparer ${adv.label}`}>{adv.icon} {adv.shortLabel} à l'avance</span>}
+              {recipe && recipeIsOutOfSeason(recipe, season) && <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 dark:bg-amber-900 dark:text-amber-100" title={`Hors saison (${SEASON_FR[season]} en cours)`}>⚠ Hors saison</span>}
+              {conflicts.length > 0 && <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-orange-100 text-orange-900 dark:bg-orange-900 dark:text-orange-100" title="Pas assez de recettes sans cet ingrédient : l'exclusion a été relâchée">🚫 Contient : {conflicts.join(", ")}</span>}
+            </div>
+          </div>
+        </div>
+        <div className="grid grid-cols-5 gap-1 p-2 mt-auto">
+          <button type="button" onClick={() => onChange(mk)} className={`${act} ${actOff}`} title={feastHere ? "Repiocher dans le pool festif" : "Changer pour une autre recette au hasard"}>
+            <span className="text-base leading-none" aria-hidden="true">🎲</span>Changer</button>
+          <button type="button" onClick={() => onLock(mk)} aria-pressed={locked} className={`${act} ${locked ? actOn : actOff}`}
+            title={locked ? "Gardé : ce repas ne bouge pas quand tu régénères. Touche pour le libérer." : "Garder ce repas quand tu régénères la semaine"}>
+            <span className="text-base leading-none" aria-hidden="true">{locked ? "🔒" : "🔓"}</span>{locked ? "Gardé" : "Garder"}</button>
+          <button type="button" onClick={() => onPresence(mk)} className={`${act} ${partial || isExternal ? "bg-amber-100 text-amber-900 dark:bg-amber-900 dark:text-amber-100" : actOff}`}
+            title={partial ? `${nPresent}/${nAll} présents` : isExternal ? "Repas pris à l'extérieur" : "Qui mange à ce repas ? (tous présents)"}>
+            <span className="text-base leading-none" aria-hidden="true">👥</span>{isExternal ? "Dehors" : partial ? `${nPresent}/${nAll}` : "Présents"}</button>
+          <button type="button" onClick={() => onGuests(mk)} disabled={isExternal} className={`${act} ${guestN > 0 ? "bg-fuchsia-100 text-fuchsia-900 dark:bg-fuchsia-900 dark:text-fuchsia-100" : actOff}`}
+            title={guestN > 0 ? `${guestN} invité(s) — touche pour modifier` : "Ajouter des invités à ce repas"}>
+            <span className="text-base leading-none" aria-hidden="true">🎉</span>{guestN > 0 ? `+${guestN}` : "Invités"}</button>
+          <div className="relative">
+            <button type="button" onClick={() => setMore(moreOpen ? null : moreKey)} aria-expanded={moreOpen} aria-label={`Plus d'options : ${label}`}
+              className={`${act} ${moreOpen ? actOn : actOff} w-full h-full`}>
+              <span className="text-base leading-none" aria-hidden="true">⋯</span>Plus</button>
+            {moreOpen && <div className="fixed inset-0 z-20" onClick={() => setMore(null)} aria-hidden="true" />}
+            {moreOpen && (
+              <div role="menu" className="absolute right-0 bottom-full mb-1 z-30 w-60 bg-surface text-ink rounded-2xl shadow-lg border border-line p-1.5 text-sm">
+                <button role="menuitem" type="button" onClick={() => { setMore(null); onPick(mk); }} className="w-full text-left px-3 py-2 rounded-xl hover:bg-surface-2">🔀 Choisir dans la liste</button>
+                {isMain && !slotApero(slot) && !feastHere && (
+                  <button role="menuitem" type="button" disabled={isExternal} onClick={() => { setMore(null); onApero(mk); }} className="w-full text-left px-3 py-2 rounded-xl hover:bg-surface-2 disabled:opacity-40">🥂 Ajouter un apéro</button>
+                )}
+                {isMain && !slotApero(slot) && (
+                  <button role="menuitem" type="button" disabled={isExternal || feastBlocked} onClick={() => { setMore(null); onFeast(mk); }}
+                    title={feastBlocked ? `Mode fête déjà actif sur le ${otherFeast === "lunch" ? "déjeuner" : "dîner"}` : ""}
+                    className="w-full text-left px-3 py-2 rounded-xl hover:bg-surface-2 disabled:opacity-40">🍾 {feastHere ? "Arrêter le mode fête" : "Mode fête (entrée, plat, dessert)"}</button>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  };
+  const aperoCard = (hostMeal) => {
+    const apero = slot.apero;
+    const recs = apero.recipeIds.map(id => RECIPES.find(r => r.id === id)).filter(Boolean);
+    const n = totalGuestCount(apero.guests);
+    return (
+      <div key={`apero-${hostMeal}`} className="bg-surface rounded-card shadow-card border border-line p-4 flex flex-col gap-2">
+        <p className="font-title text-lg font-semibold">🥂 Apéro {aperoLabel(apero)}{n > 0 && <span className="ml-2 text-sm font-sans font-bold text-fuchsia-700 dark:text-fuchsia-300">🎉 +{n}</span>}</p>
+        {apero.note && <p className="text-sm italic text-muted">{apero.note}</p>}
+        <ul className="text-sm space-y-1">
+          {recs.map(r => <li key={r.id}><button type="button" onClick={() => onRecipe(r.id, "snack")} className="text-left hover:text-brand">• {r.name}</button></li>)}
+        </ul>
+        <div className="grid grid-cols-3 gap-1 mt-auto">
+          <button type="button" onClick={() => onApero(hostMeal)} className={`${act} ${actOff}`}><span className="text-base leading-none" aria-hidden="true">✏</span>Modifier</button>
+          <button type="button" onClick={onRegenApero} className={`${act} ${actOff}`}><span className="text-base leading-none" aria-hidden="true">🎲</span>Changer</button>
+          <button type="button" onClick={onClearApero} className={`${act} ${actOff}`}><span className="text-base leading-none" aria-hidden="true">🗑</span>Retirer</button>
+        </div>
+      </div>
+    );
+  };
+  const feastCard = (m, feastObj) => {
+    const parts = [["entry", "🥗", "Entrée", feastObj.entryId], ["main", "🍽", "Plat", feastObj.mainId], ["dessert", "🍰", "Dessert", feastObj.dessertId]]
+      .map(([k, ic, lb, id]) => [k, ic, lb, id ? RECIPES.find(r => r.id === id) : null]).filter(x => x[3]);
+    const att = attendance[m.key];
+    const nPresent = att == null ? nAll : att.length;
+    const n = totalGuestCount(slot.feast?.guests);
+    return (
+      <div key={m.key} className="sm:col-span-2 bg-surface rounded-card shadow-card border border-rose-300 dark:border-rose-800 p-4">
+        <p className="font-title text-lg font-semibold text-rose-800 dark:text-rose-200">🍾 Fête {m.key === "lunch" ? "du midi" : "du soir"} · {feastObj.services} services{n > 0 && <span className="ml-2 text-sm font-sans font-bold text-fuchsia-700 dark:text-fuchsia-300">🎉 +{n}</span>}</p>
+        {slot.feast?.note && <p className="text-sm italic text-muted">{slot.feast.note}</p>}
+        <div className="grid sm:grid-cols-3 gap-3 mt-3">
+          {parts.map(([k, ic, lb, rec]) => (
+            <div key={k} className="rounded-2xl border border-line overflow-hidden flex flex-col">
+              <div className="relative flex sm:flex-col">{mealTag(ic, lb)}{photo(rec, ic)}
+                <button type="button" onClick={() => onRecipe(rec.id, m.key)} className="flex-1 text-left p-3 pt-9 sm:pt-3 font-title font-semibold leading-snug hover:text-brand">{rec.name}
+                  <span className="block font-sans font-normal text-xs text-muted mt-1">⏱ {recipeTimeLabel(rec)} · 🔥 {rec.kcal} kcal</span></button>
+              </div>
+              <div className="grid grid-cols-2 gap-1 p-2 mt-auto">
+                <button type="button" onClick={() => onFeastRegen(k)} className={`${act} ${actOff}`}><span className="text-base leading-none" aria-hidden="true">🎲</span>Changer</button>
+                <button type="button" onClick={() => onFeastPick(k, rec, m.key)} className={`${act} ${actOff}`}><span className="text-base leading-none" aria-hidden="true">🔀</span>Choisir</button>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="flex flex-wrap gap-2 mt-3">
+          <button type="button" onClick={() => onPresence(m.key)} className={`${chip} border-line hover:border-brand`}>👥 {att != null && nPresent < nAll ? `${nPresent}/${nAll} présents` : "Présents"}</button>
+          <button type="button" onClick={onFeastOff} className={`${chip} border-rose-300 text-rose-700 dark:text-rose-300 hover:border-rose-500`}>🍾 Arrêter le mode fête</button>
+        </div>
+      </div>
+    );
+  };
+  const cards = [];
+  profileMeals.forEach(m => {
+    const hostApero = aperoMealOf(slot) === m.key;
+    if (slotIsAperoDinatoireOnMeal(slot, m.key)) { cards.push(aperoCard(m.key)); return; }
+    const feastObj = slotFeastObj(slot);
+    if (feastObj && feastObj.meal === m.key && feastObj.services >= 2) { cards.push(feastCard(m, feastObj)); return; }
+    if (hostApero && slot.apero?.mode === "sec") cards.push(aperoCard(m.key));
+    cards.push(mealCard(m.key, m.icon, m.label, RECIPES.find(r => r.id === slot[m.key])));
+    if (m.key === dessertTime) cards.push(mealCard("dessert", "🍰", "Dessert", RECIPES.find(r => r.id === slot.dessert)));
+  });
+  return (
+    <section aria-label={title}>
+      <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2 mb-3">
+        <div className="min-w-0">
+          <h2 className="font-title text-2xl sm:text-3xl font-semibold leading-tight first-letter:uppercase">{title}</h2>
+          <p className="text-xs text-muted mt-0.5" title="Charge glycémique cumulée du jour. Référence Harvard School of Public Health ; le profil le plus contraignant du foyer fixe la cible.">
+            <span className={`inline-block mr-1.5 px-2 py-0.5 rounded-full text-white font-bold ${tierPill}`}>{dayCg.covered > 0 ? `${dayCg.cg} CG` : "— CG"} · cible ≤ {adjustedCgTarget.low}</span>
+            {targetLabel.replace(/^Cible CG ≤ \d+\/j /, "")}
+            {isFeastDay && " · jour de fête (cible relâchée)"}{isCompDay && " · lendemain/veille de fête (cible réduite)"}
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" onClick={onToggleExternal} aria-pressed={isAllExternal}
+            title={isAllExternal ? "Restaurer la présence sur toute la journée" : "Toute la journée à l'extérieur : rien à préparer, exclu des courses et du budget"}
+            className={`${chip} ${isAllExternal ? "bg-sky-100 text-sky-900 border-sky-400 dark:bg-sky-900 dark:text-sky-100" : "bg-surface border-line text-ink hover:border-brand"}`}>
+            🌃 {isAllExternal ? "Journée dehors · annuler" : "Journée à l'extérieur"}</button>
+          <button type="button" onClick={onCompetition}
+            title={compPhase ? `${competitionPhaseLabel(compPhase.phase)} — touche pour modifier la compétition` : "Marquer ce jour comme jour de compétition (adaptation J-3 à J+2 automatique)"}
+            className={`${chip} ${compPhase ? "bg-amber-100 text-amber-900 border-amber-400 dark:bg-amber-900 dark:text-amber-100" : "bg-surface border-line text-ink hover:border-brand"}`}>
+            {compPhase ? <>{competitionPhaseIcon(compPhase.phase)} {competitionPhaseLabel(compPhase.phase)}{compOtherWeek ? ` (${formatDateFR(compPhase.eventDate)})` : ""}</> : <>🏆 Compétition</>}</button>
+        </div>
+      </div>
+      {isAllExternal && <p className="mb-3 text-sm text-muted">Toute la journée est prise à l'extérieur : rien à cuisiner, rien sur la liste de courses.</p>}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">{cards}</div>
+    </section>
+  );
+}
+
 function MenuView({state, currentWeek, setCurrentWeek, currentMenu, isShoppingDayFallback, regenerate, regenerateSlot, toggleLock, replaceSlot, onSelectRecipe, onPrint, onPdf, pdfBusy, onShopping, setAttendance, setSlotGuests, setSlotApero, clearSlotApero, regenerateSlotApero, enableSlotFeast, disableSlotFeast, regenerateFeastMeal, regenerateFeastPart, replaceFeastPart, setCompetitionEvent, clearCompetitionEvent, toggleDayExternal, toggleBatchActiveForWeek, setJournalField}) {
   const [replacePanel, setReplacePanel] = useState(null); // {day, meal}
   // V2.120.0 (refonte 1E) — Nouvelle interface sur téléphone : un seul jour à la
@@ -21142,6 +21336,7 @@ function MenuView({state, currentWeek, setCurrentWeek, currentMenu, isShoppingDa
   const [aperoPanel, setAperoPanel] = useState(null); // V2.76.0 (#80) {day}
   const [feastPanel, setFeastPanel] = useState(null); // V2.78.x (#81 V2) {day, meal}
   const [competitionPanel, setCompetitionPanel] = useState(null); // V2.85.0 (#76 L3) {day}
+  const [v3More, setV3More] = useState(null); // V2.183.0 — menu « ⋯ » ouvert : "jour:repas"
   const endOfWeek = addDays(currentWeek, 6);
   const cost = estimateWeekCost(currentMenu, state.profile);
   // V2.61.1 / V2.72.1 — Cible budget ajustée au prorata des slots non
@@ -21306,7 +21501,7 @@ function MenuView({state, currentWeek, setCurrentWeek, currentMenu, isShoppingDa
           : `Cible CG ≤ ${cgTarget.low}/j (foyer sans contraintes)`;
         return (
         <>
-        <div className="bg-emerald-50 dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-800 rounded-lg p-2 text-xs text-emerald-800 dark:text-emerald-200 mb-3" title="Charge glycémique cumulée par jour. Référence Harvard School of Public Health. Le seuil du foyer = MIN des seuils par membre (le profil le plus contraignant gagne).">
+        <div className={`${window.__V3_UI ? "hidden " : ""}bg-emerald-50 dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-800 rounded-lg p-2 text-xs text-emerald-800 dark:text-emerald-200 mb-3`} title="Charge glycémique cumulée par jour. Référence Harvard School of Public Health. Le seuil du foyer = MIN des seuils par membre (le profil le plus contraignant gagne).">
           🩺 {targetLabel}
         </div>
         {(() => {
@@ -21314,24 +21509,41 @@ function MenuView({state, currentWeek, setCurrentWeek, currentMenu, isShoppingDa
           const ordered = daysOrderedFor(state.profile.shoppingDay ?? 1);
           const todayIdx = ordered.days.findIndex((_, i) => addDays(currentWeek, i).toDateString() === new Date().toDateString());
           const sel = v3Day ?? Math.max(0, todayIdx);
+          // V2.183.0 — Refonte étape C : les 7 jours en bandeau (aussi sur ordinateur),
+          // avec la CG du jour ; un seul jour affiché en dessous.
+          const sdS = state.profile.shoppingDay ?? 1;
+          const slotAtS = makeSlotAt(state.menus, sdS, {wk: weekKey(currentWeek, sdS), menu: currentMenu});
           return (
-            <div className="min-[1000px]:hidden flex gap-1 overflow-x-auto pb-2 mb-1 -mx-1 px-1 max-w-xl sm:mx-auto" role="tablist" aria-label="Jour affiché">
+            <div className="grid grid-cols-7 gap-1 sm:gap-2 pt-2 pb-1 mb-2" role="tablist" aria-label="Jour affiché">
               {ordered.days.map((day, i) => {
                 const d = addDays(currentWeek, i);
                 const active = i === sel;
+                const dcg = computeDayCg(currentMenu, day, state.profile);
+                const tgt = dayCgTargetWithFeastAt(slotAtS, d, cgTarget);
+                const t = dayCgTier(dcg.covered > 0 ? dcg.cg : null, tgt);
+                const dot = t === "low" ? "bg-emerald-600" : t === "medium" ? "bg-amber-500" : t === "high" ? "bg-red-600" : "bg-slate-400";
+                const att = currentMenu[day]?.attendance || {};
+                const out = getAllActiveSlots(state.profile).every(k => Array.isArray(att[k]) && att[k].length === 0);
+                const comp = competitionPhaseAt(slotAtS, d);
                 return (
                   <button key={day} role="tab" aria-selected={active} onClick={() => setV3Day(i)}
-                    className={`flex-1 min-w-[44px] flex flex-col items-center py-1.5 rounded-xl text-xs font-semibold border ${
-                      active ? "bg-brand text-brand-on border-brand" : i === todayIdx ? "border-brand text-brand bg-surface" : "border-line text-muted bg-surface"}`}>
-                    <span className="capitalize">{ordered.daysShort[i].slice(0, 3)}</span>
-                    <span className="text-base leading-tight">{d.getDate()}</span>
+                    aria-label={`${d.toLocaleDateString("fr-FR", {weekday: "long", day: "numeric", month: "long"})}${i === todayIdx ? " (aujourd'hui)" : ""}`}
+                    className={`relative min-w-0 flex flex-col items-center pt-2 pb-1.5 rounded-2xl border transition ${
+                      active ? "bg-brand text-brand-on border-brand shadow-card" : `bg-surface text-ink hover:border-brand ${i === todayIdx ? "border-gold" : "border-line"}`}`}>
+                    {i === todayIdx && <span className="absolute -top-2 px-1.5 rounded-full bg-gold text-[#17332B] text-[9px] sm:text-[10px] font-bold leading-4 whitespace-nowrap"><span className="sm:hidden">Auj.</span><span className="hidden sm:inline">Aujourd'hui</span></span>}
+                    <span className={`text-[10px] sm:text-xs font-bold uppercase tracking-wide ${active ? "" : "text-muted"}`}>{ordered.daysShort[i].slice(0, 3)}</span>
+                    <span className="font-title text-lg sm:text-2xl font-semibold leading-tight">{d.getDate()}</span>
+                    <span className="flex items-center gap-1 h-4 text-[10px] sm:text-[11px] font-bold">
+                      {out ? <span title="Journée à l'extérieur">🌃</span> : comp ? <span title={competitionPhaseLabel(comp.phase)}>{competitionPhaseIcon(comp.phase)}</span>
+                        : <><span className={`w-2 h-2 rounded-full ${dot}`} aria-hidden="true" /><span className="hidden sm:inline">{dcg.covered > 0 ? `${dcg.cg} CG` : "—"}</span></>}
+                    </span>
                   </button>
                 );
               })}
             </div>
           );
         })()}
-        <div className="grid grid-cols-1 min-[1000px]:grid-cols-7 gap-3 max-w-xl mx-auto min-[1000px]:max-w-none"
+        <div className={window.__V3_UI ? "" : "grid grid-cols-1 min-[1000px]:grid-cols-7 gap-3 max-w-xl mx-auto min-[1000px]:max-w-none"}
           onTouchStart={window.__V3_UI ? (e => { v3Swipe.current = {x: e.touches[0].clientX, y: e.touches[0].clientY}; }) : undefined}
           onTouchEnd={window.__V3_UI ? (e => {
             const s0 = v3Swipe.current; v3Swipe.current = null;
@@ -21374,6 +21586,35 @@ function MenuView({state, currentWeek, setCurrentWeek, currentMenu, isShoppingDa
               // affichage du bouton 🌃 et son état toggle.
               const allMealKeys = getAllActiveSlots(state.profile);
               const isAllExternal = allMealKeys.every(k => Array.isArray(attendance[k]) && attendance[k].length === 0);
+              if (window.__V3_UI) {
+                if (displayIdx !== v3Sel) return null;
+                return (
+                  <V3PlanningDay key={day} day={day} date={date} slot={slot} attendance={attendance} profile={state.profile}
+                    profileMeals={profileMeals} dessertTime={dessertTime} season={season}
+                    dayCg={dayCg} tier={tier} adjustedCgTarget={adjustedCgTarget} targetLabel={targetLabel}
+                    isFeastDay={isFeastDay} isCompDay={isCompDay} cgTarget={cgTarget}
+                    compPhase={compPhase} compOtherWeek={compOtherWeek} isAllExternal={isAllExternal}
+                    more={v3More} setMore={setV3More}
+                    onToggleExternal={() => toggleDayExternal(day)}
+                    onCompetition={() => {
+                      if (compPhase && compOtherWeek) setCurrentWeek(weekStartOf(compPhase.eventDate, sdUi));
+                      setCompetitionPanel({day: compPhase ? compPhase.eventDay : day});
+                    }}
+                    onRecipe={(id, meal) => onSelectRecipe(id, {day, meal})}
+                    onChange={meal => slotIsFeastOnMeal(slot, meal) ? regenerateFeastMeal(day, meal) : regenerateSlot(day, meal)}
+                    onPick={meal => setReplacePanel({day, meal})}
+                    onLock={meal => toggleLock(day, meal)}
+                    onPresence={meal => setAttendancePanel({day, meal})}
+                    onGuests={meal => setGuestPanel({day, meal})}
+                    onApero={meal => setAperoPanel({day, meal})}
+                    onFeast={meal => slotIsFeastOnMeal(slot, meal) ? disableSlotFeast(day) : setFeastPanel({day, meal})}
+                    onRegenApero={() => regenerateSlotApero(day)}
+                    onClearApero={() => { if (confirm("Supprimer l'apéro de ce jour ?")) clearSlotApero(day); }}
+                    onFeastPick={(kind, rec, meal) => setReplacePanel({day, meal, feastKind: kind, poolType: kind === "entry" ? "snack" : kind === "dessert" ? "dessert" : meal, currentId: rec.id})}
+                    onFeastRegen={kind => regenerateFeastPart(day, kind)}
+                    onFeastOff={() => disableSlotFeast(day)} />
+                );
+              }
               return (
               <div key={day} className={`${window.__V3_UI
                   ? `bg-surface rounded-card shadow-card border border-line ${displayIdx !== v3Sel ? "hidden min-[1000px]:block" : ""}`
