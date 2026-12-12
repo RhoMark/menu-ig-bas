@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>La Mijoterie — V2.188.0</title>
+<title>La Mijoterie — V2.188.1</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- PWA : permet l'installation sur l'écran d'accueil iOS / Android -->
 <link rel="manifest" href="manifest.json">
@@ -83,7 +83,7 @@ if ("serviceWorker" in navigator) {
      dépendance CDN runtime. Le fichier tailwind.css est compilé depuis
      tailwind-input.css via la CLI tailwindcss (voir CLAUDE.md pour
      procédure rebuild après changement de classes dans index.html). -->
-<link rel="stylesheet" href="tailwind.css?v=2.188.0">
+<link rel="stylesheet" href="tailwind.css?v=2.188.1">
 <script>
   // V2.16.0 — Mode sombre/clair via classe `dark` sur <html>
   // Configuration Tailwind : mode `class` (toggle manuel) configuré dans
@@ -12066,7 +12066,7 @@ if ("serviceWorker" in navigator) {
      disponible au démarrage. Lecture/écriture : scripts/recipes_store.py. -->
 <!-- V2.140.2 — ?v= (bumpé par scripts/bump-version.sh) : une page à jour ne doit JAMAIS lire un
      catalogue périmé resté dans le cache de l'ancienne version (SW). -->
-<script src="data/recipes.js?v=2.188.0"></script>
+<script src="data/recipes.js?v=2.188.1"></script>
 <script type="text/babel" data-presets="env,react">
 // ============================================================================
 // MENU IG BAS — V1
@@ -20528,7 +20528,7 @@ const TUTO_VIDEOS = [
   {id: "10-presence",  title: "Qui mange à quel repas ?", desc: "Absents, repas pris à l'extérieur, journée dehors.", sec: 34},
   {id: "12-competition", title: "Préparer une compétition", desc: "Jour J, recharge en glucides avant, récupération après.", sec: 38},
   {id: "04-courses",   title: "La liste de courses", desc: "Cocher ce que tu as, les rayons, envoyer la liste.", sec: 21},
-  {id: "05-recette",   title: "Cuisiner une recette", desc: "Quantités, étapes, « Cuisiné » et notes.", sec: 21},
+  {id: "05-recette",   title: "Cuisiner une recette", desc: "Quantités, étapes, « Cuisiné » et notes.", sec: 22},
   {id: "06-appareil",  title: "Ajouter un 2e appareil", desc: "Partager ton foyer chiffré avec un autre téléphone.", sec: 40},
   {id: "07-secours",   title: "Le kit de secours", desc: "Tout retrouver si tu perds tes appareils.", sec: 35},
   {id: "08-reception", title: "Recevoir : invités, apéro, fête", desc: "Invités ponctuels, apéro dînatoire, mode fête.", sec: 49},
@@ -22320,7 +22320,7 @@ function AperoEditorDialog({day, meal, profile, currentApero, onSave, onClose}) 
             <input type="radio" name="aperoMode" checked={mode === "dinatoire"} onChange={() => setMode("dinatoire")} className="mt-1" />
             <div className="flex-1">
               <div className="font-medium">Apéro {dinatoireLabel}</div>
-              <div className="text-[11px] text-slate-500 dark:text-slate-400">8-10 finger food qui remplacent le {mealLabel}. ⚠ Le slot {mealLabel} sera supprimé.</div>
+              <div className="text-[11px] text-slate-500 dark:text-slate-400">8 à 10 bouchées qui remplacent le {mealLabel}. ⚠ Le plat prévu au {mealLabel} sera retiré.</div>
             </div>
           </label>
         </div>
@@ -23189,7 +23189,7 @@ function RecipeModal({recipe, profile, season = null, attendees, guests = null, 
           })();
   const externalBlock = isExternal && (
             <div className="bg-sky-50 dark:bg-sky-950 border border-sky-200 dark:border-sky-800 text-sky-800 dark:text-sky-200 text-sm rounded p-3">
-              🌃 <strong>Repas pris à l'extérieur</strong> — ce slot est ignoré dans la liste de courses et le budget de la semaine. Les quantités ci-dessous sont affichées pour la famille à titre indicatif.
+              🌃 <strong>Repas pris à l'extérieur</strong> — ce repas n'entre ni dans la liste de courses ni dans le budget de la semaine. Les quantités ci-dessous sont données pour la famille, à titre indicatif.
             </div>
           );
   const ingredientsBlock = (
@@ -25166,7 +25166,7 @@ function MonthView({state, currentWeek, setCurrentWeek, update, onGoToWeek}) {
               {/* V2.72.1 (#90) — affichage cible ajustée si présence < 100% */}
               {hasMonthlyAdjust && (
                 <div className="text-xs opacity-75 mt-1"
-                  title={`Cible originale 5 sem. : ${monthlyBudgetFull.toFixed(0)} €. ${Math.round((1-monthlyAttendanceRatio)*100)}% des slots du mois sont externalisés ; la cible totale est réduite proportionnellement (somme des cibles ajustées par semaine).`}>
+                  title={`Cible originale 5 sem. : ${monthlyBudgetFull.toFixed(0)} €. ${Math.round((1-monthlyAttendanceRatio)*100)}% des repas du mois sont pris à l'extérieur ; la cible est réduite d'autant.`}>
                   cible ajustée · {Math.round(monthlyAttendanceRatio*100)} % présence (vs {monthlyBudgetFull.toFixed(0)} € pleine)
                 </div>
               )}
@@ -27408,6 +27408,47 @@ function SettingsView({state, update, updateProfile, section = "all", journal: j
                 <p className="mt-2"><strong>Camping</strong> : avec des moyens de cuisson réduits (réchaud, pas de four), le menu se limite aux recettes réchaud + saladier et met en avant les recettes sans cuisson. Ton équipement habituel revient dès que tu le désactives.</p>
               </InfoTip>
             </div>
+            {window.__V3_UI ? (
+              /* V2.188.1 — Budget et temps en curseurs (choix de HedgeX, d'après la maquette d'Anyl). */
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div className="rounded-card border border-line bg-surface-2/50 p-4 space-y-3">
+                  <label className="block">
+                    <span className="text-sm font-bold text-ink">Budget par semaine : {p.budgetWeekly || 0} €</span>
+                    <input type="range" min={20} max={Math.max(600, p.budgetWeekly || 0)} step={5} value={p.budgetWeekly || 0}
+                      onChange={e => updateProfile({budgetWeekly: parseInt(e.target.value) || 0})}
+                      className="w-full mt-2 h-6 cursor-pointer" />
+                  </label>
+                  <p className="text-xs text-muted">Moyenne pour ton foyer : {rec.avg} €/sem{positioning ? ` · ton budget est ${positioning}` : ""}</p>
+                  <div>
+                    <p className="text-sm font-bold text-ink mb-2">Dépassement accepté</p>
+                    <div className="flex flex-wrap gap-2" role="group" aria-label="Dépassement accepté du budget">
+                      {[[0, "Strict"], [5, "± 5 %"], [10, "± 10 %"], [15, "± 15 %"], [20, "± 20 %"]].map(([v, l]) => {
+                        const on = (p.budgetTolerance ?? 10) === v;
+                        return (
+                          <button key={v} type="button" aria-pressed={on} onClick={() => updateProfile({budgetTolerance: v})}
+                            className={`h-10 px-4 rounded-full text-sm font-bold border ${on ? "bg-brand text-brand-on border-brand" : "bg-surface text-ink border-line hover:border-brand"}`}>{l}</button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+                <div className="rounded-card border border-line bg-surface-2/50 p-4 space-y-4">
+                  <label className="block">
+                    <span className="text-sm font-bold text-ink">Temps max en semaine : {p.maxPrepMinutes || 45} min</span>
+                    <input type="range" min={10} max={Math.max(180, p.maxPrepMinutes || 0)} step={5} value={p.maxPrepMinutes || 45}
+                      onChange={e => updateProfile({maxPrepMinutes: parseInt(e.target.value) || 45})}
+                      className="w-full mt-2 h-6 cursor-pointer" />
+                  </label>
+                  <label className="block">
+                    <span className="text-sm font-bold text-ink">Temps max le week-end : {p.maxPrepMinutesWeekend ?? p.maxPrepMinutes ?? 90} min</span>
+                    <input type="range" min={10} max={Math.max(180, p.maxPrepMinutesWeekend ?? 0)} step={5} value={p.maxPrepMinutesWeekend ?? p.maxPrepMinutes ?? 90}
+                      onChange={e => updateProfile({maxPrepMinutesWeekend: parseInt(e.target.value) || 90})}
+                      className="w-full mt-2 h-6 cursor-pointer" />
+                  </label>
+                  <p className="text-xs text-muted">Temps de préparation maximum par repas. Les recettes plus longues sont écartées dès que le choix le permet.</p>
+                </div>
+              </div>
+            ) : (<>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
               <label className="flex items-center gap-2">
                 <span className="text-lg text-slate-500 dark:text-slate-400" aria-hidden="true">💰</span>Budget
@@ -27444,6 +27485,7 @@ function SettingsView({state, update, updateProfile, section = "all", journal: j
               <span className="text-slate-500 dark:text-slate-400">min</span>
               </span>
             </div>
+            </>)}
           </>);
         })()}
         <div className="flex items-center gap-2 text-sm">
@@ -27793,7 +27835,7 @@ function SettingsView({state, update, updateProfile, section = "all", journal: j
                   {orphanInfos.map(info => (
                     <li key={info.wk} className="flex justify-between font-mono">
                       <span>📅 {info.wk}</span>
-                      <span className="text-slate-500 dark:text-slate-400">{info.filled} slot{info.filled > 1 ? "s" : ""} rempli{info.filled > 1 ? "s" : ""}</span>
+                      <span className="text-slate-500 dark:text-slate-400">{info.filled} repas prévu{info.filled > 1 ? "s" : ""}</span>
                     </li>
                   ))}
                 </ul>
