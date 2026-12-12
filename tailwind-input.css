@@ -294,3 +294,22 @@ html.ui-v3 :is(button, label)[class*="px-"]:is(.bg-slate-100, .bg-slate-200, .bg
 /* V2.186.0 — Rangées de pastilles qui défilent sur le côté (Recettes) : sans barre de défilement visible. */
 .v3-chips { scrollbar-width: none; }
 .v3-chips::-webkit-scrollbar { display: none; }
+
+/* Refonte, étape G (V2.188.0) — un seul vert d'action dans la nouvelle
+ * interface : les anciens boutons émeraude / bleu ciel / sarcelle prennent le
+ * vert de la marque, en pilule. Rouge (danger) et ambre (attention) gardent
+ * leur sens. Les curseurs et cases natives suivent la marque. */
+html.ui-v3 { accent-color: rgb(var(--brand)); }
+html.ui-v3 :is(button, a, label):is(.bg-emerald-600, .bg-emerald-700, .bg-sky-600, .bg-teal-600):not(:disabled) {
+  background-color: rgb(var(--brand));
+  color: rgb(var(--on-brand));
+  border-radius: 9999px;
+}
+html.ui-v3 :is(button, a, label):is(.bg-emerald-600, .bg-emerald-700, .bg-sky-600, .bg-teal-600):not(:disabled):hover { filter: brightness(1.1); }
+html.ui-v3 .v3-settings :is(button, label):is(.bg-red-600, .bg-amber-600, .bg-slate-200) { border-radius: 9999px; }
+html.ui-v3 .v3-settings h3.font-bold:not(.text-lg) {
+  font-family: var(--font-title);
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.6rem;
+}

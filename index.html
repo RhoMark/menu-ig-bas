@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>La Mijoterie — V2.187.0</title>
+<title>La Mijoterie — V2.188.0</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- PWA : permet l'installation sur l'écran d'accueil iOS / Android -->
 <link rel="manifest" href="manifest.json">
@@ -83,7 +83,7 @@ if ("serviceWorker" in navigator) {
      dépendance CDN runtime. Le fichier tailwind.css est compilé depuis
      tailwind-input.css via la CLI tailwindcss (voir CLAUDE.md pour
      procédure rebuild après changement de classes dans index.html). -->
-<link rel="stylesheet" href="tailwind.css?v=2.187.0">
+<link rel="stylesheet" href="tailwind.css?v=2.188.0">
 <script>
   // V2.16.0 — Mode sombre/clair via classe `dark` sur <html>
   // Configuration Tailwind : mode `class` (toggle manuel) configuré dans
@@ -12066,7 +12066,7 @@ if ("serviceWorker" in navigator) {
      disponible au démarrage. Lecture/écriture : scripts/recipes_store.py. -->
 <!-- V2.140.2 — ?v= (bumpé par scripts/bump-version.sh) : une page à jour ne doit JAMAIS lire un
      catalogue périmé resté dans le cache de l'ancienne version (SW). -->
-<script src="data/recipes.js?v=2.187.0"></script>
+<script src="data/recipes.js?v=2.188.0"></script>
 <script type="text/babel" data-presets="env,react">
 // ============================================================================
 // MENU IG BAS — V1
@@ -17518,12 +17518,12 @@ const TUTORIAL_STEPS = [
     emoji: "🍽",
     title: "Génère ton menu",
     body: "L'app crée 7 jours × 5 services (petit-déj / déjeuner / dîner / goûter / dessert) en respectant : profils santé, allergènes, saison, équipement, niveau, budget, anti-récurrence sur 14 jours.",
-    highlight: "Bouton « Générer » sur le planning. Tu peux régénérer à tout moment, verrouiller des slots 🔒 pour qu'ils soient préservés, ou remplacer manuellement.",
+    highlight: "Bouton « Générer » sur le planning. Tu peux régénérer à tout moment, garder 🔒 les plats que tu aimes pour qu'ils restent, ou en changer un à la main.",
   },
   {
     emoji: "📖",
     title: "Fiche recette & filtres",
-    body: "Clique sur un slot pour ouvrir la recette : ingrédients, étapes (style « ado qui cuisine », gestes définis), badges CG/IG, allergènes, kcal, temps. Note tes recettes (1-5★) — les ≤2★ sont exclues. Imprime-la (🖨) ou télécharge-la en PDF (📄).",
+    body: "Touche un plat pour ouvrir sa recette : ingrédients, étapes expliquées pas à pas, charge glycémique (CG) et index glycémique (IG), allergènes, kcal, temps. Note tes recettes (1-5★) — les ≤2★ sont exclues. Imprime-la (🖨) ou télécharge-la en PDF (📄).",
     highlight: "Dis aussi ce que chacun aime (Paramètres → Membres → ❤) : ces recettes reviennent plus souvent. Bibliothèque consultable indépendamment du menu, avec filtres en icônes (type, saison, favoris ⭐, « ❤ Aime », note) et recherche multi-ingrédients (noix + poire).",
   },
   {
@@ -17673,7 +17673,7 @@ function ConsentModal({onConsent, onRestore}) {
             <ul>
               <li><strong>Accès</strong> et <strong>rectification</strong> : tu vois et modifies tout dans l'app.</li>
               <li><strong>Effacement</strong> : un bouton dans Paramètres efface tout en un clic.</li>
-              <li><strong>Portabilité</strong> : un bouton dans Paramètres exporte tout au format JSON lisible.</li>
+              <li><strong>Portabilité</strong> : un bouton dans Paramètres exporte tout dans un fichier lisible.</li>
             </ul>
           </details>
 
@@ -17718,7 +17718,7 @@ function BackupRestoreCard() {
       </p>
       {keys.length === 0 ? (
         <p className="text-sm text-slate-500 dark:text-slate-400 italic">
-          Aucune sauvegarde automatique pour l'instant (aucune migration de format n'a encore eu lieu sur cet appareil).
+          Aucune sauvegarde automatique pour l'instant (aucune mise à jour de ce genre n'a encore eu lieu sur cet appareil).
         </p>
       ) : (
         <ul className="space-y-2">
@@ -19381,7 +19381,7 @@ function RecoveryView({onResolved}) {
 
         <div className="space-y-3">
           <div className="border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950 rounded p-3">
-            <div className="font-semibold text-emerald-900 dark:text-emerald-100 mb-2">📥 Restaurer depuis un export JSON</div>
+            <div className="font-semibold text-emerald-900 dark:text-emerald-100 mb-2">📥 Restaurer depuis un fichier de sauvegarde</div>
             <p className="text-xs text-slate-600 dark:text-slate-300 mb-3">
               Si tu as un fichier <code>mijoterie-export-*.json</code> (ou <code>menu-ig-bas-export-*.json</code>) récent, sélectionne-le.
               Tes données seront re-chiffrées avec une nouvelle clé locale.
@@ -20292,7 +20292,7 @@ function App({initialState}) {
       <footer className={`no-print text-center py-3 text-xs ${window.__V3_UI ? "bg-surface-2 text-muted border-t border-line md:pl-60 mb-[calc(4rem+env(safe-area-inset-bottom))] md:mb-0" : "bg-slate-900 text-slate-400 dark:text-slate-500"}`}>
         {/* S3 — 5 touches rapides sur la version = bascule du labo « Foyer partagé »
             (indispensable sur une app iPhone installée : pas de barre d'adresse pour ?sync=lab). */}
-        <span onClick={labTap}>La Mijoterie {(/V\d+\.\d+\.\d+/.exec(document.title)?.[0]) || ""}</span> — prototype local • Données stockées dans votre navigateur ·{" "}
+        <span onClick={labTap}>La Mijoterie {(/V\d+\.\d+\.\d+/.exec(document.title)?.[0]) || ""}</span> · Tes données restent sur ton appareil ·{" "}
         <a href="https://github.com/RhoMark/menu-ig-bas/blob/main/PRIVACY.md"
           target="_blank" rel="noopener noreferrer"
           className={window.__V3_UI ? "underline hover:text-ink" : "underline hover:text-slate-200"}>Confidentialité</a>
@@ -22630,7 +22630,7 @@ function ReplaceDialog({day, meal, poolType, season, profile, currentId, feastMo
         {/* V2.77.1 (#81) — Bandeau mode fête : restriction au pool festif */}
         {restrictFeast && (
           <div className="mb-3 p-2 rounded border bg-rose-50 dark:bg-rose-950 border-rose-300 dark:border-rose-700 text-xs text-rose-800 dark:text-rose-200">
-            🍾 <strong>Mode fête actif</strong> — {ALL_MEALS.find(m=>m.key===effectiveType)?.label?.toLowerCase() || "recette"}s de fête (tag festif){dessertEscape ? "" : ". Désactivez le mode fête sur ce slot (bouton 🍾) pour voir toutes les recettes."}
+            🍾 <strong>Mode fête actif</strong> — {ALL_MEALS.find(m=>m.key===effectiveType)?.label?.toLowerCase() || "recette"}s de fête (recettes festives){dessertEscape ? "" : ". Désactive le mode fête sur ce repas (bouton 🍾) pour voir toutes les recettes."}
           </div>
         )}
         {/* V2.101.5 (#100) — Un dessert de fête peut piocher dans les desserts normaux */}
@@ -26017,12 +26017,12 @@ function IconToggleTiles({items, selected = [], onToggle, max, compact}) {
             onClick={() => onToggle(id, active)}
             className={`${compact ? "w-[62px]" : "w-[72px]"} flex flex-col items-center gap-1 focus:outline-none group disabled:opacity-40 disabled:cursor-not-allowed`}>
             <span className={`relative w-11 h-11 rounded-xl flex items-center justify-center text-[26px] transition-transform group-active:scale-90 ${active
-              ? "bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 ring-1 ring-emerald-300 dark:ring-emerald-700"
+              ? (window.__V3_UI ? "bg-brand-soft text-brand ring-1 ring-brand/40" : "bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 ring-1 ring-emerald-300 dark:ring-emerald-700")
               : "text-slate-400 dark:text-slate-500 group-hover:bg-slate-100 dark:group-hover:bg-white/5"}`}>
               {icon}
-              {active && <span className="absolute -top-1 -right-1 w-[18px] h-[18px] rounded-full bg-emerald-500 text-white text-[10px] font-bold leading-[14px] text-center border-2 border-white dark:border-slate-800">✓</span>}
+              {active && <span className={`absolute -top-1 -right-1 w-[18px] h-[18px] rounded-full ${window.__V3_UI ? "bg-brand text-brand-on" : "bg-emerald-500 text-white"} text-[10px] font-bold leading-[14px] text-center border-2 border-white dark:border-slate-800`}>✓</span>}
             </span>
-            <span className={`text-[11px] leading-tight text-center w-full ${active ? "text-emerald-800 dark:text-emerald-200 font-semibold" : "text-slate-600 dark:text-slate-300"}`}>
+            <span className={`text-[11px] leading-tight text-center w-full ${active ? (window.__V3_UI ? "text-brand font-semibold" : "text-emerald-800 dark:text-emerald-200 font-semibold") : "text-slate-600 dark:text-slate-300"}`}>
               {label.replace(/\s*\(.*\)/, "")}
             </span>
           </button>
@@ -26424,7 +26424,7 @@ function LeftoverSuggestions({state, currentMenu, currentWeek, profile, replaceS
             <p className="text-slate-700 dark:text-slate-200 mt-1">
               → <strong>{dayLabel(s.tgtDay)} {mealLabel(s.tgtMeal)}</strong>,
               {" "}remplacer
-              {" "}{s.currentRecipe ? <em>« {s.currentRecipe.name} »</em> : <em>(slot vide)</em>}
+              {" "}{s.currentRecipe ? <em>« {s.currentRecipe.name} »</em> : <em>(repas vide)</em>}
               {" "}par
               {" "}<button onClick={() => onSelectRecipe(s.suggested.id)} className="font-semibold text-emerald-800 dark:text-emerald-300 hover:underline">« {s.suggested.name} »</button>
               {" "}?
@@ -26971,7 +26971,7 @@ function SettingsView({state, update, updateProfile, section = "all", journal: j
     try {
       const text = await navigator.clipboard.readText();
       if (!text || !text.trim()) {
-        setImportStatus({type: "error", msg: "Le presse-papier est vide. Copiez d'abord le contenu de votre fichier .json."});
+        setImportStatus({type: "error", msg: "Le presse-papier est vide. Copie d'abord le contenu de ton fichier de sauvegarde (.json)."});
         return;
       }
       setPasteText(text);
@@ -27282,7 +27282,7 @@ function SettingsView({state, update, updateProfile, section = "all", journal: j
     </>
   );
   return (
-    <div className={`space-y-4 ${section === "foyer" && window.__V3_UI ? "max-w-6xl" : "max-w-3xl"}`}>
+    <div className={`v3-settings space-y-4 ${section === "foyer" && window.__V3_UI ? "max-w-6xl" : "max-w-3xl"}`}>
       {window.__V3_UI ? (
         <PageHead title={section === "foyer" ? "Mon foyer" : section === "journal" ? "Mon journal bien-être" : "Paramètres"}
           sub={section === "foyer" ? `${p.members.length} membre${p.members.length > 1 ? "s" : ""}${p.location ? ` · ${p.location}` : " · ajoute ta ville pour adapter les produits à ta région"}`
@@ -27463,12 +27463,12 @@ function SettingsView({state, update, updateProfile, section = "all", journal: j
       </div>
       {/* V2.75.0 (#79) — Section Ratios invités */}
       <div className="bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-slate-200 dark:border-slate-700 p-5 space-y-3">
-        <h3 className="font-bold text-slate-800 dark:text-slate-100">🎉 Ratios portion invités</h3>
+        <h3 className="font-bold text-slate-800 dark:text-slate-100">🎉 Portions des invités</h3>
         <p className="text-xs text-slate-500 dark:text-slate-400">
-          Quand vous ajoutez des invités ponctuels sur un repas (icône 🎉 sur les slots),
-          les quantités d'ingrédients et le budget sont ajustés selon ces ratios.
-          Modifiez-les si vos invités habituels mangent plus ou moins.
-          Référence : 1.00 = portion adulte standard.
+          Quand tu ajoutes des invités à un repas (bouton « Invités » sur le plat),
+          les quantités et le budget sont ajustés avec ces portions.
+          Change-les si tes invités habituels mangent plus ou moins.
+          Repère : 1 = une portion d'adulte.
         </p>
         <div className="space-y-2">
           {GUEST_TYPES.map(t => {
@@ -27523,8 +27523,8 @@ function SettingsView({state, update, updateProfile, section = "all", journal: j
             <h3 className="font-bold text-slate-800 dark:text-slate-100 mb-2">🧹 Maintenance</h3>
             <p className="text-sm text-slate-600 dark:text-slate-300 mb-3">
               <strong>{orphanKeys.length} semaine{orphanKeys.length > 1 ? "s" : ""}</strong> {orphanKeys.length > 1 ? "sont stockées" : "est stockée"} sous un ancien
-              jour des courses (avant changement du paramètre). Elles sont masquées dans l'historique
-              mais occupent toujours de l'espace dans le stockage local.
+              jour des courses (avant que tu le changes). Elles n'apparaissent plus dans le suivi
+              mais prennent encore un peu de place sur cet appareil.
             </p>
             <button onClick={() => setPurgeOrphansOpen(true)}
               className="bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded text-sm font-medium">
@@ -27536,9 +27536,9 @@ function SettingsView({state, update, updateProfile, section = "all", journal: j
       <div className="bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-slate-200 dark:border-slate-700 p-5">
         <h3 className="font-bold text-slate-800 dark:text-slate-100 mb-3">💾 Sauvegarde / restauration</h3>
         <p className="text-sm text-slate-600 dark:text-slate-300 mb-3">
-          Vos données (profil, menus, notes) sont stockées dans ce navigateur uniquement.
-          Pour les transférer sur un autre appareil (iPad, iPhone, ordi…),
-          exportez-les ici en JSON, partagez le fichier (AirDrop, mail…), puis importez sur l'autre appareil.
+          Tes données (foyer, menus, notes) restent dans ce navigateur, sur cet appareil.
+          Pour les garder à l'abri ou les copier sur un autre appareil (iPad, iPhone, ordinateur…),
+          exporte-les dans un fichier, envoie-le-toi (AirDrop, mail…), puis importe-le sur l'autre appareil.
         </p>
         <div className="flex flex-wrap gap-2">
           <button onClick={exportData} className="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded text-sm font-medium">
@@ -27558,9 +27558,9 @@ function SettingsView({state, update, updateProfile, section = "all", journal: j
         {pasteMode && (
           <div className="mt-3 space-y-2">
             <p className="text-xs text-slate-600 dark:text-slate-300">
-              Si le bouton « Importer depuis un fichier » ne réagit pas (cas connu sur PWA iOS),
-              ouvrez votre <code className="bg-slate-100 dark:bg-slate-700 px-1">.json</code> dans un éditeur,
-              copiez tout le contenu, puis utilisez l'un des deux moyens ci-dessous.
+              Si le bouton « Importer depuis un fichier » ne réagit pas (ça arrive sur iPhone avec l'app installée),
+              ouvre ton fichier de sauvegarde (.json) dans une app de notes ou un éditeur de texte,
+              copie tout son contenu, puis utilise l'un des deux moyens ci-dessous.
             </p>
             <button
               onClick={tryPasteFromClipboard}
@@ -27581,7 +27581,7 @@ function SettingsView({state, update, updateProfile, section = "all", journal: j
                   setPasteText(t);
                 }
               }}
-              placeholder='Ou collez ici manuellement (long-press → Coller)…'
+              placeholder='Ou colle ici à la main (appui long → Coller)…'
               rows={6}
               className="w-full border border-slate-300 dark:border-slate-600 rounded px-2 py-1 text-xs font-mono"
             />
@@ -27630,28 +27630,28 @@ function SettingsView({state, update, updateProfile, section = "all", journal: j
       <div className="bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-slate-200 dark:border-slate-700 p-5">
         <h3 className="font-bold text-slate-800 dark:text-slate-100 mb-3">🔒 Données et confidentialité</h3>
         <p className="text-sm text-slate-600 dark:text-slate-300 mb-3">
-          Cette app stocke tes données <strong>uniquement dans la mémoire de ton navigateur</strong>, sur ce device.
+          L'app garde tes données <strong>uniquement dans ton navigateur</strong>, sur cet appareil.
           Aucun serveur ne reçoit tes données, sauf si tu le choisis : un code de transfert (contenu chiffré sur ton appareil, effacé sous 24 h) ou la synchro du foyer partagé (foyer chiffré sur ton appareil, gardé tant que tu l'utilises). Dans les deux cas, le serveur ne peut pas lire le contenu.
         </p>
         <div className="bg-emerald-50 dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-800 rounded p-3 mb-3 text-xs text-emerald-900 dark:text-emerald-100">
-          <span className="font-semibold">🔐 Chiffrement actif (depuis V2.10.0)</span> — Tes données sont chiffrées
-          au repos avec AES-GCM 256 bits. La clé est stockée dans IndexedDB avec l'attribut
-          <code className="px-1">extractable: false</code> : le navigateur garantit qu'elle ne peut jamais
-          sortir de ton appareil, même via un script malveillant.
+          <span className="font-semibold">🔐 Chiffrement actif</span> — Tes données sont chiffrées sur
+          ton appareil (AES 256 bits). La clé est rangée par le navigateur de façon à ne jamais pouvoir
+          être copiée hors de cet appareil, même par un programme malveillant.
         </div>
         <div className="bg-amber-50 dark:bg-amber-950 border border-amber-200 dark:border-amber-800 rounded p-3 mb-3 text-xs text-amber-900 dark:text-amber-100">
-          <span className="font-semibold">⚠ Conseil important</span> — Si tu effaces le stockage du site, la
-          clé est perdue avec. Sur Safari iOS, l'app peut aussi être nettoyée après ~7 jours sans visite (ITP).
-          <strong> Fais un export JSON régulièrement</strong> depuis la section Sauvegarde plus haut — c'est
+          <span className="font-semibold">⚠ Conseil important</span> — Si tu effaces les données du site dans
+          ton navigateur, la clé part avec. Sur iPhone et iPad, Safari peut aussi effacer les données d'un site
+          qu'on n'a pas ouvert depuis environ 7 jours.
+          <strong> Exporte tes données régulièrement</strong> (section Sauvegarde plus haut) : c'est
           ton filet de sécurité en cas de pépin.
         </div>
         <div className="text-sm space-y-2 mb-3">
-          <div className="font-semibold text-slate-700 dark:text-slate-200">Tes droits RGPD :</div>
+          <div className="font-semibold text-slate-700 dark:text-slate-200">Tes droits (RGPD) :</div>
           <ul className="list-disc list-inside text-slate-700 dark:text-slate-200 space-y-1 ml-1">
-            <li><strong>Accès &amp; rectification</strong> : toutes tes données sont visibles et modifiables dans cette app (Famille, Allergies, Menus, Notes, etc.).</li>
+            <li><strong>Accès &amp; rectification</strong> : toutes tes données sont visibles et modifiables dans l'app (foyer, allergies, menus, notes…).</li>
             <li><strong>Effacement</strong> : bouton « Tout effacer » ci-dessous (zone dangereuse).</li>
-            <li><strong>Portabilité</strong> : bouton « Exporter » dans la section Sauvegarde plus haut. Format JSON lisible.</li>
-            <li><strong>Pas de profilage</strong>, pas de transmission tierce, pas d'analytics.</li>
+            <li><strong>Portabilité</strong> : bouton « Exporter mes données » dans la section Sauvegarde plus haut, en fichier lisible.</li>
+            <li><strong>Pas de profilage</strong>, rien n'est transmis à des tiers, aucune mesure d'audience.</li>
           </ul>
         </div>
         <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -27659,7 +27659,7 @@ function SettingsView({state, update, updateProfile, section = "all", journal: j
           Politique complète :{" "}
           <a href="https://github.com/RhoMark/menu-ig-bas/blob/main/PRIVACY.md"
             target="_blank" rel="noopener noreferrer"
-            className="text-emerald-700 dark:text-emerald-300 underline">PRIVACY.md sur GitHub</a>.
+            className="text-emerald-700 dark:text-emerald-300 underline">politique de confidentialité</a>.
         </p>
       </div>
       {/* V2.57.0 (issue #84) — Re-déclencher le tutoriel onboarding.
@@ -27680,7 +27680,8 @@ function SettingsView({state, update, updateProfile, section = "all", journal: j
       </div>
       )}
       <div className="bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-slate-200 dark:border-slate-700 p-5">
-        <h3 className="font-bold text-slate-800 dark:text-slate-100 mb-3">Zone dangereuse</h3>
+        <h3 className="font-bold text-slate-800 dark:text-slate-100 mb-1">Zone dangereuse</h3>
+        <p className="text-sm text-slate-600 dark:text-slate-300 mb-3">Efface toutes les données de l'app sur cet appareil. Exporte-les d'abord si tu veux pouvoir revenir en arrière.</p>
         <button onClick={resetAll} className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded">
           Tout effacer et recommencer
         </button>
@@ -27718,7 +27719,7 @@ function SettingsView({state, update, updateProfile, section = "all", journal: j
               <div>🏷 Version d'origine : {pendingImport.payload.appVersion || "?"}</div>
             </div>
             <div className="bg-amber-50 dark:bg-amber-950 border border-amber-300 dark:border-amber-700 rounded p-3 text-sm text-amber-900 dark:text-amber-100 mb-4">
-              ⚠ Vos données actuelles (profil, menus, notes) seront <strong>remplacées</strong>. Action irréversible — pensez à exporter d'abord si vous voulez garder l'état actuel.
+              ⚠ Tes données actuelles (foyer, menus, notes) seront <strong>remplacées</strong>. C'est définitif : exporte-les d'abord si tu veux garder l'état actuel.
             </div>
             {state._households?.[state._session?.activeHouseholdId]?.syncMeta?.hid && pendingImport.payload.data?.schema === 2 && (
               <div className="bg-sky-50 dark:bg-sky-950 border border-sky-300 dark:border-sky-700 rounded p-3 text-sm text-sky-900 dark:text-sky-100 mb-4">
