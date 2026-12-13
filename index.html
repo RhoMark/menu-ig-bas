@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>La Mijoterie — V2.189.0</title>
+<title>La Mijoterie — V2.189.1</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- PWA : permet l'installation sur l'écran d'accueil iOS / Android -->
 <link rel="manifest" href="manifest.json">
@@ -83,7 +83,7 @@ if ("serviceWorker" in navigator) {
      dépendance CDN runtime. Le fichier tailwind.css est compilé depuis
      tailwind-input.css via la CLI tailwindcss (voir CLAUDE.md pour
      procédure rebuild après changement de classes dans index.html). -->
-<link rel="stylesheet" href="tailwind.css?v=2.189.0">
+<link rel="stylesheet" href="tailwind.css?v=2.189.1">
 <script>
   // V2.16.0 — Mode sombre/clair via classe `dark` sur <html>
   // Configuration Tailwind : mode `class` (toggle manuel) configuré dans
@@ -847,27 +847,35 @@ if ("serviceWorker" in navigator) {
     {"id": "l",       "label": "L",       "type": "volume"},
     {"id": "cl",      "label": "cl",      "type": "volume"},
     {"id": "u",       "label": "u",       "type": "discrete"},
-    {"id": "gousse",  "label": "gousse",  "type": "discrete"},
-    {"id": "tranche", "label": "tranche", "type": "discrete"},
-    {"id": "branche", "label": "branche", "type": "discrete"},
-    {"id": "feuille", "label": "feuille", "type": "discrete"},
-    {"id": "bouquet", "label": "bouquet", "type": "discrete"},
-    {"id": "pincée",  "label": "pincée",  "type": "discrete"},
-    {"id": "étoile",  "label": "étoile",  "type": "discrete"},
-    {"id": "œuf",     "label": "œuf",     "type": "discrete"},
+    {"id": "gousse",  "label": "gousse",  "type": "discrete", "plural": "gousses"},
+    {"id": "tranche", "label": "tranche", "type": "discrete", "plural": "tranches"},
+    {"id": "branche", "label": "branche", "type": "discrete", "plural": "branches"},
+    {"id": "feuille", "label": "feuille", "type": "discrete", "plural": "feuilles"},
+    {"id": "bouquet", "label": "bouquet", "type": "discrete", "plural": "bouquets"},
+    {"id": "pincée",  "label": "pincée",  "type": "discrete", "plural": "pincées"},
+    {"id": "étoile",  "label": "étoile",  "type": "discrete", "plural": "étoiles"},
+    {"id": "œuf",     "label": "œuf",     "type": "discrete", "plural": "œufs"},
     {"id": "c.à.c",   "label": "c.à.c",   "type": "discrete"},
     {"id": "c.à.s",   "label": "c.à.s",   "type": "discrete"},
     {"id": "cm",      "label": "cm",      "type": "discrete"},
-    {"id": "bâton",   "label": "bâton",   "type": "discrete"},
-    {"id": "brin",    "label": "brin",    "type": "discrete"},
-    {"id": "cube",    "label": "cube",    "type": "discrete"},
-    {"id": "sachet",  "label": "sachet",  "type": "discrete"}
+    {"id": "bâton",   "label": "bâton",   "type": "discrete", "plural": "bâtons"},
+    {"id": "brin",    "label": "brin",    "type": "discrete", "plural": "brins"},
+    {"id": "cube",    "label": "cube",    "type": "discrete", "plural": "cubes"},
+    {"id": "sachet",  "label": "sachet",  "type": "discrete", "plural": "sachets"},
+    {"id": "morceau", "label": "morceau", "type": "discrete", "plural": "morceaux"}
   ],
   "aliases": {
     "gousses":     "gousse",
     "tranches":    "tranche",
     "branches":    "branche",
     "feuilles":    "feuille",
+    "bouquets":    "bouquet",
+    "pincées":     "pincée",
+    "brins":       "brin",
+    "bâtons":      "bâton",
+    "étoiles":     "étoile",
+    "cubes":       "cube",
+    "sachets":     "sachet",
     "millilitres": "ml",
     "millilitre":  "ml",
     "grammes":     "g",
@@ -12066,7 +12074,7 @@ if ("serviceWorker" in navigator) {
      disponible au démarrage. Lecture/écriture : scripts/recipes_store.py. -->
 <!-- V2.140.2 — ?v= (bumpé par scripts/bump-version.sh) : une page à jour ne doit JAMAIS lire un
      catalogue périmé resté dans le cache de l'ancienne version (SW). -->
-<script src="data/recipes.js?v=2.189.0"></script>
+<script src="data/recipes.js?v=2.189.1"></script>
 <script type="text/babel" data-presets="env,react">
 // ============================================================================
 // MENU IG BAS — V1
@@ -12215,6 +12223,13 @@ const dataRef = {
   canonicalUnit(unit) {
     const u = (unit || "").toString().trim().toLowerCase();
     return REF.unitAliases[u] || u;
+  },
+  // V2.189.1 — Libellé d'unité accordé : « 1 gousse », « 1,5 gousse », « 8 gousses »
+  // (en français, pluriel à partir de 2). Abréviations (g, ml, c.à.s…) invariables.
+  unitLabel(unit, n) {
+    const def = REF.unitsById.get(dataRef.canonicalUnit(unit));
+    if (!def) return unit;
+    return n >= 2 && def.plural ? def.plural : def.label;
   },
   isDiscreteUnit(unit) {
     const u = dataRef.canonicalUnit(unit);
@@ -13755,11 +13770,11 @@ function formatQty(qty, unit, name) {
     }
   }
   if (isDiscrete && qty >= 0.75) {
-    return `${Math.round(qty)} ${unit}`;
+    return `${Math.round(qty)} ${dataRef.unitLabel(unit, Math.round(qty))}`;
   }
   const rounded = Math.round(qty * 10) / 10;
   const asStr = Number.isInteger(rounded) ? String(rounded) : String(rounded).replace(".", ",");
-  return `${asStr} ${unit}`;
+  return `${asStr} ${dataRef.unitLabel(unit, rounded)}`;
 }
 // ----- Canonicalisation des ingrédients pour la liste de courses -----------
 // On agrège les ingrédients équivalents (Avocat / Avocat mûr / Avocats →
@@ -14055,7 +14070,7 @@ function formatQtyShopping(qty, unit, name, category) {
       if (weight) return `${ceiled} (≈${weight} g/pièce)`;
       return `${ceiled}`;
     }
-    return `${ceiled} ${u}`;
+    return `${ceiled} ${dataRef.unitLabel(u, ceiled)}`;
   }
   return formatQty(qty, unit, name);
 }
@@ -22878,7 +22893,7 @@ function shoppingShareText(week, entries, checks, manualItems) {
 // Texte de secours quand le navigateur ne sait partager que du texte (pas de fichier).
 // V2.161.0 — Quantités = celles affichées dans la fiche (foyer + convives).
 function recipeShareText(recipe, mult = null, qtyLabel = "") {
-  const ing = (recipe.ing || []).map(([n, q, u, c]) => `• ${n} : ${mult ? formatQty(scaleQty(q, mult, n, c), u, n) : `${+q} ${u}`}`).join("\n");
+  const ing = (recipe.ing || []).map(([n, q, u, c]) => `• ${n} : ${mult ? formatQty(scaleQty(q, mult, n, c), u, n) : `${+q} ${dataRef.unitLabel(u, +q)}`}`).join("\n");
   const steps = (recipe.steps || []).map((s, k) => `${k + 1}. ${s}`).join("\n");
   return `${recipe.name}\n\nIngrédients ${mult ? qtyLabel : "(pour 1 personne)"} :\n${ing}\n\nÉtapes :\n${steps}\n\n${MADE_WITH}`;
 }
