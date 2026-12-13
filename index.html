@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>La Mijoterie — V2.188.1</title>
+<title>La Mijoterie — V2.189.0</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- PWA : permet l'installation sur l'écran d'accueil iOS / Android -->
 <link rel="manifest" href="manifest.json">
@@ -83,7 +83,7 @@ if ("serviceWorker" in navigator) {
      dépendance CDN runtime. Le fichier tailwind.css est compilé depuis
      tailwind-input.css via la CLI tailwindcss (voir CLAUDE.md pour
      procédure rebuild après changement de classes dans index.html). -->
-<link rel="stylesheet" href="tailwind.css?v=2.188.1">
+<link rel="stylesheet" href="tailwind.css?v=2.189.0">
 <script>
   // V2.16.0 — Mode sombre/clair via classe `dark` sur <html>
   // Configuration Tailwind : mode `class` (toggle manuel) configuré dans
@@ -464,7 +464,7 @@ if ("serviceWorker" in navigator) {
         },
         {
           "q": "Combien de recettes contient le catalogue ?",
-          "a": "1541 recettes au 1er novembre 2026 (V2.134.0) : 450 déjeuners, 440 dîners, 265 desserts, 196 goûters/en-cas et 190 petits-déjeuners, dont 249 recettes de fête. Elles couvrent 8 cuisines (française, italienne, méditerranéenne, asiatique, indienne, mexicaine, maghrébine, universelle) et les 4 saisons. Le catalogue s'enrichit régulièrement par lots, en priorisant l'équilibre des cuisines et la saisonnalité (printemps/été préparés d'avril à juin, automne/hiver à partir de juillet). Chaque nouvelle recette passe un contrôle automatique (allergènes, dénominations qualifiées — pas de « Lait » seul, on précise demi-écrémé, amande, coco… —, doublons, charge glycémique plafonnée par type de repas) ; la CG de chaque recette est affichée sur sa fiche."
+          "a": "2000 recettes au 12 décembre 2026 : 597 déjeuners, 589 dîners, 360 desserts, 264 goûters/en-cas et 190 petits-déjeuners, dont 263 recettes de fête. Elles couvrent 8 cuisines (française, italienne, méditerranéenne, asiatique, indienne, mexicaine, maghrébine, universelle) et les 4 saisons. Le catalogue s'enrichit régulièrement par lots, en priorisant l'équilibre des cuisines et la saisonnalité (printemps/été préparés d'avril à juin, automne/hiver à partir de juillet). Chaque nouvelle recette passe un contrôle automatique (allergènes, dénominations qualifiées — pas de « Lait » seul, on précise demi-écrémé, amande, coco… —, doublons, charge glycémique plafonnée par type de repas) ; la CG de chaque recette est affichée sur sa fiche."
         },
         {
           "q": "Quelles cuisines sont couvertes et comment sont-elles équilibrées ?",
@@ -12066,7 +12066,7 @@ if ("serviceWorker" in navigator) {
      disponible au démarrage. Lecture/écriture : scripts/recipes_store.py. -->
 <!-- V2.140.2 — ?v= (bumpé par scripts/bump-version.sh) : une page à jour ne doit JAMAIS lire un
      catalogue périmé resté dans le cache de l'ancienne version (SW). -->
-<script src="data/recipes.js?v=2.188.1"></script>
+<script src="data/recipes.js?v=2.189.0"></script>
 <script type="text/babel" data-presets="env,react">
 // ============================================================================
 // MENU IG BAS — V1
@@ -16681,7 +16681,7 @@ const SUBGROUPS = {
   produce: [
     {id:"herbes", label:"Herbes fraîches", order:1, re:/\b(basilic|persil|coriandre|menthe|thym|romarin|ciboulette|estragon|aneth|sauge|laurier|cerfeuil|origan frais|bouquet garni|verveine|citronnelle|herbe|feuille de curry|feuille de fenugrec)\b/},
     {id:"alliacees", label:"Alliacées", order:2, re:/\b(oignon|ail|echalote|poireau|cebette|ciboule|oignon rouge|oignon blanc|oignon nouveau|oignon vert)\b/},
-    {id:"feuilles", label:"Légumes-feuilles", order:3, re:/\b(epinard|depinard|salade|laitue|kale|blette|mache|roquette|chou|chou kale|chou rouge|chou blanc|chou vert|chou frise|cresson|endive|pak choi|chou pak|bok choy|brocoli|radicchio|feuille de moutarde|kimchi)\b/},
+    {id:"feuilles", label:"Légumes-feuilles", order:3, re:/\b(epinard|depinard|salade|laitue|kale|blette|mache|roquette|chou|chou kale|chou rouge|chou blanc|chou vert|chou frise|cresson|endive|pak choi|chou pak|bok choy|brocoli|radicchio|feuille de moutarde|kimchi|pissenlit|chicoree)\b/},
     {id:"racines", label:"Légumes-racines", order:4, re:/\b(carotte|betterave|panais|navet|celeri|topinambour|radis|rave|patate douce|pomme de terre|gingembre|raifort|crosne|rutabaga|jicama|chataigne deau)\b/},
     {id:"fruits-legumes", label:"Légumes-fruits", order:5, re:/\b(tomate|tomatille|courgette|aubergine|poivron|piment|concombre|courge|potiron|butternut|potimarron|avocat|fenouil|artichaut|dartichaut|asperge|gombo|maïs|mais|olives?)\b/},
     {id:"legumineuses-fraiches", label:"Légumineuses fraîches", order:6, re:/\b(petits? pois|pois|feve|haricot vert|haricot beurre|edamame|mange-tout|mange tout|pois gourmand|pois mange-tout|germe de soja|pousse de soja|lentille germee)\b/},
@@ -16689,7 +16689,7 @@ const SUBGROUPS = {
     {id:"fruits", label:"Fruits frais", order:8, re:/\b(pomme|poire|banane|fraise|framboise|myrtille|cassis|mure|abricot|peche|nectarine|prune|pruneau|raisin|citron|citron vert|orange|pamplemousse|pomelo|clementine|mandarine|kiwi|mangue|ananas|melon|pasteque|figue|grenade|datte|cerise|litchi|papaye|pitaya|fruit|coing|rhubarbe|airelle|chataigne|zeste|zeste dorange|dorange)\b/},
   ],
   "meat-fish": [
-    {id:"volailles", label:"Volailles", order:1, re:/\b(poulet|dinde|canard|pintade|caille|chapon|volaille|poularde)\b/},
+    {id:"volailles", label:"Volailles et lapin", order:1, re:/\b(poulet|dinde|canard|pintade|caille|chapon|volaille|poularde|lapin)\b/},
     {id:"viandes-rouges", label:"Viandes rouges", order:2, re:/\b(boeuf|agneau|porc|veau|mouton|gibier|biche|cerf|sanglier|gigot)\b/},
     {id:"charcuteries", label:"Charcuteries", order:3, re:/\b(jambon|lardon|bacon|chorizo|saucisson|saucisse|pancetta|coppa|rosette|merguez|chipolata|bresaola|prosciutto|grisons|grison|poitrine fumee|allumette)\b/},
     {id:"poissons-gras", label:"Poissons gras", order:4, re:/\b(saumon|sardine|maquereau|thon|hareng|anchois)\b/},
