@@ -11,7 +11,7 @@ Un nouveau guide reçoit donc sa fiche automatiquement, sans rien à écrire.
 Fiches produites (un seul bloc @graph par page) :
   - toutes les pages : Organization (La Mijoterie), WebSite, Person (Charles), WebPage ;
   - accueil          : + SoftwareApplication (l'app) + FAQPage (la FAQ affichée) ;
-  - guides/x.html    : + Article (auteur Charles, dates) + BreadcrumbList ;
+  - guides/x.html    : + Article (auteur Charles, dates avec fuseau) + BreadcrumbList ;
   - guides/          : + CollectionPage avec la liste des guides ;
   - a-propos.html    : AboutPage.
 Le script échoue (code 1) si une page n'a pas de canonique ou si un guide n'a pas de date.
@@ -20,6 +20,8 @@ import html
 import json
 import re
 import sys
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 SITE = "https://lamijoterie.eu"
@@ -45,7 +47,7 @@ WEBSITE = {
 APPLI = {
     "@type": "SoftwareApplication", "@id": f"{SITE}/#app", "name": "La Mijoterie", "url": APP,
     "applicationCategory": "LifestyleApplication", "operatingSystem": "Web, iOS, Android, Windows, macOS, Linux",
-    "inLanguage": "fr-FR", "isAccessibleForFree": True,
+    "inLanguage": "fr-FR",
     "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
     "publisher": {"@id": f"{SITE}/#org"},
     "license": "https://www.gnu.org/licenses/agpl-3.0.html",
@@ -66,7 +68,9 @@ def date_maj(page):
     m = re.search(r'class="updated">Mis à jour le (\d{1,2})(?:er)? (\w+) (\d{4})', page)
     if not m or m.group(2) not in MOIS:
         return None
-    return f"{m.group(3)}-{MOIS[m.group(2)]:02d}-{int(m.group(1)):02d}"
+    # Date + heure + fuseau (Google signale un fuseau manquant) : 8 h, heure de Paris.
+    d = datetime(int(m.group(3)), MOIS[m.group(2)], int(m.group(1)), 8, tzinfo=ZoneInfo("Europe/Paris"))
+    return d.isoformat()
 
 
 def graph_for(rel, page, out):
@@ -115,8 +119,9 @@ def graph_for(rel, page, out):
         art = {"@type": "Article", "@id": f"{url}#article", "headline": text(h1.group(1)) if h1 else title,
                "description": desc, "url": url, "mainEntityOfPage": {"@id": f"{url}#page"},
                "datePublished": d, "dateModified": d, "inLanguage": "fr-FR",
-               "author": {"@id": f"{SITE}/a-propos.html#charles"}, "publisher": {"@id": f"{SITE}/#org"},
-               "isAccessibleForFree": True}
+               "author": {"@type": "Person", "@id": f"{SITE}/a-propos.html#charles", "name": "Charles",
+                          "url": f"{SITE}/a-propos.html"},
+               "publisher": {"@id": f"{SITE}/#org"}}
         if image:
             art["image"] = image
         nodes.append(art)
