@@ -25,6 +25,8 @@ cp -r "$SRC/site/img/app" "$OUT/img/"
 # Rubrique Guides (pages statiques) et kit presse (logo PNG à télécharger).
 cp "$SRC"/site/guides/*.html "$OUT/guides/"
 cp "$SRC/icon-1024.png" "$OUT/presse/la-mijoterie-logo-1024.png"
+# Données structurées schema.org (JSON-LD), déduites du contenu des pages.
+python3 "$SRC/scripts/site-jsonld.py" "$OUT"
 
 # Contrôle : chaque ressource locale citée par les pages existe (chemin
 # résolu depuis le dossier de la page ; « dossier/ » = dossier/index.html).
