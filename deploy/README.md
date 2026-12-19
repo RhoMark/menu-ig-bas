@@ -128,6 +128,10 @@ echo "command=\"/usr/bin/rrsync -ro /var/lib/mijoterie-stats\",restrict $(cat /t
 # Journal Caddy sans IP (APRÈS la mise en ligne de la page Confidentialité)
 sudo cp /etc/caddy/sites/lamijoterie.caddy /etc/caddy/sites/lamijoterie.caddy.bak-$(date +%F)
 sudo install -m 0644 /tmp/lamijoterie.caddy /etc/caddy/sites/lamijoterie.caddy
+# Créer les journaux AVANT la validation : lancée en root, « caddy validate » les
+# créerait au nom de root et Caddy (utilisateur caddy) ne pourrait plus les ouvrir.
+sudo install -m 0600 -o caddy -g caddy /dev/null /var/log/caddy/mijoterie-site.log
+sudo install -m 0600 -o caddy -g caddy /dev/null /var/log/caddy/mijoterie-app.log
 sudo caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy
 rm -f /tmp/stats.mjs /tmp/foyers.mjs /tmp/mijoterie-stats.* /tmp/lamijoterie.caddy /tmp/mijoterie_stats.pub
 ```
