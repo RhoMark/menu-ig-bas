@@ -90,6 +90,50 @@ bash scripts/deploy.sh beta     # l'app actuelle sur beta.lamijoterie.eu
 `app.lamijoterie.eu` reste vide tant que le transfert des données (étape D4 du plan) n'est
 pas prêt : les utilisateurs actuels restent sur l'adresse github.io.
 
+### 6. Statistiques pour le tableau de bord (comptes, jamais d'adresse IP)
+
+`deploy/stats/` compte chaque heure :
+- la fréquentation du site et de l'app, à partir d'un journal Caddy **sans IP**
+  (snippet `journal`), vidé aussitôt compté ;
+- les métadonnées des foyers de la synchro (base ouverte en lecture seule, sous
+  `mijoterie-sync`).
+
+Il ne garde que des totaux dans `/var/lib/mijoterie-stats/`. Le tableau de bord local les
+lit avec une clé dédiée, limitée à la **lecture** de ce dossier.
+
+⚠️ Ordre : mettre en ligne la page Confidentialité à jour **avant** d'activer le journal Caddy.
+
+Depuis le mini-PC :
+
+```bash
+cd ~/Documents/Claude/Projects/"La Mijoterie"
+scp deploy/stats/* deploy/lamijoterie.caddy ~/.ssh/mijoterie_stats.pub nexus-prod:/tmp/
+ssh -t nexus-prod
+```
+
+Sur le VPS :
+
+```bash
+# Programme + minuterie horaire
+sudo install -d -m 0755 /opt/mijoterie-stats /var/lib/mijoterie-stats
+sudo install -m 0644 /tmp/stats.mjs /tmp/foyers.mjs /opt/mijoterie-stats/
+sudo install -m 0644 /tmp/mijoterie-stats.service /tmp/mijoterie-stats.timer /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now mijoterie-stats.timer
+sudo systemctl start mijoterie-stats.service && head -c 300 /var/lib/mijoterie-stats/foyers.json; echo
+
+# Clé du tableau de bord : lecture seule de /var/lib/mijoterie-stats, rien d'autre
+echo "command=\"/usr/bin/rrsync -ro /var/lib/mijoterie-stats\",restrict $(cat /tmp/mijoterie_stats.pub)" | sudo tee -a /home/mijoterie-deploy/.ssh/authorized_keys
+
+# Journal Caddy sans IP (APRÈS la mise en ligne de la page Confidentialité)
+sudo cp /etc/caddy/sites/lamijoterie.caddy /etc/caddy/sites/lamijoterie.caddy.bak-$(date +%F)
+sudo install -m 0644 /tmp/lamijoterie.caddy /etc/caddy/sites/lamijoterie.caddy
+sudo caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy
+rm -f /tmp/stats.mjs /tmp/foyers.mjs /tmp/mijoterie-stats.* /tmp/lamijoterie.caddy /tmp/mijoterie_stats.pub
+```
+
+Retour en arrière du journal : remettre le `.bak-…`, `caddy validate`, `systemctl reload caddy`.
+
 ## Utilisation courante
 
 ```bash

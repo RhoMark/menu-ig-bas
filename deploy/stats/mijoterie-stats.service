@@ -1,0 +1,22 @@
+# Statistiques horaires de La Mijoterie (déclenché par mijoterie-stats.timer).
+# Compte les journaux d'accès Caddy (sans IP) puis les vide ; relève les
+# métadonnées des foyers (lecture seule, sous mijoterie-sync). Cf. stats.mjs.
+[Unit]
+Description=La Mijoterie — statistiques (comptes, sans IP)
+
+[Service]
+Type=oneshot
+Environment=MIJOTERIE_STATS_DIR=/var/lib/mijoterie-stats
+Environment=MIJOTERIE_STATS_LOGS=/var/log/caddy
+Environment=MIJOTERIE_SYNC_DB=/var/lib/mijoterie-sync/sync.db
+Environment=MIJOTERIE_SYNC_BACKUP_DIR=/var/lib/mijoterie-sync/backups
+ExecStart=/usr/local/bin/node --disable-warning=ExperimentalWarning /opt/mijoterie-stats/stats.mjs
+# Root uniquement pour lire/vider les journaux de Caddy et passer sous
+# mijoterie-sync pour la base. Tout le reste du système est en lecture seule.
+ProtectSystem=strict
+ReadWritePaths=/var/lib/mijoterie-stats /var/log/caddy /var/lib/mijoterie-sync
+ProtectHome=true
+PrivateTmp=true
+PrivateNetwork=true
+NoNewPrivileges=true
+UMask=0022

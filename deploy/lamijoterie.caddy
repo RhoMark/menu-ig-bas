@@ -8,8 +8,11 @@
 # = bascule de ce lien vers une nouvelle release (scripts/deploy.sh) ;
 # revenir en arrière = rebasculer le lien. Aucun redémarrage de Caddy.
 #
-# Vie privée : AUCUNE directive « log » → aucun journal d'accès, aucune IP
-# conservée. Aucun cookie, aucun traceur, aucune ressource externe (CSP).
+# Vie privée : journal d'accès SANS adresse IP (snippet « journal ») sur le
+# site et l'app seulement, vidé chaque heure après comptage par
+# deploy/stats/stats.mjs (seuls des totaux par jour sont gardés). L'API de
+# synchro n'est jamais journalisée. Aucun cookie, aucun traceur, aucune
+# ressource externe (CSP).
 # ----------------------------------------------------------------------------
 
 # --- Briques communes -------------------------------------------------------
@@ -32,6 +35,38 @@
 	# Rien d'autre que les fichiers publics : ni .git, ni fichiers cachés.
 	@caches path /.*
 	respond @caches 404
+}
+
+(journal) {
+	# Comptage de fréquentation sans pistage : IP, port, cookies, en-têtes
+	# d'identification et langue supprimés AVANT écriture. Le fichier est vidé
+	# chaque heure par mijoterie-stats (deploy/stats/).
+	log {
+		output file /var/log/caddy/mijoterie-{args[0]}.log {
+			roll_size 20MiB
+			roll_keep 1
+		}
+		format filter {
+			wrap json
+			fields {
+				request>remote_ip delete
+				request>client_ip delete
+				request>remote_port delete
+				request>headers>Cookie delete
+				request>headers>Authorization delete
+				request>headers>X-Forwarded-For delete
+				request>headers>Forwarded delete
+				request>headers>Accept-Language delete
+				request>headers>If-None-Match delete
+				request>headers>If-Modified-Since delete
+				request>tls delete
+				resp_headers delete
+				user_id delete
+			}
+		}
+	}
+	# Jamais de journal pour la synchro (identifiants de foyer dans les URL).
+	log_skip /api/*
 }
 
 (cache_app) {
@@ -70,6 +105,7 @@ www.lamijoterie.eu {
 
 lamijoterie.eu {
 	import securite
+	import journal site
 	header Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
 	header Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
 	root * /srv/mijoterie/site/current
@@ -80,6 +116,7 @@ lamijoterie.eu {
 
 app.lamijoterie.eu {
 	import securite
+	import journal app
 	import csp_app
 	import cache_app
 	import api_synchro

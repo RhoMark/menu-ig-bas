@@ -1,0 +1,10 @@
+[Unit]
+Description=La Mijoterie — statistiques toutes les heures
+
+[Timer]
+OnCalendar=hourly
+RandomizedDelaySec=2m
+Persistent=true
+
+[Install]
+WantedBy=timers.target

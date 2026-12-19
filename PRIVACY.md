@@ -1,6 +1,6 @@
 # Politique de confidentialité — La Mijoterie
 
-**Dernière mise à jour : 7 décembre 2026 (V2.172.1)**
+**Dernière mise à jour : 19 décembre 2026 (V2.189.3)**
 
 Cette page décrit comment l'application **La Mijoterie** gère tes données. Le principe directeur est simple : **tes données restent sur ton appareil**, et rien n'en sort sans que tu le décides. Quand tu le décides (code de transfert, synchro entre appareils), elles partent **chiffrées sur ton appareil** : le serveur ne peut pas les lire.
 
@@ -74,7 +74,7 @@ Tu peux choisir de synchroniser ton foyer entre plusieurs appareils (téléphone
 | Dates techniques (création, dernière synchro, n° de version) | |
 
 ### Ce que le serveur ne conserve pas
-- **Aucune adresse IP** n'est enregistrée : pas de journal d'accès. Pour limiter les abus, le serveur compte les requêtes en mémoire, sous forme d'empreinte (jamais l'adresse elle-même), pendant deux heures au plus, puis oublie tout.
+- **Aucune adresse IP** n'est enregistrée, et les requêtes de synchro ne sont **jamais journalisées**. Pour l'app et le site, le serveur web compte seulement les pages servies (page, type d'appareil, nom du site d'origine) dans un journal **sans adresse IP ni cookie**, vidé chaque heure après comptage : il n'en reste que des totaux par jour. Pour limiter les abus, le serveur compte les requêtes en mémoire, sous forme d'empreinte (jamais l'adresse elle-même), pendant deux heures au plus, puis oublie tout.
 - Aucun compte, aucun e-mail, aucun cookie, aucun traceur.
 
 ### Durée de conservation
@@ -107,7 +107,7 @@ Tu peux modifier **toutes les données** depuis l'interface (membres, allergies,
 - L'app est servie en HTTPS depuis **app.lamijoterie.eu** (serveur Hetzner en Allemagne, certificat Let's Encrypt), avec des en-têtes de sécurité stricts.
 - Les données stockées sur ton appareil sont chiffrées (AES-GCM 256 bits, clé non extractible).
 - Tout ce qui part vers le serveur (code de transfert, synchro) est chiffré **sur ton appareil** avant l'envoi.
-- Le serveur de synchro n'écoute qu'en local derrière le serveur web, et ne tient aucun journal d'accès.
+- Le serveur de synchro n'écoute qu'en local derrière le serveur web, et ses requêtes ne sont jamais journalisées.
 
 ---
 
