@@ -22,7 +22,8 @@ import { dirname, join } from "node:path";
 import { dataRef, canonicalName, nutriGrams } from "./recipe-cg.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const html = readFileSync(join(ROOT, "index.html"), "utf8");
+// V2.191.0 — données (balises JSON) dans index.html, code de l'app dans src/app.jsx.
+const html = readFileSync(join(ROOT, "index.html"), "utf8") + "\n" + readFileSync(join(ROOT, "src/app.jsx"), "utf8");
 const gly = JSON.parse(html.match(/<script type="application\/json" id="data-glycemic">\s*([\s\S]*?)\s*<\/script>/)[1]).items;
 const win = {};
 new Function("window", readFileSync(join(ROOT, "data/recipes.js"), "utf8"))(win);

@@ -22,7 +22,8 @@ import assert from "node:assert/strict";
 import { createSyncServer, MAX_DEVICES } from "../sync-server/server.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const src = readFileSync(join(ROOT, "index.html"), "utf8");
+// V2.191.0 — code de l'app dans src/app.jsx (index.html ne garde que les données).
+const src = readFileSync(join(ROOT, "index.html"), "utf8") + "\n" + readFileSync(join(ROOT, "src/app.jsx"), "utf8");
 const m = src.match(/\/\/ @@household-crypto:start\n([\s\S]*?)\/\/ @@household-crypto:end/);
 if (!m) { console.error("❌ Bloc @@household-crypto introuvable"); process.exit(1); }
 const hc = new Function(`${m[1]}\nreturn householdCrypto;`)();

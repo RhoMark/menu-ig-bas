@@ -93,7 +93,7 @@ function extractSnippet(src, { name, kind }) {
 
 // ── Construit un module exécutable à partir des snippets extraits ─────────
 function buildMigrationModule() {
-  const src = readFileSync(INDEX, "utf8");
+  const src = readFileSync(INDEX, "utf8") + "\n" + readFileSync(join(ROOT, "src/app.jsx"), "utf8"); // V2.191.0 : code dans src/app.jsx
   const snippets = NEEDED.map(d => extractSnippet(src, d)).join("\n\n");
   const factory = new Function(`
     ${snippets}

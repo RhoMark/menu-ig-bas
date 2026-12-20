@@ -16,7 +16,8 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const html = readFileSync(join(ROOT, "index.html"), "utf8");
+// V2.191.0 — données (balises JSON) dans index.html, code de l'app dans src/app.jsx.
+const html = readFileSync(join(ROOT, "index.html"), "utf8") + "\n" + readFileSync(join(ROOT, "src/app.jsx"), "utf8");
 
 // Extrait une déclaration de haut niveau (function / const) avec appariement
 // des accolades, en ignorant chaînes, gabarits, commentaires et regex.

@@ -18,7 +18,8 @@ import { dirname, join } from "node:path";
 import { extract } from "./recipe-cg.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const html = readFileSync(join(ROOT, "index.html"), "utf8");
+// V2.191.0 — données (balises JSON) dans index.html, code de l'app dans src/app.jsx.
+const html = readFileSync(join(ROOT, "index.html"), "utf8") + "\n" + readFileSync(join(ROOT, "src/app.jsx"), "utf8");
 const block = id => {
   const m = html.match(new RegExp(`<script type="application/json" id="${id}">\\s*([\\s\\S]*?)\\s*</script>`));
   return m ? JSON.parse(m[1]) : null;

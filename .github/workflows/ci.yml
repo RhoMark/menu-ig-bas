@@ -3,6 +3,7 @@
 # Validations exécutées :
 #   1. JSON parse : data/recipes.js (V2.115.0) + 3 blocs (data-faq, data-ingredients, data-glycemic)
 #   2. Size check (index.html < 5 MB, sw.js < 50 KB)
+#   2bis. js/app.js à jour avec src/app.jsx, aucun script inline (CSP stricte)
 #   3. Cohérence <title> ↔ CACHE_VERSION
 #   4. Validation schéma recettes (scripts/validate-recipe-data.py)
 #   5. HTML basique (DOCTYPE, pas de TODO_BEFORE_RELEASE)
@@ -102,12 +103,23 @@ jobs:
             exit 1
           fi
           # V2.140.2 — catalogue + CSS versionnés (?v=) = même version partout
-          N=$(cat index.html sw.js | grep -cE "(recipes\.js|tailwind\.css)\?v=$TITLE_VER")
-          if [ "$N" -ne 4 ]; then
-            echo "❌ Assets ?v= désynchronisés ($N/4 à V$TITLE_VER) → scripts/bump-version.sh"
+          # V2.191.0 — + scripts js/ (app compilée, anciens scripts inline)
+          N=$(cat index.html sw.js | grep -cE "(recipes\.js|tailwind\.css|sw-register\.js|theme-boot\.js|css-check\.js|app\.js)\?v=$TITLE_VER")
+          if [ "$N" -ne 12 ]; then
+            echo "❌ Assets ?v= désynchronisés ($N/12 à V$TITLE_VER) → scripts/bump-version.sh"
             exit 1
           fi
           echo "✅ Version cohérente V$TITLE_VER"
+
+      # ── 3bis. App compilée à jour + aucun script inline (CSP stricte, V2.191.0) ──
+      - name: Compiled app (js/app.js) up to date, no inline script
+        run: |
+          node scripts/build-app.mjs --check
+          if grep -nE '<script>|<script type="text/babel"|<script[^>]*>[^<]+</script>|\son[a-z]+="' index.html; then
+            echo "❌ Script inline dans index.html : interdit par la CSP (script-src 'self')"
+            exit 1
+          fi
+          echo "✅ Aucun script inline"
 
       # ── 4. Schéma recettes ──────────────────────────────────────────
       - name: Validate recipe schema

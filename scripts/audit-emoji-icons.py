@@ -22,7 +22,7 @@ covered = {int(x.strip()[2:], 16) for x in m.group(1).split(",")}
 EMO = re.compile(r"[\U0001F000-\U0001FAFF☀-➿⬅-⭕⌚-⏿ℹ↗↘]")
 TEXT_OK = set("✓✕✗★☆☐▶▲▼●")
 missing = {}
-for path in ("index.html", "data/recipes.js"):
+for path in ("index.html", "src/app.jsx", "js/sw-register.js", "js/theme-boot.js", "js/css-check.js", "data/recipes.js"):  # V2.191.0 : code sorti d'index.html
     for i, line in enumerate(open(path, encoding="utf-8"), 1):
         if "\ufe0f" in line:
             # Le sélecteur U+FE0F force l'emoji couleur : à retirer.

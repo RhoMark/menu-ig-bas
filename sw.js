@@ -14,7 +14,7 @@
 // Versioning du cache : bumper CACHE_VERSION à chaque release qui modifie
 // les ressources critiques. Les anciens caches sont purgés à l'activation.
 
-const CACHE_VERSION = "menu-ig-bas-v2.190.0";
+const CACHE_VERSION = "menu-ig-bas-v2.191.0";
 
 const CRITICAL_ASSETS = [
   "./",
@@ -26,18 +26,23 @@ const CRITICAL_ASSETS = [
   "./icon-maskable-512.png",
   "./icon-source.svg",
   // V2.87.0 (issue #94) — Tailwind CSS bundlé localement (était CDN avant).
-  "./tailwind.css?v=2.190.0",
+  "./tailwind.css?v=2.191.0",
   // V3.0 Phase 2·L (S0) — React/ReactDOM/Babel vendorisés en local (étaient
   // sur cdnjs, en best-effort dans CDN_ASSETS). Désormais CRITIQUES : mis en
   // cache dès l'install → l'app boote 100% hors-ligne au 1er lancement, plus
   // aucune requête réseau externe.
   "./vendor/react.production.min.js",
   "./vendor/react-dom.production.min.js",
-  "./vendor/babel.min.js",
+  // V2.191.0 — Code de l'app compilé à l'avance (plus de Babel dans le navigateur)
+  // et anciens scripts inline sortis d'index.html (CSP stricte).
+  "./js/sw-register.js?v=2.191.0",
+  "./js/theme-boot.js?v=2.191.0",
+  "./js/css-check.js?v=2.191.0",
+  "./js/app.js?v=2.191.0",
   // V2.115.0 — Catalogue de recettes sorti d'index.html (limite 5 Mo).
   // V2.140.2 — URL versionnée (?v=, bumpée avec CACHE_VERSION) : une page à jour ne
   // peut plus recevoir le catalogue de l'ancienne version (bug « Sel, poivre » en V2.140.0).
-  "./data/recipes.js?v=2.190.0",
+  "./data/recipes.js?v=2.191.0",
   // Refonte design (1A) — polices auto-hébergées (OFL), utilisées par l'interface V3.
   "./vendor/fonts/nunito-latin-wght-normal.woff2",
   "./vendor/fonts/fraunces-latin-soft-normal.woff2",

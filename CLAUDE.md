@@ -244,9 +244,20 @@ personnalisé recommande un autre seuil.
 PWA mono-fichier, démarrage léger pour itérer rapidement sur l'UX et
 les données. À faire évoluer selon les besoins.
 
-- `index.html` : tout le code (HTML + 7 tables JSON embarquées +
-  React 18 + JSX transpilé par Babel en navigateur + Tailwind CSS,
-  via CDN).
+- `index.html` : la page (HTML + tables JSON embarquées + styles).
+  **Plus aucun script inline** (V2.191.0, CSP stricte `script-src 'self'`).
+- **Code de l'app : `src/app.jsx`** (React 18, JSX). C'est LUI qu'on
+  modifie. Il est compilé à l'avance en **`js/app.js`** (fichier généré,
+  commité, servi aux utilisateurs) :
+  ```bash
+  node scripts/build-app.mjs          # après CHAQUE modif de src/app.jsx
+  node scripts/build-app.mjs --check  # pre-commit + CI : js/app.js à jour ?
+  ```
+  Babel (`vendor/babel.min.js`) ne tourne plus dans le navigateur, seulement
+  dans ce script. Les 3 petits scripts de démarrage sont dans `js/`
+  (`sw-register.js`, `theme-boot.js`, `css-check.js`) : ne jamais remettre
+  de `<script>` inline ni d'attribut `onclick=""` dans `index.html`
+  (bloqué par la CSP, refusé par le pre-commit et la CI).
 - `sw.js` : Service Worker offline (network-first sur la navigation,
   cache-first sur les assets).
 - `manifest.json` : métadonnées PWA installable.
@@ -268,12 +279,12 @@ python3 -m http.server 8000
 
 ### Tailwind CSS — rebuild après changement de classes (V2.87.0, issue #94)
 Tailwind est bundlé localement (`tailwind.css`), plus de dépendance CDN.
-Quand on **ajoute / supprime des classes Tailwind** dans `index.html`, il
+Quand on **ajoute / supprime des classes Tailwind** dans `src/app.jsx`, il
 faut rebuild le CSS sinon les nouvelles classes n'auront pas d'effet :
 ```bash
 npx tailwindcss -i ./tailwind-input.css -o ./tailwind.css --minify
 ```
-Le scan se base sur `content: ["./index.html"]` (cf. `tailwind.config.js`).
+Le scan se base sur `index.html` + `src/app.jsx` + `js/*.js` (cf. `tailwind.config.js`).
 **Commiter `tailwind.css` à chaque rebuild** — c'est ce fichier que les
 utilisateurs reçoivent via GitHub Pages.
 

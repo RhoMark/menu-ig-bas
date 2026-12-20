@@ -10,7 +10,8 @@ const token = name => `rgb(var(--${name}) / <alpha-value>)`;
 module.exports = {
   // Scan index.html pour ne garder que les classes effectivement utilisées
   // (tree-shaking). Sans ça, le CSS pèse ~3 MB ; avec, ~100-200 KB minifié.
-  content: ["./index.html"],
+  // V2.191.0 — le code de l'app vit dans src/app.jsx (compilé en js/app.js).
+  content: ["./index.html", "./src/app.jsx", "./js/sw-register.js", "./js/theme-boot.js", "./js/css-check.js"],
   // V2.16.0 — Mode sombre via classe `dark` sur <html> (toggle manuel,
   // pas media query stricte).
   darkMode: "class",

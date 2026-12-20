@@ -122,9 +122,11 @@ sed -i "s|<title>La Mijoterie — V[0-9]\+\.[0-9]\+\.[0-9]\+</title>|<title>La M
 # Remplacement sw.js
 sed -i "s|CACHE_VERSION = \"menu-ig-bas-v[0-9]\+\.[0-9]\+\.[0-9]\+\"|CACHE_VERSION = \"menu-ig-bas-$NEW_CACHE\"|" "$SW"
 
-# V2.140.2 — Assets versionnés (?v=) : catalogue et CSS, dans index.html ET sw.js
-sed -i "s#\(recipes\.js\|tailwind\.css\)?v=[0-9]\+\.[0-9]\+\.[0-9]\+#\1?v=$NEW_VERSION#g" "$INDEX" "$SW"
-if [[ $(cat "$INDEX" "$SW" | grep -cE "(recipes\.js|tailwind\.css)\?v=$NEW_VERSION") -ne 4 ]]; then
+# V2.140.2 — Assets versionnés (?v=) dans index.html ET sw.js : catalogue, CSS et,
+# depuis V2.191.0, les scripts js/ (app compilée + anciens scripts inline).
+ASSETS_RE='(recipes\.js|tailwind\.css|sw-register\.js|theme-boot\.js|css-check\.js|app\.js)'
+sed -i -E "s#$ASSETS_RE\?v=[0-9]+\.[0-9]+\.[0-9]+#\1?v=$NEW_VERSION#g" "$INDEX" "$SW"
+if [[ $(cat "$INDEX" "$SW" | grep -cE "$ASSETS_RE\?v=$NEW_VERSION") -ne 12 ]]; then
   echo "${R}❌ Échec sed sur les assets versionnés (?v=)${X}"
   exit 1
 fi

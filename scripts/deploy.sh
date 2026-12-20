@@ -43,7 +43,7 @@ BETA_URL="${MIJOTERIE_DEPLOY_BETA_URL:-https://beta.lamijoterie.eu}"
 
 APP_FILES=(index.html sw.js manifest.json tailwind.css html2pdf.bundle.min.js
   html2pdf.bundle.min.js.LICENSE.txt apple-touch-icon.png icon-192.png icon-512.png
-  icon-1024.png icon-maskable-512.png icon-source.svg assets data vendor)
+  icon-1024.png icon-maskable-512.png icon-source.svg assets data vendor js)
 
 local_version() { git show HEAD:sw.js | grep -oE 'CACHE_VERSION *= *"[^"]+"' | grep -oE '"[^"]+"' | tr -d '"'; }
 # Vérifications envoyées directement au VPS (IP lue dans ~/.ssh/config) : un

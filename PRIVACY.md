@@ -19,7 +19,7 @@ Concrètement :
 - ❌ Aucun pixel publicitaire (Facebook, Google Ads, etc.)
 - ❌ Aucun cookie
 - ❌ Aucun compte, aucune adresse e-mail demandée
-- ❌ Aucun script externe : React, Babel, Tailwind et les polices sont servis avec l'app elle-même
+- ❌ Aucun script externe : React, Tailwind et les polices sont servis avec l'app elle-même
 
 ---
 

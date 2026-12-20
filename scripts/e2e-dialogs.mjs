@@ -5,7 +5,7 @@
 // Les erreurs JS de la page (dont les violations de CSP) font échouer le test.
 // Manuel (hors pre-commit, ~1 min) :
 //   node scripts/e2e-dialogs.mjs "$PWD" <dossier-captures> [--csp]
-// --csp : sert l'app avec la même Content-Security-Policy que le VPS (deploy/lamijoterie.caddy).
+// --csp : sert l'app avec la CSP stricte du VPS (snippet csp_app_strict de deploy/lamijoterie.caddy).
 import http from "node:http";
 import { readFileSync, existsSync, mkdtempSync, writeFileSync } from "node:fs";
 import { join, extname } from "node:path";
@@ -14,7 +14,7 @@ const REPO = process.argv[2];
 const SP = process.argv[3];
 const WITH_CSP = process.argv.includes("--csp");
 const CSP = (readFileSync(join(REPO, "deploy/lamijoterie.caddy"), "utf8")
-  .match(/app\.lamijoterie\.eu[\s\S]*?header Content-Security-Policy "([^"]+)"/) || [])[1];
+  .match(/\(csp_app_strict\)[\s\S]*?header Content-Security-Policy "([^"]+)"/) || [])[1];
 if (WITH_CSP && !CSP) { console.error("❌ CSP de l'app introuvable dans deploy/lamijoterie.caddy"); process.exit(1); }
 
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".woff2": "font/woff2", ".png": "image/png", ".svg": "image/svg+xml", ".webp": "image/webp", ".jpg": "image/jpeg", ".mp4": "video/mp4" };
@@ -91,8 +91,12 @@ const check = async (label, expr) => {
 const navTo = async label => { await ev(`(() => { const b = [...document.querySelectorAll("button")].find(x => x.textContent.trim() === ${JSON.stringify(label)}); if (b) { b.click(); return true; } const p = [...document.querySelectorAll("button")].find(x => x.textContent.trim() === "Plus"); if (p) p.click(); return false; })()`); await sleep(400); await ev(`(() => { const b = [...document.querySelectorAll("button")].find(x => x.textContent.trim() === ${JSON.stringify(label)}); if (b) b.click(); return true; })()`); };
 
 try {
-  await nav(ORIGIN + "/__blank");
-  await ev(`localStorage.clear(); localStorage.setItem("menu-ig-bas-v2", ${JSON.stringify(state)}); true`);
+  // 1er chargement d'un profil neuf : localStorage peut lever SecurityError → on réessaie.
+  for (let i = 0; ; i++) {
+    await nav(ORIGIN + "/__blank");
+    try { await ev(`localStorage.clear(); localStorage.setItem("menu-ig-bas-v2", ${JSON.stringify(state)}); true`); break; }
+    catch (e) { if (i >= 3) throw e; await sleep(1000); }
+  }
   await nav(ORIGIN + "/index.html");
   await waitFor(`document.body.innerText.includes("Planning")`, "boot", 60000);
   await waitFor(`!!navigator.serviceWorker.controller`, "sw", 30000);
@@ -144,6 +148,10 @@ try {
     await waitFor(`!!$top()`, "recette");
     await check("fiche recette = <dialog> modal nommé", `$top().matches(":modal") && !!$top().getAttribute("aria-label")`);
     await shot("dialogs-3-recette.png");
+    // Export PDF (html2pdf chargé à la demande) : doit marcher sous la CSP stricte.
+    await ev(`$top().querySelector('[aria-label="Télécharger la recette en PDF"]').click(); true`);
+    await waitFor(`typeof window.html2pdf === "function" && !document.body.innerText.includes("Génération du PDF en cours")`, "pdf", 40000);
+    await check("export PDF de la fiche terminé", `typeof window.html2pdf === "function" && !!$top()`);
     await key(ESC); await sleep(400);
     await check("Échap ferme la fiche recette", `$dlg().length === 0`);
   } else { ko++; console.log("  ❌ aucune carte de recette trouvée sur le planning"); await shot("dialogs-ko-planning.png"); }
