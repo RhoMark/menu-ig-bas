@@ -198,7 +198,8 @@ figure { margin: 0; }
     padding: 1.5px; pointer-events: none;
     background: linear-gradient(150deg, var(--acc), color-mix(in srgb, var(--acc) 18%, var(--glass-mid)) 45%, var(--glass-edge));
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor; mask-composite: exclude; }
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; }
 }
 /* Réglage système « réduire la transparence » : cartes opaques. */
 @media (prefers-reduced-transparency: reduce) {
