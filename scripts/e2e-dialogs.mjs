@@ -27,7 +27,9 @@ const web = http.createServer((req, res) => {
   res.writeHead(200, h); res.end(readFileSync(f));
 });
 await new Promise(r => web.listen(0, "127.0.0.1", r));
-const ORIGIN = `http://127.0.0.1:${web.address().port}`;
+// E2E_ORIGIN=https://beta.lamijoterie.eu : même parcours sur l'app réellement servie
+// (vraie CSP du VPS), dans un profil Firefox jetable, avec la famille fictive.
+const ORIGIN = process.env.E2E_ORIGIN || `http://127.0.0.1:${web.address().port}`;
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const port = 9400 + Math.floor(Math.random() * 500);
