@@ -5,7 +5,7 @@
 // Les erreurs JS de la page (dont les violations de CSP) font échouer le test.
 // Manuel (hors pre-commit, ~1 min) :
 //   node scripts/e2e-dialogs.mjs "$PWD" <dossier-captures> [--csp]
-// --csp : sert l'app avec la CSP stricte du VPS (snippet csp_app_strict de deploy/lamijoterie.caddy).
+// --csp : sert l'app avec la CSP stricte du VPS (snippet csp_app de deploy/lamijoterie.caddy).
 import http from "node:http";
 import { readFileSync, existsSync, mkdtempSync, writeFileSync } from "node:fs";
 import { join, extname } from "node:path";
@@ -14,7 +14,7 @@ const REPO = process.argv[2];
 const SP = process.argv[3];
 const WITH_CSP = process.argv.includes("--csp");
 const CSP = (readFileSync(join(REPO, "deploy/lamijoterie.caddy"), "utf8")
-  .match(/\(csp_app_strict\)[\s\S]*?header Content-Security-Policy "([^"]+)"/) || [])[1];
+  .match(/\(csp_app\)[\s\S]*?header Content-Security-Policy "([^"]+)"/) || [])[1];
 if (WITH_CSP && !CSP) { console.error("❌ CSP de l'app introuvable dans deploy/lamijoterie.caddy"); process.exit(1); }
 
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".woff2": "font/woff2", ".png": "image/png", ".svg": "image/svg+xml", ".webp": "image/webp", ".jpg": "image/jpeg", ".mp4": "video/mp4" };
@@ -34,6 +34,13 @@ const ORIGIN = process.env.E2E_ORIGIN || `http://127.0.0.1:${web.address().port}
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const port = 9400 + Math.floor(Math.random() * 500);
 const prof = mkdtempSync(join(SP, "ffp-"));
+// Profil neuf = page d'accueil de la distribution (fedoraproject.org sous Fedora) chargée en
+// parallèle : ses erreurs de polices polluaient le relevé d'erreurs. On démarre sur about:blank.
+writeFileSync(join(prof, "user.js"), [
+  ["browser.startup.page", 0], ["browser.startup.homepage", "about:blank"],
+  ["startup.homepage_welcome_url", ""], ["startup.homepage_welcome_url.additional", ""],
+  ["browser.startup.homepage_override.mstone", "ignore"],
+].map(([k, v]) => `user_pref(${JSON.stringify(k)}, ${JSON.stringify(v)});`).join("\n") + "\n");
 const ff = spawn("firefox", ["--headless", "--no-remote", "--profile", prof, `--remote-debugging-port=${port}`, "--window-size=1100,1400"], { stdio: "ignore" });
 let ws;
 for (let i = 0; i < 60; i++) {
