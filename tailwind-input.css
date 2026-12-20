@@ -313,3 +313,23 @@ html.ui-v3 .v3-settings h3.font-bold:not(.text-lg) {
   font-size: 1.25rem;
   line-height: 1.6rem;
 }
+
+/* V2.190.0 — Fenêtres superposées natives (<dialog> + showModal, composant
+   Modal). Le dialog couvre tout l'écran et porte le fond assombri (classes
+   bg-* passées par le composant) ; le contenu se centre dedans. Dans la couche
+   components et sous :where() (spécificité nulle) pour que les utilitaires
+   (bg-*, p-*, items-*) gardent la main.
+   Défilement : la page dessous ne bouge pas (guide Modern Web Guidance
+   « prevent-page-scroll-under-modal-dialog »), sans toucher html/body. */
+@layer components {
+  :where(dialog.mj-modal) {
+    position: fixed; inset: 0;
+    width: 100%; height: 100%; max-width: none; max-height: none;
+    margin: 0; padding: 0; border: 0;
+    background: transparent; color: inherit;
+    overflow: auto;
+  }
+  :where(dialog.mj-modal[open]) { display: flex; }   /* alignement : classes items-* / justify-* */
+  dialog.mj-modal:modal { overscroll-behavior: contain; }
+  dialog.mj-modal::backdrop { background: transparent; overflow: hidden; overscroll-behavior: contain; }
+}

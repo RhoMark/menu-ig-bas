@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>La Mijoterie — V2.189.3</title>
+<title>La Mijoterie — V2.190.0</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- PWA : permet l'installation sur l'écran d'accueil iOS / Android -->
 <link rel="manifest" href="manifest.json">
@@ -83,7 +83,7 @@ if ("serviceWorker" in navigator) {
      dépendance CDN runtime. Le fichier tailwind.css est compilé depuis
      tailwind-input.css via la CLI tailwindcss (voir CLAUDE.md pour
      procédure rebuild après changement de classes dans index.html). -->
-<link rel="stylesheet" href="tailwind.css?v=2.189.3">
+<link rel="stylesheet" href="tailwind.css?v=2.190.0">
 <script>
   // V2.16.0 — Mode sombre/clair via classe `dark` sur <html>
   // Configuration Tailwind : mode `class` (toggle manuel) configuré dans
@@ -12074,7 +12074,7 @@ if ("serviceWorker" in navigator) {
      disponible au démarrage. Lecture/écriture : scripts/recipes_store.py. -->
 <!-- V2.140.2 — ?v= (bumpé par scripts/bump-version.sh) : une page à jour ne doit JAMAIS lire un
      catalogue périmé resté dans le cache de l'ancienne version (SW). -->
-<script src="data/recipes.js?v=2.189.3"></script>
+<script src="data/recipes.js?v=2.190.0"></script>
 <script type="text/babel" data-presets="env,react">
 // ============================================================================
 // MENU IG BAS — V1
@@ -14897,7 +14897,7 @@ const householdCrypto = (() => {
     const cah = current?.session?.activeHouseholdId, cuid = current?.session?.activeUserId;
     const curHouse = current?.households?.[cah];
     if (!curHouse?.syncMeta?.hid || imported?.schema !== 2) return imported;
-    const out = JSON.parse(JSON.stringify(imported));
+    const out = structuredClone(imported);
     const ah = out.session?.activeHouseholdId, uid = out.session?.activeUserId;
     const house = out.households?.[ah];
     if (!house) return imported;
@@ -14908,7 +14908,7 @@ const householdCrypto = (() => {
       return extra.length ? {...m, allergies: [...(m.allergies || []), ...extra]} : m;
     });
     const dev = current.users?.[cuid]?.device;
-    if (dev && out.users?.[uid]) out.users[uid] = {...out.users[uid], device: JSON.parse(JSON.stringify(dev))};
+    if (dev && out.users?.[uid]) out.users[uid] = {...out.users[uid], device: structuredClone(dev)};
     return out;
   }
 
@@ -14941,14 +14941,14 @@ const householdCrypto = (() => {
   function guardSecurity(ref, cand, actorId = null, opts = {}) {
     if (!isObj(ref) || !isObj(cand)) return {house: cand, refused: 0};
     let refused = 0;
-    const out = JSON.parse(JSON.stringify(cand));
+    const out = structuredClone(cand);
     const refMembers = Array.isArray(ref.members) ? ref.members : [];
     const byId = new Map((Array.isArray(out.members) ? out.members : []).map(m => [String(m.id), m]));
     const refIds = new Set(refMembers.map(m => String(m.id)));
     refused += [...byId.keys()].filter(id => !refIds.has(id)).length;
     out.members = refMembers.map(rm => {
       const m = byId.get(String(rm.id));
-      if (!m) { refused++; return JSON.parse(JSON.stringify(rm)); }
+      if (!m) { refused++; return structuredClone(rm); }
       const fixed = {...m};
       const lost = (rm.allergies || []).filter(a => !(m.allergies || []).some(x => same(x, a)));
       if (lost.length) { fixed.allergies = [...(m.allergies || []), ...lost]; refused += lost.length; }
@@ -15019,9 +15019,9 @@ const householdCrypto = (() => {
     for (const h of [fallback, house]) for (const m of (Array.isArray(h?.members) ? h.members : [])) pool.set(String(m.id), m);
     const order = new Map((Array.isArray(house.members) ? house.members : []).map((m, i) => [String(m.id), i]));
     const pm = [...p.members].sort((a, b) => (order.get(String(a.id)) ?? 1e9) - (order.get(String(b.id)) ?? 1e9));
-    const ref = JSON.parse(JSON.stringify(house));
+    const ref = structuredClone(house);
     ref.members = pm.map(x => {
-      const m = {...JSON.parse(JSON.stringify(pool.get(String(x.id)) || {id: x.id})), allergies: x.allergies};
+      const m = {...structuredClone(pool.get(String(x.id)) || {id: x.id}), allergies: x.allergies};
       for (const f of ["healthProfile", "role"]) { if (x[f] === null) delete m[f]; else m[f] = x[f]; }
       return m;
     });
@@ -17561,6 +17561,103 @@ const TUTORIAL_STEPS = [
   },
 ];
 
+// V2.190.0 — Fenêtres superposées sur l'élément natif <dialog> (guide Modern
+// Web Guidance « dialog ») : showModal() rend le reste de la page inerte
+// (lecteurs d'écran, clavier), garde le focus dedans, passe au premier plan
+// sans z-index, et Échap / geste retour appellent onClose. Le <dialog> couvre
+// tout l'écran et porte la couleur de fond : un clic sur le fond (cible = le
+// dialog) ferme comme avant via onClick, le contenu stoppe la propagation.
+// Sans onClose, Échap ne ferme rien (écrans à choix obligatoire).
+// Styles : .mj-modal (tailwind-input.css).
+function Modal({onClose, className = "", label, labelledBy, children, onClick}) {
+  const ref = useRef(null);
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
+  // Élément qui avait le focus à l'ouverture (avant l'autoFocus des enfants).
+  const [invoker] = useState(() => document.activeElement);
+  React.useLayoutEffect(() => {
+    const d = ref.current;
+    if (!d) return;
+    const inner = d.contains(document.activeElement) ? document.activeElement : null;
+    try { if (!d.open) d.showModal(); } catch (e) { d.setAttribute("open", ""); }
+    if (inner) inner.focus({preventScroll: true});   // garde l'autoFocus d'un champ
+    const onCancel = e => {
+      e.preventDefault();                 // React décide de fermer (démontage)
+      if (closeRef.current) closeRef.current();
+    };
+    // Si le navigateur ferme quand même (Échap répété sans geste), on suit.
+    const onNativeClose = () => {
+      if (!d.isConnected) return;
+      if (closeRef.current) closeRef.current();
+      else { try { d.showModal(); } catch (e) {} }
+    };
+    d.addEventListener("cancel", onCancel);
+    d.addEventListener("close", onNativeClose);
+    return () => {
+      d.removeEventListener("cancel", onCancel);
+      d.removeEventListener("close", onNativeClose);
+      try { if (d.open) d.close(); } catch (e) {}
+      if (invoker && invoker.isConnected && typeof invoker.focus === "function") {
+        try { invoker.focus({preventScroll: true}); } catch (e) {}
+      }
+    };
+  }, []);
+  return (
+    <dialog ref={ref} className={"mj-modal " + className} aria-label={label}
+      aria-labelledby={labelledBy} onClick={onClick}>
+      {children}
+    </dialog>
+  );
+}
+
+// V2.190.0 — Remplace window.confirm() : même question, mais aux couleurs de
+// l'app, avec des boutons qui disent ce qu'ils font (« Supprimer » au lieu de
+// « OK »). Promesse → true / false. Monté dans sa propre racine React pour
+// marcher partout, y compris sur l'écran de récupération (avant l'app).
+// Le 1er paragraphe du message sert de titre, les suivants d'explication.
+function ConfirmDialog({message, ok, cancel, danger, onDone}) {
+  const [title, ...rest] = String(message).split(/\n\n+/);
+  const id = useMemo(() => "mjc-" + Math.random().toString(36).slice(2, 8), []);
+  return (
+    <Modal className="bg-black/50 items-center justify-center p-4" labelledBy={id}
+      onClose={() => onDone(false)} onClick={() => onDone(false)}>
+      <div className="bg-white dark:bg-slate-800 rounded-lg shadow-xl border border-slate-200 dark:border-slate-700 max-w-md w-full p-5"
+        onClick={e => e.stopPropagation()}>
+        <h1 id={id} className="text-lg font-bold text-slate-900 dark:text-slate-100 mb-3">{title}</h1>
+        {rest.map((p, i) => (
+          <p key={i} className="text-sm text-slate-700 dark:text-slate-200 mb-3 whitespace-pre-line">{p}</p>
+        ))}
+        <div className="flex gap-2 justify-end mt-4">
+          <button autoFocus onClick={() => onDone(false)}
+            className="px-4 py-2 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-600 rounded">{cancel}</button>
+          <button onClick={() => onDone(true)}
+            className={danger
+              ? "px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded font-medium"
+              : "bg-brand text-brand-on px-4 py-2 rounded-full text-sm font-semibold"}>{ok}</button>
+        </div>
+      </div>
+    </Modal>
+  );
+}
+
+function askConfirm(message, {ok = "Confirmer", cancel = "Annuler", danger = false} = {}) {
+  // Tournage des tutos vidéo (rec.mjs) : réponse « oui » automatique.
+  if (window.__MJ_AUTO_CONFIRM) return Promise.resolve(true);
+  return new Promise(resolve => {
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const root = ReactDOM.createRoot(host);
+    let settled = false;
+    const done = v => {
+      if (settled) return;
+      settled = true;
+      // Démonter hors du gestionnaire d'événement de cette même racine.
+      setTimeout(() => { root.unmount(); host.remove(); resolve(v); }, 0);
+    };
+    root.render(<ConfirmDialog message={message} ok={ok} cancel={cancel} danger={danger} onDone={done} />);
+  });
+}
+
 function OnboardingTour({onComplete, onSkip}) {
   const [step, setStep] = useState(0);
   const total = TUTORIAL_STEPS.length;
@@ -17568,7 +17665,7 @@ function OnboardingTour({onComplete, onSkip}) {
   const cur = TUTORIAL_STEPS[step];
 
   return (
-    <div className="fixed inset-0 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center z-50 p-4 overflow-auto">
+    <Modal className="bg-slate-900/80 backdrop-blur-sm items-center justify-center p-4 overflow-auto">
       <div className="bg-white dark:bg-slate-800 rounded-lg shadow-xl border border-slate-200 dark:border-slate-700 max-w-2xl w-full p-6 my-8">
         <div className="flex items-start justify-between mb-4">
           <div className="text-xs text-slate-500 dark:text-slate-400 font-medium">
@@ -17624,7 +17721,7 @@ function OnboardingTour({onComplete, onSkip}) {
           )}
         </div>
       </div>
-    </div>
+    </Modal>
   );
 }
 
@@ -17713,8 +17810,8 @@ function ConsentModal({onConsent, onRestore}) {
 function BackupRestoreCard() {
   const [keys, setKeys] = useState(() => listBackupKeys());
   const [msg, setMsg] = useState(null);
-  const onRestore = (key) => {
-    if (!window.confirm("Restaurer cette sauvegarde ? Tes données actuelles seront remplacées par celles de la sauvegarde, puis l'app se rechargera.")) return;
+  const onRestore = async (key) => {
+    if (!(await askConfirm("Restaurer cette sauvegarde ?\n\nTes données actuelles seront remplacées par celles de la sauvegarde, puis l'app se rechargera.", {ok: "Restaurer", danger: true}))) return;
     try {
       restoreBackup(key);
       setMsg({type: "ok", txt: "Sauvegarde restaurée. Rechargement…"});
@@ -18823,8 +18920,8 @@ function FoyerLabCardInner({state, update}) {
     say("ok", "Kit de secours activé ✅ Si tu perds un jour tous tes appareils, ces 12 mots suffiront pour tout retrouver."
       + (ff ? " Firefox efface les données des sites à sa fermeture ? Ajoute une exception pour La Mijoterie : Paramètres → Vie privée et sécurité → Historique → « Gérer les exceptions » → l'adresse de l'app → Autoriser." : ""));
   });
-  const disableKit = () => {
-    if (!window.confirm("Désactiver le kit de secours ?\n\nLa phrase actuelle ne marchera plus. Sans kit, perdre tous tes appareils = perdre le foyer.")) return;
+  const disableKit = async () => {
+    if (!(await askConfirm("Désactiver le kit de secours ?\n\nLa phrase actuelle ne marchera plus. Sans kit, perdre tous tes appareils = perdre le foyer.", {ok: "Désactiver le kit", danger: true}))) return;
     run(async () => {
       await homeTransport.deleteRecovery(meta.hid);
       update(s => {
@@ -18870,8 +18967,8 @@ function FoyerLabCardInner({state, update}) {
   const approveDevice = id => run(async () => { await homeTransport.approve(meta.hid, id); await loadDevices(); });
   // V2.140.8 — Effacement du foyer CÔTÉ SERVEUR (RGPD) : appareils, versions et clés
   // emballées supprimés là-bas ; les données restent sur chaque appareil.
-  const deleteServerHousehold = () => {
-    if (!window.confirm("Supprimer le foyer du serveur ?\n\nTous les appareils arrêteront de se synchroniser. Tes données restent sur chaque appareil, et tu pourras réactiver la synchro plus tard.")) return;
+  const deleteServerHousehold = async () => {
+    if (!(await askConfirm("Supprimer le foyer du serveur ?\n\nTous les appareils arrêteront de se synchroniser. Tes données restent sur chaque appareil, et tu pourras réactiver la synchro plus tard.", {ok: "Supprimer du serveur", danger: true}))) return;
     run(async () => {
       await homeTransport.deleteHousehold(meta.hid);
       update(s => {
@@ -19148,7 +19245,7 @@ function FoyerLabCardInner({state, update}) {
             className="border border-slate-300 dark:border-slate-600 dark:bg-slate-900 rounded px-2 py-1.5 text-sm">
             {members.map(m => <option key={m.id} value={m.id}>{m.name}</option>)}
           </select>
-          <div><button onClick={() => { if (window.confirm("Créer un nouveau foyer partagé avec les données de cet appareil ? Les autres appareils devront le rejoindre en scannant le nouveau QR code.")) createFoyer(); }}
+          <div><button onClick={async () => { if (await askConfirm("Créer un nouveau foyer partagé avec les données de cet appareil ?\n\nLes autres appareils devront le rejoindre en scannant le nouveau QR code.", {ok: "Créer le foyer"})) createFoyer(); }}
             disabled={busy} className={btnMain}>🔑 Créer un nouveau foyer partagé</button></div>
         </div>
       )}
@@ -19369,7 +19466,7 @@ function RecoveryView({onResolved}) {
   };
 
   const onReset = async () => {
-    if (!confirm("Tout effacer définitivement ? Toutes tes données locales seront perdues.")) return;
+    if (!(await askConfirm("Tout effacer définitivement ?\n\nToutes tes données locales seront perdues.", {ok: "Tout effacer", danger: true}))) return;
     try {
       localStorage.removeItem(STORAGE_KEY_V2);
       localStorage.removeItem(STORAGE_KEY_V1);
@@ -19382,7 +19479,7 @@ function RecoveryView({onResolved}) {
   };
 
   return (
-    <div className="fixed inset-0 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center z-50 p-4 overflow-auto">
+    <Modal className="bg-slate-900/80 backdrop-blur-sm items-center justify-center p-4 overflow-auto">
       <div className="bg-white dark:bg-slate-800 rounded-lg shadow-xl border border-slate-200 dark:border-slate-700 max-w-xl w-full p-6 my-8">
         <h2 className="text-xl font-bold text-amber-700 dark:text-amber-300 mb-2">🔓 Données chiffrées sans clé</h2>
         <p className="text-sm text-slate-700 dark:text-slate-200 mb-3">
@@ -19430,7 +19527,7 @@ function RecoveryView({onResolved}) {
           }`}>{status.msg}</div>
         )}
       </div>
-    </div>
+    </Modal>
   );
 }
 
@@ -19855,7 +19952,7 @@ function App({initialState}) {
   //   - 1 entrée si services === 3 (type === snack, tag festif)
   // Stocke slot.feast = {meal, services, entryId, mainId, dessertId}.
   // Le slot[meal] standard est supprimé (remplacé par le plat festif).
-  const enableSlotFeast = (day, meal, services = 3, guestsArr = [], note = "") => {
+  const enableSlotFeast = async (day, meal, services = 3, guestsArr = [], note = "") => {
     if (meal !== "lunch" && meal !== "dinner") return;
     if (services !== 2 && services !== 3) services = 3;
     const wkSlots = state.menus[wk] || {};
@@ -19874,7 +19971,7 @@ function App({initialState}) {
     // Warning si déjà 2+ jours festifs cette semaine
     const feastDays = DAYS.filter(d => slotIsFeast(wkSlots[d])).length;
     if (feastDays >= 2 && !slotIsFeast(dayPre)) {
-      if (!confirm(`Déjà ${feastDays} jour${feastDays > 1 ? "s" : ""} festif${feastDays > 1 ? "s" : ""} cette semaine. La science recommande max 2/semaine pour la tolérance glycémique. Continuer quand même ?`)) return;
+      if (!(await askConfirm(`Déjà ${feastDays} jour${feastDays > 1 ? "s" : ""} festif${feastDays > 1 ? "s" : ""} cette semaine. Continuer quand même ?\n\nLa science recommande max 2/semaine pour la tolérance glycémique.`, {ok: "Continuer"}))) return;
     }
     // Pioche les 3 (ou 2) recettes en évitant les doublons
     const picked = new Set();
@@ -20558,12 +20655,7 @@ function TutoVideosView() {
   const [open, setOpen] = useState(null);     // tuto en cours de lecture (lecteur plein écran)
   const [failed, setFailed] = useState(false);
   const close = () => { setOpen(null); setFailed(false); };
-  useEffect(() => {
-    if (!open) return;
-    const onKey = e => { if (e.key === "Escape") close(); };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
+  // Échap : géré par le <dialog> natif (composant Modal, V2.190.0).
   return (
     <div className="space-y-4">
       <div className="bg-surface rounded-card shadow-card border border-line p-5">
@@ -20595,10 +20687,10 @@ function TutoVideosView() {
           </button>
         ))}
       </div>
-      {/* Portail vers <body> : un ancêtre animé (transform) décalerait le « fixed ». */}
-      {open && ReactDOM.createPortal(
-        <div className="fixed inset-0 z-[70] bg-black/95 flex items-center justify-center" onClick={close}
-          role="dialog" aria-modal="true" aria-label={`Tuto vidéo : ${open.title}`}>
+      {/* <dialog> au premier plan (top layer) : un ancêtre animé (transform) ne le décale pas. */}
+      {open && (
+        <Modal className="bg-black/95 items-center justify-center" onClose={close} onClick={close}
+          label={`Tuto vidéo : ${open.title}`}>
           {failed ? (
             <p className="text-white text-center px-6">Vidéo indisponible hors connexion. Réessaie une fois en ligne.</p>
           ) : (
@@ -20610,8 +20702,7 @@ function TutoVideosView() {
           <button onClick={close} aria-label="Fermer la vidéo"
             className="absolute top-3 right-3 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white text-2xl leading-none flex items-center justify-center"
             style={{marginTop: "env(safe-area-inset-top)"}}>✕</button>
-        </div>,
-        document.body
+        </Modal>
       )}
     </div>
   );
@@ -21662,7 +21753,7 @@ function MenuView({state, currentWeek, setCurrentWeek, currentMenu, isShoppingDa
                     onApero={meal => setAperoPanel({day, meal})}
                     onFeast={meal => slotIsFeastOnMeal(slot, meal) ? disableSlotFeast(day) : setFeastPanel({day, meal})}
                     onRegenApero={() => regenerateSlotApero(day)}
-                    onClearApero={() => { if (confirm("Supprimer l'apéro de ce jour ?")) clearSlotApero(day); }}
+                    onClearApero={async () => { if (await askConfirm("Supprimer l'apéro de ce jour ?", {ok: "Supprimer", danger: true})) clearSlotApero(day); }}
                     onFeastPick={(kind, rec, meal) => setReplacePanel({day, meal, feastKind: kind, poolType: kind === "entry" ? "snack" : kind === "dessert" ? "dessert" : meal, currentId: rec.id})}
                     onFeastRegen={kind => regenerateFeastPart(day, kind)}
                     onFeastOff={() => disableSlotFeast(day)} />
@@ -21736,7 +21827,7 @@ function MenuView({state, currentWeek, setCurrentWeek, currentMenu, isShoppingDa
                           <div className="flex gap-1.5 mb-1 flex-wrap">
                             <button title="Éditer invités / mode" onClick={()=>setAperoPanel({day, meal: aperoHostMeal})} className="text-xs hover:opacity-70">✏</button>
                             <button title="Régénérer les amuses-bouches" onClick={()=>regenerateSlotApero(day)} className="text-xs hover:opacity-70">🎲</button>
-                            <button title="Supprimer l'apéro" onClick={()=>{ if (confirm("Supprimer l'apéro de ce jour ?")) clearSlotApero(day); }} className="text-xs hover:opacity-70">🗑</button>
+                            <button title="Supprimer l'apéro" onClick={async ()=>{ if (await askConfirm("Supprimer l'apéro de ce jour ?", {ok: "Supprimer", danger: true})) clearSlotApero(day); }} className="text-xs hover:opacity-70">🗑</button>
                             {aperoGuestN > 0 && <span className="text-xs text-fuchsia-700 dark:text-fuchsia-300 font-bold">🎉 +{aperoGuestN}</span>}
                           </div>
                           <ul className="text-xs space-y-0.5">
@@ -22153,7 +22244,7 @@ function AttendanceDialog({day, meal, profile, current, onSave, onClose}) {
   };
   const allMeals = ALL_MEALS.find(m => m.key === meal) || {label:meal, icon:""};
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" onClick={onClose}>
+    <Modal className="bg-black/50 items-center justify-center p-4" onClose={onClose} onClick={onClose}>
       <div className="bg-white dark:bg-slate-800 rounded-lg shadow-xl border border-slate-200 dark:border-slate-700 p-5 max-w-md w-full max-h-[90vh] overflow-y-auto" onClick={e=>e.stopPropagation()}>
         <div className="flex justify-between items-center mb-3">
           <h3 className="text-lg font-bold">Qui mange ? — {allMeals.icon} {allMeals.label} de {day}</h3>
@@ -22180,7 +22271,7 @@ function AttendanceDialog({day, meal, profile, current, onSave, onClose}) {
           </div>
         </div>
       </div>
-    </div>
+    </Modal>
   );
 }
 
@@ -22209,7 +22300,7 @@ function GuestEditorDialog({day, meal, profile, currentGuests, currentNote, onSa
     onSave(filtered, note);
   };
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" onClick={onClose}>
+    <Modal className="bg-black/50 items-center justify-center p-4" onClose={onClose} onClick={onClose}>
       <div className="bg-white dark:bg-slate-800 rounded-lg shadow-xl border border-slate-200 dark:border-slate-700 p-5 max-w-md w-full max-h-[90vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
         <div className="flex justify-between items-center mb-3">
           <h3 className="text-lg font-bold">🎉 Invités — {allMeals.icon} {allMeals.label} de {day}</h3>
@@ -22270,7 +22361,7 @@ function GuestEditorDialog({day, meal, profile, currentGuests, currentNote, onSa
           </div>
         </div>
       </div>
-    </div>
+    </Modal>
   );
 }
 
@@ -22304,7 +22395,7 @@ function AperoEditorDialog({day, meal, profile, currentApero, onSave, onClose}) 
   const dinatoireLabel = selectedMeal === "lunch" ? "déjeunatoire" : "dînatoire";
   const mealLabel = selectedMeal === "lunch" ? "déjeuner" : "dîner";
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" onClick={onClose}>
+    <Modal className="bg-black/50 items-center justify-center p-4" onClose={onClose} onClick={onClose}>
       <div className="bg-white dark:bg-slate-800 rounded-lg shadow-xl border border-slate-200 dark:border-slate-700 p-5 max-w-md w-full max-h-[90vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
         <div className="flex justify-between items-center mb-3">
           <h3 className="text-lg font-bold">🥂 Apéro — {day}</h3>
@@ -22379,7 +22470,7 @@ function AperoEditorDialog({day, meal, profile, currentApero, onSave, onClose}) 
           </button>
         </div>
       </div>
-    </div>
+    </Modal>
   );
 }
 
@@ -22408,7 +22499,7 @@ function FeastEditorDialog({day, meal, profile, onSave, onClose}) {
   };
   const mealLabel = selectedMeal === "lunch" ? "déjeuner" : "dîner";
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" onClick={onClose}>
+    <Modal className="bg-black/50 items-center justify-center p-4" onClose={onClose} onClick={onClose}>
       <div className="bg-white dark:bg-slate-800 rounded-lg shadow-xl border border-slate-200 dark:border-slate-700 p-5 max-w-md w-full max-h-[90vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
         <div className="flex justify-between items-center mb-3">
           <h3 className="text-lg font-bold">🍾 Mode fête — {day}</h3>
@@ -22489,7 +22580,7 @@ function FeastEditorDialog({day, meal, profile, onSave, onClose}) {
           </button>
         </div>
       </div>
-    </div>
+    </Modal>
   );
 }
 
@@ -22504,7 +22595,7 @@ function CompetitionEditorDialog({day, currentEvent, onSave, onClear, onClose}) 
   const isEndurance = type === "endurance";
   const willCarbLoad = isEndurance && durationMin >= 90;
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" onClick={onClose}>
+    <Modal className="bg-black/50 items-center justify-center p-4" onClose={onClose} onClick={onClose}>
       <div className="bg-white dark:bg-slate-800 rounded-lg shadow-xl border border-slate-200 dark:border-slate-700 p-5 max-w-md w-full max-h-[90vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
         <div className="flex justify-between items-center mb-3">
           <h3 className="text-lg font-bold">🏆 Jour de compétition — {day}</h3>
@@ -22570,7 +22661,7 @@ function CompetitionEditorDialog({day, currentEvent, onSave, onClear, onClose}) 
           </div>
         </div>
       </div>
-    </div>
+    </Modal>
   );
 }
 
@@ -22636,7 +22727,7 @@ function ReplaceDialog({day, meal, poolType, season, profile, currentId, feastMo
   // unique avec la Bibliothèque.
   const pool = basePool.filter(r => recipeMatchesSearch(r, query));
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" onClick={onClose}>
+    <Modal className="bg-black/50 items-center justify-center p-4" onClose={onClose} onClick={onClose}>
       <div className="bg-white dark:bg-slate-800 rounded-lg shadow-xl border border-slate-200 dark:border-slate-700 p-5 max-w-lg w-full max-h-[80vh] overflow-auto" onClick={e=>e.stopPropagation()}>
         <div className="flex justify-between items-center mb-3">
           <h3 className="text-lg font-bold">Remplacer — {ALL_MEALS.find(m=>m.key===meal).label} de {day}</h3>
@@ -22708,7 +22799,7 @@ function ReplaceDialog({day, meal, poolType, season, profile, currentId, feastMo
           )}
         </div>
       </div>
-    </div>
+    </Modal>
   );
 }
 
@@ -23339,15 +23430,10 @@ function RecipeModal({recipe, profile, season = null, attendees, guests = null, 
             })()}
           </div>
   );
-  return (
-    <>
-    {exportMode && ReactDOM.createPortal(
-      <div className="recipe-print-root" ref={sheetRootRef}>
-        <style>{`@page { size: A4 portrait; margin: 1cm; }`}</style>
-        <RecipePrintSheet recipe={recipe} mult={mult} qtyLabel={qtyLabel} />
-      </div>,
-      document.body
-    )}
+  // V2.190.0 — Dans le <dialog> : hors de lui, la page est inerte (bouton
+  // « Partager » inutilisable) et passe sous le premier plan.
+  const floating = (
+    <div className="contents" onClick={e => e.stopPropagation()}>
     {exportMode === "pdf" && <PdfGeneratingOverlay />}
     {exportMode === "share" && <PdfGeneratingOverlay label="Préparation de la fiche à partager…" />}
     {pendingShare && (
@@ -23359,9 +23445,21 @@ function RecipeModal({recipe, profile, season = null, attendees, guests = null, 
         <button onClick={() => setPendingShare(null)} aria-label="Annuler le partage" className="w-8 h-8 text-white/70">✕</button>
       </div>
     )}
+    </div>
+  );
+  return (
+    <>
+    {exportMode && ReactDOM.createPortal(
+      <div className="recipe-print-root" ref={sheetRootRef}>
+        <style>{`@page { size: A4 portrait; margin: 1cm; }`}</style>
+        <RecipePrintSheet recipe={recipe} mult={mult} qtyLabel={qtyLabel} />
+      </div>,
+      document.body
+    )}
     {window.__V3_UI ? (
-    <div className="fixed inset-0 z-50 no-print bg-black/50 flex md:items-center justify-center md:p-6" onClick={onClose}>
-      <div role="dialog" aria-modal="true" aria-label={recipe.name}
+    <Modal className="no-print bg-black/50 md:items-center justify-center md:p-6" label={recipe.name} onClose={onClose} onClick={onClose}>
+      {floating}
+      <div
         className="relative bg-surface text-ink w-full md:max-w-5xl md:rounded-card md:shadow-card overflow-auto max-h-full md:max-h-[92vh]"
         onClick={e=>e.stopPropagation()}>
         {/* Seule une barre fine reste collée (règle 360 px de V2.113.1). */}
@@ -23410,9 +23508,10 @@ function RecipeModal({recipe, profile, season = null, attendees, guests = null, 
           {ratingBlock}
         </div>
       </div>
-    </div>
+    </Modal>
     ) : (
-    <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4 no-print" onClick={onClose}>
+    <Modal className="bg-black/60 items-center justify-center p-4 no-print" label={recipe.name} onClose={onClose} onClick={onClose}>
+      {floating}
       <div className="bg-white dark:bg-slate-800 rounded-lg shadow-2xl border border-slate-200 dark:border-slate-700 max-w-3xl w-full max-h-[90vh] overflow-auto" onClick={e=>e.stopPropagation()}>
         {/* V2.113.1 — Seule la barre titre + boutons reste collée en haut. Avant, tout
             l'en-tête (temps, macros, badges, tags) était « sticky » : sur un écran
@@ -23538,7 +23637,7 @@ function RecipeModal({recipe, profile, season = null, attendees, guests = null, 
           {ratingBlock}
         </div>
       </div>
-    </div>
+    </Modal>
     )}
     </>
   );
@@ -26714,7 +26813,7 @@ function PinPromptHost() {
   };
   const input = "border border-slate-300 dark:border-slate-600 dark:bg-slate-900 rounded px-3 py-2 text-lg font-mono tracking-widest w-full";
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[70] p-4" onClick={cancel}>
+    <Modal className="bg-black/50 items-center justify-center p-4" onClose={cancel} onClick={cancel}>
       <form onSubmit={submit} onClick={e => e.stopPropagation()}
         className="bg-white dark:bg-slate-800 rounded-lg shadow-xl border border-slate-200 dark:border-slate-700 max-w-sm w-full p-5 space-y-3">
         <h3 className="text-lg font-bold text-slate-800 dark:text-slate-100">{creating ? `🔢 Nouveau PIN pour ${name}` : `🔢 PIN de ${name}`}</h3>
@@ -26735,7 +26834,7 @@ function PinPromptHost() {
             className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white rounded font-medium">{creating ? "Enregistrer" : "Valider"}</button>
         </div>
       </form>
-    </div>
+    </Modal>
   );
 }
 
@@ -26787,10 +26886,10 @@ function SettingsView({state, update, updateProfile, section = "all", journal: j
   const updateMember = (id, patch) => updateProfile({members: p.members.map(m => m.id === id ? {...m, ...patch} : m)});
   const removeMember = (id) => { if (full && p.members.length > 1) updateProfile({members: p.members.filter(m => m.id !== id)}); };
   // V2.181.1 — Retirer un membre : confirmation (sa fiche, dont ses allergies, est effacée).
-  const askRemoveMember = (m) => {
+  const askRemoveMember = async (m) => {
     if (!full || p.members.length <= 1) return;
     const nom = m.name || "ce membre";
-    if (!window.confirm(`Retirer ${nom} du foyer ?\n\nSa fiche est effacée : profil santé, allergies, ce qu'il évite et ce qu'il aime. Les menus ne tiendront plus compte de ${nom}.`)) return;
+    if (!(await askConfirm(`Retirer ${nom} du foyer ?\n\nSa fiche est effacée : profil santé, allergies, ce qu'il évite et ce qu'il aime. Les menus ne tiendront plus compte de ${nom}.`, {ok: `Retirer ${nom}`, danger: true}))) return;
     removeMember(m.id);
     setOpenMemberId(null);
   };
@@ -26826,8 +26925,8 @@ function SettingsView({state, update, updateProfile, section = "all", journal: j
   };
   const cancelPendingAllergy = () => setPendingAllergy(null);
 
-  const resetAll = () => {
-    if (confirm("Effacer toutes les données (profil, menus, notes) ?")) {
+  const resetAll = async () => {
+    if (await askConfirm("Effacer toutes les données ?\n\nProfil, menus et notes de cet appareil seront supprimés.", {ok: "Tout effacer", danger: true})) {
       localStorage.removeItem(STORAGE_KEY_V1);
       localStorage.removeItem(STORAGE_KEY_V2);
       window.location.reload();
@@ -27727,8 +27826,8 @@ function SettingsView({state, update, updateProfile, section = "all", journal: j
         <p className="text-xs text-slate-500 dark:text-slate-400">
           Le tour guidé d'introduction (6 étapes pédagogiques) est affiché une seule fois après la création du foyer. Tu peux le rejouer à tout moment.
         </p>
-        <button onClick={() => {
-          if (confirm("Rejouer le tour guidé d'introduction (6 étapes) ?")) {
+        <button onClick={async () => {
+          if (await askConfirm("Rejouer le tour guidé d'introduction (6 étapes) ?", {ok: "Rejouer"})) {
             update({hasSeenTutorial: false});
           }
         }} className="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded text-sm font-medium">
@@ -27746,7 +27845,7 @@ function SettingsView({state, update, updateProfile, section = "all", journal: j
       </>)}
 
       {pendingAllergy && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" onClick={cancelPendingAllergy}>
+        <Modal className="bg-black/50 items-center justify-center p-4" onClose={cancelPendingAllergy} onClick={cancelPendingAllergy}>
           <div className="bg-white dark:bg-slate-800 rounded-lg shadow-xl border border-slate-200 dark:border-slate-700 max-w-md w-full p-5" onClick={e => e.stopPropagation()}>
             <h3 className="text-lg font-bold text-red-800 dark:text-red-200 mb-3">⚠ Confirmer une allergie médicale</h3>
             <p className="text-sm text-slate-700 dark:text-slate-200 mb-3">
@@ -27763,11 +27862,11 @@ function SettingsView({state, update, updateProfile, section = "all", journal: j
               <button onClick={confirmPendingAllergy} className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded font-medium">Oui, c'est une allergie médicale</button>
             </div>
           </div>
-        </div>
+        </Modal>
       )}
 
       {pendingImport && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" onClick={cancelImport}>
+        <Modal className="bg-black/50 items-center justify-center p-4" onClose={cancelImport} onClick={cancelImport}>
           <div className="bg-white dark:bg-slate-800 rounded-lg shadow-xl border border-slate-200 dark:border-slate-700 max-w-md w-full p-5" onClick={e => e.stopPropagation()}>
             <h3 className="text-lg font-bold text-slate-800 dark:text-slate-100 mb-3">Confirmer l'import</h3>
             <div className="text-sm text-slate-700 dark:text-slate-200 space-y-1 mb-4">
@@ -27792,7 +27891,7 @@ function SettingsView({state, update, updateProfile, section = "all", journal: j
               </button>
             </div>
           </div>
-        </div>
+        </Modal>
       )}
 
       {/* V2.80.3 (#74) — Modal d'aperçu et purge des semaines orphelines shoppingDay */}
@@ -27835,7 +27934,7 @@ function SettingsView({state, update, updateProfile, section = "all", journal: j
           close();
         };
         return (
-          <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" onClick={close}>
+          <Modal className="bg-black/50 items-center justify-center p-4" onClose={close} onClick={close}>
             <div className="bg-white dark:bg-slate-800 rounded-lg shadow-xl border border-slate-200 dark:border-slate-700 p-5 max-w-lg w-full max-h-[85vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
               <div className="flex justify-between items-center mb-3">
                 <h3 className="text-lg font-bold">🧹 Purger les semaines orphelines</h3>
@@ -27876,7 +27975,7 @@ function SettingsView({state, update, updateProfile, section = "all", journal: j
                 </button>
               </div>
             </div>
-          </div>
+          </Modal>
         );
       })()}
     </div>
