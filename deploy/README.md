@@ -138,20 +138,12 @@ rm -f /tmp/stats.mjs /tmp/foyers.mjs /tmp/mijoterie-stats.* /tmp/lamijoterie.cad
 
 Retour en arrière du journal : remettre le `.bak-…`, `caddy validate`, `systemctl reload caddy`.
 
-### 7. CSP stricte (V2.191.0) — en deux temps, préproduction d'abord
+### 7. CSP stricte (V2.191.0, en place depuis le 2026-12-20)
 
-Depuis V2.191.0 l'app n'a plus de script inline ni de Babel dans le navigateur :
-la politique peut interdire tout script qui ne vient pas de l'app (`script-src 'self'`).
-Le snippet `csp_app_strict` est déjà branché sur **beta** ; la production garde
-`csp_app` (ancienne politique) tant que la préproduction n'est pas validée.
-
-1. Mettre l'app V2.191.0 sur beta, installer ce fichier Caddy (mêmes commandes
-   qu'au §6 : sauvegarde `.bak-…`, `install`, `caddy validate`, `systemctl reload caddy`).
-2. Tester beta sur iPhone + ordi : démarrage, fiche recette, export PDF, synchro, QR.
-   Console du navigateur : aucune ligne « Content-Security-Policy ».
-3. Production : `bash scripts/deploy.sh app`, puis dans ce fichier remplacer
-   `import csp_app` par `import csp_app_strict` dans le bloc `app.lamijoterie.eu`,
-   supprimer le snippet `(csp_app)` devenu inutile, et réinstaller.
+L'app n'a plus de script inline ni de Babel dans le navigateur : le snippet
+`csp_app` n'autorise que les scripts servis par l'app (`script-src 'self'`).
+Validée d'abord sur beta (shadow), puis appliquée à la production.
+Contrôle : `E2E_ORIGIN=https://beta.lamijoterie.eu node scripts/e2e-dialogs.mjs "$PWD" <dossier>`.
 
 ## Utilisation courante
 

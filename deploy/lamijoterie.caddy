@@ -81,18 +81,11 @@
 }
 
 (csp_app) {
-	# ANCIENNE politique (app ≤ V2.190.0 : JSX transpilé dans le navigateur par
-	# Babel → 'unsafe-eval' et scripts inline). Gardée sur la production le temps
-	# de valider la politique stricte sur la préproduction (shadow), puis retirée.
-	header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
-	# Caméra : uniquement pour scanner le QR code (jonction foyer / transfert).
-	header Permissions-Policy "camera=(self), microphone=(), geolocation=(), interest-cohort=()"
-}
-
-(csp_app_strict) {
 	# V2.191.0 — App compilée à l'avance (js/app.js), plus aucun script inline :
-	# seuls les scripts servis par l'app elle-même peuvent s'exécuter.
+	# seuls les scripts servis par l'app elle-même peuvent s'exécuter
+	# (plus de 'unsafe-inline' ni de 'unsafe-eval' pour les scripts).
 	header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+	# Caméra : uniquement pour scanner le QR code (jonction foyer / transfert).
 	header Permissions-Policy "camera=(self), microphone=(), geolocation=(), interest-cohort=()"
 }
 
@@ -139,9 +132,7 @@ app.lamijoterie.eu {
 
 beta.lamijoterie.eu {
 	import securite
-	# V2.191.0 — Politique stricte testée ici d'abord (shadow) ; la production
-	# passera à csp_app_strict une fois la préproduction validée.
-	import csp_app_strict
+	import csp_app
 	import cache_app
 	import api_synchro
 	header X-Robots-Tag "noindex, nofollow"
