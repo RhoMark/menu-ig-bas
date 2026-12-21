@@ -169,8 +169,8 @@ try {
   await navTo("Tutos vidéo");
   await waitFor(`[...document.querySelectorAll("button")].some(b => (b.getAttribute("aria-label") || "").startsWith("Regarder le tuto"))`, "tutos");
   // V2.191.1 — lien sortant vers la chaîne YouTube : simple lien, jamais d'intégration.
-  await check("lien YouTube = simple lien sortant", `(() => { const a = document.querySelector('a[href="https://www.youtube.com/@LaMijoterie"]');
-    return (!!a && a.rel.includes("noopener") && a.rel.includes("noreferrer") && !document.querySelector('iframe, script[src*="youtube"]')) || "absent ou intégré"; })()`);
+  await check("liens YouTube + Instagram = simples liens sortants", `(() => { const ls = ["https://www.youtube.com/@LaMijoterie", "https://www.instagram.com/lamijoterie.app/"].map(h => document.querySelector('a[href="' + h + '"]'));
+    return (ls.every(a => a && a.rel.includes("noopener") && a.rel.includes("noreferrer")) && !document.querySelector('iframe, script[src*="youtube"], script[src*="instagram"]')) || "absent ou intégré"; })()`);
   await shot("dialogs-4-tutos.png");
   await ev(`[...document.querySelectorAll("button")].find(b => (b.getAttribute("aria-label") || "").startsWith("Regarder le tuto")).click(); true`);
   await waitFor(`!!$top()`, "video");
