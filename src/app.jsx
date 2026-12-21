@@ -8588,6 +8588,12 @@ function TutoVideosView() {
           ne se charge avant que tu en ouvres une, et aucun service tiers n'est contacté. Une connexion
           est nécessaire pour les regarder.
         </p>
+        {/* Simple lien sortant (aucune intégration YouTube : rien ne se charge depuis YouTube dans l'app). */}
+        <p className="text-sm text-muted mt-2">
+          Aussi sur YouTube :{" "}
+          <a href="https://www.youtube.com/@LaMijoterie" target="_blank" rel="noopener noreferrer" className="font-semibold underline hover:text-emerald-700 dark:hover:text-emerald-300">@LaMijoterie</a>
+          {" "}(site externe, avec ses propres règles de confidentialité).
+        </p>
       </div>
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         {TUTO_VIDEOS.map(v => (

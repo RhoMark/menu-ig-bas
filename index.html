@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>La Mijoterie — V2.191.0</title>
+<title>La Mijoterie — V2.191.1</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- PWA : permet l'installation sur l'écran d'accueil iOS / Android -->
 <link rel="manifest" href="manifest.json">
@@ -13,13 +13,13 @@
 <meta name="apple-mobile-web-app-title" content="La Mijoterie">
 <meta name="theme-color" content="#2E5B4E">
 <!-- Service Worker : permet le mode hors-ligne (HTTPS uniquement) -->
-<script src="js/sw-register.js?v=2.191.0"></script>
+<script src="js/sw-register.js?v=2.191.1"></script>
 <!-- V2.87.0 (issue #94) — Tailwind CSS bundlé localement, plus aucune
      dépendance CDN runtime. Le fichier tailwind.css est compilé depuis
      tailwind-input.css via la CLI tailwindcss (voir CLAUDE.md pour
      procédure rebuild après changement de classes dans index.html). -->
-<link rel="stylesheet" href="tailwind.css?v=2.191.0">
-<script src="js/theme-boot.js?v=2.191.0"></script>
+<link rel="stylesheet" href="tailwind.css?v=2.191.1">
+<script src="js/theme-boot.js?v=2.191.1"></script>
 <!-- V3.0 Phase 2·L (S0) — React/ReactDOM VENDORISÉS en local (étaient sur
      cdnjs). L'app boote 100% hors-ligne dès le 1er lancement (aucune requête
      réseau externe). React 18.3.1. Babel ne sert plus qu'à compiler
@@ -27,7 +27,7 @@
      cache CRITIQUE par le Service Worker (cf. sw.js CRITICAL_ASSETS). -->
 <script src="./vendor/react.production.min.js"></script>
 <script src="./vendor/react-dom.production.min.js"></script>
-<script src="js/css-check.js?v=2.191.0"></script>
+<script src="js/css-check.js?v=2.191.1"></script>
 <style>
   body { font-family: "App Icons", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
   /* V2.16.0 — Impression : on force le thème clair quel que soit le mode UI.
@@ -635,7 +635,7 @@
       "qa": [
         {
           "q": "Y a-t-il des tutos vidéo ?",
-          "a": "Oui : menu « Plus » → Aide → Tutos vidéo. Douze vidéos de moins d'une minute, lisibles en plein écran sur téléphone : installer l'app sur iPhone et sur Android (filmées sur de vrais téléphones), puis, filmées dans l'app avec une famille fictive : découvrir l'app, créer ton foyer, le menu de la semaine, qui mange à quel repas (absents, repas pris à l'extérieur), préparer une compétition, la liste de courses, cuisiner une recette, ajouter un 2e appareil, le kit de secours et recevoir (invités, apéro, fête). Elles sont hébergées par La Mijoterie (aucun service tiers, aucun pistage) et ne se téléchargent que si tu en ouvres une : il faut donc une connexion pour les regarder."
+          "a": "Oui : menu « Plus » → Aide → Tutos vidéo. Douze vidéos de moins d'une minute, lisibles en plein écran sur téléphone : installer l'app sur iPhone et sur Android (filmées sur de vrais téléphones), puis, filmées dans l'app avec une famille fictive : découvrir l'app, créer ton foyer, le menu de la semaine, qui mange à quel repas (absents, repas pris à l'extérieur), préparer une compétition, la liste de courses, cuisiner une recette, ajouter un 2e appareil, le kit de secours et recevoir (invités, apéro, fête). Elles sont hébergées par La Mijoterie (aucun service tiers, aucun pistage) et ne se téléchargent que si tu en ouvres une : il faut donc une connexion pour les regarder. Les mêmes vidéos sont aussi sur la chaîne YouTube @LaMijoterie (youtube.com/@LaMijoterie), si tu préfères les partager."
         },
         {
           "q": "✨ Nouvelle interface : qu'est-ce qui change, et comment revenir à l'ancienne ?",
@@ -11920,10 +11920,10 @@
      disponible au démarrage. Lecture/écriture : scripts/recipes_store.py. -->
 <!-- V2.140.2 — ?v= (bumpé par scripts/bump-version.sh) : une page à jour ne doit JAMAIS lire un
      catalogue périmé resté dans le cache de l'ancienne version (SW). -->
-<script src="data/recipes.js?v=2.191.0"></script>
+<script src="data/recipes.js?v=2.191.1"></script>
 <!-- V2.191.0 — Code de l'app : src/app.jsx compilé à l'avance en js/app.js
      (node scripts/build-app.mjs). Plus de Babel dans le navigateur ni de script
      inline → CSP stricte script-src 'self' (sans unsafe-inline / unsafe-eval). -->
-<script src="js/app.js?v=2.191.0"></script>
+<script src="js/app.js?v=2.191.1"></script>
 </body>
 </html>

@@ -13197,7 +13197,14 @@ function TutoVideosView() {
     className: "mb-2"
   }), React.createElement("p", {
     className: "text-sm text-muted"
-  }, "Chaque fonction en moins d'une minute, film\xE9e dans l'app avec une famille fictive (et l'installation, sur un vrai t\xE9l\xE9phone). Touche une vid\xE9o pour la regarder en plein \xE9cran. Elles sont muettes et h\xE9berg\xE9es par La Mijoterie : rien ne se charge avant que tu en ouvres une, et aucun service tiers n'est contact\xE9. Une connexion est n\xE9cessaire pour les regarder.")), React.createElement("div", {
+  }, "Chaque fonction en moins d'une minute, film\xE9e dans l'app avec une famille fictive (et l'installation, sur un vrai t\xE9l\xE9phone). Touche une vid\xE9o pour la regarder en plein \xE9cran. Elles sont muettes et h\xE9berg\xE9es par La Mijoterie : rien ne se charge avant que tu en ouvres une, et aucun service tiers n'est contact\xE9. Une connexion est n\xE9cessaire pour les regarder."), React.createElement("p", {
+    className: "text-sm text-muted mt-2"
+  }, "Aussi sur YouTube :", " ", React.createElement("a", {
+    href: "https://www.youtube.com/@LaMijoterie",
+    target: "_blank",
+    rel: "noopener noreferrer",
+    className: "font-semibold underline hover:text-emerald-700 dark:hover:text-emerald-300"
+  }, "@LaMijoterie"), " ", "(site externe, avec ses propres r\xE8gles de confidentialit\xE9).")), React.createElement("div", {
     className: "grid grid-cols-2 md:grid-cols-4 gap-3"
   }, TUTO_VIDEOS.map(function (v) {
     return React.createElement("button", {
