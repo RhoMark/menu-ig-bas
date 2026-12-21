@@ -8591,7 +8591,7 @@ function TutoVideosView() {
         {/* Simple lien sortant (aucune intégration YouTube : rien ne se charge depuis YouTube dans l'app). */}
         <p className="text-sm text-muted mt-2">
           Aussi sur{" "}
-          <a href="https://www.youtube.com/@LaMijoterie" target="_blank" rel="noopener noreferrer" className="font-semibold underline hover:text-emerald-700 dark:hover:text-emerald-300">YouTube</a>
+          <a href="https://www.youtube.com/playlist?list=PLGKYgszAaszk" target="_blank" rel="noopener noreferrer" className="font-semibold underline hover:text-emerald-700 dark:hover:text-emerald-300">YouTube (les 12 vidéos à la suite)</a>
           {" "}et, pour les recettes en vidéo,{" "}
           <a href="https://www.instagram.com/lamijoterie.app/" target="_blank" rel="noopener noreferrer" className="font-semibold underline hover:text-emerald-700 dark:hover:text-emerald-300">Instagram</a>
           {" "}(sites externes, avec leurs propres règles de confidentialité).

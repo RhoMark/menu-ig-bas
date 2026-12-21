@@ -13200,11 +13200,11 @@ function TutoVideosView() {
   }, "Chaque fonction en moins d'une minute, film\xE9e dans l'app avec une famille fictive (et l'installation, sur un vrai t\xE9l\xE9phone). Touche une vid\xE9o pour la regarder en plein \xE9cran. Elles sont muettes et h\xE9berg\xE9es par La Mijoterie : rien ne se charge avant que tu en ouvres une, et aucun service tiers n'est contact\xE9. Une connexion est n\xE9cessaire pour les regarder."), React.createElement("p", {
     className: "text-sm text-muted mt-2"
   }, "Aussi sur", " ", React.createElement("a", {
-    href: "https://www.youtube.com/@LaMijoterie",
+    href: "https://www.youtube.com/playlist?list=PLGKYgszAaszk",
     target: "_blank",
     rel: "noopener noreferrer",
     className: "font-semibold underline hover:text-emerald-700 dark:hover:text-emerald-300"
-  }, "YouTube"), " ", "et, pour les recettes en vid\xE9o,", " ", React.createElement("a", {
+  }, "YouTube (les 12 vid\xE9os \xE0 la suite)"), " ", "et, pour les recettes en vid\xE9o,", " ", React.createElement("a", {
     href: "https://www.instagram.com/lamijoterie.app/",
     target: "_blank",
     rel: "noopener noreferrer",
