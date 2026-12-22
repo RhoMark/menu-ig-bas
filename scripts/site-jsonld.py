@@ -33,7 +33,7 @@ ORG = {
     "@type": "Organization", "@id": f"{SITE}/#org", "name": "La Mijoterie", "url": f"{SITE}/",
     "logo": f"{SITE}/presse/la-mijoterie-logo-1024.png", "email": "contact@lamijoterie.eu",
     "founder": {"@id": f"{SITE}/a-propos.html#charles"},
-    "sameAs": ["https://github.com/RhoMark/menu-ig-bas", "https://www.youtube.com/@LaMijoterie", "https://www.instagram.com/lamijoterie.app/", "https://www.facebook.com/profile.php?id=61597651151812"],
+    "sameAs": ["https://github.com/RhoMark/menu-ig-bas", "https://www.youtube.com/@LaMijoterie", "https://www.instagram.com/lamijoterie.app/", "https://www.facebook.com/lamijoterie/"],
 }
 PERSON = {
     "@type": "Person", "@id": f"{SITE}/a-propos.html#charles", "name": "Charles",
