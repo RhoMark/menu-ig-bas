@@ -293,6 +293,7 @@ footer a[aria-current="page"] { color: var(--ink); }
 .foot-cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
 footer .social { display: inline-flex; align-items: center; gap: .5rem; }
 footer .soc-ico { width: 1.05rem; height: 1.05rem; flex: none; }
+footer .soc-creux { fill: var(--canvas); }
 .foot-marque { display: flex; gap: 1rem; align-items: flex-start; }
 .foot-marque a { flex: none; }
 .foot-marque img { width: 64px; height: 64px; border-radius: 16px; flex: none; }
