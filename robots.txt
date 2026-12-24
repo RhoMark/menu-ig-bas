@@ -1,0 +1,10 @@
+# app.lamijoterie.eu — l'app elle-même (page d'accueil) peut être explorée ;
+# les adresses du serveur de synchro (vues par Google dans js/app.js) ne sont pas des pages.
+User-agent: *
+Disallow: /api/
+Disallow: /households
+Disallow: /join
+Disallow: /recover
+Disallow: /transfers
+
+Sitemap: https://lamijoterie.eu/sitemap.xml
